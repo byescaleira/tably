@@ -1,419 +1,701 @@
-I have everything needed. Here is the exhaustive report.
+# TabNews Backend API — Reference for tably
 
-# TabNews Backend API — Complete Map
+> **Source of truth:** https://github.com/filipedeschamps/tabnews.com.br @ commit `11aa57b` (2026-10-19 19:50 -0300).
+> Verified by reading the handler code (`pages/api/v1/**/index.js`), `models/*`, `queries/*`, `errors/index.js`, `infra/migrations/*`, `infra/stored-procedures/*`, `next.config.js`. No server was run. Anything not provable from code is marked **(unconfirmed)**.
+> Newest migration at this commit: `1742688128056_alter-table-activate-account-tokens-add-column-email.js` (no schema changes since).
 
-Repository: https://github.com/filipedeschamps/tabnews.com.br (cloned to `/tmp/tabnews-analysis`)
-Framework: Next.js (Pages Router), route handlers live in `pages/api/v1/**/index.js` using `next-connect`. There is NO `middleware.js`; cross-cutting behavior is wired per-route via `.use(controller.injectRequestMetadata)`, `.use(authentication.injectAnonymousOrUser)`, `.use(controller.logRequest)`, and `cacheControl` middleware. Production base URL: `https://www.tabnews.com.br` (deployed on Vercel — `infra/webserver.js` derives host from `NEXT_PUBLIC_VERCEL_ENV`/`NEXT_PUBLIC_WEBSERVER_HOST`). All API paths are prefixed with `/api/v1`.
+Framework: Next.js 16 Pages Router, every handler is a `next-connect` router. There is no `middleware.js`/`proxy.js`; cross-cutting behavior is attached per route (`controller.injectRequestMetadata`, `authentication.injectAnonymousOrUser`, `controller.logRequest`, `cacheControl.*`). All paths are prefixed `/api/v1`.
 
-Response envelope: success bodies are the raw filtered object/array. Errors return `{ name, message, action, type, statusCode, errorLocationCode?, key?, requestId, errorId? }` (snake_cased via `snakeize`). Pagination uses `Link` + `X-Pagination-Total-Rows` headers (see §3).
+## 0. Route summary (26 handler files, 34 method+path combos)
+
+Auth legend: `anon` = no session needed; `session` = valid `session_id` cookie; `feat:X` = requester must have feature `X` (`authorization.canRequest`); `fw` = IP firewall rule.
+
+| # | Method | Path | Auth | Purpose |
+|---|---|---|---|---|
+| 1 | POST | `/sessions` | anon (`create:session`) | Log in, returns token + sets cookie |
+| 2 | DELETE | `/sessions` | session, `feat:read:session` | Log out (expire current session) |
+| 3 | GET | `/user` | session, `feat:read:session` | Current user (+ daily reward, session renewal) |
+| 4 | GET | `/users` | `feat:read:user:list` (mod) | Paginated list of all users |
+| 5 | POST | `/users` | anon only (`create:user`) + fw | Sign up |
+| 6 | GET | `/users/[username]` | anon | Public profile |
+| 7 | PATCH | `/users/[username]` | `feat:update:user` (self) / `update:user:others` | Edit profile |
+| 8 | DELETE | `/users/[username]` | `feat:ban:user` (mod) | Nuke (permanent ban) |
+| 9 | PATCH | `/activation` | `feat:read:activation_token` (i.e. anon / not-yet-activated) | Activate account with emailed token |
+| 10 | PATCH | `/email-confirmation` | none | Confirm email change with emailed token |
+| 11 | POST | `/recovery` | anon (`username` variant needs `create:recovery_token:username`) | Request password-reset email |
+| 12 | PATCH | `/recovery` | none | Reset password with emailed token |
+| 13 | GET | `/contents` | anon | Global feed (relevant/new/old) |
+| 14 | POST | `/contents` | `feat:create:content` + root/child feature + fw | Create post/comment/ad |
+| 15 | GET | `/contents/rss` | anon | RSS 2.0 of 30 newest posts |
+| 16 | GET | `/contents/[username]` | anon | A user's published contents |
+| 17 | GET | `/contents/[username]/[slug]` | anon | One published content (full body) |
+| 18 | PATCH | `/contents/[username]/[slug]` | `feat:update:content` (owner) / `update:content:others` | Edit / publish / delete content |
+| 19 | GET | `/contents/[username]/[slug]/children` | anon | Comment tree |
+| 20 | GET | `/contents/[username]/[slug]/parent` | anon | Immediate parent |
+| 21 | GET | `/contents/[username]/[slug]/root` | anon | Root ancestor |
+| 22 | POST | `/contents/[username]/[slug]/tabcoins` | `feat:update:content` | Vote (credit/debit) |
+| 23 | GET | `/contents/[username]/[slug]/thumbnail` | anon | 1200×630 PNG OG image |
+| 24 | GET | `/sponsored-beta` | anon | Random published ads |
+| 25 | GET | `/status` | anon | Health check |
+| 26 | GET | `/status/votes` | `feat:read:votes:others` (mod) | Vote graph (last 1000 votes) |
+| 27 | GET | `/swr` | anon | `{ timestamp }` ping |
+| 28 | GET | `/migrations` | `feat:read:migration` (admin) | Pending migrations |
+| 29 | POST | `/migrations` | `feat:create:migration` (admin) | Run migrations |
+| 30 | GET | `/events/firewall/[id]` | `feat:read:firewall` (mod) | Inspect a firewall event |
+| 31 | POST | `/moderations/review_firewall/[id]` | `feat:review:firewall` (mod) | Confirm/undo a firewall event |
+| 32 | GET | `/analytics/child-content-published` | anon | Daily comment counts (≈2 months) |
+| 33 | GET | `/analytics/root-content-published` | anon | Daily post counts (≈2 months) |
+| 34 | GET | `/analytics/users-created` | anon | Daily sign-up counts (≈2 months) |
+
+Relevant to a reader client: 1–3, 5–7, 9–23, 24, 25. The rest are moderator/admin tools.
+
+## Conventions (apply to every route)
+
+**Base URL.** Production is served at `https://www.tabnews.com.br` (Vercel, region `gru1` per `vercel.json`). `infra/webserver.js` builds the host from `NEXT_PUBLIC_WEBSERVER_HOST`. That variable's production value is not in the repo, so the exact host is **(unconfirmed)**. It is the host used in `Link` pagination URLs.
+
+**Authentication = the cookie only.** No `Authorization` header or bearer token is read anywhere. The server reads `request.cookies.session_id`. An iOS client must send `Cookie: session_id=<token>`, either through `HTTPCookieStorage` or by setting it from the `token` returned by `POST /sessions`.
+- No cookie: the request runs as the **anonymous user**, whose features are `['read:activation_token', 'create:session', 'create:user']`. Protected routes then fail with **403** `"Usuário não pode executar esta operação."` (not 401).
+- Malformed cookie (not 96 alphanumerics): **400** ValidationError, `key: "session_id"`.
+- Unknown or expired session: **401** `"Usuário não possui sessão ativa."`, plus a `Set-Cookie` that clears `session_id`.
+- Valid session whose user lacks `read:session` (e.g. firewall-blocked or nuked): **403** `"Você não possui permissão para executar esta ação."`.
+- Anonymous-only features: a logged-in, activated user does **not** have `create:user` or `read:activation_token`. Signing up or activating while sending a cookie therefore gets 403.
+
+**CSRF guard (new).** It applies when a `session_id` cookie is present and the method is not GET, HEAD or OPTIONS (`authentication.rejectUnsafeCookieRequest`):
+- If `Sec-Fetch-Site` is present and is not `same-origin` or `none`, or `Origin` is present and its host differs from `Host`: **403** `"Requisições autenticadas por cookie não podem ser feitas a partir de outra origem."`. URLSession sends neither header by default, so it is unaffected.
+- Then `assertJsonContentType`: if a `Content-Type` is sent, or the request has a body (`Content-Length > 0` or `Transfer-Encoding`), the media type must be `application/json`, else **415** (`name: "ValidationError"`, `status_code: 415`). `POST /sessions` always runs this check, even without a cookie. **Always send `Content-Type: application/json` with bodies.**
+
+**Request bodies and query strings** go through Joi (`models/validator.js`) with `stripUnknown: true`, so unknown keys are silently dropped. The validated object must have at least 1 key. An empty JSON body `{}` on a route that validates its body returns **400** `"Objeto enviado deve ter no mínimo uma chave."`. Query booleans accept `true`/`false` strings, and numbers are coerced.
+
+**Path `username` validation.** Every `[username]` path param is validated as alphanumeric, 3–30 chars, and not a reserved name: ~190 names such as `api`, `status`, `rss`, `me`, `tabnews`, plus anything starting with `favicon` or `manifest`. In production `admin` and `user` are reserved too. Violations return **400** `key: "username"`. Unknown or nuked users return **404** `key: "username"`.
+
+**Error envelope** (`controller.onErrorHandler`; keys snake_cased by `snakeize`):
+```json
+{ "name": "ValidationError", "message": "...", "action": "...", "status_code": 400,
+  "error_id": "uuid", "request_id": "uuid|x-vercel-id", "error_location_code": "MODEL:...",
+  "key": "slug", "type": "string.min", "context": { } }
+```
+- `key`, `type`, `context`, and `error_location_code` appear only when set. `UnprocessableEntityError` (422) and `TooManyRequestsError` (429) never carry `key`.
+- Names and statuses: `ValidationError` 400 (also 415), `UnauthorizedError` 401, `ForbiddenError` 403, `NotFoundError` 404, `MethodNotAllowedError` 405, `UnprocessableEntityError` 422, `TooManyRequestsError` 429.
+- Anything else becomes `InternalServerError` 500 (or `ServiceError` 503) with a generic message and only `name, message, action, status_code, error_id, request_id, error_location_code`.
+- All messages are Portuguese and meant for humans. Branch on `status_code` + `key` + `error_location_code`, never on `message`.
+
+**Unmatched method:** 405 `"Método \"X\" não permitido para \"/url\"."`. **OPTIONS:** 200, empty body.
+
+**CORS** (`next.config.js`, all `/api/*`): `Access-Control-Allow-Origin: *`, methods `GET,OPTIONS,PATCH,DELETE,POST,PUT`. This does not matter for native clients.
+
+**Cache-Control** (`models/cache-control.js`). Exactly two values exist:
+- `noCache` → `no-cache, no-store, max-age=0, must-revalidate`
+- `swrMaxAge(N)` → `public, s-maxage=N, stale-while-revalidate`
+
+A storable response is forbidden from carrying `Set-Cookie` (the server throws 500 internally), so every cookie-setting route is `noCache`.
+
+**Wire types.**
+- Timestamps are JS `Date.toJSON()` ISO-8601 with milliseconds and `Z` (`2026-10-19T22:50:47.123Z`). Exception: `updated_at` in `/status` and `/status/votes` comes from date-fns `formatISO`, so it has no fractional seconds and uses the server-local offset.
+- Content TabCoin sums are Postgres `BIGINT`, but every content output passes through Joi `number()`, so JSON numbers are emitted. Users' `tabcoins`/`tabcash` are SQL `integer`.
+- Per the tably convention, decode every field as Optional. Several routes legitimately omit fields (see each route).
 
 ---
 
 ## 1. Routes grouped by domain
 
-Legend for auth: `anon` = anonymous OK; `auth` = requires valid `session_id` cookie; `feature:<X>` = requires user.features contains `<X>`; `owner` = own resource only (enforced in handler).
+### 1.1 Sessions / current user
 
-### sessions / auth
+#### POST `/api/v1/sessions` — log in
+- Pipeline: JSON content-type assert → validate body → `canRequest('create:session')` (anonymous and activated users have it) → handler. Cache `noCache`.
+- Body (both required): `email` (Joi email, 7–254, lowercased, trimmed), `password` (8–72, trimmed).
+- Behavior: finds a non-nuked user by `LOWER(email)` and bcrypt-compares. Any mismatch (unknown email, wrong password, nuked user) waits until `ENUMERATION_DELAY_MS` (+0–10 ms jitter) has elapsed since the request started, then returns one unified error.
+- **201** body (`create:session` filter): `{ id, token, expires_at, created_at, updated_at }`. `token` is 96 hex chars (`crypto.randomBytes(48)`), and the session lasts 30 days.
+- `Set-Cookie: session_id=<token>; Max-Age=2592000; Path=/; HttpOnly; SameSite=Lax`, plus `; Secure` when `NODE_ENV=production` (attribute order may differ).
+- Errors:
+  - 400 validation (`key: email|password`)
+  - 415 non-JSON
+  - 401 `"Dados não conferem."` (`CONTROLLER:SESSIONS:POST_HANDLER:DATA_MISMATCH`)
+  - 403 `"O seu usuário ainda não está ativado."` (`...USER_NOT_ACTIVATED`). This also emails a **new** activation link.
+  - 403 `"Você não possui permissão para fazer login."` (`...CAN_NOT_CREATE_SESSION`): the user has neither `create:session` nor `read:activation_token` (e.g. firewall-blocked).
 
-#### POST `/api/v1/sessions` — `anon` (creates session)
-- File: `pages/api/v1/sessions/index.js`
-- Body: `{ email: string (email, 7–254), password: string (8–72) }` — both required.
-- Behavior: Looks up user by email, compares bcrypt password. On mismatch sleeps `ENUMERATION_DELAY_MS` (+0–10ms jitter) then throws unified `UnauthorizedError "Dados não conferem."`. If user lacks `create:session` but has `read:activation_token`, sends a new activation email and returns `403 "O seu usuário ainda não está ativado."`. On success creates a session (30-day expiry), sets `Set-Cookie: session_id=<token>; HttpOnly; Path=/; Max-Age=2592000` (Secure in prod).
-- Response `201`: `{ id: uuid, token: string(96 hex), expires_at: date, created_at: date, updated_at: date }` (filtered by `create:session`).
-- Cache-Control: `no-cache, no-store, max-age=0, must-revalidate`.
+#### DELETE `/api/v1/sessions` — log out
+- `canRequest('read:session')`, so no cookie means 403. No body is needed (no `Content-Type` is required when there is no body). Cache `noCache`.
+- Expires **only the current** session (`expires_at = created_at - 1 day`).
+- **200** `{ id, expires_at, created_at, updated_at }` (no token).
+- `Set-Cookie: session_id=invalid; Max-Age=-1; Path=/; HttpOnly; SameSite=Lax[; Secure]`.
 
-#### DELETE `/api/v1/sessions` — `auth` + feature `read:session`
-- Expires current session (sets `expires_at = created_at - 1 day`), clears cookie.
-- Response `200`: `{ id, expires_at, created_at, updated_at }`.
+#### GET `/api/v1/user` — current user
+- User is injected **with balance**; `canRequest('read:session')`. Cache `noCache`.
+- **Session renewal:** if the session expires in less than 3 weeks (i.e. it is ≥ 9 days old), `expires_at` is reset to now + 30 days and the cookie is re-sent (`Set-Cookie`, **same token**).
+- **Daily reward** (§5) is computed and added to `tabcoins` before responding.
+- **200** (`read:user:self`): `{ id, username, email, description, notifications, features[], tabcoins, tabcash, created_at, updated_at }`.
 
-#### GET `/api/v1/user` — `auth` + feature `read:session`
-- File: `pages/api/v1/user/index.js` (note: singular `/user`, returns the *current* user).
-- No params. Renewed automatically if `expires_at` < now + 3 weeks (cookie refreshed).
-- Adds daily reward TabCoins via `reward(request)` (see §4).
-- Response `200` (`read:user:self`): `{ id, username, email, description, notifications, features[], tabcoins, tabcash, created_at, updated_at }`.
-- Cache-Control: `no-cache`.
+### 1.2 Users
 
-### users
+#### GET `/api/v1/users` — list (moderation)
+- `canRequest('read:user:list')`. Query: `page` (int ≥ 1, default 1), `per_page` (int 1–100, default 30). Cache `noCache`.
+- Order `updated_at DESC`. Includes nuked and unactivated users.
+- **200**: array of `{ id, username, description, features, tabcoins, tabcash, created_at, updated_at }`. `description` is markdown-stripped and truncated to 255 chars.
+- Headers `Link`, `X-Pagination-Total-Rows` (§4).
 
-#### GET `/api/v1/users` — `auth` + feature `read:user:list` (moderation)
-- File: `pages/api/v1/users/index.js`
-- Query: `page: int≥1 (def 1)`, `per_page: int 1–100 (def 30)`.
-- Orders by `updated_at DESC`. Each user's `description` is markdown-stripped to ≤255 chars.
-- Response `200`: array of `{ id, username, description, features, tabcoins, tabcash, created_at, updated_at }` + `Link`/`X-Pagination-Total-Rows` headers.
+#### POST `/api/v1/users` — sign up
+- Pipeline: validate body → `canRequest('create:user')` (**anonymous only**; a logged-in user gets 403) → `firewall.canRequest('create:user')` → handler. Cache `noCache`.
+- Body (all required): `username` (alphanumeric 3–30, trimmed, not reserved), `email` (7–254), `password` (8–72).
+- Behavior:
+  - Uniqueness is case-insensitive and counts only "live" users (activated, pending with an unexpired token, nuked, or with no token row).
+  - Expired unactivated users that collide on username/email are **deleted** first.
+  - The password is bcrypt-hashed, the user is created with `features: ['read:activation_token']`, a `create:user` event is written, and an activation email is sent (token valid **15 min**, link `/cadastro/ativar/<token_id>`).
+- **201** (`read:user`): `{ id, username, description: "", features: ["read:activation_token"], tabcoins: 0, tabcash: 0, created_at, updated_at }`.
+- **Anti-enumeration:** if only the **email** is taken, the response is still 201 with a fake object (random `id`) and no email is sent.
+- Errors: 400 `"O \"username\" informado já está sendo usado."` (`key: username`); 400 validation/reserved name; 403 when logged in; 429 firewall (§7).
 
-#### POST `/api/v1/users` — `anon` (anonymous has `create:user`), then `firewall.canRequest('create:user')`
-- Body: `{ username: string alphanum 3–30, email: string email 7–254, password: string 8–72 }` — all required.
-- Behavior: Validates uniqueness (case-insensitive), deletes expired unactivated users colliding with the same username/email, bcrypt-hashes password, inserts with `features = ['read:activation_token']`. Creates `create:user` event. Sends activation email (token valid 15 min). If email collides with a confirmed account, returns a fake user object (id random uuid, no email) with `201` to avoid enumeration.
-- Response `201` (`read:user`): `{ id, username, description, features, tabcoins, tabcash, created_at, updated_at }` (no email).
-- Firewall: stored proc `firewall_create_user(ip)`; if it fails, recently created users from that IP are deactivated (`firewall:block_users` event, email notification) and `429` is returned.
-- Cache-Control: `no-cache`.
+#### GET `/api/v1/users/[username]` — public profile
+- Cache `swrMaxAge(10)` (`public, s-maxage=10, stale-while-revalidate`). No session is read.
+- Case-insensitive lookup that excludes nuked users. Includes balance.
+- **200** (`read:user`): `{ id, username, description, features, tabcoins, tabcash, created_at, updated_at }`.
+- Errors: 400 invalid or reserved username; 404 `key: username`.
 
-#### GET `/api/v1/users/[username]` — `anon`
-- File: `pages/api/v1/users/[username]/index.js`
-- Query: `username` (path, required).
-- Looks up by `LOWER(username)`, excluding `nuked` users; with balance.
-- Response `200` (`read:user`): `{ id, username, description, features, tabcoins, tabcash, created_at, updated_at }`.
-- Cache-Control: `public, s-maxage=10, stale-while-revalidate`.
+#### PATCH `/api/v1/users/[username]` — edit profile
+- Pipeline: `noCache` → inject user → validate (query `username` required; body `username?`, `email?`, `password?`, `description?`, `notifications?`, at least one key) → `canRequest('update:user')` → handler.
+- **Self** (`update:user` and target id == own id): all five fields are accepted, but:
+  - `password` is **always discarded** (marked "TEMPORARY" in code). Change passwords via `/recovery`.
+  - `email`: if it differs from the current one:
+    - If the new email is taken by another live user, it is **silently dropped** (no error, no email).
+    - Otherwise an email-confirmation token (15 min) is sent **to the new address** and the email is **not** changed now.
+  - `username` collision → 400 `key: username`.
+  - `description` ≤ 5000 chars (NUL stripped, trailing whitespace trimmed, `""` allowed); `notifications` boolean.
+- **Other user**: requires `update:user:others`, else 403 `"Você não possui permissão para atualizar outro usuário."`. Only `description` is applied.
+- An `update:user` event records `metadata.updatedFields` ⊂ `description|notifications|username` (+ `username: {old,new}`).
+- **200**:
+  - Self → `read:user:self` shape (includes `email`, `notifications`).
+  - Other → `read:user` shape.
+  - If nothing actually changed (e.g. only an email change was requested), the server echoes the injected user. That object was loaded **without balance**, so `tabcoins`/`tabcash` are **absent** in that case.
+- Errors: 400 / 403 / 404 (target not found).
 
-#### PATCH `/api/v1/users/[username]` — `auth` + `update:user` (self) or `update:user:others`
-- Query: `username` (required). Body (all optional): `{ username, email, password, description (≤5000), notifications: boolean }`.
-- Behavior: If updating another user without `update:user:others` → `403`. `password` is forcibly deleted from input (temporary guard). Changing `email` triggers an email-confirmation token (15 min) and does NOT update email immediately; the email field is dropped from this update. Creates `update:user` event with `metadata.updatedFields` (∈ `description|notifications|username`).
-- Response `200`: self → `read:user:self` shape (includes email, notifications); other → `read:user` shape.
-- Cache-Control: `no-cache`.
+#### DELETE `/api/v1/users/[username]` — nuke
+- `noCache`, `canRequest('ban:user')`. Body: `{ "ban_type": "nuke" }` (required; only value). Sent as a JSON body on DELETE.
+- Writes a `ban:user` event, then `ban.nuke`:
+  - removes all features and expires all sessions;
+  - sets every non-deleted content to `deleted`;
+  - undoes all balance operations of the user's `update:content:tabcoins` events from the last 2 weeks, plus every balance operation originated by the user id;
+  - adds `nuked`.
+- **200** (`read:user`): the user with `features: ["nuked"]`. `tabcoins`/`tabcash` are absent (no balance join).
+- The handler's 422 "already nuked" branch is effectively unreachable, because the lookup excludes nuked users. A nuked target returns **404**.
 
-#### DELETE `/api/v1/users/[username]` — `auth` + feature `ban:user`
-- Query: `username` (required). Body: `{ ban_type: 'nuke' }` (only `nuke` allowed) — required.
-- Behavior: Refuses if user already `nuked` (422). Creates `ban:user` event, calls `ban.nuke(userId)` which: removes all features, expires all sessions, sets all their content `status='deleted'`, undoes their rating operations from the last 2 weeks, then adds `nuked` feature.
-- Response `200` (`read:user`): the nuked user.
-- Cache-Control: `no-cache`.
+### 1.3 Activation / email confirmation / password recovery
 
-### email confirmation / activation / recovery
+#### PATCH `/api/v1/activation`
+- `canRequest('read:activation_token')`: passes for anonymous users; fails (403) for a logged-in activated user. Cache `noCache`.
+- Body: `{ "token_id": "<uuid v4>" }` (required).
+- Behavior:
+  - Token not found → 404 (no `key`).
+  - Token already used → **200 with the token** (idempotent).
+  - Otherwise, in a transaction: the token must be unused and unexpired (else 404 `key: token_id`, "…ou expirou."); the user must still have `read:activation_token` (else 403). The user loses `read:activation_token` and gains `create:session, read:session, create:content, create:content:text_root, create:content:text_child, update:content, update:user`; the token is marked used.
+- **200** (`read:activation_token`): `{ id, used, expires_at, created_at, updated_at }`.
+- It does **not** create a session. Call `POST /sessions` afterwards.
 
-#### PATCH `/api/v1/activation` — `auth` + feature `read:activation_token`
-- File: `pages/api/v1/activation/index.js`
-- Body: `{ token_id: uuid }` required.
-- Behavior: Validates token (`used=false`, `expires_at >= now()`), in a transaction removes `read:activation_token` and adds `create:session, read:session, create:content, create:content:text_root, create:content:text_child, update:content, update:user`, marks token used.
-- Response `200` (`read:activation_token`): `{ id, used, expires_at, created_at, updated_at }`.
+#### PATCH `/api/v1/email-confirmation`
+- No feature gate (anonymous OK). Cache `noCache`. Body: `{ "token_id": uuid }`.
+- Atomically marks the token used, provided it is unused and unexpired (else 404 `key: token_id`). Then sets the user's email to the token's stored email. If that email has been taken meanwhile → 400 `key: email` (the token stays consumed).
+- **200**: `{ id, used, expires_at, created_at, updated_at }`.
 
-#### PATCH `/api/v1/email-confirmation` — `auth` (handler does not gate on a feature beyond login)
-- File: `pages/api/v1/email-confirmation/index.js`
-- Body: `{ token_id: uuid }` required.
-- Behavior: Marks email-confirmation token used (must be unused & unexpired), updates the user's `email` to the token's stored `email` (skipping the recursive confirmation).
-- Response `200` (`read:email_confirmation_token`): `{ id, used, expires_at, created_at, updated_at }`.
+#### POST `/api/v1/recovery`
+- No feature gate. Cache `noCache`. Body: `{ email? }` or `{ username? }`. Both are optional in the schema, but at least one key is required (else 400).
+- `username` requires `create:recovery_token:username` (else 403). If both are sent, `username` wins.
+- Behavior:
+  - Unknown email → fake token, no email (anti-enumeration).
+  - Unknown username → 404 `key: username`.
+  - User already has ≥ 2 valid tokens → fake token, no email.
+  - Otherwise a reset token is created (15 min) and emailed (`/cadastro/recuperar/<token_id>`).
+- **201** (`read:recovery_token`): `{ used: false, expires_at, created_at, updated_at }`. **Never includes `id`**, real or fake.
 
-#### POST `/api/v1/recovery` — `anon`
-- File: `pages/api/v1/recovery/index.js`
-- Body: `{ username?: string, email?: string }` (at least one used; both optional in schema).
-- Behavior: If `username` supplied, caller needs feature `create:recovery_token:username` (admin) else `403`. Finds user by username or email. If ≥2 valid tokens already exist, returns a fake token (no id) to avoid enumeration. Otherwise creates a `reset_password_tokens` row (15-min expiry) and emails a recovery link. If user not found by email, returns fake token.
-- Response `201` (`read:recovery_token`): `{ used: false, expires_at, created_at, updated_at }` (fake token has no `id`).
+#### PATCH `/api/v1/recovery`
+- No feature gate. Cache `noCache`. Body (both required): `token_id` (uuid v4), `password` (8–72).
+- An invalid, used, or expired token → 404 `key: token_id`.
+- Otherwise it marks the token used, **expires all of the user's sessions**, bcrypt-updates the password, and writes an `update:user` event (`updatedFields: ['password']`).
+- **200**: `{ used: true, expires_at, created_at, updated_at }`. It does not log in.
 
-#### PATCH `/api/v1/recovery` — `anon`
-- Body: `{ token_id: uuid, password: string 8–72 }` — both required.
-- Behavior: Validates token (unused, unexpired), marks used, expires ALL of the user's sessions, updates password (bcrypt). Creates `update:user` event (`updatedFields: ['password']`).
-- Response `200` (`read:recovery_token`): `{ used, expires_at, created_at, updated_at }`.
+### 1.4 Contents
 
-### contents (list / get / create / update)
+Content wire shape: see §2.2. Output always passes the Joi `content` schema, which strips internal columns (`path`, `total_rows`, `score`, `parent_owner_id`) and defaults `type` to `"content"` when it is missing.
 
-#### GET `/api/v1/contents` — `anon`
-- File: `pages/api/v1/contents/index.js`
-- Query: `page (int≥1, def 1)`, `per_page (1–100, def 30)`, `strategy: 'new'|'old'|'relevant' (def 'relevant')`, `with_root: boolean`, `with_children: boolean`.
-- Default returns root published `type='content'` only (`parent_id=null`, body excluded). `with_children=true` includes children (body truncated to 255 markdown-stripped; root body deleted). `with_children` makes `parent_id` filter undefined. `with_root=false` sets `$not_null: ['parent_id']`.
-- Response `200`: array of content objects (see Content shape below) + pagination headers. For `relevant` strategy with no owner filter and `parent_id=null`, uses the SQL `rankedContent` query (see §5). Cache-Control: `s-maxage=10, swr`.
+#### GET `/api/v1/contents` — global feed
+- Cache `swrMaxAge(10)`. Anonymous view.
+- Query:
+  - `page` (int ≥ 1, default 1)
+  - `per_page` (1–100, default 30)
+  - `strategy` ∈ `relevant` (default) | `new` | `old`
+  - `with_root` (bool)
+  - `with_children` (bool)
+- Filter: `status='published'`, `type='content'` (ads are excluded).
+  - Default (`with_children` absent/false): roots only (`parent_id IS NULL`), **no `body`**.
+  - `with_children=true`: roots + comments. Comments get `body` = plain text (markdown stripped) truncated to 255; roots have `body` removed.
+  - `with_children=true&with_root=false`: comments only.
+- Strategies:
+  - `new` = `published_at DESC`; `old` = `published_at ASC`.
+  - `relevant` with roots only → the SQL ranked feed (§5.6). It is a **finite** pool: only roots with `tabcoins > 0` from the last 7 days, or with a recent reply. `X-Pagination-Total-Rows` is the pool size, and pages past the end are `[]`.
+  - `relevant` with `with_children=true` → fetches the page by `published_at DESC`, then re-sorts **within the page** with the JS score (§5.6).
+  - Edge case: `with_root=false` without `with_children=true` under `relevant` still returns the global ranked roots, because the ranked SQL ignores `with_root`. Under `new`/`old` it returns `[]`.
+- Ranked-feed rows also lack `type` in SQL, so `type` is defaulted to `"content"` on output.
+- **200**: `Content[]` with `id, owner_id, parent_id, slug, title, status, type, source_url, created_at, updated_at, published_at, deleted_at, owner_username, tabcoins, tabcoins_credit, tabcoins_debit, children_deep_count` (+ `body` as described). Headers `Link`, `X-Pagination-Total-Rows`.
 
-#### POST `/api/v1/contents` — `auth` + `create:content` + firewall (`create:content:text_root` or `create:content:text_child`)
-- Body: `{ parent_id?: uuid, slug?: string (1–160 utf8, pattern `^[a-z0-9](-?[a-z0-9])*$`), title?: string (1–255), body: string (1–20000) required, status?: 'draft'|'published' (def 'draft'), content_type?: 'content'|'ad' (def 'content') [mapped to `type`], source_url?: string URL ≤2000 }`.
-- Behavior: Root content requires `create:content:text_root` and `title` is mandatory. Child content requires `create:content:text_child` and `parent_id`. Cannot create with `status='deleted'|'firewall'`. Allocates new uuid, inserts with `path = parent.path + [parent.id]` (or `[]`). On `published`, sets `published_at=now()`, runs TabCoin credit/debit logic (§4) and TabCash budget for `type='ad'` (costs 100 TabCash, throws 422 if insufficient). If parent owner is the same user, no user earnings. If body has <6 runs of 5+ letters, no earnings. Sends reply email to parent owner if child & published. If `Accept: application/x-ndjson` and child, streams the created content as NDJSON.
-- Firewall: stored procs `firewall_create_content_text_root(ip)` / `firewall_create_content_text_child(ip)`; on fail, recent contents from that IP are flipped to `deleted` (`firewall:block_contents:text_*` event), tabcoin operations undone, owner notified, returns 429.
-- Response `201` (`read:content`): full content object. Cache-Control: `no-cache`.
+#### POST `/api/v1/contents` — create post / comment / ad
+- Pipeline: `noCache` → inject user → validate body → `canRequest('create:content')` → firewall (`create:content:text_root` if no `parent_id`, else `create:content:text_child`) → handler.
+- Body:
 
-#### GET `/api/v1/contents/[username]` — `anon`
-- File: `pages/api/v1/contents/[username]/index.js`
-- Query: `username` (path required), `page`, `per_page`, `strategy`, `with_root`, `with_children`.
-- Lists published content owned by `username`. `with_children=false` filters `parent_id=null`. `with_root=false` ⇒ `$not_null: ['parent_id']`. Child bodies are markdown-truncated to 255; root bodies deleted.
-- Response `200`: array of content objects + pagination headers. Cache: `s-maxage=10, swr`.
+| field | type | rules |
+|---|---|---|
+| `parent_id` | uuid v4 \| null | optional; present → comment |
+| `slug` | string | optional; trimmed, truncated to 160 UTF-8 bytes, trailing `-` stripped, `^[a-z0-9](-?[a-z0-9])*$`. Default: slugified `title` (lib `slug`, `%`→"por cento", `&`→"e"), or a random uuid if there is no title |
+| `title` | string \| null | optional, 1–255, NUL stripped, trimmed; **required for roots** (400 `key: title`) |
+| `body` | string | **required**, 1–20000, must start with a visible char, must be non-empty after markdown removal (`"Markdown deve conter algum texto."`), NUL stripped, trailing whitespace trimmed |
+| `status` | `draft` \| `published` | optional, default `draft`; `deleted`/`firewall` pass the schema but are rejected with 400 `key: status` |
+| `type` | `content` \| `ad` | optional, default `content`; **root only**. The JSON key is `type`; the old doc's `content_type` was the schema name, not the field. Comments are always `content` |
+| `source_url` | string \| null | optional, ≤ 2000, must match `^https?://…` (lowercase-domain regex) |
 
-#### GET `/api/v1/contents/[username]/[slug]` — `anon`
-- File: `pages/api/v1/contents/[username]/[slug]/index.js`
-- Query: `username`, `slug` (both required). Looks up published.
-- Response `200` (`read:content`): full content object (id, owner_id, parent_id, slug, title, body, status, type, source_url, created_at, updated_at, published_at, deleted_at, owner_username, tabcoins, tabcoins_credit, tabcoins_debit, children_deep_count). `404` if not published. Cache: `s-maxage=10, swr`.
+- Feature checks:
+  - root needs `create:content:text_root` (403 `...TEXT_ROOT:FEATURE_NOT_FOUND`);
+  - comment needs `create:content:text_child` (403).
+- Behavior:
+  - A `create:content:text_root|child` event is written, then the content is inserted with `path = parent.path + [parent.id]`.
+  - `parent_id` must exist (any status; the insert does not check the parent's status) → else 400 `key: parent_id` `"Você está tentando criar um comentário em um conteúdo que não existe."`.
+  - Duplicate `(owner, slug)` among non-deleted contents → 400 `key: slug` `"O conteúdo enviado parece ser duplicado."`.
+  - `published` sets `published_at` and runs the TabCoin logic (§5.2).
+  - `type: "ad"` always costs 100 TabCash at creation (§5.3), draft or not.
+  - A **published** comment on someone else's content triggers a reply email to the parent owner (skipped if the owner's `notifications === false`).
+- **201** (`read:content`): `{ id, owner_id, parent_id, slug, title, body, status, type, source_url, created_at, updated_at, published_at, deleted_at, owner_username, tabcoins, tabcoins_credit, tabcoins_debit }`, plus `tabcash` for ads. **No `children_deep_count`**.
+- **NDJSON:** for a comment with `Accept: application/x-ndjson`, the response is `Content-Type: application/x-ndjson`, line 1 = the created content. If the reply email then fails, a second line carries the error object (the status is already 201).
+- Errors:
+  - 400 validation/title/slug/parent
+  - 403 features, or 403 `"Não é possível publicar porque há outras publicações mal avaliadas…"` (negative prestige, §5.2)
+  - 422 `"Não foi possível criar a publicação."` (needs 100 TabCash)
+  - 429 firewall
 
-#### PATCH `/api/v1/contents/[username]/[slug]` — `auth` + `update:content` (owner or `update:content:others`)
-- Body (all optional): `{ slug, title, body, status, source_url }`. `status` cannot be set to `firewall`. Cannot change `published`→`draft`. Cannot edit a `deleted` content. Changing to `published` from `draft` sets `published_at`; changing to `deleted` sets `deleted_at`. Re-runs TabCoin credit/debit logic (§4).
-- Response `200` (`read:content`): updated content. Cache: `no-cache`.
+#### GET `/api/v1/contents/[username]` — a user's contents
+- Cache `swrMaxAge(10)`. Query: `page`, `per_page`, `strategy` (default `relevant`), `with_root`, `with_children`.
+- Filter: owner = `username`, `status='published'`, **no `type` filter**, so the user's **ads are included** (`type: "ad"`).
+  - Default returns **roots and comments**: `with_children=false` → roots only; `with_root=false` → comments only.
+- Body is always post-processed: roots have `body` removed; comments get plain-text `body` ≤ 255.
+- `relevant` here is page-local JS re-ranking of a `published_at DESC` page (never the global SQL).
+- **200** `Content[]` + `Link` / `X-Pagination-Total-Rows`. 404 if the user is unknown or nuked.
 
-### content children / parent / root
+#### GET `/api/v1/contents/[username]/[slug]`
+- Cache `swrMaxAge(10)`. Only `status='published'` (drafts are not retrievable through any GET).
+- **200** (`read:content`): full Content including `body` (raw markdown) and `children_deep_count`.
+- **404** `key: slug` `"O conteúdo informado não foi encontrado no sistema."`, or 404 `key: username`.
 
-#### GET `/api/v1/contents/[username]/[slug]/children` — `anon`
-- Returns the published children tree of a published content (`content.findTree`, recursively nested). Each node has `children[]` sorted by relevance and `children_deep_count`. Cache: `s-maxage=10, swr`.
+#### PATCH `/api/v1/contents/[username]/[slug]`
+- Pipeline: `noCache` → inject user → validate (body: `slug?`, `title?`, `body?`, `status?`, `source_url?`, at least one key; same rules as POST; `type` and `parent_id` cannot be changed) → `canRequest('update:content')` → handler.
+- Steps:
+  1. Looks up the content with status `draft` or `published`. Deleted and firewall contents → **404** `key: slug`.
+  2. Owner, or `update:content:others`, else 403.
+  3. The root/child creation feature is also required (403).
+- Rules:
+  - `status: "firewall"` → 400.
+  - published → `draft` → 400 `"Não é possível alterar para rascunho um conteúdo já publicado."`.
+  - Root without title after merge → 400.
+  - First publish sets `published_at` (kept forever afterwards).
+  - `deleted` sets `deleted_at`. **Delete = PATCH `{ "status": "deleted" }`.**
+  - TabCoin credit/debit runs (§5.2). Duplicate slug → 400 `key: slug`.
+- **200** (`read:content`): updated Content (no `children_deep_count`).
+  - If the result is not `published` and the requester is **not the owner** (e.g. a moderator deleting), then `title, body, slug, source_url, owner_id, owner_username, tabcoins, tabcoins_credit, tabcoins_debit` are removed from the output.
 
-#### GET `/api/v1/contents/[username]/[slug]/parent` — `anon`
-- Returns the immediate parent of a content. `404` if the content is itself a root (`"O conteúdo requisitado é um conteúdo raiz."`).
+#### GET `/api/v1/contents/[username]/[slug]/children` — comment tree
+- Cache `swrMaxAge(10)`. The target must be published (else 404 `key: slug`).
+- **200**: array of the target's direct children, each node `Content & { body (full markdown), children: Node[], children_deep_count }`.
+  - Only published descendants are fetched.
+  - Siblings are sorted by the JS relevance score (§5.6).
+  - `children_deep_count` = number of published descendants of that node.
+- **Placeholder nodes:** if an intermediate comment is not published but has published descendants, the tree contains a synthetic node with only `{ id, parent_id, children, children_deep_count }` (+ defaulted `type: "content"`). Decode everything as optional.
 
-#### GET `/api/v1/contents/[username]/[slug]/root` — `anon`
-- Returns the root ancestor (`path[0]`) of a content. `404` if already root.
+#### GET `/api/v1/contents/[username]/[slug]/parent`
+- Cache `swrMaxAge(10)`. The target must be published (404 `key: slug`). A root target → 404 `key: parent_id` `"O conteúdo requisitado é um conteúdo raiz."`.
+- **200** (`read:content`): the parent, fetched **without a status filter**. If the parent is not published, the anonymous filter strips `title, body, slug, source_url, owner_id, owner_username, tabcoins*`, leaving `{ id, parent_id, status, type, created_at, updated_at, published_at, deleted_at, children_deep_count }`.
 
-#### GET `/api/v1/contents/[username]/[slug]/thumbnail` — `anon`
-- Returns a `200` `image/png` (1200×630) generated via satori+resvg from the content title/owner. Cache: `s-maxage=60, swr`.
+#### GET `/api/v1/contents/[username]/[slug]/root`
+- Same as `/parent`, but returns `path[0]` (the root post). Same 404s and the same stripping rule.
 
-### tabcoins transactions
+#### GET `/api/v1/contents/[username]/[slug]/thumbnail`
+- Cache `swrMaxAge(60)`. Published content of any type. **200** `Content-Type: image/png`, 1200×630 (satori + resvg).
+- 404 `key: slug` `"Este conteúdo não está disponível."`.
 
-#### POST `/api/v1/contents/[username]/[slug]/tabcoins` — `auth` + `update:content`
-- File: `pages/api/v1/contents/[username]/[slug]/tabcoins/index.js`
-- Body: `{ transaction_type: 'credit'|'debit' }` required.
-- Behavior: Content must be published. Cannot vote on own content (422, key `tabcoins`). Rate-limit guard: in the last 72h, ≤2 votes per IP and ≤2 votes per user on the same content, else `400 "Você está tentando qualificar muitas vezes o mesmo conteúdo."`. Runs in a SERIALIZABLE transaction with up to 5 retry attempts (on serialization failure throws 422 `"Muitos votos ao mesmo tempo."`). Creates `update:content:tabcoins` event. Calls `balance.rateContent`: debits 2 TabCoins from voter, credits 1 TabCash to voter, credits/debits 1 TabCoin to content and 1 TabCoin to content owner (credit→+1, debit→−1). Throws 422 `"Não foi possível adicionar TabCoins..."` if voter balance would go negative.
-- Response `201` (`read:content:tabcoins`): `{ tabcoins: int (content balance), tabcoins_credit: int (≥0), tabcoins_debit: int (≤0) }`. Cache: `no-cache`.
+#### GET `/api/v1/contents/rss`
+- Cache `swrMaxAge(60)`. `Content-Type: text/xml; charset=utf-8`, plus `Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; sandbox`.
+- RSS 2.0 (`feed` lib): the 30 newest published roots of `type='content'`. Item description = plain text ≤ 190 chars; `language: pt`.
+- Also reachable at `/recentes/rss` (rewrite); `/rss` and `/rss.xml` redirect there.
 
-### tabcash / ads / sponsored-beta
+### 1.5 TabCoins (voting)
 
-#### GET `/api/v1/sponsored-beta` — `anon`
-- File: `pages/api/v1/sponsored-beta/index.js`
-- Query: `per_page?: int 1–100, owner_id?: uuid, ignore_id?: uuid, flexible?: boolean (def false)`.
-- Returns random published ads (`type='ad'`) via `advertisement.getRandom`. Each row: `{ id, slug, title, source_url, owner_username, ad_type: 'markdown' }`. If `owner_id` filter yields nothing and `flexible=true`, retries without owner filter. Filtered through `read:ad:list`.
-- Cache: `s-maxage=10, swr`.
+#### POST `/api/v1/contents/[username]/[slug]/tabcoins`
+- Inject user → `noCache` → validate (query `username`, `slug`; body `transaction_type` required ∈ `credit|debit`) → `canRequest('update:content')`.
+- Behavior:
+  - Content must be published (any type, root or comment) → else 404 `key: slug`.
+  - Own content → **422** `"Você não pode realizar esta operação em conteúdos de sua própria autoria."` (no `key`).
+  - Rate guard: counts `update:content:tabcoins` events for this content in the last **72 h**. If the count for this **IP > 2** or for this **user > 2**, it returns **400** `"Você está tentando qualificar muitas vezes o mesmo conteúdo."` (no key). Up to **3** votes per user/IP per content per 72 h succeed; the 4th fails. Credit and debit share the counter. There is no "unvote".
+  - Writes the event and calls `balance.rateContent` (§5.1) in a SERIALIZABLE transaction, with up to 5 retries on serialization failure.
+- **201** (`read:content:tabcoins`): `{ tabcoins, tabcoins_credit (≥0), tabcoins_debit (≤0) }`. These are the content's new totals.
+- Errors:
+  - 422 `"Não foi possível adicionar TabCoins nesta publicação."` (voter would go below 0; needs ≥ 2)
+  - 422 `"Muitos votos ao mesmo tempo."` (retries exhausted)
 
-### health / status
+### 1.6 Ads (TabCash)
 
-#### GET `/api/v1/status` — `anon`
-- File: `pages/api/v1/status/index.js`
-- Response `200` (or `503` if DB unhealthy): `{ updated_at: ISO date, dependencies: { database: { status: 'healthy'|'unhealthy', max_connections: int, opened_connections: int, latency: { first_query, second_query, third_query (ms) }, version: string }, webserver: { status:'healthy', provider: 'vercel'|'local', environment, aws_region, vercel_region, timezone, last_commit_author, last_commit_message, last_commit_message_sha, version } } }`. Cache: `s-maxage=5, swr`.
+#### GET `/api/v1/sponsored-beta`
+- Cache `swrMaxAge(10)`. Query (all optional):
+  - `per_page` (1–100, **default 30**)
+  - `owner_id` (uuid v4)
+  - `ignore_id` (uuid v4)
+  - `flexible` (bool, default false)
+- `ORDER BY RANDOM()` over published `type='ad'`. If `owner_id` yields nothing and `flexible=true`, it retries without the owner filter (keeping `ignore_id`).
+- **200** (`read:ad:list`): `[{ id, slug, title, source_url, owner_username, type: "markdown" }]`.
+  - Correction: the SQL selects `ad_type`, but the output schema maps the ad type to key **`type`** (default `"markdown"`) and strips `ad_type`. This is based on Joi `stripUnknown` + `default` semantics, not on a running server.
+- No body, no tabcoins. Ad creation is `POST /contents` with `type: "ad"`.
 
-#### GET `/api/v1/status/votes` — `auth` + feature `read:votes:others`
-- Returns `{ updated_at, votesGraph }` from `analytics.getVotesGraph({ limit: 1000, showUsernames: true })` (last 1000 `update:content:tabcoins` events with from/to/transaction_type/ip/created_at). Cache: `no-cache`.
+### 1.7 Health / status
 
-### migrations (admin)
+#### GET `/api/v1/status`
+- Cache `swrMaxAge(5)`. **200**, or **503** if the DB check failed:
+```jsonc
+{ "updated_at": "2026-10-19T22:50:47Z",          // date-fns formatISO, no ms
+  "dependencies": {
+    "database": { "status": "healthy", "max_connections": 97, // max_connections − superuser_reserved
+                  "opened_connections": 12, "latency": { "first_query": 1.2, "second_query": 0.8, "third_query": 0.5 }, // ms floats
+                  "version": "14.17" },            // unhealthy → only { "status": "unhealthy" }
+    "webserver": { "status": "healthy", "provider": "vercel|local", "environment": "production|preview|local",
+                   "aws_region", "vercel_region", "timezone", "last_commit_author",
+                   "last_commit_message", "last_commit_message_sha", "version": "v24.x" } } }
+```
+(Webserver fields come from env vars and may be absent.)
 
-#### GET `/api/v1/migrations` — `auth` + `read:migration`
-- Returns pending migrations list. Cache: `no-cache`.
+#### GET `/api/v1/status/votes` (mod)
+- `noCache`, `canRequest('read:votes:others')`. **200** `{ updated_at, votesGraph: { nodes, edges } }` built from the last 1000 `update:content:tabcoins` events:
+  - user nodes `{ id: 7-char md5 hash, group: "users"|"nuked", username, votes }`;
+  - IP nodes `{ id: int, group: "IPs" }` for IPs shared by more than one voter;
+  - vote edges `{ id, from, to, type: "credit"|"debit", value }`;
+  - network edges `{ id, from, to: ipId, type: "network" }`.
+- (A `shared: true` flag is set on user nodes and then overwritten during username enrichment, so it does not survive in this mode.)
 
-#### POST `/api/v1/migrations` — `auth` + `create:migration`
-- Runs pending migrations. `201` if any ran, `200` if none. Cache: `no-cache`.
+#### GET `/api/v1/swr`
+- `noCache`. **200** `{ "timestamp": <ms epoch> }`.
 
-### requests / rate-limit / firewall
+### 1.8 Migrations (admin)
+- **GET** `/api/v1/migrations`: `canRequest('read:migration')`, **200** array of pending migrations.
+- **POST** `/api/v1/migrations`: `canRequest('create:migration')`, **201** if any ran (array of run migrations), **200** with `[]` if none.
+- Both `noCache`. Item shape comes from node-pg-migrate (likely `{ path, name, timestamp }`), not defined in this repo **(unconfirmed)**.
 
-#### GET `/api/v1/events/firewall/[id]` — `auth` + `read:firewall`
-- File: `pages/api/v1/events/firewall/[id]/index.js`
-- Query: `id` (event uuid, required). Returns `{ affected: { contents?: Content[], users: User[] (min 1) }, events: Event[] }` with `originator_ip` stripped from each event. `404` if the id is not a firewall event. Cache: `no-cache`.
+### 1.9 Firewall / moderation
 
-#### POST `/api/v1/moderations/review_firewall/[id]` — `auth` + `review:firewall`
-- File: `pages/api/v1/moderations/review_firewall/[id]/index.js`
-- Query: `id` (required). Body: `{ action: 'confirm'|'undo' }` (schema is `firewall_review_action`, validates field `action`).
-- Behavior: `confirm` → applies the firewall block permanently (users get `nuked` feature, or contents flipped to `deleted` via `confirmFirewallStatus`). `undo` → reverses it (un-nukes users restoring `create:session`/`read:session` or `read:activation_token` depending on whether they had other features; contents restored via `undoFirewallStatus`; all related balance operations undone). `404` if not found, `400` if already reviewed.
-- Response `200` (`read:firewall`): `{ affected, events }`. Cache: `no-cache`.
+#### GET `/api/v1/events/firewall/[id]`
+- `noCache`, validates `id` (uuid v4) → `canRequest('read:firewall')`.
+- Collects all events transitively linked by shared `metadata.users` / `metadata.contents`. **404** `key: id` if `id` is not a `firewall:*` event.
+- **200** (`read:firewall`, Joi `firewall_event`):
+  - `affected.users` (required): `[{ id, username, description, features, tabcoins, tabcash, created_at, updated_at }]`
+  - `affected.contents?`: `Content[]`
+  - `events`: `[{ id, type, originator_user_id, metadata, created_at }]` (`originator_ip` removed)
 
-### rankings / feed strategies
+#### POST `/api/v1/moderations/review_firewall/[id]`
+- `noCache`, validates `id` + body `{ "action": "confirm" | "undo" }` (required; the schema key is named `firewall_review_action` but the field is `action`) → `canRequest('review:firewall')`.
+- Errors: 404 if there are no related events; 400 `key: id` `"…evento que já foi analisado."` if a `moderation:*` event is already related.
+- In one transaction it creates the `moderation:*` event:
+  - **confirm users** → add `nuked`.
+  - **confirm contents** → `status='deleted'` (keeps an existing `deleted_at`).
+  - **undo users** → users with other features get `create:session, read:session` back; users with none (or only `nuked`) get `read:activation_token`.
+  - **undo contents** → status `published` if `deleted_at IS NULL`, else `deleted`. All balance operations originated by the related events are undone.
+- **200** (`read:firewall`): `{ affected: { users, contents? }, events: [...related, newEvent] }`.
 
-The strategies used by `GET /api/v1/contents` and `GET /api/v1/contents/[username]`:
-- `new` — `ORDER BY published_at DESC`.
-- `old` — `ORDER BY published_at ASC`.
-- `relevant` (default) — for global root contents uses the SQL `rankedContent` query (`queries/rankingQueries.js`); otherwise `rankContentListByRelevance` JS scoring (Hacker-News-like, see §4).
-
-### analytics
-
-#### GET `/api/v1/analytics/child-content-published` — `anon`
-- Daily counts of child contents published over the last ~2 months. Returns array of `{ date: 'dd/mm', respostas: int }`. Cache: `s-maxage=300, swr`.
-
-#### GET `/api/v1/analytics/root-content-published` — `anon`
-- Same shape, `{ date, conteudos: int }` for root contents. Cache: `s-maxage=300, swr`.
-
-#### GET `/api/v1/analytics/users-created` — `anon`
-- Same shape, `{ date, cadastros: int }` for new users. Cache: `s-maxage=300, swr`.
-
-### misc
-
-#### GET `/api/v1/contents/rss` — `anon`
-- File: `pages/api/v1/contents/rss/index.js`
-- Returns `200` `text/xml; charset=utf-8` RSS 2.0 of the 30 newest root published `type='content'`. Cache: `s-maxage=60, swr`.
-
-#### GET `/api/v1/swr` — `anon`
-- Returns `{ timestamp: <Date.now()> }` — health/ping for SWR. Cache: `no-cache`.
+### 1.10 Analytics (public)
+All three: cache `swrMaxAge(300)`, **200** array of one row per day from `date_trunc('day', now() − 2 months)` to today (~62 rows), `date` formatted `"dd/mm"` (DB timezone). Counts are by **`created_at`, for all statuses** (drafts and deleted included), not only published.
+- `/analytics/child-content-published` → `[{ date, respostas }]` (contents with `parent_id`).
+- `/analytics/root-content-published` → `[{ date, conteudos }]` (roots, any type).
+- `/analytics/users-created` → `[{ date, cadastros }]`.
 
 ---
 
-## 2. Data models / TS interfaces
+## 2. Data models
 
-PostgreSQL tables (from `infra/migrations/*`). Application models layer on top.
+### 2.1 Wire shapes (what the API actually emits)
 
-### User (`users` table; model `models/user.js`)
 ```ts
-interface User {
-  id: UUID;            // pk, gen_random_uuid()
-  username: string;    // varchar(30), unique (case-insensitive lookup), alphanum 3–30
-  email: string;       // varchar(254), unique, lowercase stored/compared
-  password: string;    // varchar(60) bcrypt hash (input 8–72)
-  features: string[];  // varchar[] default '{}'
-  description: string; // text, ≤5000, default ''
-  notifications: boolean; // default true
-  rewarded_at: Date;   // timestamptz, default now()
-  created_at: Date;
-  updated_at: Date;
-  // Computed (CROSS JOIN LATERAL):
-  tabcoins: number;    // get_user_current_tabcoins(id)
-  tabcash: number;     // get_user_current_tabcash(id)
-}
+// Session (POST /sessions → with token; DELETE /sessions → without)
+interface Session { id: UUID; token?: string /*96 hex*/; expires_at: Date; created_at: Date; updated_at: Date }
+
+// Public user — read:user / read:user:list / firewall users
+interface User { id: UUID; username: string; description: string; features: Feature[];
+  tabcoins?: number; tabcash?: number; created_at: Date; updated_at: Date }
+
+// Self — read:user:self (GET /user, PATCH self)
+interface SelfUser extends User { email: string; notifications: boolean }
+
+// Tokens
+interface ActivationToken      { id: UUID; used: boolean; expires_at: Date; created_at: Date; updated_at: Date }
+interface EmailConfirmationToken { id: UUID; used: boolean; expires_at: Date; created_at: Date; updated_at: Date }
+interface RecoveryToken        { used: boolean; expires_at: Date; created_at: Date; updated_at: Date } // never has id
+
+// Vote result
+interface TabcoinsBalance { tabcoins: number; tabcoins_credit: number /*≥0*/; tabcoins_debit: number /*≤0*/ }
+
+// Ad (sponsored-beta)
+interface Ad { id: UUID; slug: string; title: string; source_url: string | null; owner_username: string; type: 'markdown' }
+
+// Error
+interface APIError { name: string; message: string; action: string; status_code: number; error_id: UUID;
+  request_id: string; error_location_code?: string; key?: string; type?: string; context?: object }
 ```
 
-### Session (`sessions`)
-```ts
-interface Session {
-  id: UUID; user_id: UUID; token: string(96 hex);
-  expires_at: Date; created_at: Date; updated_at: Date;
-}
-```
-30-day expiry (`SESSION_EXPIRATION_IN_SECONDS = 2592000`).
-
-### Content (`contents`)
+### 2.2 Content (Joi `content` output schema)
 ```ts
 interface Content {
-  id: UUID; parent_id: UUID | null; owner_id: UUID;
-  slug: string;        // ≤256, pattern ^[a-z0-9](-?[a-z0-9])*$, unique per (owner_id, slug) where deleted_at IS NULL
-  title: string | null;   // ≤256, required for root
-  body: string;        // text ≤20000, required
-  status: 'draft'|'published'|'deleted'|'firewall';
-  type: 'content'|'pitch'|'ad';   // DB enum content_types_enum; validator only allows 'content'|'ad', default 'content'
-  source_url: string | null;  // ≤2000, http(s) URL
-  published_at: Date | null;
-  deleted_at: Date | null;
-  path: UUID[];        // ancestor ids, default '{}', GIN-indexed
+  id: UUID;
+  owner_id?: UUID;            // stripped for non-published content seen by non-owner
+  parent_id: UUID | null;     // null = root post
+  slug?: string;              // ≤160 utf8 bytes on input (DB check ≤256)
+  title?: string | null;      // ≤255; null/absent on most comments
+  body?: string;              // see per-route rules (absent / 255-char plain text / full markdown)
+  status: 'draft' | 'published' | 'deleted' | 'firewall';
+  type: 'content' | 'ad';     // output schema only allows these; defaulted to 'content' when missing
+  source_url?: string | null;
   created_at: Date; updated_at: Date;
-  // Joined / computed:
-  owner_username: string;
-  tabcoins: number; tabcoins_credit: number; tabcoins_debit: number;  // get_content_balance_credit_debit(id)
-  children_deep_count: number;  // count of published descendants
-  children?: Content[];          // only in tree responses
-  tabcash?: number;              // ad budget
+  published_at: Date | null; deleted_at: Date | null;
+  owner_username?: string;
+  tabcoins?: number; tabcoins_credit?: number; tabcoins_debit?: number;
+  children_deep_count?: number; // published descendants; absent on POST/PATCH responses
+  tabcash?: number;             // only on POST of an ad (ad budget)
+  children?: Content[];         // only in /children tree
 }
 ```
+Field presence by route: list routes have no `body` on roots; `/[slug]`, `/parent`, `/root`, and the tree have a full `body`; POST/PATCH have a full `body` and no `children_deep_count`. Slug uniqueness: unique per `(owner_id, slug)` among non-deleted rows (partial index `WHERE deleted_at IS NULL`).
 
-### Event (`events`)
+### 2.3 Event (firewall routes)
 ```ts
-interface Event {
-  id: UUID; type: EventType; originator_user_id: UUID | null;
-  originator_ip: string (inet) | null; metadata: object (jsonb); created_at: Date;
-}
+interface Event { id: UUID; type: EventType; originator_user_id: UUID | null; metadata: object; created_at: Date }
 ```
+Metadata by type:
+- `create:user`: `{id}`
+- `update:user`: `{id, updatedFields[], username?{old,new}}`
+- `create|update:content:text_*`: `{id}`
+- `update:content:tabcoins`: `{transaction_type, from_user_id, content_owner_id, content_id, amount: 2}`
+- `firewall:block_users`: `{from_rule, users[]}`
+- `firewall:block_contents:*`: `{from_rule, contents[]}`
+- `moderation:*`: `{related_events[], users?[], contents?[]}`
+- `ban:user`: `{ban_type, user_id}`
+- `reward:user:tabcoins`: `{reward_type: 'daily', amount}`
 
-### Balance operation tables
-- `user_tabcoin_operations`: `{ id, sequence (serial), recipient_id, amount (int), originator_type, originator_id, created_at }`.
-- `user_tabcash_operations`: same shape.
-- `content_tabcoin_operations`: adds `balance_type: 'credit'|'debit'|'initial'`.
-- `ad_tabcash_operations`: `{ balance_type: 'budget' }`.
-
-SQL functions: `get_user_current_tabcoins(uuid)`, `get_user_current_tabcash(uuid)`, `get_content_current_tabcoins(uuid)`, `get_content_balance_credit_debit(uuid)` → `(total_balance, total_credit, total_debit)`, `get_ad_current_tabcash(uuid)`.
-
-### Tokens
-- `activate_account_tokens`: `{ id, user_id, used: boolean, expires_at, created_at, updated_at, email (varchar 254, added later) }` — 15-min expiry.
-- `reset_password_tokens`: `{ id, user_id, used, expires_at, created_at, updated_at }` — 15-min expiry.
-- `email_confirmation_tokens`: `{ id, user_id, email, used, expires_at, created_at, updated_at }` — 15-min expiry.
-
-### Advertisement (read shape from `models/advertisement.js`)
-```ts
-interface Ad { id: UUID; slug: string; title: string; source_url: string;
-  owner_username: string; ad_type: 'markdown'; }
-```
+### 2.4 Database tables (`infra/migrations`)
+- `users`:
+  - `id` uuid, `username` varchar(30), `email` varchar(254), `password` (bcrypt), `features` varchar[] default `{}`
+  - `description` text ≤ 5000 default `''`, `notifications` bool default true
+  - `rewarded_at` timestamptz, `created_at`, `updated_at`
+  - Lower-username index.
+- `sessions`: `id, token, user_id, expires_at, created_at, updated_at`.
+- `contents`:
+  - `id, parent_id, owner_id`, `slug` ≤ 256, `title` ≤ 256, `body` ≤ 20000, `status` CHECK ∈ draft/published/deleted/firewall, `source_url` ≤ 2000
+  - `published_at, deleted_at, created_at, updated_at`, `path` uuid[] (ancestor ids, GIN-indexed)
+  - `type content_types_enum('content','pitch','ad')`. `'pitch'` exists in the DB enum but is not accepted or emitted by the API validator.
+- `events`: `id, type, originator_user_id, originator_ip inet, metadata jsonb, created_at`.
+- Balance tables:
+  - `user_tabcoin_operations` / `user_tabcash_operations`: `{id, sequence, recipient_id, amount, originator_type ('event'|'content'|'user'), originator_id, created_at}`
+  - `content_tabcoin_operations` (+ `balance_type` ∈ `credit|debit|initial`)
+  - `ad_tabcash_operations` (+ `balance_type 'budget'`)
+- SQL functions: `get_user_current_tabcoins`, `get_user_current_tabcash`, `get_content_current_tabcoins`, `get_ad_current_tabcash` (integer); `get_content_balance_credit_debit(uuid) → (total_balance, total_credit, total_debit BIGINT)`.
+- Tokens, all 15-minute expiry:
+  - `activate_account_tokens {id, user_id, used, expires_at, email, created_at, updated_at}`
+  - `reset_password_tokens {id, user_id, used, expires_at, created_at, updated_at}`
+  - `email_confirmation_tokens {id, user_id, email, used, expires_at, created_at, updated_at}`
 
 ---
 
-## 3. Enums & string-literal unions
+## 3. Enums
 
-- **Content status** (`status`): `'draft' | 'published' | 'deleted' | 'firewall'`. Cannot create/update *to* `deleted` or `firewall` directly via API (enforced in `validateCreateSchema`/`validateUpdateSchema`).
-- **Content type** (`type`): DB enum `content_types_enum = ['content', 'pitch', 'ad']`; API validator only accepts `'content' | 'ad'`, default `'content'`.
-- **Transaction type** (`transaction_type`): `'credit' | 'debit'` (used by POST tabcoins).
-- **Balance type** (internal): `'user:tabcoin' | 'user:tabcash' | 'ad:budget' | 'content:tabcoin:credit' | 'content:tabcoin:debit' | 'content:tabcoin:initial'`. `content_tabcoin_operations.balance_type` ∈ `'credit' | 'debit' | 'initial'`; ad budget = `'budget'`.
-- **Ban type** (`ban_type`): `'nuke'` (only allowed value).
-- **Firewall review action** (`action`): `'confirm' | 'undo'`.
-- **Strategy** (`strategy`): `'new' | 'old' | 'relevant'` (default `'relevant'`).
-- **Order** (internal): `'created_at DESC' | 'created_at ASC' | 'published_at DESC' | 'published_at ASC'`.
-- **Ad type**: `'markdown'` (only value).
-- **Event types** (validated in `schemas.event`): `create:user`, `update:user`, `ban:user`, `create:content:text_root`, `create:content:text_child`, `update:content:text_root`, `update:content:text_child`, `update:content:tabcoins`, `firewall:block_users`, `firewall:block_contents:text_root`, `firewall:block_contents:text_child`, `moderation:block_users`, `moderation:block_contents:text_root`, `moderation:block_contents:text_child`, `moderation:unblock_users`, `moderation:unblock_contents:text_root`, `moderation:unblock_contents:text_child`, `reward:user:tabcoins`, `system:update:tabcoins`.
-- **User features** (full set, `models/user-features.js`):
-  - User: `create:user`, `read:user`, `read:user:self`, `update:user`.
-  - Migration: `read:migration`, `create:migration`.
-  - Activation token: `read:activation_token`.
-  - Recovery token: `read:recovery_token`, `create:recovery_token:username`.
-  - Email confirmation: `read:email_confirmation_token`.
-  - Session: `create:session`, `read:session`.
-  - Content: `read:content`, `update:content`, `create:content`, `create:content:text_root`, `create:content:text_child`, `read:content:list`, `read:content:tabcoins`.
-  - Moderation: `read:user:list`, `read:votes:others`, `update:content:others`, `update:user:others`, `ban:user`, `read:firewall`, `review:firewall`.
-  - Banned: `nuked`.
-  - Advertisement: `read:ad:list`.
+- **Content status:** `draft | published | deleted | firewall`.
+  - Create accepts only `draft|published`; update accepts `draft|published|deleted` (with transition rules).
+  - `firewall` is set only by the IP firewall.
+  - Public GETs only ever return `published`, except a stripped parent/root.
+- **Content type:** `content | ad` on the wire (DB enum also has `pitch`). Ad display type: `markdown` (only value).
+- **Strategy:** `relevant` (default) | `new` | `old`.
+- **transaction_type:** `credit | debit`. **ban_type:** `nuke`. **Firewall review `action`:** `confirm | undo`.
+- **Internal balance types:** `user:tabcoin, user:tabcash, ad:budget, content:tabcoin:credit|debit|initial`.
+- **Event types:** `create:user, update:user, ban:user, create:content:text_root, create:content:text_child, update:content:text_root, update:content:text_child, update:content:tabcoins, firewall:block_users, firewall:block_contents:text_root, firewall:block_contents:text_child, moderation:block_users, moderation:block_contents:text_root, moderation:block_contents:text_child, moderation:unblock_users, moderation:unblock_contents:text_root, moderation:unblock_contents:text_child, reward:user:tabcoins, system:update:tabcoins`.
+- **User features** (`models/user-features.js`, 31 values; decode unknown values gracefully):
 
-Anonymous user (from `user.createAnonymous()`) has features `['read:activation_token', 'create:session', 'create:user']`. Newly registered users get `['read:activation_token']` until activated; activation adds `create:session, read:session, create:content, create:content:text_root, create:content:text_child, update:content, update:user`.
+| Group | Features |
+|---|---|
+| user | `create:user`, `read:user`, `read:user:self`, `update:user` |
+| migration | `read:migration`, `create:migration` |
+| tokens | `read:activation_token`, `read:recovery_token`, `read:email_confirmation_token` |
+| session | `create:session`, `read:session` |
+| content | `read:content`, `update:content`, `create:content`, `create:content:text_root`, `create:content:text_child`, `read:content:list`, `read:content:tabcoins` |
+| moderation | `read:user:list`, `read:votes:others`, `update:content:others`, `update:user:others`, `ban:user`, `create:recovery_token:username`, `read:firewall`, `review:firewall` |
+| banned | `nuked` |
+| ads | `read:ad:list` |
+
+Feature sets by account state:
+- **Anonymous:** `read:activation_token, create:session, create:user`.
+- **New signup:** `read:activation_token`.
+- **Activated:** `create:session, read:session, create:content, create:content:text_root, create:content:text_child, update:content, update:user`.
+- **Firewall-blocked signup:** loses `read:activation_token, read:recovery_token, create:session, read:session`.
+- **Nuked:** `nuked` only.
+
+Note: `read:user`, `read:content`, `read:content:list`, `read:content:tabcoins`, `read:ad:list`, `read:recovery_token`, and `read:email_confirmation_token` are output-filter names. They are never checked against user features.
 
 ---
 
-## 4. Pagination strategy
+## 4. Pagination
 
-Offset-based (not cursor). Query params: `page` (int ≥1, default 1), `per_page` (int 1–100, default 30); `strategy`, `with_root`, `with_children` for content lists.
-
-Implementation (`models/pagination.js`, `models/controller.js#injectPaginationHeaders`): total rows computed via `COUNT(*) OVER()` window in the same query (or a follow-up count query). Response has NO pagination body field — instead the controller sets:
-- `Link` header with `rel="first"`, `rel="prev"`, `rel="next"`, `rel="last"` URLs (only pages that exist), preserving `strategy, with_root, with_children, page, per_page` query params. Base URL is `${webserver.host}${endpoint}` (e.g. `/api/v1/contents`).
-- `X-Pagination-Total-Rows` header = total row count.
-
-The pagination object internally is `{ currentPage, totalRows, perPage, firstPage:1, nextPage, previousPage, lastPage }` (`nextPage`/`previousPage` are `null` at boundaries).
+- Offset-based, with no cursor and no pagination fields in the body. Used by `GET /contents`, `GET /contents/[username]`, `GET /users`.
+- Query: `page` (int, 1 … 9007199254740990, default 1), `per_page` (int 1–100, default 30).
+- Totals come from `COUNT(*) OVER()` in the same query, with a count query fallback when the page is empty.
+- `pagination = { currentPage, totalRows, perPage, firstPage: 1, lastPage: ceil(total/per_page) || 1, nextPage: page >= lastPage ? null : page+1, previousPage: page <= 1 ? null : (page > lastPage ? lastPage : page-1) }`.
+- Headers (`controller.injectPaginationHeaders`):
+  - `Link`: `<{host}{pathname}?{params}>; rel="first", …; rel="prev", …; rel="next", …; rel="last"`. `prev` and `next` are omitted when null. Params are re-emitted from the **validated** query in the order `strategy, with_root, with_children, page, per_page` (content routes) or `page, per_page` (users). Defaults are included: `strategy=relevant`, `per_page=30`; `with_*` appear only if sent.
+  - `X-Pagination-Total-Rows`: integer total. It is the only `X-Pagination-*` header.
+- For the global `relevant` feed, the total is the ranked pool size (§5.6), not all published posts.
 
 ---
 
 ## 5. TabCoin & TabCash economics (from code)
 
-**Voting on content** (`models/balance.js#rateContent`, `pages/api/v1/contents/[username]/[slug]/tabcoins`):
-- Voter pays **2 TabCoins** (debit from `user_tabcoin_operations`).
-- Voter receives **1 TabCash** (credit to `user_tabcash_operations`).
-- Content receives **+1** (credit) or **−1** (debit) TabCoin (`content_tabcoin_operations`, `balance_type='credit'`/`'debit'`).
-- Content *owner* receives **+1** or **−1** TabCoin (`user_tabcoin_operations`).
-- Throws `422` if voter's resulting TabCoin balance would be negative.
-- Rate limit: ≤2 votes per IP and ≤2 votes per user per content in 72h (`canUpdateContentTabCoins`); serializable transaction with 5 retries.
-- Cannot vote on own content.
+### 5.1 Voting (`balance.rateContent`)
+Per successful vote, all in one CTE:
+- voter **−2 TabCoins**, voter **+1 TabCash**;
+- content **±1** (`content_tabcoin_operations`, `balance_type` = `credit`|`debit`);
+- content owner **±1 TabCoin**.
 
-**Publishing content** (`models/content.js#creditOrDebitTabCoins`):
-- On first publish (`draft→published` or created as `published`):
-  - Content gets an initial `content:tabcoin:initial` credit of **+1** TabCoin (`balance_type='initial'`, amount 1, originator = user).
-  - User earns TabCoins based on **prestige** (`prestige.getByUserId`): a prestige level 0–7 (or −1) computed from the average tabcoins of their last ~20 published contents (with a 2-day offset window), with separate thresholds for root vs child content. Earnings are skipped if: user prestige is negative (throws `403 "Não é possível publicar porque há outras publicações mal avaliadas..."`), content `type !== 'content'`, body has fewer than 6 runs of 5+ letters, or the parent content is owned by the same user.
-- On unpublish (`published → deleted/draft/firewall`): debits the user's prior earnings. If `oldContent.tabcoins > 0`, debits `totalTabcoins` from prestige; else debits `initialTabcoins`. No-op for contents that were never published.
+If the voter's TabCoins would go below 0 → 422 and rollback. Limits: 3 votes per user and per IP per content per 72 h; no self-votes; SERIALIZABLE with 5 retries.
 
-**TabCash / Ads** (`models/content.js#updateTabCashBalance`):
-- Creating an `ad` (`type='ad'`) costs **100 TabCash** (debit from owner's `user_tabcash_operations`), credited to the ad's `ad:budget` (`ad_tabcash_operations`). Throws `422 "Você precisa de pelo menos 100 TabCash..."` if balance would go negative. `content` type costs nothing.
+### 5.2 Publishing / unpublishing (`content.creditOrDebitTabCoins`)
+- **First publish** (created as `published`, or `draft→published`):
+  1. `prestige = prestige.getByUserId(owner, { isRoot: !parent_id })` (§5.4). If `prestige < 0` → **403**, and the content is not published.
+  2. If `type !== 'content'` (ads), user earnings = 0.
+  3. If the body has fewer than **5** runs of ≥ 5 ASCII letters (`body.split(/[a-z]{5,}/i, 6).length < 6`), **nothing is credited**: neither the content's initial coin nor the user's.
+  4. A comment on one's own content → nothing is credited.
+  5. Otherwise the user gets `+prestige` TabCoins (if > 0) and the content gets `+1` (`balance_type='initial'`).
+- **Unpublish** (`published → deleted`; `→ draft` is forbidden):
+  - If the content's `tabcoins > 0`, it debits the owner's total earnings tied to this content (publish reward + net ±1s received from votes).
+  - Otherwise it debits only the initial publish reward. The content's own balance is untouched.
+- No balance changes for never-published content or for transitions out of `deleted`/`firewall`.
 
-**Daily reward** (`models/reward.js`, triggered on `GET /api/v1/user`):
-- Once per UTC day (`rewarded_at < utcZeroHourToday`).
-- `tabcoinsFactor = floor((tabcoins / 20) ** 2)` — quadratic in current balance, base 20.
-- `prestigeFactor` = user's prestige level (root content used since `isRoot` defaults false in the GET /user call path → child prestige table; note `reward` calls `prestige.getByUserId(userId)` without `isRoot`, so `isRoot=false`).
-- `contentAgeFactor` = ceil(age of newest published content / 1 week).
-- Reward = `ceil((prestige - tabcoinsFactor) / contentAgeFactor)` if `prestige > tabcoinsFactor` and `contentAgeFactor > 0`, else 0. Creates `reward:user:tabcoins` event and credits the user; updates `rewarded_at`. Repeatable-read transaction; on concurrent update returns 0.
+### 5.3 TabCash / ads (`content.updateTabCashBalance`)
+- Creating a `type: "ad"` content (on create, regardless of status) debits **100 TabCash** from the owner and credits 100 to the ad's `ad:budget`. Insufficient TabCash → 422 (`"Você precisa de pelo menos 100 TabCash…"`).
+- The only TabCash source in code is voting (+1 per vote cast).
 
-**Nuke** (`models/ban.js`): removes all features, expires all sessions, deletes all content, undoes all the user's `update:content:tabcoins` operations from the last 2 weeks (and all balance operations originated by the user), then adds `nuked`.
+### 5.4 Prestige (`models/prestige.js`, `queries/prestigeQueries.js#byUserId`)
+- Window: the owner's published `type='content'` items (roots only if `isRoot`), as the union of:
+  - the 20 most recent after skipping the newest 3;
+  - the 20 most recent published before *now − 2 days*.
+  The oldest 20 of that union are then averaged on current TabCoins. With no items, the mean is 1.
+- Levels:
 
-**Relevance ranking** (JS, `models/content.js#rankContentListByRelevance` — HN/Reddit-inspired):
-- `ageBase = 6h`, `boostPeriod = 10min`, `offset = 0.5`.
-- `initialBoost = 3` if age < 10min else 1.
-- `gravity = exp(-age / 6h)`.
-- `score = (tabcoins - 0.5) * initialBoost`; if tabcoins > 0: `score * (1 + gravity)`, else `score * (1 - gravity)`. Unpublished → `-10`. Sort desc by score.
+| mean ≤ | −1 | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|---|---|
+| root | 0.5 | 1.1 | 1.2 | 1.3 | 1.4 | 1.6 | 1.8 | 2.1 | 2.4 |
+| child | 0.4 | 1.0 | 1.1 | 1.2 | 1.25 | 1.3 | 1.5 | 1.7 | 2.0 |
 
-**Global relevant feed** (`queries/rankingQueries.js#rankedContent`) — used only for root, no owner filter, `parent_id=null`: builds `latest_interacted_root_contents` (published roots from last 7 days with tabcoins > 0, UNION roots that got a child reply in the last day from a different owner), scores them as `3 * tabcoins + count(distinct child owners)`, then buckets them into 6 rank groups (group 1: last 36h & score > 16, limit 10; group 2: last 24h & score > 8, limit 20; group 3: newest per owner in last 12h, limit 4; group 4: last 36h & score > 11, limit 10; group 5: last 3d & score > 8, limit 10; group 6: rest ordered by score desc). Final order: `rank_group, score DESC, published_at DESC`.
+  Above the table: `ceil(mean + 5)`. A brand-new user therefore has prestige 0 and earns 0 TabCoins per publish.
+
+### 5.5 Daily reward (`models/reward.js`, on `GET /user`)
+- Only once per UTC day.
+- Concurrency is now guarded by a conditional `UPDATE users SET rewarded_at … WHERE rewarded_at < today-UTC` (row lock). The loser of a race gets 0. `rewarded_at` is bumped even when the reward is 0.
+- `prestigeFactor = prestige.getByUserId(id)` (child table, all contents).
+- `tabcoinsFactor = tabcoins <= 0 ? 0 : floor((tabcoins / 20)^2)`.
+- `contentAgeFactor = ceil((now − created_at of newest published type='content') / 1 week)`; 0 if none.
+- `reward = prestige > tabcoinsFactor && contentAgeFactor > 0 ? ceil((prestige − tabcoinsFactor) / contentAgeFactor) : 0`.
+- It writes a `reward:user:tabcoins` event plus a user TabCoin credit. The returned `tabcoins` already includes it.
+
+### 5.6 Ranking
+- **JS score** (`rankContentListByRelevance`; used for comment trees, per-user lists, and `with_children` feeds):
+  - unpublished = −10;
+  - `age` = now − `published_at`; `boost = age < 10 min ? 3 : 1`; `gravity = exp(−age / 6 h)`;
+  - `s = (tabcoins − 0.5) × boost`; `score = tabcoins > 0 ? s × (1 + gravity) : s × (1 − gravity)`;
+  - sorted descending.
+- **Global relevant feed** (`queries/rankingQueries.js#rankedContent`):
+  - Candidates are published non-ad roots that are either published within 7 days, or have received a published reply within 1 day from someone other than the author. They are **filtered to `tabcoins > 0`**.
+  - `score = 3 × tabcoins + count(distinct other-user commenters with published replies)`.
+  - Groups:
+    1. ≤ 36 h & score > 16 (limit 10)
+    2. ≤ 24 h & score > 8 (cumulative limit 20 with group 1)
+    3. newest per owner ≤ 12 h (limit 4)
+    4. ≤ 36 h & score > 11 (limit 10)
+    5. ≤ 3 d & score > 8 (limit 10)
+    6. the rest
+  - Final order: `rank_group, score DESC, published_at DESC`, then `LIMIT per_page OFFSET (page−1)×per_page`.
+  - Rows have no `body`/`type` (type defaults to `content` on output).
+
+### 5.7 Nuke and firewall side effects
+- Nuke: see §1.2.
+- Firewall content block: affected contents get `status='firewall'` and their publish rewards are reversed via `creditOrDebitTabCoins`.
 
 ---
 
 ## 6. Running locally
 
-Source: `README.md`, `.env`, `infra/docker-compose.development.yml`, `package.json`, `infra/scripts/seed-database.js`.
+Sources: `README.md`, `.env`, `infra/docker-compose.development.yml`, `package.json`, `infra/scripts/seed-database.js`.
 
-**Global deps:** Node.js LTS v22+ (engines says `24.x`), Docker Engine v17.12+ with Docker Compose v1.29.2+.
-
-**Steps:**
-```bash
-npm install
-npm run dev
-```
-`npm run dev` = `npm run services:seed && npm run next && npm run services:stop`. `services:seed` kills port 3000, brings up Docker Compose (`services:up`), runs migrations (`migration:run` → `node-pg-migrate up -m infra/migrations`), runs the seed (`migration:seed` → `infra/scripts/seed-database.js`), and configures Umami.
-
-**Docker compose services** (`infra/docker-compose.development.yml`, env from `.env`):
-- `postgres_dev` — `postgres:14.17-alpine`, exposed on **`${POSTGRES_PORT}` = 54320**, user `local_user` / pass `local_password` / db `tabnews`. Init scripts mounted from `infra/scripts`.
-- `mailcatcher` — SMTP on **1025**, HTTP UI on **1080** (`EMAIL_SMTP_HOST=localhost EMAIL_SMTP_PORT=1025 EMAIL_HTTP_PORT=1080`).
-- `umami` — on **3001** (`NEXT_PUBLIC_UMAMI_ENDPOINT=http://localhost:3001`).
-
-**Web server:** Next.js dev on `http://localhost:3000` (host `localhost`, port `3000`). API at `http://localhost:3000/api/v1/status`.
-
-**Required env vars** (`.env`): `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, `POSTGRES_HOST=localhost`, `POSTGRES_PORT=54320`, `DATABASE_URL` (composed), `NEXT_PUBLIC_WEBSERVER_HOST`, `NEXT_PUBLIC_WEBSERVER_PORT`, `NEXT_PUBLIC_SEARCH_ID`, `NEXT_PUBLIC_SEARCH_URL`, `NEXT_PUBLIC_CLOUDFLARE_TURNSTILE_SITE_KEY`, `EMAIL_SMTP_HOST`, `EMAIL_SMTP_PORT`, `EMAIL_HTTP_HOST`, `EMAIL_HTTP_PORT`, `EMAIL_USER`, `EMAIL_PASSWORD`, `ENUMERATION_DELAY_MS` (empty → 0), `UMAMI_DB`, `UMAMI_PORT`, `NEXT_PUBLIC_UMAMI_ENDPOINT`, `NEXT_PUBLIC_UMAMI_WEBSITE_ID`, `AXIOM_DATASET`, `AXIOM_TOKEN`.
-
-**DB/seed:** Migrations via `node-pg-migrate`. Seed inserts two activated users:
-- **admin@admin.com / password** — features: `create:session, read:session, create:content, create:content:text_root, create:content:text_child, update:content, update:user, update:user:others, ban:user, read:migration, create:migration, update:content:others, create:recovery_token:username, read:votes:others, read:user:list, read:firewall, review:firewall`.
-- **user@user.com / password** — features: `create:session, read:session, create:content, create:content:text_root, create:content:text_child, update:content, update:user`.
-
-Seed also installs firewall stored procedures from `infra/stored-procedures/`. To register a new user manually: hit `http://localhost:3000/cadastro`, any valid-format email works, activation email appears at `http://localhost:1080`.
-
-**Tests:** `npm test` (runs services + vitest), `npm run test:watch:services` for watch mode, `npm run test -- <path-filter>` to filter.
+- **Requirements:** Node.js v24 (README: "LTS v24, v24.14.1+"; `.nvmrc` = 24; `engines.node` = `24.x`), Docker Engine 17.12+ with Compose 1.29.2+.
+- `npm install` then `npm run dev`. This runs `services:seed` (kill port 3000 → `docker compose up -d` → `migration:run` (node-pg-migrate) → `migration:seed` → Umami config), then `next dev`, then stops services on exit.
+- **Services:**
+  - `postgres:14.17-alpine` on `localhost:54320` (user `local_user` / `local_password`, db `tabnews`);
+  - mailcatcher SMTP `1025`, web UI `http://localhost:1080`;
+  - Umami `http://localhost:3001`;
+  - web/API on `http://localhost:3000` (`/api/v1/status`).
+- **.env keys:**
+  - Postgres: `POSTGRES_USER/PASSWORD/DB/HOST/PORT`, `DATABASE_URL`
+  - Web: `NEXT_PUBLIC_WEBSERVER_HOST=localhost`, `NEXT_PUBLIC_WEBSERVER_PORT=3000`
+  - Search: `NEXT_PUBLIC_SEARCH_ID/URL`
+  - Turnstile: `NEXT_PUBLIC_CLOUDFLARE_TURNSTILE_SITE_KEY` (test key)
+  - Email: `EMAIL_SMTP_HOST/PORT`, `EMAIL_HTTP_HOST/PORT`, `EMAIL_USER`, `EMAIL_PASSWORD`
+  - `ENUMERATION_DELAY_MS` (empty → 0)
+  - Umami: `UMAMI_DB`, `UMAMI_PORT`, `NEXT_PUBLIC_UMAMI_ENDPOINT`, `NEXT_PUBLIC_UMAMI_WEBSITE_ID`
+  - Axiom: `AXIOM_DATASET`, `AXIOM_TOKEN`
+- **Seed users** (password `password` for both):
+  - `admin@admin.com` (username `admin`): `create:session, read:session, create:content, create:content:text_root, create:content:text_child, update:content, update:user, update:user:others, ban:user, read:migration, create:migration, update:content:others, create:recovery_token:username, read:votes:others, read:user:list, read:firewall, review:firewall`.
+  - `user@user.com` (username `user`): the standard activated set.
+  - `admin`/`user` are only reserved in serverless (Vercel) environments.
+- The seed also installs the three `firewall_create_*` functions from `infra/stored-procedures/`. The side-effect functions come from migration `1715808011643`.
+- Manual signup: `http://localhost:3000/cadastro` with any valid-format email; read the activation email at `http://localhost:1080`. For local testing from a simulator, `http://localhost:3000` works (cookie without `Secure` outside `NODE_ENV=production`).
+- Tests: `npm test` (services + vitest).
 
 ---
 
-## 7. Production API base URL & rate-limit / request-count behavior
+## 7. Production notes
 
-- **Production base URL:** `https://www.tabnews.com.br` (derived in `infra/webserver.js` from `NEXT_PUBLIC_VERCEL_ENV === 'production'` + `NEXT_PUBLIC_WEBSERVER_HOST`). API root: `https://www.tabnews.com.br/api/v1`. Deployed on Vercel (`provider: 'vercel'` reported by `/api/v1/status`).
-- **Session cookies** are `Secure` in production (`process.env.NODE_ENV === 'production'`).
-- **Enumeration delay:** `POST /api/v1/sessions` pads failed-login response time by `ENUMERATION_DELAY_MS` (+0–10ms jitter); if the env var is unset/low and processing already exceeded it, a warning is logged in production.
-- **Firewall rate limiting** (DB stored procs, per client IP): `firewall_create_user`, `firewall_create_content_text_root`, `firewall_create_content_text_child`. When triggered, recent resources from that IP are mass-deactivated/deleted and `429 Too ManyRequestsError` is returned. (These procs are created from `infra/stored-procedures/` by the seed script and by migrations; `models/firewall/rules.js` swallows `UNDEFINED_FUNCTION` errors if a proc isn't deployed yet.)
-- **Vote rate limiting:** ≤2 votes per IP and ≤2 votes per user per content within 72h (`canUpdateContentTabCoins` in the tabcoins route).
-- **Voting concurrency:** SERIALIZABLE transaction with up to 5 retries on serialization failure (`422 "Muitos votos ao mesmo tempo."`).
-- **Reward concurrency:** REPEATABLE READ transaction; concurrent daily-reward attempts return 0 instead of erroring.
-- **HTTP-level request counting / rate limiting:** None implemented at the Next.js layer beyond the firewall stored procedures above. There is no `middleware.js`, no Vercel-edge rate limiter in this repo, and no per-route request-count header. Vercel's own platform-level limits apply in production but are not configured here.
-- **Caching:** read-heavy public endpoints use `Cache-Control: public, s-maxage=N, stale-while-revalidate` (N = 5 status, 10 contents/users/ads, 60 rss/thumbnail, 300 analytics). All mutating endpoints and auth endpoints use `no-cache, no-store, max-age=0, must-revalidate`.
+- **Host and runtime:** `https://www.tabnews.com.br/api/v1` (host value **unconfirmed** from code; see Conventions). Vercel, `gru1`. Session cookies are `Secure`.
+- **Client IP** (`models/ip.js`): `cf-connecting-ip` when the proxy hop is a Cloudflare range, else the last entry of `x-vercel-proxied-for`. This IP drives vote and firewall limits.
+- **IP firewall** (`models/firewall/rules.js`): runs on `POST /users`, and on `POST /contents` (root vs comment rules).
+  - The repo's stored procedures (seeded locally) block when the IP already produced **≥ 2** events of that type in the last **5 seconds**. Production procedures are deployed out of band. If the function is missing, the rule passes (`UNDEFINED_FUNCTION`). Production thresholds are therefore **(unconfirmed)**.
+  - On trigger the request returns **429** (the new resource is not created) and a side effect runs:
+    - contents created from that IP in the last **10 min** → `status='firewall'` (disappear from public GETs), TabCoins reversed, owners emailed;
+    - users created from that IP in the last **30 min** lose login/activation features and are emailed.
+  - Moderators review via §1.9.
+- **Other limits:** votes are capped at 3 per user/IP per content per 72 h. There is no generic HTTP rate limiter, request-count header, or `Retry-After` in this repo. Platform limits (Vercel/Cloudflare) are not configured here.
+- **Login timing:** failures are padded to `ENUMERATION_DELAY_MS` (a warning is logged in production if processing exceeds it).
+- **Caching:** public GETs are CDN-cacheable (`s-maxage` 5 status / 10 contents, users, ads / 60 rss, thumbnail / 300 analytics, all with `stale-while-revalidate`). Expect up to ~10 s staleness after your own write. Everything authenticated or mutating is `no-cache, no-store, max-age=0, must-revalidate`.
+- **Response headers on everything:** HSTS, `X-Frame-Options: SAMEORIGIN`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: origin-when-cross-origin`, and a joke `X-Powered-By: PHP/8.3.0`.
 
-Key file paths (all under `/tmp/tabnews-analysis`): route handlers in `pages/api/v1/**/index.js`; cross-cutting in `models/controller.js`, `models/authentication.js`, `models/authorization.js`, `models/cache-control.js`; domain models in `models/{user,content,session,balance,prestige,reward,activation,recovery,email-confirmation,ban,advertisement,health,analytics,rss,thumbnail,notification,event}.js` and `models/firewall/*`; ranking SQL in `queries/rankingQueries.js`; prestige SQL in `queries/prestigeQueries.js`; migrations in `infra/migrations/`; seed in `infra/scripts/seed-database.js`; docker in `infra/docker-compose.development.yml`; env in `.env`.
+---
+
+## 8. Changes vs previous version
+
+Corrections:
+1. Route count is **34** method+path combos in 26 files (the summary table is new). The previous "32" undercounted.
+2. **Auth is cookie-only.** No cookie → 403 (anonymous); a bad session → 401 + cleared cookie; a malformed cookie → 400. Documented the new **CSRF guard** and the **415 JSON Content-Type** requirement (on all cookie-authenticated writes and on `POST /sessions`).
+3. Cookie attributes now include **`SameSite=Lax`**; the logout cookie is `session_id=invalid; Max-Age=-1`; renewal re-sends the same token.
+4. `PATCH /activation` and `PATCH /email-confirmation` do **not** require a login. Activation is anonymous-only, and an already-used token returns 200 (idempotent).
+5. `POST /contents`: the body field is **`type`**, not `content_type`; `type` is honored for roots only.
+6. The low-value body threshold is **5** words of ≥ 5 letters (not 6), and it also skips the content's initial +1.
+7. The vote limit allows **3** votes per user/IP per content per 72 h (it was "≤ 2"). The own-content 422 carries **no `key`**. Retries are 5 (6 attempts).
+8. `GET /sponsored-beta` emits **`type: "markdown"`**, not `ad_type`; `per_page` defaults to 30.
+9. `GET /contents/[username]` defaults to **roots + comments** and **includes ads**. `relevant` there is page-local.
+10. The global `relevant` feed is limited to roots with `tabcoins > 0` (finite pool).
+11. Recovery token responses **never** include `id`. An unknown username → 404. An empty body → 400.
+12. Analytics count **all statuses by `created_at`**, not only published content.
+13. Daily-reward concurrency now uses a conditional `UPDATE` row lock (it was REPEATABLE READ). `rewarded_at` is updated even when the reward is 0.
+14. A nuked target in `DELETE /users/[username]` → 404 (the 422 branch is unreachable). The nuke response lacks a balance.
+15. The error envelope keys are snake_case (`status_code`, `error_id`, `request_id`, `error_location_code`), plus optional `type`/`context`.
+16. Firewall thresholds and side-effect windows (5 s / 10 min / 30 min) are documented, with production values marked unconfirmed.
+
+Additions:
+- Full Joi rules for every field.
+- Per-route field presence (no `children_deep_count` on POST/PATCH; `tabcash` only on ad creation).
+- Placeholder nodes in comment trees.
+- Stripping of unpublished parent/root and of moderator PATCH responses.
+- PATCH self email-collision silent drop; no balance on no-op PATCH.
+- NDJSON error line; reserved usernames; prestige window and level tables; ranking-group details.
+- Status/votes graph shape; RSS CSP header and rewrite.
+- CORS and security headers; client-IP derivation; Node 24.
+
+Removed artifacts: the stray preamble line and the `/tmp/tabnews-analysis` references.

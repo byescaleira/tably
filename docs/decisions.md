@@ -16,3 +16,12 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
 - **Testes de interface em XCTest** no alvo `TablyUITests` (isolamento `nonisolated`, o único lugar sem Swift Testing), com um teste de abertura; `scripts/ui-test.sh`.
 - **`scripts/audit.sh` pula** enquanto o pacote não tiver o executável `TablyAudit` (receita em `tooling-and-ci.md`).
 - **Exceções da auditoria (`.apple-sdd.json › allow`).** `literal-color` vale no `TablyDesignSystem`, onde as cores são definidas, e no `TablyDesignSystemTests`, que testa o `Color(hex:)` com textos de cor; `foreign-localization` vale em `TablyDomain/Localization`, que implementa o `String(appLocalized:)`.
+
+## 20/10/2026: recomeço do Tably no apple-sdd
+
+- **O código anterior foi arquivado na branch `legacy/v0` (tag `legacy-v0`), e o app recomeçou do template na mesma pasta**, por decisão do usuário. A versão anterior era um cliente em camadas sobre Nebula e Cosmos. As ilustrações, os ícones Development/Production e a `SignupScreen` ficaram nesse commit e podem voltar quando houver tela para eles. O sistema de ilustrações continua no worktree `worktree-doodle-illustrations`.
+- **apple-sdd puro, sem Nebula nem Cosmos**, por decisão do usuário. Rede, Keychain e design ficam no `TablyKit`, no padrão do Cashly, para o `bin/audit` e o `design-reviewer` valerem sem exceções.
+- **A 1.0 sai em iPhone, iPad, Mac, Apple TV e Apple Vision Pro**, por decisão do usuário. O template cobre iOS, macOS e visionOS, então o tvOS entra como plataforma nova no `TablyKit` e no projeto. Isso fica registrado aqui porque nenhum app do Cashly tem tvOS ainda.
+- **Freemium com Tably Pro**, por decisão do usuário. Tudo o que a conta faz no site fica grátis; o Pro só leva o que o app acrescenta (ver `brief.md`).
+- **Não há ambiente local do TabNews; o código oficial é o contrato**, por decisão do usuário. O mapa `docs/research/tabnews-api.md` foi conferido rota por rota contra `filipedeschamps/tabnews.com.br` no commit `11aa57b` (19/10/2026): são 26 handlers e 34 combinações de método e caminho. Os testes da camada de rede usam respostas gravadas a partir desse contrato, não um servidor.
+- **Exigências da revisão para conteúdo de terceiros desde a spec.** Denunciar, bloquear e ocultar ficam locais, e a exclusão de conta vira um pedido por e-mail, porque a API não tem rota para isso (`DELETE /users/[username]` é banimento de moderador).

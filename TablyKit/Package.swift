@@ -1,0 +1,66 @@
+// swift-tools-version: 6.2
+import PackageDescription
+
+let package = Package(
+    name: "TablyKit",
+    defaultLocalization: "en",
+    platforms: [.iOS("27.0"), .macOS("27.0"), .visionOS("27.0")],
+    products: [
+        .library(name: "TablyWidgetKit", targets: ["TablyDomain", "TablyDesignSystem"]),
+        .library(
+            name: "TablyKit",
+            targets: ["TablyDomain", "TablyData", "FeatureCore", "FeatureSettings", "AppShell"]),
+    ],
+    dependencies: [
+        .package(url: "https://github.com/airbnb/lottie-spm.git", from: "4.5.0")
+    ],
+    targets: [
+        .target(name: "TablyDomain"),
+        .target(name: "TablyData", dependencies: ["TablyDomain"]),
+        .target(name: "TablyDesignSystem"),
+        .target(name: "TablyResource", resources: [.process("Assets")]),
+        .target(
+            name: "FeatureCore",
+            dependencies: [
+                "TablyDomain", "TablyDesignSystem", "TablyResource",
+                .product(name: "Lottie", package: "lottie-spm"),
+            ]),
+        .target(
+            name: "FeatureGuides",
+            dependencies: ["TablyDomain", "TablyDesignSystem", "FeatureCore"]),
+        .target(
+            name: "FeatureHome",
+            dependencies: ["TablyDomain", "TablyDesignSystem", "FeatureCore"]),
+        .target(
+            name: "FeatureSettings",
+            dependencies: ["TablyDomain", "TablyDesignSystem", "TablyResource", "FeatureCore"]),
+        .target(
+            name: "AppShell",
+            dependencies: [
+                "TablyDomain", "TablyData", "TablyDesignSystem", "FeatureCore",
+                "FeatureGuides", "FeatureHome", "FeatureSettings",
+            ]),
+        .testTarget(name: "TablyDomainTests", dependencies: ["TablyDomain"]),
+        .testTarget(name: "TablyDataTests", dependencies: ["TablyDomain", "TablyData"]),
+        .testTarget(name: "TablyDesignSystemTests", dependencies: ["TablyDesignSystem"]),
+        .testTarget(name: "TablyResourceTests", dependencies: ["TablyResource"]),
+        .testTarget(
+            name: "FeatureCoreTests",
+            dependencies: [
+                "TablyDomain", "TablyData", "TablyDesignSystem", "TablyResource",
+                "FeatureCore",
+            ]),
+        .testTarget(
+            name: "FeatureGuidesTests",
+            dependencies: ["TablyDomain", "TablyData", "FeatureCore", "FeatureGuides"]),
+        .testTarget(
+            name: "FeatureHomeTests",
+            dependencies: ["TablyDomain", "TablyData", "FeatureCore", "FeatureHome"]),
+        .testTarget(
+            name: "FeatureSettingsTests",
+            dependencies: ["TablyDomain", "TablyData", "FeatureCore", "FeatureSettings"]),
+        .testTarget(
+            name: "AppShellTests",
+            dependencies: ["TablyDomain", "TablyData", "FeatureCore", "AppShell"]),
+    ]
+)

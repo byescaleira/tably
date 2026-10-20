@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>TablyAppStoreID</key>
+	<string></string>
+	<key>TablyHelpURL</key>
+	<string></string>
+	<key>TablyPrivacyURL</key>
+	<string></string>
+	<key>TablySupportEmail</key>
+	<string></string>
+	<key>TablyTermsURL</key>
+	<string></string>
+	<key>TablyWebBridgeURL</key>
+	<string></string>
+	<key>TablyWebsiteURL</key>
+	<string></string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.byescaleira.tably</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>tably</string>
+			</array>
+		</dict>
+	</array>
+	<key>NSUbiquitousContainers</key>
+	<dict>
+		<key>iCloud.tably</key>
+		<dict>
+			<key>NSUbiquitousContainerIsDocumentScopePublic</key>
+			<true/>
+			<key>NSUbiquitousContainerName</key>
+			<string>Tably</string>
+			<key>NSUbiquitousContainerSupportedFolderLevels</key>
+			<string>Any</string>
+		</dict>
+	</dict>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>remote-notification</string>
+	</array>
+</dict>
+</plist>

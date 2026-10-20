@@ -1,0 +1,31 @@
+{
+  "app": "Tably",
+  "include": [
+    "^TablyKit/Sources/",
+    "^TablyKit/Tests/",
+    "^Tably/"
+  ],
+  "exclude": [
+    "/TablyResource/TablyResourceAnimation\\.swift$",
+    "Package\\.swift$",
+    "/TablyMock/",
+    "/TablyPreview/"
+  ],
+  "catalogs": [
+    "Tably/Tably/Localizable.xcstrings",
+    "Tably/Tably/InfoPlist.xcstrings",
+    "Tably/Tably/AppShortcuts.xcstrings",
+    "Tably/TablyWidgets/Localizable.xcstrings"
+  ],
+  "swiftlintConfig": ".swiftlint.yml",
+  "swiftlintResolver": "scripts/install-swiftlint.sh",
+  "allow": {
+    "literal-color": [
+      "/TablyDesignSystem/",
+      "/TablyDesignSystemTests/"
+    ],
+    "foreign-localization": [
+      "/TablyDomain/Localization/"
+    ]
+  }
+}

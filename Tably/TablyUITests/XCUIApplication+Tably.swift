@@ -1,0 +1,23 @@
+import XCTest
+
+@MainActor
+extension XCUIApplication {
+    static func tably() -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launchArguments += ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        return app
+    }
+
+    var windowWidth: CGFloat {
+        windows.firstMatch.frame.width
+    }
+
+    func waitForSections() -> Bool {
+        buttons["Settings"].firstMatch.waitForExistence(timeout: 30)
+    }
+
+    func openSettings() -> Bool {
+        buttons["Settings"].firstMatch.tap()
+        return navigationBars["Settings"].waitForExistence(timeout: 10)
+    }
+}

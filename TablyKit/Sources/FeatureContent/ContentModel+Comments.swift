@@ -1,0 +1,122 @@
+import FeatureCore
+import Foundation
+import TablyDomain
+import TablyMarkdown
+
+extension ContentModel {
+    public static let maximumIndent = 4
+    public static let accessibleMaximumIndent = 2
+    public static let placeholderComments = 3
+
+    public static func maximumIndent(isAccessibilitySize: Bool) -> Int {
+        isAccessibilitySize ? accessibleMaximumIndent : maximumIndent
+    }
+
+    public func loadComments() async {
+        guard phase == .loaded, !isUnavailable else { return }
+        if comments.isEmpty { commentsPhase = .loading }
+        do {
+            let loaded = try await repositories.publications.comments(of: reference)
+            let bodies = Self.bodies(of: loaded)
+            let documents = await Task.detached(priority: .userInitiated) {
+                bodies.mapValues { MarkdownParser.parse($0) }
+            }.value
+            comments = loaded
+            commentDocuments = documents
+            commentsPhase = .loaded
+        } catch is CancellationError {
+        } catch {
+            commentsPhase = .failed(error as? TablyError ?? .onFetch)
+        }
+    }
+
+    public func toggle(_ id: String) {
+        if collapsed.contains(id) { collapsed.remove(id) } else { collapsed.insert(id) }
+    }
+
+    public func commentRows(maximumIndent: Int) -> [CommentRow] {
+        var rows: [CommentRow] = []
+        for node in comments {
+            append(node, depth: 0, parent: nil, maximumIndent: maximumIndent, to: &rows)
+        }
+        return rows
+    }
+
+    public func document(of row: CommentRow) -> MarkdownDocument? {
+        commentDocuments[row.id]
+    }
+
+    public var commentCount: Int {
+        comments.reduce(0) { $0 + $1.visibleCount }
+    }
+
+    public var commentsTitle: String { String(appLocalized: "Comments") }
+
+    public var hasNoComments: Bool { commentsPhase == .loaded && comments.isEmpty }
+
+    public var emptyCommentsText: String { String(appLocalized: "No comments yet") }
+
+    public var commentsFooter: String? {
+        commentsPhase == .loaded && !comments.isEmpty
+            ? String(appLocalized: "Tap an author to collapse or expand the conversation.") : nil
+    }
+
+    public var placeholderComment: (author: String, details: String, body: String) {
+        (
+            "tabnews", String(appLocalized: "\(3) tabcoins"),
+            String(repeating: "Tably ", count: 18)
+        )
+    }
+
+    public var commentsFailure: TablyError? {
+        if case .failed(let error) = commentsPhase { error } else { nil }
+    }
+
+    public var commentsFailureDescription: String {
+        commentsFailure?.errorDescription ?? ""
+    }
+
+    public var discussionErrorText: String? { discussionError?.errorDescription }
+
+    public var isLoadingComments: Bool { commentsPhase == .loading }
+
+    private func append(
+        _ node: CommentNode, depth: Int, parent: String?, maximumIndent: Int,
+        to rows: inout [CommentRow]
+    ) {
+        let isCollapsed = collapsed.contains(node.id)
+        let hidden = isCollapsed ? node.replies.reduce(0) { $0 + $1.visibleCount } : 0
+        let author = node.content?.reference.username
+        rows.append(
+            CommentRow(
+                id: node.id, depth: min(depth, maximumIndent), author: author,
+                details: details(of: node.content),
+                replyingTo: depth > maximumIndent ? parent : nil, isCollapsed: isCollapsed,
+                hiddenReplies: hidden))
+        guard !isCollapsed else { return }
+        for reply in node.replies {
+            append(
+                reply, depth: depth + 1, parent: author, maximumIndent: maximumIndent, to: &rows)
+        }
+    }
+
+    private func details(of comment: Publication?) -> String? {
+        guard let comment else { return nil }
+        return [
+            PublicationSummary.age(of: comment.publishedAt ?? comment.createdAt, now: currentDate),
+            String(appLocalized: "\(comment.tabcoins.balance) tabcoins"),
+        ]
+        .compactMap(\.self)
+        .joined(separator: " · ")
+    }
+
+    private static func bodies(of nodes: [CommentNode]) -> [String: String] {
+        var bodies: [String: String] = [:]
+        var pending = nodes
+        while let node = pending.popLast() {
+            if let body = node.content?.body { bodies[node.id] = body }
+            pending.append(contentsOf: node.replies)
+        }
+        return bodies
+    }
+}

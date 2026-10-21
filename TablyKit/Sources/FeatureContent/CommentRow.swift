@@ -1,0 +1,34 @@
+import Foundation
+import SwiftUI
+import TablyDomain
+
+public struct CommentRow: Identifiable, Hashable, Sendable {
+    public let id: String
+    public let depth: Int
+    public let author: String?
+    public let details: String?
+    public let replyingTo: String?
+    public let isCollapsed: Bool
+    public let hiddenReplies: Int
+
+    public var isRemoved: Bool { author == nil }
+
+    public var authorText: String { author ?? String(appLocalized: "Comment removed") }
+
+    public var replyingText: String? {
+        replyingTo.map { String(appLocalized: "Replying to @\($0)") }
+    }
+
+    public var accessibilityLabel: String {
+        ([authorText] + (details.map { [$0.replacingOccurrences(of: " · ", with: ", ")] } ?? [])
+            + [replyingText, hiddenText].compactMap(\.self))
+            .joined(separator: ", ")
+    }
+
+    public var hiddenText: String? {
+        isCollapsed && hiddenReplies > 0
+            ? String(appLocalized: "\(hiddenReplies) replies hidden") : nil
+    }
+
+    public var authorStyle: HierarchicalShapeStyle { isRemoved ? .secondary : .primary }
+}

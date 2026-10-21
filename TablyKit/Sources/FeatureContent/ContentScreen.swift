@@ -23,14 +23,16 @@ public struct ContentScreen: View {
                 ContentEmptyState()
             } else {
                 ScrollView {
-                    VStack(alignment: .leading, spacing: .spaceXL) {
+                    LazyVStack(alignment: .leading, spacing: .spaceXL) {
                         ContentHeader()
                             .onGeometryChange(for: CGFloat.self) {
                                 $0.size.height
                             } action: {
                                 headerHeight = $0
                             }
+                        ContentDiscussionLink()
                         ContentBody()
+                        ContentComments()
                     }
                     .padding(.horizontal, .spaceInset)
                     .padding(.vertical, .spaceL)
@@ -46,7 +48,10 @@ public struct ContentScreen: View {
         .background(.groupedBackground)
         .fontDesign(.rounded)
         .toolbar { ContentToolbar() }
-        .task { await content.load() }
+        .task {
+            await content.load()
+            await content.loadComments()
+        }
         .navigationTitle(navigationTitle)
         #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
@@ -82,7 +87,9 @@ private struct ContentHeader: View {
                     .font(.titleLarge)
                     .accessibilityAddTraits(.isHeader)
                 VStack(alignment: .leading, spacing: .space2XS) {
-                    Text(content.author).font(.rowTitle)
+                    if let author = content.bylineAuthor {
+                        Text(author).font(.rowTitle)
+                    }
                     if let date = content.dateText {
                         Text(date)
                     }

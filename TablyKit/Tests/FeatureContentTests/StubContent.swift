@@ -6,6 +6,19 @@ struct StubContent: PublicationRepository {
     static let reference = PublicationReference(username: "filipe", slug: "como-aprendi-swift")
 
     var result: Result<Publication, TablyError> = .failure(.onFetch)
+    var commentsResult: Result<[CommentNode], TablyError> = .success([])
+    var rootResult: Result<Publication, TablyError> = .failure(.onFetch)
+
+    static func comment(_ id: String, by author: String, replies: [CommentNode] = [])
+        -> CommentNode
+    {
+        var comment = Publication(
+            id: id, reference: PublicationReference(username: author, slug: "c-\(id)"))
+        comment.parentID = "parent"
+        comment.body = "Resposta **\(id)**"
+        comment.tabcoins = TabcoinTotals(balance: 1)
+        return .comment(comment, replies: replies)
+    }
 
     static func post(body: String? = "# Olá\n\nTexto", status: Publication.Status = .published)
         -> Publication
@@ -37,7 +50,7 @@ struct StubContent: PublicationRepository {
     }
 
     func comments(of reference: PublicationReference) async throws -> [CommentNode] {
-        throw TablyError.onFetch
+        try commentsResult.get()
     }
 
     func parent(of reference: PublicationReference) async throws -> Publication {
@@ -45,7 +58,7 @@ struct StubContent: PublicationRepository {
     }
 
     func root(of reference: PublicationReference) async throws -> Publication {
-        throw TablyError.onFetch
+        try rootResult.get()
     }
 
     func thumbnail(of reference: PublicationReference) async throws -> Data {

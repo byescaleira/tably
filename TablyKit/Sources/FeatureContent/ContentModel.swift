@@ -17,7 +17,13 @@ public final class ContentModel {
     public private(set) var publication: Publication?
     public private(set) var document: MarkdownDocument?
     public private(set) var phase = Phase.loading
-    @ObservationIgnored private let repositories: Repositories
+    public internal(set) var comments: [CommentNode] = []
+    public internal(set) var commentsPhase = Phase.loading
+    public internal(set) var collapsed: Set<String> = []
+    public private(set) var isOpeningDiscussion = false
+    public private(set) var discussionError: TablyError?
+    var commentDocuments: [String: MarkdownDocument] = [:]
+    @ObservationIgnored let repositories: Repositories
     @ObservationIgnored private let now: @Sendable () -> Date
 
     public init(
@@ -57,6 +63,20 @@ public final class ContentModel {
         components.host = "www.tabnews.com.br"
         components.path = "/\(reference.username)/\(reference.slug)"
         return components.url
+    }
+
+    public var isComment: Bool { publication?.isComment ?? false }
+
+    public func discussionRoot() async -> PublicationReference? {
+        isOpeningDiscussion = true
+        discussionError = nil
+        defer { isOpeningDiscussion = false }
+        do {
+            return try await repositories.publications.root(of: reference).reference
+        } catch {
+            discussionError = error as? TablyError ?? .onFetch
+            return nil
+        }
     }
 
     public func load() async {

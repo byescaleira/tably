@@ -93,6 +93,6 @@ A fase 5 do [roadmap.md](roadmap.md): o feed com Relevantes e Recentes, a leitur
 | --- | --- |
 | 5.1 | `FeatureFeed`: aba do feed no lugar do Início, Relevantes e Recentes, paginação, atualizar, cache offline, estados de carga, vazio e erro — feita em 21/10/2026 |
 | 5.2 | `FeatureContent`: o post com cabeçalho, fonte, corpo em markdown e compartilhar, `Route.publication` e o deep link do post — feita em 21/10/2026 |
-| 5.3 | Comentários em árvore no post: recuo com limite, recolher, comentário removido, contagem, comentário aberto direto |
+| 5.3 | Comentários em árvore no post: recuo com limite, recolher, comentário removido, contagem, comentário aberto direto — feita em 21/10/2026 |
 | 5.4 | Perfil público com publicações e comentários, `Route.person` e o deep link do perfil, links do TabNews dentro do post abrindo no app |
 | 5.5 | Saída do template: `FeatureHome`, `Item` e o editor de item removidos, esquema do SwiftData sem `Item`, docs e testes de interface atualizados |

@@ -36,6 +36,16 @@
             skipped = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
+               BlueprintIdentifier = "TablyMarkdownTests"
+               BuildableName = "TablyMarkdownTests"
+               BlueprintName = "TablyMarkdownTests"
+               ReferencedContainer = "container:TablyKit">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
                BlueprintIdentifier = "TablyDataTests"
                BuildableName = "TablyDataTests"
                BlueprintName = "TablyDataTests"

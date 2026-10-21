@@ -16,6 +16,13 @@ struct DeepLinkTests {
         #expect(DeepLink(url: url) == expected)
     }
 
+    @Test func opensTheMarkdownPreviewInDevelopment() throws {
+        let url = try #require(URL(string: "tably://developer/markdown"))
+        #expect(DeepLink(url: url) == .route(.markdownPreview, in: .settings))
+        let other = try #require(URL(string: "tably://developer/other"))
+        #expect(DeepLink(url: other) == .section(.home))
+    }
+
     @Test func ignoresOtherSchemes() throws {
         #expect(!DeepLink.handles(try #require(URL(string: "https://example.com"))))
     }

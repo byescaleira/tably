@@ -124,3 +124,48 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
 - **A lista do cache diz de quando é** (`Page.source = .cache(data)`); publicação e comentários voltam sem marca, e a tela da fase 5 mostra o aviso de sem internet pelo próprio estado da rede.
 - **`Publication` e `CommentNode` ficaram `Codable`** para o cache guardar o domínio direto em JSON, sem um segundo modelo.
 - **Revisão de código da fase 3.** O vencimento do token pela data passou a avisar a saída no fluxo de estado; a expiração só apaga o token que foi enviado no pedido (sem derrubar um login mais novo); falhar ao ler a conta logo depois de entrar desfaz o login; o Keychain usa `kSecUseDataProtectionKeychain` para o "só neste aparelho" valer no Mac; o cache corrompido é recriado em vez de impedir o app de abrir; editar grava a versão nova no cache; e as árvores de comentários têm limite próprio (100), separado das páginas do feed (50).
+
+## 21/10/2026: plano da fase 4, o leitor de markdown
+
+- **O leitor segue o markdown que o TabNews mostra, conferido no código oficial (`@tabnews/ui`).** ByteMD com `gfm`, `breaks`, `gemoji`, `math` (com a regra própria do TabNews para fórmula em linha), `highlight` e `mermaid`, e HTML pelo sanitizador padrão. O mais importante para o leitor é o `breaks`: toda quebra de linha vale como quebra, ao contrário do CommonMark puro; sem isso, os posts escritos linha a linha virariam um parágrafo corrido.
+- **Fórmula e diagrama aparecem como o código-fonte, por enquanto.** Desenhar TeX e mermaid nativamente é um projeto à parte; até lá, a fórmula aparece em fonte monoespaçada e o diagrama como código com o rótulo "Diagrama", sem esconder nada do que a pessoa escreveu.
+- **A renderização mora no `FeatureCore`, não no design system.** O design system não depende de nenhum alvo, e o leitor será usado pela leitura do post e pela prévia do editor (duas features).
+- **Corpo do post na fonte padrão do sistema.** A arredondada fica nas telas e títulos do app; texto longo de leitura cansa nela.
+
+## 21/10/2026: blocos do markdown (etapa 4.1)
+
+- **Parser de blocos linha a linha, com contêineres recursivos.** Citação, item de lista e nota de rodapé recortam as próprias linhas (tirando `>` ou o recuo) e chamam o parser de novo; blocos-folha (código, título, tabela, fórmula, HTML) leem direto. É mais simples que o algoritmo de contêineres abertos do CommonMark e cobre o que os posts do TabNews usam.
+- **Os trechos ficam brutos até a etapa 4.2.** Cada parágrafo, título e célula guarda um único `.text` com o texto original; a 4.2 resolve os trechos numa segunda passada, depois de todas as definições de link do documento serem conhecidas (elas podem vir depois do uso).
+- **Tabela começa na última linha do parágrafo.** Como no GFM, a linha de cabeçalho é a última do parágrafo em andamento quando aparece a linha de alinhamento com o mesmo número de colunas; o resto do parágrafo fica antes da tabela.
+- **HTML só abre bloco com tag de bloco ou com uma tag sozinha na linha.** `<details>` vira bloco; `<kbd>Ctrl</kbd> + C` no começo da linha continua parágrafo, para o HTML em linha da 4.2.
+
+## 21/10/2026: o leitor segue o design system
+
+- **A renderização do markdown segue o design system do app**, por pedido do usuário ("o markdown tem que seguir nosso design system"): tokens de tipografia, espaçamento, raio, opacidade e cor do `TablyDesignSystem`, `.fontDesign(.rounded)` como nas outras telas e as superfícies e componentes existentes nos blocos. Revê "Corpo do post na fonte padrão do sistema" de "21/10/2026: plano da fase 4".
+
+## 21/10/2026: trechos do markdown (etapa 4.2)
+
+- **Tabela de emoji do gemoji como recurso, com a licença ao lado.** Com o ok do usuário, o `db/emoji.json` do `github/gemoji` (licença MIT) foi baixado uma vez e reduzido por `scripts/gemoji.py` a um mapa `{nome: emoji}` de 1.913 nomes (42 KB, sem os emojis próprios do GitHub). Não é dependência: é um arquivo de dados versionado, carregado uma vez.
+- **Ênfase pelas regras de delimitadores do CommonMark** (lados que abrem e fecham, `_` que não abre no meio de palavra, regra dos múltiplos de 3), para `snake_case` e `2 * 3` não virarem itálico.
+- **Tags HTML pareadas antes da ênfase.** `<b>` até o `</b>` correspondente vira negrito com a ênfase resolvida dentro; tag desconhecida e comentário somem e o texto fica, como o sanitizador do site faz.
+- **Endereço solto vira link só fora de link e de código**, com a pontuação final e o parêntese sem par cortados, como no GFM.
+
+## 21/10/2026: desenho do markdown (etapa 4.3)
+
+- **Cada trecho declara a própria fonte, e o texto do leitor não herda o desenho da tela.** O `.fontDesign(.rounded)` da tela troca o desenho de qualquer fonte por arredondado, e a SF arredondada não tem itálico: na primeira versão, itálico e código em linha saíram iguais ao texto comum (visto no simulador). Agora o texto comum é arredondado explícito, o itálico usa a SF padrão e código, tecla e fórmula usam monoespaçada.
+- **Célula de tabela até um terço da coluna de leitura.** Sem limite, uma célula comprida empurrava as outras colunas para fora da tela do iPhone sem nenhum sinal de que existiam; com metade da coluna, a terceira coluna ainda ficava de fora.
+- **Link de verificação só em Debug: `tably://developer/markdown`.** Navegar tocando no simulador perdia toques durante a splash; o link, junto do argumento `-tably.developer.openURL`, abre a prévia direto, como o apple-sdd pede para verificar telas no aparelho.
+- **Bloco HTML aparece como texto monoespaçado por enquanto.** O `<details>` recolhível e as tags do bloco ficam para a etapa 4.4.
+
+## 21/10/2026: acabamento do leitor (etapa 4.4) e fim da fase 4
+
+- **Destaque de sintaxe próprio, simples e por família de linguagem.** Um leitor de caracteres separa palavra-chave, tipo (nome com inicial maiúscula), texto, número e comentário, com tabelas de palavras por linguagem; sem gramática completa, porque o objetivo é ler código num post, não editar. As cores são da paleta do design system, nunca cores novas.
+- **`<details>` vira bloco próprio (`MarkdownBlock.details`).** O parser lê até o `</details>` correspondente, mesmo com linhas em branco no meio (o conteúdo de dentro é markdown), e os outros blocos HTML passam pelo leitor de trechos, como o sanitizador do site faz.
+- **Na Apple TV, código e tabela quebram linha e as rotas entram na pilha.** A rolagem horizontal não tem como receber foco com o controle remoto, e a tela é larga o bastante; e a rota abria numa folha estreita, porque a TV larga tentava abrir "ao lado" sem ter inspector.
+- **Sem marcadores de comentário no código-fonte.** A auditoria do apple-sdd lê `//` e `/*` em qualquer texto como comentário, então o destaque monta esses marcadores caractere a caractere e a amostra da prévia não usa `//`.
+- **Limites contra entrada hostil, achados na revisão de código.** O conteúdo de um post vem de qualquer pessoa, então o leitor não pode travar: aninhamento para em 32 níveis (o resto vira texto, nada some), marcadores repetidos demais são texto, a ênfase segue o algoritmo do CommonMark com limite inferior de busca e com o comprimento original da sequência na regra do 3 (sem custo quadrático), os colchetes usam pilha de aberturas e rótulo de até 999 caracteres, as tags HTML são lidas uma vez e pareadas com pilha, e o e-mail solto só é procurado quando há `@`. Os regex do Swift são recompilados toda vez que o literal é avaliado e `Regex` não é `Sendable`, então os padrões ficam numa estrutura criada uma vez por documento no `ParseContext`, em vez de `static let`.
+- **O conteúdo de `<script>`, `<style>`, `<iframe>`, `<textarea>`, `<noscript>` e `<template>` some junto com a tag.** O sanitizador do site remove esses elementos inteiros; mostrar o texto de dentro exibiria código ou CSS no meio do post. O bloco HTML dessas tags vai até a tag de fechamento, mesmo com linhas em branco, e um `</details>` dentro de bloco de código não fecha o cartão.
+- **Cores do código só da paleta, escolhidas pelo contraste.** Cores semânticas (`.positive`, `.warning`) dariam sentido de "certo" ou "atenção" a texto e número; mostarda e oliva ficavam abaixo de 4:1 no modo claro sobre a superfície do código (achado da revisão de design). Ficaram jeans (palavra-chave), ameixa (tipo), azul-petróleo (texto), marrom (número) e o secundário (comentário), em `CodeToken.Kind.color`.
+- **Chevron do `<details>` terciário e linha de toque de 44 pt**, como as linhas que se abrem nas outras telas; na Apple TV o cartão não recebe o foco do bloco, porque o botão dele já recebe.
+- **Coluna de leitura de 1100 pt na Apple TV (560 pt nas outras plataformas).** Com 560 pt, o corpo da TV cabia em umas 35 letras por linha numa tela de 1920 pt (pedido do usuário em 21/10/2026); 1100 pt dá cerca de 70. O token `.readableColumn` muda por plataforma, então valem também as outras telas com `readableWidth()`. Atenção ao build incremental: o valor padrão do argumento de `readableWidth()` é avaliado no módulo que chama, e mudar só o token não recompila quem chama; foi preciso tocar nesses arquivos.
+- **Na Apple TV, o post vai virar duas páginas lado a lado, e não duas colunas roladas.** O usuário sugeriu duas colunas como nas telas do app; o `AdaptiveList` alterna seções independentes entre colunas, o que num post vira leitura em zigue-zague, e colunas de jornal roladas obrigam a descer a primeira e voltar ao topo para ler a segunda. O usuário escolheu páginas lado a lado viradas pelo controle, que mantêm a ordem de leitura; entra na fase 10.

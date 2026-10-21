@@ -11,8 +11,10 @@ final class LaunchTests: XCTestCase {
         XCTAssertTrue(app.waitForSections())
         XCTAssertTrue(app.buttons["Home"].firstMatch.exists)
         capture(app, "home")
-        XCTAssertTrue(app.openSettings())
-        capture(app, "settings")
+        #if !os(tvOS)
+            XCTAssertTrue(app.openSettings())
+            capture(app, "settings")
+        #endif
     }
 
     @MainActor private func capture(_ app: XCUIApplication, _ name: String) {

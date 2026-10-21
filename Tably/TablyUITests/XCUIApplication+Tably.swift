@@ -16,8 +16,10 @@ extension XCUIApplication {
         buttons["Settings"].firstMatch.waitForExistence(timeout: 30)
     }
 
-    func openSettings() -> Bool {
-        buttons["Settings"].firstMatch.tap()
-        return navigationBars["Settings"].waitForExistence(timeout: 10)
-    }
+    #if !os(tvOS)
+        func openSettings() -> Bool {
+            buttons["Settings"].firstMatch.tap()
+            return navigationBars["Settings"].waitForExistence(timeout: 10)
+        }
+    #endif
 }

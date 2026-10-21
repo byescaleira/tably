@@ -62,7 +62,7 @@ actor SessionStore: SessionAccess {
     private func announce(from before: SessionState) {
         let after = state
         guard after != before else { return }
-        listeners.values.forEach { $0.yield(after) }
+        for listener in listeners.values { listener.yield(after) }
     }
 
     private func removeListener(_ id: UUID) {

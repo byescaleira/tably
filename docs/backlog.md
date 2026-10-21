@@ -11,6 +11,6 @@ O que falta, por prioridade. Itens concluídos saem daqui; o motivo das decisõe
 - **[P2] Entitlements no tvOS.** Conferir no primeiro build assinado para Apple TV se `CloudDocuments` (iCloud Drive) e o `aps-environment` são aceitos; se não, separar o arquivo de entitlements por SDK.
 
 - **[P1] Substituir o exemplo `Item`.** Sai na fase 5 do [roadmap.md](roadmap.md), quando o feed substituir a tela Início que o usa.
-- **[P2] Ícone definitivo.** O ícone atual (pasta de vidro laranja com T serifado) foi escolhido "por enquanto" pelo usuário em 20/10/2026. Se mudar, editar `TablyIcon.icon` e rodar `scripts/icons.sh`, que refaz as prévias e o ícone da Apple TV.
+- **[P2] Ícones alternativos do Tably Pro.** Hoje a banca de jornal varia só por cor (`scripts/app-icon.py <saída> <clara> <escura>`); variar o conteúdo da prateleira pede um parâmetro novo no gerador. Na fase de temas e ícones, falta escolher as coleções, acrescentar os `case` em `AppIcon` (hoje só `standard`) e ligar a troca pelo `AppIconSwitching`; o `ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES` já está no projeto.
 - **[P1] Links do Sobre.** Preencher `TablyAppStoreID`, `TablySupportEmail`, `TablyHelpURL`, `TablyPrivacyURL`, `TablyTermsURL` e `TablyWebsiteURL` no `Info.plist`.
 - **[P2] Container e App Group.** Criar `iCloud.tably` e conferir `group.com.byescaleira` no portal da Apple antes do primeiro build assinado.

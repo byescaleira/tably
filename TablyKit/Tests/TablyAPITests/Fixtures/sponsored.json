@@ -1,0 +1,10 @@
+[
+  {
+    "id": "ad000000-0000-4000-8000-000000000001",
+    "slug": "curso-de-swift",
+    "title": "Curso de Swift do zero",
+    "source_url": "https://exemplo.com.br/curso",
+    "owner_username": "escolaswift",
+    "type": "markdown"
+  }
+]

@@ -6,11 +6,11 @@ import Testing
 
 struct DeepLinkTests {
     @Test(arguments: [
-        ("tably://items/new", DeepLink.route(.item(id: nil), in: .home)),
-        ("tably://items/abc", DeepLink.route(.item(id: "abc"), in: .home)),
         ("tably://settings", DeepLink.section(.settings)),
         ("tably://unknown", DeepLink.route(.person(username: "unknown"), in: .home)),
         ("tably://recentes", DeepLink.section(.home)),
+        ("tably://home", DeepLink.section(.home)),
+        ("tably://items/new", DeepLink.section(.home)),
         (
             "tably://filipe/como-aprendi-swift",
             DeepLink.route(

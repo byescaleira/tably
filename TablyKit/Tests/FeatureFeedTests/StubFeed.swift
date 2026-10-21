@@ -17,8 +17,11 @@ struct StubFeed: PublicationRepository {
     var pages: [Key: Result<Page<Publication>, TablyError>] = [:]
     var contentPages: [ContentKey: Result<Page<Publication>, TablyError>] = [:]
     var person: Result<Person, TablyError> = .failure(.missingRecord)
+    var gatedPage: Int?
     let requests = Counter()
+    let contentRequests = Counter()
     let outage = Switch()
+    let gate = Gate()
 
     static func publication(_ id: String, title: String? = nil) -> Publication {
         var publication = Publication(
@@ -34,13 +37,14 @@ struct StubFeed: PublicationRepository {
     func repositories() throws -> Repositories {
         var repositories = try TablyDatabase.open(inMemory: true).repositories
         repositories.publications = self
-        repositories.people = StubPeople(result: person)
+        repositories.people = StubPeople(result: person, outage: outage)
         return repositories
     }
 
     func feed(_ query: FeedQuery) async throws -> Page<Publication> {
         requests.increment()
         if outage.isOn { throw TablyError.serverUnavailable }
+        if query.page == gatedPage { await gate.wait() }
         switch pages[Key(order: query.order, page: query.page)] {
         case .success(let page): return page
         case .failure(let error): throw error
@@ -49,6 +53,9 @@ struct StubFeed: PublicationRepository {
     }
 
     func contents(of username: String, _ query: FeedQuery) async throws -> Page<Publication> {
+        contentRequests.increment()
+        if outage.isOn { throw TablyError.serverUnavailable }
+        if query.page == gatedPage { await gate.wait() }
         switch contentPages[ContentKey(scope: query.scope, page: query.page)] {
         case .success(let page): return page
         case .failure(let error): throw error
@@ -115,6 +122,45 @@ final class Switch: Sendable {
     func turnOn() {
         storage.withLock { $0 = true }
     }
+
+    func turnOff() {
+        storage.withLock { $0 = false }
+    }
+}
+
+final class Gate: Sendable {
+    private struct State {
+        var isOpen = false
+        var waiting: [CheckedContinuation<Void, Never>] = []
+    }
+
+    private let storage = Mutex(State())
+
+    var isWaiting: Bool { storage.withLock { !$0.waiting.isEmpty } }
+
+    func wait() async {
+        await withCheckedContinuation { continuation in
+            let resumes = storage.withLock { state in
+                if state.isOpen { return true }
+                state.waiting.append(continuation)
+                return false
+            }
+            if resumes { continuation.resume() }
+        }
+    }
+
+    @MainActor func untilWaiting() async {
+        while !isWaiting { await Task.yield() }
+    }
+
+    func open() {
+        let waiting = storage.withLock { state in
+            state.isOpen = true
+            defer { state.waiting = [] }
+            return state.waiting
+        }
+        for continuation in waiting { continuation.resume() }
+    }
 }
 
 final class TestClock: Sendable {
@@ -133,8 +179,10 @@ final class TestClock: Sendable {
 
 struct StubPeople: PersonRepository {
     let result: Result<Person, TablyError>
+    let outage: Switch
 
     func person(username: String) async throws -> Person {
-        try result.get()
+        if outage.isOn { throw TablyError.serverUnavailable }
+        return try result.get()
     }
 }

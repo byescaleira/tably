@@ -161,6 +161,41 @@ struct FeedModelTests {
         #expect(stub.requests.value == 2)
     }
 
+    @Test func refreshingWhileAPageLoadsLetsPagingContinue() async throws {
+        var stub = StubFeed()
+        stub.pages[.init(order: .relevant, page: 1)] = .success(StubFeed.page(["a"], next: 2))
+        stub.pages[.init(order: .relevant, page: 2)] = .success(StubFeed.page(["b"], 2))
+        stub.gatedPage = 2
+        let feed = try model(stub)
+        await feed.load()
+        let paging = Task { await feed.loadMore() }
+        await stub.gate.untilWaiting()
+        #expect(feed.isLoadingMore)
+        await feed.load()
+        #expect(!feed.isLoadingMore)
+        stub.gate.open()
+        await paging.value
+        #expect(!feed.isLoadingMore)
+        #expect(feed.publications.map(\.id) == ["a"])
+        await feed.loadMore()
+        #expect(feed.publications.map(\.id) == ["a", "b"])
+    }
+
+    @Test func comingBackKeepsTheLoadedPages() async throws {
+        var stub = StubFeed()
+        stub.pages[.init(order: .relevant, page: 1)] = .success(StubFeed.page(["a"], next: 2))
+        stub.pages[.init(order: .relevant, page: 2)] = .success(StubFeed.page(["b"], 2))
+        let feed = try model(stub)
+        await feed.start(generation: 0)
+        await feed.loadMore()
+        await feed.start(generation: 0)
+        #expect(stub.requests.value == 2)
+        #expect(feed.publications.map(\.id) == ["a", "b"])
+        await feed.start(generation: 1)
+        #expect(stub.requests.value == 3)
+        #expect(feed.publications.map(\.id) == ["a"])
+    }
+
     @Test func anEmptyRelevantFeedOffersRecent() async throws {
         var stub = StubFeed()
         stub.pages[.init(order: .relevant, page: 1)] = .success(StubFeed.page([]))

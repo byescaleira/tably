@@ -26,6 +26,7 @@ public final class PersonModel {
     public private(set) var nextPage: Int?
     public private(set) var isLoadingMore = false
     public private(set) var moreError: TablyError?
+    public private(set) var refreshError: TablyError?
     public var scope = FeedQuery.Scope.posts {
         didSet {
             guard scope != oldValue else { return }
@@ -33,12 +34,17 @@ public final class PersonModel {
             publications = []
             nextPage = nil
             moreError = nil
+            refreshError = nil
+            isLoadingMore = false
+            isRefreshing = false
             listPhase = .loading
         }
     }
     @ObservationIgnored private let repositories: Repositories
     @ObservationIgnored private let now: @Sendable () -> Date
     @ObservationIgnored private var request = 0
+    @ObservationIgnored private var personRequest = 0
+    @ObservationIgnored private var isRefreshing = false
 
     public init(
         username: String, repositories: Repositories,
@@ -64,17 +70,30 @@ public final class PersonModel {
         return isUnavailable ? .back : .retry
     }
 
+    public var footerError: TablyError? { refreshError ?? moreError }
+
     public func start() async {
         if phase != .loaded { await load() }
-        await loadPublications()
+        if listPhase != .loaded { await loadPublications() }
     }
 
     public func reload() async {
+        refreshError = nil
         await load()
         await loadPublications()
     }
 
+    public func retry() async {
+        if refreshError != nil {
+            await reload()
+        } else {
+            await loadMore()
+        }
+    }
+
     public func load() async {
+        personRequest += 1
+        let current = personRequest
         if person == nil { phase = .loading }
         do {
             let loaded = try await repositories.people.person(username: username)
@@ -82,12 +101,16 @@ public final class PersonModel {
             let parsed = await Task.detached(priority: .userInitiated) {
                 MarkdownParser.parse(text)
             }.value
+            try Task.checkCancellation()
+            guard current == personRequest else { return }
             person = loaded
             bio = parsed
             phase = .loaded
         } catch is CancellationError {
         } catch {
-            phase = .failed(error as? TablyError ?? .onFetch)
+            guard current == personRequest else { return }
+            let failure = error as? TablyError ?? .onFetch
+            if person == nil { phase = .failed(failure) } else { refreshError = failure }
         }
     }
 
@@ -95,22 +118,28 @@ public final class PersonModel {
         guard phase == .loaded else { return }
         request += 1
         let current = request
+        isLoadingMore = false
+        isRefreshing = true
+        defer { if current == request { isRefreshing = false } }
+        if publications.isEmpty { listPhase = .loading }
         do {
             let page = try await repositories.publications.contents(of: username, query)
             guard current == request else { return }
             publications = Self.unique(page.items)
             nextPage = page.nextPage
             moreError = nil
+            refreshError = nil
             listPhase = .loaded
         } catch is CancellationError {
         } catch {
             guard current == request else { return }
-            listPhase = .failed(error as? TablyError ?? .onFetch)
+            let failure = error as? TablyError ?? .onFetch
+            if publications.isEmpty { listPhase = .failed(failure) } else { refreshError = failure }
         }
     }
 
     public func loadMoreIfNeeded(after publication: Publication) async {
-        guard moreError == nil,
+        guard footerError == nil,
             let index = publications.firstIndex(where: { $0.id == publication.id }),
             index >= publications.count - FeedModel.prefetchDistance
         else { return }
@@ -118,7 +147,9 @@ public final class PersonModel {
     }
 
     public func loadMore() async {
-        guard listPhase == .loaded, !isLoadingMore, let page = nextPage else { return }
+        guard listPhase == .loaded, !isLoadingMore, !isRefreshing, let page = nextPage else {
+            return
+        }
         let current = request
         isLoadingMore = true
         defer { if current == request { isLoadingMore = false } }

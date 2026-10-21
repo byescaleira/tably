@@ -16,12 +16,12 @@ A fase 5 do [roadmap.md](roadmap.md): o feed com Relevantes e Recentes, a leitur
 | Target | O que fica nele |
 | --- | --- |
 | `FeatureFeed` (novo) | `FeedModel` e `FeedScreen` (aba do feed, que substitui o Início), `PublicationRow` (a linha reaproveitada no perfil) e `PersonModel`/`PersonScreen` (perfil público) |
-| `FeatureContent` (novo) | `ContentModel` e `ContentScreen` (o post), `CommentThread` (a árvore) e a conversão de datas, contagens e domínio em texto |
+| `FeatureContent` (novo) | `ContentModel` e `ContentScreen` (o post), `ContentComments` e `CommentRow` (a árvore) e a conversão de datas, contagens e domínio em texto |
 | `FeatureCore/Navigation` | `Route.publication(PublicationReference)` e `Route.person(username:)`, e os deep links `tably://<usuário>/<slug>` e `tably://<usuário>` |
 | `AppShell` | A aba do feed no lugar do Início e as rotas novas no `RouteScreen` |
-| Sai na 5.5 | `FeatureHome`, `Item`, `ItemRepository`, `SwiftDataItemRepository`, o editor de item e o `ShowcaseData` de itens |
+| Saiu na 5.5 | `FeatureHome`, `Item`, `ItemRepository`, `SwiftDataItemRepository`, o editor de item e o `ShowcaseData` de itens |
 
-`FeatureFeed` e `FeatureContent` dependem de `TablyDomain`, `TablyDesignSystem` e `FeatureCore`; não se importam (o feed abre o post por `Route`).
+`FeatureFeed` e `FeatureContent` dependem de `TablyDomain`, `TablyDesignSystem`, `TablyMarkdown` e `FeatureCore`; não se importam (o feed abre o post por `Route`).
 
 ## Mecânicas e regras
 
@@ -61,7 +61,7 @@ A fase 5 do [roadmap.md](roadmap.md): o feed com Relevantes e Recentes, a leitur
 | Recuo | Um nível de recuo por resposta até a profundidade 4 (2 no iPhone com Dynamic Type de acessibilidade); mais fundo, fica no último recuo com "respondendo a @autor" |
 | Recolher | Tocar no autor recolhe o comentário e as respostas, mostrando "N respostas ocultas"; tocar de novo abre |
 | Oculto | `CommentNode.hidden` (excluído, mas com respostas) vira a linha "Comentário removido", mantendo as respostas |
-| Contagem | O título da seção usa `visibleCount` ("12 comentários"); sem comentários, "Nenhum comentário ainda" |
+| Contagem | O título da seção é só "Comentários" (a contagem fica no cabeçalho do post, decisão da 5.3); sem comentários, "Nenhum comentário ainda" |
 | Muitos | A árvore é desenhada de forma preguiçosa (`LazyVStack`), para posts com centenas de comentários |
 
 ### Perfil
@@ -95,4 +95,4 @@ A fase 5 do [roadmap.md](roadmap.md): o feed com Relevantes e Recentes, a leitur
 | 5.2 | `FeatureContent`: o post com cabeçalho, fonte, corpo em markdown e compartilhar, `Route.publication` e o deep link do post — feita em 21/10/2026 |
 | 5.3 | Comentários em árvore no post: recuo com limite, recolher, comentário removido, contagem, comentário aberto direto — feita em 21/10/2026 |
 | 5.4 | Perfil público com publicações e comentários, `Route.person` e o deep link do perfil, links do TabNews dentro do post abrindo no app — feita em 21/10/2026 |
-| 5.5 | Saída do template: `FeatureHome`, `Item` e o editor de item removidos, esquema do SwiftData sem `Item`, docs e testes de interface atualizados |
+| 5.5 | Saída do template: `FeatureHome`, `Item` e o editor de item removidos, sem banco SwiftData sincronizado até a fase 11 (só o cache local), docs e testes de interface atualizados — feita em 21/10/2026 |

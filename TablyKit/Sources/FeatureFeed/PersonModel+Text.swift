@@ -63,7 +63,7 @@ extension PersonModel {
 
     public var listFailureDescription: String { listFailure?.errorDescription ?? "" }
 
-    public var moreErrorDescription: String { moreError?.errorDescription ?? "" }
+    public var footerErrorDescription: String { footerError?.errorDescription ?? "" }
 
     public var showsEmptyState: Bool { emptyStateAction != nil }
 

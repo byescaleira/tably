@@ -1,7 +1,6 @@
 import FeatureContent
 import FeatureCore
 import FeatureFeed
-import FeatureHome
 import SwiftUI
 
 struct RouteScreen: View {
@@ -10,10 +9,6 @@ struct RouteScreen: View {
 
     @ViewBuilder var body: some View {
         switch route {
-        case .item(let id):
-            ModelHost(ItemEditorModel(id: id, repositories: session.repositories)) {
-                ItemEditorScreen()
-            }
         case .publication(let reference):
             ModelHost(ContentModel(reference: reference, repositories: session.repositories)) {
                 ContentScreen()

@@ -14,9 +14,10 @@ extension ReleaseNote {
     static var firstVersion: [ReleaseNote] {
         [
             ReleaseNote(
-                symbol: "icloud", color: .teal, title: String(appLocalized: "Your iCloud"),
+                symbol: "newspaper", color: .teal, title: String(appLocalized: "Read TabNews"),
                 detail: String(
-                    appLocalized: "Everything syncs through your own iCloud account, nowhere else."
+                    appLocalized:
+                        "The feed, posts with code and tables, comments and profiles, and the posts you've opened even offline."
                 )),
             ReleaseNote(
                 symbol: "book", color: .avocado, title: String(appLocalized: "Guides"),

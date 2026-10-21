@@ -48,10 +48,7 @@ public struct ContentScreen: View {
         .background(.groupedBackground)
         .fontDesign(.rounded)
         .toolbar { ContentToolbar() }
-        .task {
-            await content.load()
-            await content.loadComments()
-        }
+        .task { await content.start() }
         .navigationTitle(navigationTitle)
         #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
@@ -229,7 +226,7 @@ private struct ContentEmptyState: View {
 
     private func perform() {
         switch content.emptyStateAction {
-        case .retry: Task { await content.load() }
+        case .retry: Task { await content.start() }
         case .back: close()
         case nil: break
         }

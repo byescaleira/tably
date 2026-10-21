@@ -25,6 +25,8 @@ public final class ContentModel {
     var commentDocuments: [String: MarkdownDocument] = [:]
     @ObservationIgnored let repositories: Repositories
     @ObservationIgnored private let now: @Sendable () -> Date
+    @ObservationIgnored private var request = 0
+    @ObservationIgnored var commentsRequest = 0
 
     public init(
         reference: PublicationReference, repositories: Repositories,
@@ -73,13 +75,22 @@ public final class ContentModel {
         defer { isOpeningDiscussion = false }
         do {
             return try await repositories.publications.root(of: reference).reference
+        } catch is CancellationError {
+            return nil
         } catch {
             discussionError = error as? TablyError ?? .onFetch
             return nil
         }
     }
 
+    public func start() async {
+        if phase != .loaded { await load() }
+        if commentsPhase != .loaded { await loadComments() }
+    }
+
     public func load() async {
+        request += 1
+        let current = request
         if publication == nil { phase = .loading }
         do {
             let loaded = try await repositories.publications.publication(reference)
@@ -87,11 +98,14 @@ public final class ContentModel {
             let parsed = await Task.detached(priority: .userInitiated) {
                 MarkdownParser.parse(body)
             }.value
+            try Task.checkCancellation()
+            guard current == request else { return }
             publication = loaded
             document = parsed
             phase = .loaded
         } catch is CancellationError {
         } catch {
+            guard current == request, publication == nil else { return }
             phase = .failed(error as? TablyError ?? .onFetch)
         }
     }

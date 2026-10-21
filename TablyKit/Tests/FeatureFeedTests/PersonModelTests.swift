@@ -108,6 +108,71 @@ struct PersonModelTests {
         #expect(!person.listFailureDescription.isEmpty)
     }
 
+    @Test func switchingScopeWhileAPageLoadsLetsPagingContinue() async throws {
+        var stub = StubFeed()
+        stub.person = .success(filipe)
+        stub.contentPages[.init(scope: .posts, page: 1)] = .success(
+            StubFeed.page(["a"], next: 2))
+        stub.contentPages[.init(scope: .posts, page: 2)] = .success(StubFeed.page(["b"], 2))
+        stub.contentPages[.init(scope: .comments, page: 1)] = .success(StubFeed.page(["c"]))
+        stub.gatedPage = 2
+        let person = try model(stub)
+        await person.start()
+        let paging = Task { await person.loadMore() }
+        await stub.gate.untilWaiting()
+        #expect(person.isLoadingMore)
+        person.scope = .comments
+        #expect(!person.isLoadingMore)
+        await person.start()
+        stub.gate.open()
+        await paging.value
+        #expect(!person.isLoadingMore)
+        #expect(person.publications.map(\.id) == ["c"])
+        person.scope = .posts
+        await person.start()
+        await person.loadMore()
+        #expect(person.publications.map(\.id) == ["a", "b"])
+    }
+
+    @Test func comingBackKeepsTheListAndAFailedRefreshKeepsTheProfile() async throws {
+        var stub = StubFeed()
+        stub.person = .success(filipe)
+        stub.contentPages[.init(scope: .posts, page: 1)] = .success(StubFeed.page(["a"]))
+        let person = try model(stub)
+        await person.start()
+        await person.start()
+        #expect(stub.contentRequests.value == 1)
+        stub.outage.turnOn()
+        await person.reload()
+        #expect(person.phase == .loaded)
+        #expect(person.person != nil)
+        #expect(!person.showsEmptyState)
+        #expect(person.publications.map(\.id) == ["a"])
+        #expect(person.refreshError == .serverUnavailable)
+        #expect(!person.footerErrorDescription.isEmpty)
+    }
+
+    @Test func switchingScopeAfterAFailedRefreshPagesAgain() async throws {
+        var stub = StubFeed()
+        stub.person = .success(filipe)
+        stub.contentPages[.init(scope: .posts, page: 1)] = .success(StubFeed.page(["a"]))
+        stub.contentPages[.init(scope: .comments, page: 1)] = .success(
+            StubFeed.page(["c"], next: 2))
+        stub.contentPages[.init(scope: .comments, page: 2)] = .success(StubFeed.page(["d"], 2))
+        let person = try model(stub)
+        await person.start()
+        stub.outage.turnOn()
+        await person.reload()
+        #expect(person.footerError == .serverUnavailable)
+        stub.outage.turnOff()
+        person.scope = .comments
+        #expect(person.footerError == nil)
+        await person.start()
+        await person.loadMoreIfNeeded(after: person.publications[0])
+        #expect(person.footerError == nil)
+        #expect(person.publications.map(\.id) == ["c", "d"])
+    }
+
     @Test func reloadingRetriesAFailedProfile() async throws {
         var stub = StubFeed()
         stub.person = .failure(.offline)

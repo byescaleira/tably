@@ -131,11 +131,11 @@ private struct PersonFooterSection: View {
             Section {
                 ProgressView().frame(maxWidth: .infinity)
             }
-        } else if person.moreError != nil {
+        } else if person.footerError != nil {
             Section {
-                RetryButton { await person.loadMore() }
+                RetryButton { await person.retry() }
             } footer: {
-                Text(person.moreErrorDescription)
+                Text(person.footerErrorDescription)
             }
         }
     }

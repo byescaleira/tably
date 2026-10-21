@@ -21,6 +21,8 @@ struct TabNewsLinkTests {
         "https://www.tabnews.com.br/", "https://www.tabnews.com.br/recentes",
         "https://www.tabnews.com.br/recentes/pagina/2", "https://www.tabnews.com.br/publicar",
         "https://github.com/filipe/repo", "mailto:contato@tabnews.com.br",
+        "https://www.tabnews.com.br/rss", "https://www.tabnews.com.br/rss.xml",
+        "https://www.tabnews.com.br/favicon.ico", "https://www.tabnews.com.br/ab",
     ])
     func leavesTheRestToTheSystem(link: String) throws {
         #expect(TabNewsLink.route(for: try #require(URL(string: link))) == nil)

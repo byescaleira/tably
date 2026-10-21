@@ -26,7 +26,7 @@ public struct FeedScreen: View {
         .fontDesign(.rounded)
         .refreshable { await feed.load() }
         .task(id: FeedLoadKey(order: feed.order, generation: session.generation)) {
-            await feed.load()
+            await feed.start(generation: session.generation)
         }
         .onChange(of: scenePhase) { _, phase in
             guard phase == .active else { return }

@@ -1,6 +1,6 @@
 import Foundation
 
-public enum CommentNode: Identifiable, Hashable, Sendable {
+public enum CommentNode: Identifiable, Hashable, Sendable, Codable {
     case comment(Publication, replies: [CommentNode])
     case hidden(id: String, replies: [CommentNode])
 

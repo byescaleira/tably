@@ -6,10 +6,12 @@ actor SessionStore: SessionAccess {
     private let credentials: any CredentialStore
     private let now: @Sendable () -> Date
     private var listeners: [UUID: AsyncStream<SessionState>.Continuation] = [:]
+    private var announced: SessionState
 
     init(credentials: any CredentialStore, now: @escaping @Sendable () -> Date = { .now }) {
         self.credentials = credentials
         self.now = now
+        announced = credentials.read() == nil ? .signedOut : .signedIn
     }
 
     var state: SessionState { currentToken == nil ? .signedOut : .signedIn }
@@ -25,20 +27,19 @@ actor SessionStore: SessionAccess {
         }
     }
 
-    func expire() async {
+    func expire(token: String?) async {
+        guard credentials.read()?.token == token else { return }
         clear()
     }
 
     func store(token: String, expiresAt: Date?) {
-        let before = state
         credentials.write(StoredSession(token: token, expiresAt: expiresAt))
-        announce(from: before)
+        announceChange()
     }
 
     func clear() {
-        let before = state
         credentials.delete()
-        announce(from: before)
+        announceChange()
     }
 
     func states() -> AsyncStream<SessionState> {
@@ -51,18 +52,26 @@ actor SessionStore: SessionAccess {
     }
 
     private var currentToken: String? {
-        guard let stored = credentials.read() else { return nil }
+        guard let stored = credentials.read() else {
+            announceChange(to: .signedOut)
+            return nil
+        }
         if let expiresAt = stored.expiresAt, expiresAt <= now() {
             credentials.delete()
+            announceChange(to: .signedOut)
             return nil
         }
         return stored.token
     }
 
-    private func announce(from before: SessionState) {
-        let after = state
-        guard after != before else { return }
-        for listener in listeners.values { listener.yield(after) }
+    private func announceChange() {
+        announceChange(to: state)
+    }
+
+    private func announceChange(to state: SessionState) {
+        guard state != announced else { return }
+        announced = state
+        for listener in listeners.values { listener.yield(state) }
     }
 
     private func removeListener(_ id: UUID) {

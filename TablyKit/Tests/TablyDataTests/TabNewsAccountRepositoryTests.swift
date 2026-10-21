@@ -50,6 +50,19 @@ struct TabNewsAccountRepositoryTests {
         #expect(await session.token()?.count == 96)
     }
 
+    @Test func aFailedAccountReadUndoesTheSignIn() async throws {
+        let transport = ScriptedTransport([
+            "POST /api/v1/sessions": try .fixture(
+                "session-created", status: 201, headers: ["Set-Cookie": cookie]),
+            "GET /api/v1/user": .json("", status: 502),
+        ])
+        let (repository, session) = account(transport)
+        await #expect(throws: TablyError.serverUnavailable) {
+            try await repository.signIn(email: "a@b.com", password: "segredo123")
+        }
+        #expect(await session.state == .signedOut)
+    }
+
     @Test func aWrongPasswordKeepsItSignedOut() async throws {
         let transport = ScriptedTransport([
             "POST /api/v1/sessions": try .fixture("error-login-mismatch", status: 401)

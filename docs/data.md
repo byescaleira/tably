@@ -15,7 +15,7 @@ O que o app sabe sobre o TabNews: conteúdos, comentários, pessoas, a conta de 
 | Target | O que fica nele |
 | --- | --- |
 | `TablyDomain` | `Publication`, `PublicationReference`, `CommentNode`, `Person`, `Account`, `Capability`, `TabcoinTotals`, `Page`, `FeedQuery`, `PublicationDraft`, os protocolos `PublicationRepository`, `PersonRepository` e `AccountRepository`, e os casos novos de `TablyError` |
-| `TablyData` | `TabNewsConversion` (payload → domínio), `TabNewsFailure` (`TabNewsError` → `TablyError`), `TabNewsGateway` (envio, token, cookie e expiração da sessão, por `SessionAccess`), `TabNewsPublicationRepository`, `TabNewsPersonRepository`, `TabNewsAccountRepository`, `SessionStore`, `KeychainCredentialStore`, o banco do cache (`CacheStore`, `CachedPublicationEntity`, `CachedListEntity`) |
+| `TablyData` | `TabNewsConversion` (payload → domínio), `TabNewsFailure` (`TabNewsError` → `TablyError`), `TabNewsGateway` (envio, token, cookie e expiração da sessão, por `SessionAccess`), `TabNewsPublicationRepository`, `TabNewsPersonRepository`, `TabNewsAccountRepository`, `SessionStore`, `KeychainCredentialStore`, o cache (`CacheStore`, `CachedPublicationEntity`, `CachedListEntity`, `CachedPublicationRepository`) |
 | `TablyDataTests` | Conversão, erros, repositórios sobre um transporte falso, sessão com um cofre falso e cache em memória |
 
 `TablyData` passa a depender de `TablyAPI`. O `Item` do template continua até a fase 5, quando o feed substitui a tela Início que o usa.
@@ -55,9 +55,11 @@ O que o app sabe sobre o TabNews: conteúdos, comentários, pessoas, a conta de 
 
 ### Sessão
 
-- Keychain: serviço `com.byescaleira.tably.session`, conta `session_id`, `kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly`, sem iCloud Keychain (cada aparelho tem a própria sessão, como no site).
+- Keychain: serviço `com.byescaleira.tably.session`, conta `session_id`, `kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly` e `kSecUseDataProtectionKeychain` (para valer também no Mac), sem iCloud Keychain (cada aparelho tem a própria sessão, como no site). O estado do login sai do que está gravado: se o Keychain recusar a gravação, a conta aparece como sem login.
 - Guarda o token e a validade. `SessionCookie.set` grava; `.cleared` e `TablyError.sessionExpired` apagam.
-- Token vencido pela validade guardada não é enviado (conta como sem login).
+- Token vencido pela validade guardada não é enviado (conta como sem login), é apagado e o fluxo de estado avisa a saída.
+- Sessão expirada só apaga o token se ele ainda for o que foi enviado no pedido; um pedido antigo não derruba um login novo feito no meio tempo.
+- Se ler a conta falhar logo depois de entrar, o login é desfeito, para não ficar uma sessão sem conta.
 - O `SessionStore` publica as mudanças (`AccountRepository.sessionStates()`, um `AsyncStream<SessionState>` que começa pelo estado atual e só repete quando ele muda), para o `SessionModel` reagir na fase 6.
 - Entrar guarda o cookie da resposta; se ela vier sem cookie, guarda o `token` do corpo. Depois lê `/user` para devolver a conta.
 - Sair tenta encerrar a sessão no servidor e **sempre** apaga o login local, inclusive sem internet.
@@ -66,10 +68,13 @@ O que o app sabe sobre o TabNews: conteúdos, comentários, pessoas, a conta de 
 
 ### Cache
 
-- Banco local à parte (`ModelConfiguration` "Cache", sem CloudKit), aberto junto com o banco do app.
-- Guarda o payload de cada conteúdo lido (`CachedPublicationEntity`: `id`, `username`, `slug`, JSON, `cachedAt`) e a ordem de cada lista (`CachedListEntity`: chave como `feed.relevant.1`, ids, `cachedAt`).
-- Leitura: sempre a rede primeiro; se o erro for `.offline`, devolve o cache com `source: .cache(data)`; sem cache, o erro sobe.
-- Limite: 500 conteúdos e 50 listas, apagando os mais antigos.
+- Banco local próprio (`CacheStore`, `@ModelActor` sobre um `ModelContainer` "TablyCache", sem CloudKit), aberto junto com o banco do app e em memória quando ele está em memória. Fica fora do schema do CloudKit, do plano de migração e do export de dados da pessoa.
+- Guarda cada publicação lida (`CachedPublicationEntity`, chave `usuario/slug` com o usuário em minúsculas) e cada lista ou árvore de comentários (`CachedListEntity`, chave como `feed.relevant.posts.1.30`, `contents.usuario.new.everything.2.30` ou `comments.usuario/slug`), em JSON, com a data em que foi guardada.
+- Leitura (`CachedPublicationRepository`, decorador do repositório de rede): sempre a rede primeiro, e cada resposta boa atualiza o cache. Só o erro `.offline` cai para o cache; qualquer outro erro sobe, mesmo com cópia guardada. Listas do cache voltam com `source: .cache(data)`; publicação e comentários voltam sem marca.
+- Feed, publicações de uma pessoa, publicação e comentários usam o cache. Pai, raiz, miniatura e escritas vão direto à rede; editar e excluir apagam a cópia guardada da publicação.
+- Limite: 500 publicações, 50 páginas de lista e 100 árvores de comentários, cada tipo com o seu limite, apagando as mais antigas a cada gravação; ler muitos posts não expulsa o feed.
+- Editar grava a versão nova da publicação no cache. As listas guardadas não são reescritas: offline, uma lista pode mostrar a versão anterior até a próxima leitura com internet.
+- Se o arquivo do cache não abrir (corrompido ou de outra versão), ele é apagado e recriado; se nem assim abrir, o cache fica em memória. O app nunca deixa de abrir por causa do cache.
 
 ## Construção
 
@@ -87,4 +92,4 @@ O que o app sabe sobre o TabNews: conteúdos, comentários, pessoas, a conta de 
 | 3.1 | Domínio: entidades, `Capability`, `Page`, `FeedQuery`, `PublicationDraft`, protocolos e os casos novos de `TablyError` com texto nos 10 idiomas — feita em 21/10/2026 |
 | 3.2 | Conversão, mapeamento de erros e os repositórios de conteúdo e de pessoas sobre o `TablyAPI` — feita em 21/10/2026 |
 | 3.3 | Sessão: `KeychainCredentialStore`, `SessionStore` e o repositório da conta (entrar, sair, conta atual, cadastro, ativação, recuperação, editar perfil) — feita em 21/10/2026 |
-| 3.4 | Cache offline: banco local, leitura com queda para o cache, limites e testes |
+| 3.4 | Cache offline: banco local, leitura com queda para o cache, limites e testes — feita em 21/10/2026 |

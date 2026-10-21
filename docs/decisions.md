@@ -116,3 +116,11 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
 - **Sair sempre sai.** Mesmo sem internet ou com erro do servidor, o login local é apagado; só o cancelamento interrompe, e ainda assim limpa antes.
 - **O estado do login é um fluxo** (`sessionStates()`), que começa pelo estado atual e só avisa quando muda, para a fase 6 reagir a entrar, sair e sessão expirada sem consultar o Keychain a cada tela.
 - **Os repositórios do TabNews entram no pacote `Repositories`**, montados pelo `TablyDatabase` com o mesmo gateway e a mesma sessão para todos. Os campos de `Repositories` viraram `var` para um teste trocar um repositório só.
+
+## 21/10/2026: cache offline (etapa 3.4) e fim da fase 3
+
+- **O cache é um banco próprio, não uma configuração do banco do app.** Revê o "banco local separado" do plano: um `ModelContainer` à parte ("TablyCache", sem CloudKit) mantém as entidades do cache fora do schema que o `-TablyInitializeCloudSchema` envia ao CloudKit, fora do plano de migração e fora do export de dados da pessoa.
+- **Só a falta de internet cai para o cache.** Um 404 ou um erro do servidor sobem mesmo com cópia guardada, para a tela não mostrar como atual algo que o TabNews tirou do ar.
+- **A lista do cache diz de quando é** (`Page.source = .cache(data)`); publicação e comentários voltam sem marca, e a tela da fase 5 mostra o aviso de sem internet pelo próprio estado da rede.
+- **`Publication` e `CommentNode` ficaram `Codable`** para o cache guardar o domínio direto em JSON, sem um segundo modelo.
+- **Revisão de código da fase 3.** O vencimento do token pela data passou a avisar a saída no fluxo de estado; a expiração só apaga o token que foi enviado no pedido (sem derrubar um login mais novo); falhar ao ler a conta logo depois de entrar desfaz o login; o Keychain usa `kSecUseDataProtectionKeychain` para o "só neste aparelho" valer no Mac; o cache corrompido é recriado em vez de impedir o app de abrir; editar grava a versão nova no cache; e as árvores de comentários têm limite próprio (100), separado das páginas do feed (50).

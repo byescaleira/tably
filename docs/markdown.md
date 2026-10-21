@@ -60,11 +60,18 @@ Só `http`, `https` e `mailto` abrem; outros esquemas (como `javascript:`) ficam
 
 ### Desenho
 
-- Títulos com a escala do sistema (`title` a `headline`), parágrafos em `body`, fórmulas mostradas como o TeX em fonte monoespaçada (sem desenhar a fórmula, por enquanto), diagramas `mermaid` mostrados como o código com o rótulo "Diagrama", citação com barra lateral na cor de destaque, código em fonte monoespaçada sobre fundo de cartão com rolagem horizontal, tabela em grade com rolagem horizontal e cabeçalho em negrito.
-- Lista com marcador, número ou caixa de tarefa (só leitura), com o recuo crescendo por nível.
-- Links na cor de destaque, abertos pelo `openURL` do sistema; links para publicações do TabNews (`tabnews.com.br/usuario/slug`) viram rota do app na fase 5.
-- Imagens carregadas sob demanda, com largura máxima da coluna de leitura e o texto alternativo como rótulo de acessibilidade.
-- Apple TV: blocos de código e tabelas recebem foco para rolar; o resto é texto que o controle remoto percorre.
+- **Tipografia:** cada trecho declara o próprio desenho de fonte, e o texto do leitor não herda o `.fontDesign` da tela (`.fontDesign(nil)`). Texto comum em SF arredondada (o design system), itálico na SF padrão (a arredondada não tem itálico), código, tecla e fórmula em monoespaçada. Negrito por peso. Tamanhos por estilo de texto: títulos de `.titleLarge` (nível 1) a `.subheadline` semibold (5 e 6, o 6 em secundário), corpo em `.body`, tabela em `.subheadline`.
+- **Blocos de conteúdo:** código, fórmula e tabela sobre o `contentSurface` do design system (raio `.radiusM`, margem `.spaceM`), com rolagem horizontal própria; rótulo em `.chipLabel` maiúsculo e secundário com a linguagem, "Formula" ou "Diagram" (`mermaid`).
+- **Citação:** texto secundário com barra em cápsula na `appTint` (largura `.space2XS`), recuo `.spaceL`.
+- **Listas:** marcador `•` na `appTint`, número em semibold secundário com algarismos tabulares, tarefa como `checkmark.square.fill` na `appTint` ou `square` secundário (só leitura, com rótulo "Done" ou "To Do" para o VoiceOver); espaço `.spaceXS` na lista apertada e `.spaceM` na espaçada.
+- **Trechos:** link na `appTint` (só `http`, `https` e `mailto`), código e tecla com fundo `.subtleFill`, marcação em `.warning` a `.opacityTint`, sobrescrito e subscrito em `caption` deslocados `.space2XS`, nota como `[n]` sobrescrito.
+- **Tabela:** cada célula até um terço da coluna de leitura (`.readableColumn / 3`) e quebra a linha, para tabelas de três colunas caberem no iPhone; o alinhamento de cada coluna vem da linha de alinhamento.
+- **Imagem:** sozinha no parágrafo vira imagem carregada sob demanda, na largura da coluna, com raio `.radiusM` e o texto alternativo como rótulo; no meio do texto aparece o texto alternativo em itálico.
+- **Notas:** no fim, depois de uma linha, com o título "Notes" e o número de cada nota.
+- **Seleção:** texto selecionável fora da Apple TV.
+- **Apple TV (etapa 4.4):** blocos de código e tabelas recebem foco para a rolagem horizontal, e a prévia rola pelo controle remoto; enquanto a 4.4 não entra, essas rolagens não se movem na Apple TV.
+- **VoiceOver:** títulos com traço de cabeçalho; cada item de lista é um elemento, e a tarefa diz "Done" ou "To Do" como valor; cada linha da tabela é um elemento lido como "cabeçalho: valor", e a linha de cabeçalho tem traço de cabeçalho; a imagem usa o texto alternativo.
+- **Prévia:** Ajustes › Desenvolvedor › Markdown Preview (só Debug), ou `tably://developer/markdown`, também pelo argumento `-tably.developer.openURL`.
 
 ## Construção
 
@@ -82,5 +89,5 @@ Só `http`, `https` e `mailto` abrem; outros esquemas (como `javascript:`) ficam
 | --- | --- |
 | 4.1 | Blocos: a árvore, o parser de blocos (títulos, parágrafos, código, citações, listas, tarefas, tabelas, linhas, HTML, fórmulas, definições de link e notas) e testes — feita em 21/10/2026 |
 | 4.2 | Trechos: ênfase, negrito, tachado, código, links (todos os tipos), imagens, quebras, escapes, entidades, referências a notas, fórmulas em linha pela regra do TabNews, emoji e HTML em linha, e testes — feita em 21/10/2026 |
-| 4.3 | Desenho em SwiftUI no `FeatureCore`, prévia no menu Desenvolvedor, crítica e revisão de design, verificação visual no simulador |
+| 4.3 | Desenho em SwiftUI no `FeatureCore`, prévia no menu Desenvolvedor, crítica e revisão de design, verificação visual no simulador — feita em 21/10/2026 |
 | 4.4 | Destaque de sintaxe nos blocos de código, `<details>` recolhível, ajustes por plataforma (Apple TV, Mac, Vision Pro), acessibilidade e desempenho com post longo |

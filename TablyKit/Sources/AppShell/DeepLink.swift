@@ -16,6 +16,10 @@ enum DeepLink: Equatable {
             self = .route(.item(id: path == "new" ? nil : path), in: .home)
         case "settings":
             self = .section(.settings)
+        #if DEBUG
+            case "developer" where path == "markdown":
+                self = .route(.markdownPreview, in: .settings)
+        #endif
         default:
             self = .section(.home)
         }

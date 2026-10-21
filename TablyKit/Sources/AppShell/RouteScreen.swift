@@ -12,6 +12,10 @@ struct RouteScreen: View {
             ModelHost(ItemEditorModel(id: id, repositories: session.repositories)) {
                 ItemEditorScreen()
             }
+        #if DEBUG
+            case .markdownPreview:
+                MarkdownPreviewScreen()
+        #endif
         }
     }
 }

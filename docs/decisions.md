@@ -149,3 +149,10 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
 - **Ênfase pelas regras de delimitadores do CommonMark** (lados que abrem e fecham, `_` que não abre no meio de palavra, regra dos múltiplos de 3), para `snake_case` e `2 * 3` não virarem itálico.
 - **Tags HTML pareadas antes da ênfase.** `<b>` até o `</b>` correspondente vira negrito com a ênfase resolvida dentro; tag desconhecida e comentário somem e o texto fica, como o sanitizador do site faz.
 - **Endereço solto vira link só fora de link e de código**, com a pontuação final e o parêntese sem par cortados, como no GFM.
+
+## 21/10/2026: desenho do markdown (etapa 4.3)
+
+- **Cada trecho declara a própria fonte, e o texto do leitor não herda o desenho da tela.** O `.fontDesign(.rounded)` da tela troca o desenho de qualquer fonte por arredondado, e a SF arredondada não tem itálico: na primeira versão, itálico e código em linha saíram iguais ao texto comum (visto no simulador). Agora o texto comum é arredondado explícito, o itálico usa a SF padrão e código, tecla e fórmula usam monoespaçada.
+- **Célula de tabela até um terço da coluna de leitura.** Sem limite, uma célula comprida empurrava as outras colunas para fora da tela do iPhone sem nenhum sinal de que existiam; com metade da coluna, a terceira coluna ainda ficava de fora.
+- **Link de verificação só em Debug: `tably://developer/markdown`.** Navegar tocando no simulador perdia toques durante a splash; o link, junto do argumento `-tably.developer.openURL`, abre a prévia direto, como o apple-sdd pede para verificar telas no aparelho.
+- **Bloco HTML aparece como texto monoespaçado por enquanto.** O `<details>` recolhível e as tags do bloco ficam para a etapa 4.4.

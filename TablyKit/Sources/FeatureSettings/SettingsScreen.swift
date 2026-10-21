@@ -79,7 +79,10 @@ private struct DevelopmentRow: View {
             if flags != nil {
                 Section {
                     SettingsRow("Developer", symbol: "hammer", color: RetroColor.coffee.color) {
-                        SettingsPage("Developer") { FlagsSection() }
+                        SettingsPage("Developer") {
+                            FlagsSection()
+                            MarkdownPreviewRow()
+                        }
                     }
                 }
             }

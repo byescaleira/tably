@@ -24,7 +24,7 @@ let package = Package(
         .target(
             name: "FeatureCore",
             dependencies: [
-                "TablyDomain", "TablyDesignSystem", "TablyResource",
+                "TablyDomain", "TablyDesignSystem", "TablyResource", "TablyMarkdown",
                 .product(name: "Lottie", package: "lottie-spm"),
             ]),
         .target(
@@ -54,7 +54,7 @@ let package = Package(
         .testTarget(
             name: "FeatureCoreTests",
             dependencies: [
-                "TablyDomain", "TablyData", "TablyDesignSystem", "TablyResource",
+                "TablyDomain", "TablyData", "TablyDesignSystem", "TablyResource", "TablyMarkdown",
                 "FeatureCore",
             ]),
         .testTarget(

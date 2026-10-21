@@ -89,6 +89,24 @@ struct ContentRoutesTests {
         #expect(try body(request) == #"{"body":"Texto novo","source_url":"https:\/\/exemplo.com"}"#)
     }
 
+    @Test func createsAnAdWithItsSlugAndType() throws {
+        let content = NewContentBody(
+            slug: "curso", title: "Curso", body: "Aprenda Swift", status: .published, type: .ad)
+        let request = try request(try TabNewsRoutes.createContent(content))
+        #expect(
+            try body(request)
+                == #"{"body":"Aprenda Swift","slug":"curso","status":"published","title":"Curso","type":"ad"}"#
+        )
+    }
+
+    @Test func removesTheSourceLinkWithAnExplicitNull() throws {
+        let edit = ContentUpdateBody(removesSourceUrl: true)
+        #expect(!edit.isEmpty)
+        let request = try request(
+            try TabNewsRoutes.updateContent(username: "user", slug: "post", edit))
+        #expect(try body(request) == #"{"source_url":null}"#)
+    }
+
     @Test func refusesAnEmptyEdit() {
         #expect(throws: TabNewsError.invalidRequest) {
             try TabNewsRoutes.updateContent(username: "user", slug: "post", ContentUpdateBody())

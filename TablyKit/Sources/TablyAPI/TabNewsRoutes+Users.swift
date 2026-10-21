@@ -53,3 +53,23 @@ extension TabNewsRoutes {
             .patch, ["recovery"], body: PasswordResetBody(tokenId: tokenId, password: password))
     }
 }
+
+struct CredentialsBody: Encodable, Sendable {
+    let email: String
+    let password: String
+}
+
+struct NewUserBody: Encodable, Sendable {
+    let username: String
+    let email: String
+    let password: String
+}
+
+struct TokenBody: Encodable, Sendable {
+    let tokenId: String
+}
+
+struct PasswordResetBody: Encodable, Sendable {
+    let tokenId: String
+    let password: String
+}

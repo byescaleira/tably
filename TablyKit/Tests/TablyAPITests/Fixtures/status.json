@@ -1,0 +1,22 @@
+{
+  "updated_at": "2026-10-21T10:00:05-03:00",
+  "dependencies": {
+    "database": {
+      "status": "healthy",
+      "max_connections": 97,
+      "opened_connections": 12,
+      "latency": { "first_query": 1.2, "second_query": 0.8, "third_query": 0.5 },
+      "version": "14.17"
+    },
+    "webserver": {
+      "status": "healthy",
+      "provider": "vercel",
+      "environment": "production",
+      "vercel_region": "gru1",
+      "timezone": ":UTC",
+      "last_commit_author": "filipedeschamps",
+      "last_commit_message_sha": "11aa57b",
+      "version": "v24.11.0"
+    }
+  }
+}

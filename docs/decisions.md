@@ -78,3 +78,12 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
 - **As permissões viram o enum `UserFeature`, com as 28 de `models/user-features.js`** e `.unknown` para qualquer nova, porque as telas vão decidir pelo que a conta pode fazer (publicar, comentar, moderar), e o contrato dizia 31 por engano (corrigido).
 - **Editar perfil não manda senha.** O TabNews descarta a senha no `PATCH /users` ("TEMPORARY" no código); trocar senha é pela recuperação. O corpo só tem nome, e-mail, descrição e notificações, e o vazio é recusado antes de sair.
 - **A recuperação recebe `.email` ou `.username`, nunca os dois**, porque o servidor faz o nome vencer quando chegam juntos e o nome exige permissão de moderador.
+
+## 21/10/2026: o resto da API (etapa 2.4) e fim da fase 2
+
+- **As 34 rotas do TabNews estão no `TablyAPI`, inclusive as de moderação e administração** (grafo de votos, lista de usuários, banimento, migrações e firewall), porque o roadmap pede o cliente completo; as telas que as usam ficam para quando houver pedido, e nada no app as chama sem a permissão certa (`UserFeature`).
+- **Campos sem forma fixa ficam tolerantes.** O `metadata` dos eventos vira `JSONValue` e os ids do grafo de votos viram `FlexibleValue` (texto ou número), em vez de tipos que quebrariam com a próxima mudança do TabNews.
+- **O `/swr` é o relógio do servidor (`ClockPayload`).** Ele só devolve `{ timestamp }` em milissegundos e serve para medir a diferença de relógio, não tem relação com cache.
+- **O status 503 do `/status` não traz o corpo**, porque o cliente trata todo não 2xx como erro; para saber se o TabNews está fora, basta o código.
+- **Revisão de código da fase 2: um tipo público por arquivo.** Os arquivos que juntavam respostas e pedidos (`SystemPayloads`, `ContentRequests` e outros) foram separados, um tipo por arquivo, como manda o apple-sdd; os corpos internos ficam junto da rota ou do tipo que os usa.
+- **Apagar o link de origem é explícito.** `ContentUpdateBody(removesSourceUrl: true)` manda `"source_url": null`, porque `nil` nos outros campos quer dizer "não mudar" e some do corpo. Criar conteúdo também aceita `slug` e `type` (anúncio).

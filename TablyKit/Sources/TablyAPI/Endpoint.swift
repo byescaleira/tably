@@ -1,12 +1,5 @@
 import Foundation
 
-public enum HTTPMethod: String, Sendable {
-    case get = "GET"
-    case post = "POST"
-    case patch = "PATCH"
-    case delete = "DELETE"
-}
-
 public struct Endpoint<Value: Sendable>: Sendable {
     public let method: HTTPMethod
     public let path: [String]

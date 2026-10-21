@@ -3,7 +3,7 @@ import TablyDesignSystem
 
 struct MarkdownCode: View {
     let title: Text?
-    let text: String
+    let text: AttributedString
 
     var body: some View {
         VStack(alignment: .leading, spacing: .spaceS) {
@@ -13,15 +13,32 @@ struct MarkdownCode: View {
                     .textCase(.uppercase)
                     .foregroundStyle(.secondary)
             }
-            ScrollView(.horizontal) {
-                Text(verbatim: text)
+            MarkdownHorizontalScroll {
+                Text(text)
                     .font(.callout.monospaced())
-                    .fixedSize(horizontal: true, vertical: true)
                     .markdownSelectable()
             }
         }
         .padding(.spaceM)
         .frame(maxWidth: .infinity, alignment: .leading)
         .contentSurface(in: .rect(cornerRadius: .radiusM))
+    }
+}
+
+struct MarkdownHorizontalScroll<Content: View>: View {
+    private let content: Content
+
+    init(@ViewBuilder content: () -> Content) {
+        self.content = content()
+    }
+
+    var body: some View {
+        #if os(tvOS)
+            content.fixedSize(horizontal: false, vertical: true)
+        #else
+            ScrollView(.horizontal) {
+                content.fixedSize(horizontal: true, vertical: true)
+            }
+        #endif
     }
 }

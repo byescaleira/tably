@@ -13,7 +13,12 @@ final class BlockParser {
     }
 
     static func parse(_ lines: [String], context: ParseContext) -> [MarkdownBlock] {
-        BlockParser(lines: lines, context: context).run()
+        guard context.descend() else {
+            let text = lines.joined(separator: "\n").trimmingCharacters(in: .whitespacesAndNewlines)
+            return text.isEmpty ? [] : [.paragraph(context.raw(text))]
+        }
+        defer { context.ascend() }
+        return BlockParser(lines: lines, context: context).run()
     }
 
     private func run() -> [MarkdownBlock] {
@@ -73,9 +78,13 @@ final class BlockParser {
     }
 
     private func readParagraphLine(_ line: String) {
-        if paragraph.isEmpty, let note = BlockSyntax.footnoteDefinition(line) {
+        if paragraph.isEmpty,
+            let note = BlockSyntax.footnoteDefinition(line, patterns: context.patterns)
+        {
             readFootnote(label: note.label, firstLine: note.text)
-        } else if paragraph.isEmpty, let definition = BlockSyntax.referenceDefinition(line) {
+        } else if paragraph.isEmpty,
+            let definition = BlockSyntax.referenceDefinition(line, patterns: context.patterns)
+        {
             context.define(definition.label, definition.reference)
             index += 1
         } else {
@@ -99,7 +108,7 @@ final class BlockParser {
 
     private func tableAlignments(for line: String) -> [MarkdownTable.Alignment]? {
         guard let header = paragraph.last, header.contains("|"),
-            let alignments = TableSyntax.alignments(line),
+            let alignments = TableSyntax.alignments(line, patterns: context.patterns),
             TableSyntax.cells(header).count == alignments.count
         else { return nil }
         return alignments

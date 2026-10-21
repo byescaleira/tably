@@ -36,6 +36,29 @@ import TablyMarkdown
             }
             ```
 
+            ```javascript
+            const posts = await fetch("https://www.tabnews.com.br/api/v1/contents")
+            console.log(posts.length, 42)
+            ```
+
+            ```python
+            def soma(n: int) -> int:
+                # Fórmula de Gauss
+                return int(n * (n + 1) / 2)
+            ```
+
+            <details>
+            <summary>Clique para ver a <b>resposta</b></summary>
+
+            A soma de 1 a 100 é **5050**.
+
+            - Funciona para qualquer `n`
+            </details>
+
+            <div align="center">
+            <img src="https://developer.apple.com/swift/images/swift-og.png" alt="Logo do Swift centralizado">
+            </div>
+
             #### Fórmula e diagrama
 
             Em linha: $E = mc^2$, mas R$ 3 e R$ 5 continuam preço.

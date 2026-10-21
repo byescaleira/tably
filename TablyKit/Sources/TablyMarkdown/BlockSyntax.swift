@@ -131,21 +131,20 @@ enum BlockSyntax {
         return !marker.ordered || marker.start == 1
     }
 
-    static func footnoteDefinition(_ line: String) -> (label: String, text: String)? {
+    static func footnoteDefinition(_ line: String, patterns: Patterns) -> (
+        label: String, text: String
+    )? {
         guard line.indentation <= 3,
-            let match = line.withoutIndentation.wholeMatch(of: /\[\^([^\]\s]+)\]:[ ]?(.*)/)
+            let match = line.withoutIndentation.wholeMatch(of: patterns.footnoteDefinition)
         else { return nil }
         return (String(match.output.1), String(match.output.2))
     }
 
-    static func referenceDefinition(_ line: String) -> (
+    static func referenceDefinition(_ line: String, patterns: Patterns) -> (
         label: String, reference: MarkdownReference
     )? {
         guard line.indentation <= 3,
-            let match = line.withoutIndentation.wholeMatch(
-                of:
-                    /\[([^\]^][^\]]*)\]:[ ]*(<[^>]*>|\S+)(?:[ ]+(?:"([^"]*)"|'([^']*)'|\(([^)]*)\)))?[ ]*/
-            )
+            let match = line.withoutIndentation.wholeMatch(of: patterns.linkDefinition)
         else { return nil }
         var destination = String(match.output.2)
         if destination.hasPrefix("<") && destination.hasSuffix(">") {

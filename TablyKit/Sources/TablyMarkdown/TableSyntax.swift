@@ -1,13 +1,13 @@
 import Foundation
 
 enum TableSyntax {
-    static func alignments(_ line: String) -> [MarkdownTable.Alignment]? {
+    static func alignments(_ line: String, patterns: Patterns) -> [MarkdownTable.Alignment]? {
         guard line.contains("|") || line.contains("-") else { return nil }
         let cells = cells(line)
         guard !cells.isEmpty else { return nil }
         var alignments: [MarkdownTable.Alignment] = []
         for cell in cells {
-            guard cell.wholeMatch(of: /:?-+:?/) != nil else { return nil }
+            guard cell.wholeMatch(of: patterns.delimiterCell) != nil else { return nil }
             switch (cell.hasPrefix(":"), cell.hasSuffix(":")) {
             case (true, true): alignments.append(.center)
             case (true, false): alignments.append(.leading)

@@ -38,28 +38,49 @@ extension InlineParser {
         position = close + length
     }
 
+    private func angleEnd() -> Int {
+        let limit = min(characters.count, position + 1_000)
+        let isComment = characters[position..<limit].starts(with: "<!--")
+        var quote: Character?
+        var end = position + 1
+        while end < limit {
+            let character = characters[end]
+            end += 1
+            if isComment {
+                if character == ">", characters[(end - 3)..<end].elementsEqual("-->") { break }
+            } else if let open = quote {
+                if character == open { quote = nil }
+            } else if character == "\"" || character == "'" {
+                quote = character
+            } else if character == ">" {
+                break
+            }
+        }
+        return end
+    }
+
     func readAngle() {
-        let rest = String(characters[position..<min(characters.count, position + 2_000)])
-        if let match = rest.prefixMatch(of: /<([A-Za-z][A-Za-z0-9+.\-]{1,31}:[^\s<>]*)>/) {
+        let rest = String(characters[position..<angleEnd()])
+        if let match = rest.prefixMatch(of: context.patterns.uriAutolink) {
             let destination = String(match.output.1)
             append(
                 .node(.link(destination: destination, title: nil, content: [.text(destination)])))
             position += match.output.0.count
         } else if let match = rest.prefixMatch(
             of:
-                /<([A-Za-z0-9.!#$%&'*+\/=?^_`{|}~\-]+@[A-Za-z0-9](?:[A-Za-z0-9\-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9\-]{0,61}[A-Za-z0-9])?)*)>/
+                context.patterns.emailAutolink
         ) {
             let address = String(match.output.1)
             append(
                 .node(
                     .link(destination: "mailto:\(address)", title: nil, content: [.text(address)])))
             position += match.output.0.count
-        } else if let match = rest.prefixMatch(of: /<!--[\s\S]*?-->/) {
+        } else if let match = rest.prefixMatch(of: context.patterns.htmlComment) {
             append(.html(String(match.output)))
             position += match.output.count
         } else if let match = rest.prefixMatch(
             of:
-                /<\/?[A-Za-z][A-Za-z0-9\-]*(?:\s+[A-Za-z_:][A-Za-z0-9_.:\-]*(?:\s*=\s*(?:[^\s"'=<>`]+|'[^']*'|"[^"]*"))?)*\s*\/?>/
+                context.patterns.inlineTag
         ) {
             append(.html(String(match.output)))
             position += match.output.count
@@ -70,7 +91,9 @@ extension InlineParser {
     }
 
     func readEntity() {
-        if let (text, length) = HTMLEntities.decode(characters, at: position) {
+        if let (text, length) = HTMLEntities.decode(
+            characters, at: position, patterns: context.patterns)
+        {
             buffer += text
             position += length
         } else {

@@ -27,7 +27,7 @@ public final class TablyNavigation {
     }
 
     public func fit(width: CGFloat) {
-        opensBeside = width >= .readableColumn + .inspectorIdeal
+        opensBeside = Self.opensRoutesBeside && width >= .readableColumn + .inspectorIdeal
     }
 
     public func open(_ route: Route, in section: AppSection) {
@@ -68,5 +68,13 @@ public final class TablyNavigation {
     public func reset() {
         paths = [:]
         closeInspector()
+    }
+
+    static var opensRoutesBeside: Bool {
+        #if os(tvOS)
+            false
+        #else
+            true
+        #endif
     }
 }

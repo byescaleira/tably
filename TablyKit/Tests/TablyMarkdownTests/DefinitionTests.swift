@@ -2,11 +2,9 @@ import TablyMarkdown
 import Testing
 
 struct DefinitionTests {
-    @Test func keepsHTMLBlocksAsTheyAreUntilABlankLine() {
+    @Test func anHTMLBlockRunsUntilABlankLine() {
         #expect(
-            blocks("<details>\n<summary>Mais</summary>\nTexto\n</details>\n\nFora") == [
-                .html("<details>\n<summary>Mais</summary>\nTexto\n</details>"), paragraph("Fora"),
-            ])
+            blocks("<div>\nDentro\n</div>\n\nFora") == [paragraph("Dentro"), paragraph("Fora")])
     }
 
     @Test func anInlineTagStartsAParagraph() {
@@ -78,9 +76,6 @@ struct DefinitionTests {
     }
 
     @Test func aTagAloneOnItsLineIsAnHTMLBlock() {
-        #expect(
-            blocks("<img src=\"https://x.com/a.png\" alt=\"logo\">") == [
-                .html("<img src=\"https://x.com/a.png\" alt=\"logo\">")
-            ])
+        #expect(blocks("<br>\n\nTexto") == [paragraph("Texto")])
     }
 }

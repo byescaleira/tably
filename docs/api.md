@@ -37,17 +37,20 @@ O `TablyAPI` é o motor que fala com a API pública do TabNews: monta cada pedid
 | --- | --- |
 | 2xx com JSON | Valor decodificado (chaves snake_case, datas ISO-8601 com ou sem milissegundos e com `Z` ou fuso) |
 | 2xx de RSS ou de miniatura | Os bytes, sem decodificar (`Data`) |
-| Não 2xx com o envelope de erro | `TabNewsError.server(status:problem:)`, com `name`, `message`, `action`, `key`, `type`, `errorLocationCode`, `errorId` e `requestId` |
+| 401 que apaga o cookie `session_id` | `TabNewsError.sessionExpired(_:)`: a sessão acabou e o token deve ser apagado |
+| Outro não 2xx com o envelope de erro (inclusive o 401 de senha errada no login, que não apaga cookie) | `TabNewsError.server(status:problem:)`, com `name`, `message`, `action`, `key`, `type`, `errorLocationCode`, `errorId` e `requestId` |
 | Não 2xx sem envelope legível | `TabNewsError.status(_:)` |
 | Resposta que não é HTTP | `TabNewsError.invalidResponse` |
-| Falha de rede | `TabNewsError.transport(_:)` com o código do `URLError` (sem rede, tempo esgotado, cancelado) |
+| Falha de rede | `TabNewsError.transport(_:)` com o código do `URLError` (sem rede, tempo esgotado) |
+| Pedido cancelado | `CancellationError`, nunca um erro de rede |
+| Outra falha do transporte | `TabNewsError.invalidResponse` |
 | JSON 2xx que não decodifica | `TabNewsError.decoding(_:)` com o caminho do campo |
 
 ### Paginação
 
 - O TabNews pagina por número de página (`page`, `per_page` de 1 a 100, padrão 30), sem cursor e sem campo no corpo.
 - `PageInfo` vem dos headers: `X-Pagination-Total-Rows` (total) e `Link` com `rel="first"`, `"prev"`, `"next"` e `"last"`. Cada um vira o número da página (`page` da URL). `prev` e `next` faltam quando não existem.
-- Sem `Link`, a resposta não tem `PageInfo`.
+- Sem `Link` e sem `X-Pagination-Total-Rows`, a resposta não tem `PageInfo`. Só com o total, o `PageInfo` traz o total e nenhuma página.
 
 ### Sessão
 
@@ -57,7 +60,7 @@ O `TablyAPI` é o motor que fala com a API pública do TabNews: monta cada pedid
 | `Set-Cookie: session_id=invalid; Max-Age=-1` | `.cleared` |
 | Sem `session_id` | `nil` |
 
-O 401 do TabNews ("Usuário não possui sessão ativa.") vem com o cookie apagado. A camada de dados apaga o token e trata a sessão como expirada.
+O 401 de sessão inválida ("Usuário não possui sessão ativa.") vem com o cookie apagado e vira `sessionExpired`; a camada de dados apaga o token. O 401 de senha errada (`CONTROLLER:SESSIONS:POST_HANDLER:DATA_MISMATCH`) não apaga cookie e continua `server`. A validade do cookie é calculada pelo `Max-Age` a partir do relógio injetado.
 
 ## Construção
 
@@ -73,7 +76,7 @@ O 401 do TabNews ("Usuário não possui sessão ativa.") vem com o cookie apagad
 
 | Etapa | Entrega |
 | --- | --- |
-| 2.1 | Transporte, montagem do pedido, codificação, envelope de erro, `PageInfo` pelos headers, `SessionCookie` pelo `Set-Cookie` e testes |
+| 2.1 | Transporte, montagem do pedido, codificação, envelope de erro, `PageInfo` pelos headers, `SessionCookie` pelo `Set-Cookie` e testes — feita em 20/10/2026 |
 | 2.2 | Conteúdos: listar (global e por usuário), ler, árvore, pai e raiz, miniatura, criar, editar, excluir (`status: "deleted"`), qualificar (TabCoins), RSS |
 | 2.3 | Sessão e usuários: entrar, sair, usuário atual, cadastro, perfil público, editar perfil, ativação, confirmação de e-mail, recuperação de senha |
 | 2.4 | O resto: status, analytics, patrocinados, `swr`, lista de usuários, banimento, migrações e moderação (firewall) |

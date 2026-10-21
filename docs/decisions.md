@@ -52,3 +52,7 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
 
 - **Pasta de vidro laranja com a aba no alto e um T serifado creme no centro**, versão escolhida pelo usuário "por enquanto" entre duas propostas (a outra tinha um bolso de vidro na frente cobrindo a base do T). Substitui a estrela do template, que o usuário achou ruim. A aba remete às abas do TabNews; o T vem da New York, a serifada do sistema, convertida em contorno, então o ícone não depende de fonte instalada.
 - **Mesma linguagem do Cashly:** fundo creme (noturno no escuro), peça de vidro na cor do app e símbolo creme, com as cores do template. A Apple TV recebe as mesmas camadas pelo `scripts/tv-icons.swift`.
+
+## 20/10/2026: widgets e Siri no grátis
+
+- **Widgets, App Intents, Siri e Atalhos ficam inteiros no grátis**, por decisão do usuário ("Widget e Siri estão tudo no free"). Isso revê o escopo do Pro registrado em "20/10/2026: brief aprovado" e volta a seguir a regra do apple-sdd de que o uso do dia a dia nunca é pago. O Tably Pro fica com temas e ícones, leitura offline e salvos pelo iCloud, filtros e alertas de respostas, e Foundation Models.

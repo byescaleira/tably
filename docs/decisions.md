@@ -72,3 +72,9 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
 - **Excluir é editar.** `deleteContent` manda `PATCH` com `{"status":"deleted"}`, porque o TabNews não tem `DELETE` de conteúdo; e `updateContent` recusa o corpo vazio antes de sair do aparelho, já que o servidor responderia 400.
 - **Enums de resposta caem em `.unknown`** pelo protocolo `FallbackDecodable`, e o banco do TabNews já tem um tipo que a API não mostra (`pitch`); um valor novo não pode derrubar o feed.
 - **Rotas brutas pedem o tipo exato** (`image/png` na miniatura, XML no RSS). O `*/*` genérico também esbarrava na auditoria, que lê `/*` como comentário.
+
+## 21/10/2026: sessão e usuários (etapa 2.3)
+
+- **As permissões viram o enum `UserFeature`, com as 28 de `models/user-features.js`** e `.unknown` para qualquer nova, porque as telas vão decidir pelo que a conta pode fazer (publicar, comentar, moderar), e o contrato dizia 31 por engano (corrigido).
+- **Editar perfil não manda senha.** O TabNews descarta a senha no `PATCH /users` ("TEMPORARY" no código); trocar senha é pela recuperação. O corpo só tem nome, e-mail, descrição e notificações, e o vazio é recusado antes de sair.
+- **A recuperação recebe `.email` ou `.username`, nunca os dois**, porque o servidor faz o nome vencer quando chegam juntos e o nome exige permissão de moderador.

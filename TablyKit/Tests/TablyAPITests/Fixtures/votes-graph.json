@@ -1,0 +1,14 @@
+{
+  "updated_at": "2026-10-21T10:00:05-03:00",
+  "votesGraph": {
+    "nodes": [
+      { "id": "a1b2c3d", "group": "users", "username": "devfulano", "votes": 3 },
+      { "id": "e4f5a6b", "group": "nuked", "username": "spammer", "votes": 40 },
+      { "id": 1, "group": "IPs" }
+    ],
+    "edges": [
+      { "id": "a1b2c3d-e4f5a6b", "from": "a1b2c3d", "to": "e4f5a6b", "type": "credit", "value": 3 },
+      { "id": "e4f5a6b-1", "from": "e4f5a6b", "to": 1, "type": "network" }
+    ]
+  }
+}

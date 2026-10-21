@@ -52,3 +52,38 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
 
 - **Pasta de vidro laranja com a aba no alto e um T serifado creme no centro**, versão escolhida pelo usuário "por enquanto" entre duas propostas (a outra tinha um bolso de vidro na frente cobrindo a base do T). Substitui a estrela do template, que o usuário achou ruim. A aba remete às abas do TabNews; o T vem da New York, a serifada do sistema, convertida em contorno, então o ícone não depende de fonte instalada.
 - **Mesma linguagem do Cashly:** fundo creme (noturno no escuro), peça de vidro na cor do app e símbolo creme, com as cores do template. A Apple TV recebe as mesmas camadas pelo `scripts/tv-icons.swift`.
+
+## 20/10/2026: widgets e Siri no grátis
+
+- **Widgets, App Intents, Siri e Atalhos ficam inteiros no grátis**, por decisão do usuário ("Widget e Siri estão tudo no free"). Isso revê o escopo do Pro registrado em "20/10/2026: brief aprovado" e volta a seguir a regra do apple-sdd de que o uso do dia a dia nunca é pago. O Tably Pro fica com temas e ícones, leitura offline e salvos pelo iCloud, filtros e alertas de respostas, e Foundation Models.
+
+## 20/10/2026: transporte do cliente da API (etapa 2.1)
+
+- **`TablyAPI` é um alvo sem dependências, e o `TabNewsTransport` é o único protocolo**, porque é o que injeta a rede nos testes. Nada de servidor de teste: o `StubTransport` dos testes devolve respostas montadas das fixtures gravadas do contrato.
+- **O cliente não guarda sessão.** `send(_:session:)` recebe o token e devolve a mudança de cookie (`SessionCookie.set` ou `.cleared`); os cookies automáticos da `URLSession` ficam desligados. O Keychain será da camada de dados, para o login ter um dono só.
+- **"Sessão expirada" é o 401 que apaga o cookie.** O TabNews devolve 401 também para senha errada no login; só o 401 de sessão inválida manda `Set-Cookie: session_id=invalid`, então é esse sinal que separa os dois (`TabNewsError.sessionExpired`), não a mensagem.
+- **Cancelamento continua sendo cancelamento.** `URLError.cancelled` vira `CancellationError`, para os models seguirem o padrão `catch is CancellationError {}` sem tratar cancelamento como erro de rede.
+- **Datas com e sem milissegundos.** O TabNews manda `toJSON()` com milissegundos e `Z`, mas o `/status` usa `formatISO` sem fração e com fuso; o decodificador aceita os dois.
+- **Os testes do motor rodam no simulador, como o resto.** `swift test` no Mac não carrega a suíte (o `TablyDataTests` pede um símbolo do CloudKit que o host não tem), então vale a regra do manual.
+
+## 21/10/2026: rotas de conteúdo (etapa 2.2)
+
+- **As rotas são funções de `TabNewsRoutes` que devolvem `Endpoint` tipado**, uma por combinação de método e caminho, para cada uma ser testada sem rede (caminho, método, query e corpo exatos) e a camada de dados só escolher a função.
+- **Excluir é editar.** `deleteContent` manda `PATCH` com `{"status":"deleted"}`, porque o TabNews não tem `DELETE` de conteúdo; e `updateContent` recusa o corpo vazio antes de sair do aparelho, já que o servidor responderia 400.
+- **Enums de resposta caem em `.unknown`** pelo protocolo `FallbackDecodable`, e o banco do TabNews já tem um tipo que a API não mostra (`pitch`); um valor novo não pode derrubar o feed.
+- **Rotas brutas pedem o tipo exato** (`image/png` na miniatura, XML no RSS). O `*/*` genérico também esbarrava na auditoria, que lê `/*` como comentário.
+
+## 21/10/2026: sessão e usuários (etapa 2.3)
+
+- **As permissões viram o enum `UserFeature`, com as 28 de `models/user-features.js`** e `.unknown` para qualquer nova, porque as telas vão decidir pelo que a conta pode fazer (publicar, comentar, moderar), e o contrato dizia 31 por engano (corrigido).
+- **Editar perfil não manda senha.** O TabNews descarta a senha no `PATCH /users` ("TEMPORARY" no código); trocar senha é pela recuperação. O corpo só tem nome, e-mail, descrição e notificações, e o vazio é recusado antes de sair.
+- **A recuperação recebe `.email` ou `.username`, nunca os dois**, porque o servidor faz o nome vencer quando chegam juntos e o nome exige permissão de moderador.
+
+## 21/10/2026: o resto da API (etapa 2.4) e fim da fase 2
+
+- **As 34 rotas do TabNews estão no `TablyAPI`, inclusive as de moderação e administração** (grafo de votos, lista de usuários, banimento, migrações e firewall), porque o roadmap pede o cliente completo; as telas que as usam ficam para quando houver pedido, e nada no app as chama sem a permissão certa (`UserFeature`).
+- **Campos sem forma fixa ficam tolerantes.** O `metadata` dos eventos vira `JSONValue` e os ids do grafo de votos viram `FlexibleValue` (texto ou número), em vez de tipos que quebrariam com a próxima mudança do TabNews.
+- **O `/swr` é o relógio do servidor (`ClockPayload`).** Ele só devolve `{ timestamp }` em milissegundos e serve para medir a diferença de relógio, não tem relação com cache.
+- **O status 503 do `/status` não traz o corpo**, porque o cliente trata todo não 2xx como erro; para saber se o TabNews está fora, basta o código.
+- **Revisão de código da fase 2: um tipo público por arquivo.** Os arquivos que juntavam respostas e pedidos (`SystemPayloads`, `ContentRequests` e outros) foram separados, um tipo por arquivo, como manda o apple-sdd; os corpos internos ficam junto da rota ou do tipo que os usa.
+- **Apagar o link de origem é explícito.** `ContentUpdateBody(removesSourceUrl: true)` manda `"source_url": null`, porque `nil` nos outros campos quer dizer "não mudar" e some do corpo. Criar conteúdo também aceita `slug` e `type` (anúncio).

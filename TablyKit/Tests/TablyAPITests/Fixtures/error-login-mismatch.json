@@ -1,0 +1,9 @@
+{
+  "name": "UnauthorizedError",
+  "message": "Dados não conferem.",
+  "action": "Verifique se os dados enviados estão corretos.",
+  "status_code": 401,
+  "error_id": "3d4e5f60-7182-4c9d-8e0f-2a3b4c5d6e7f",
+  "request_id": "4e5f6071-8293-4dae-9f10-3b4c5d6e7f80",
+  "error_location_code": "CONTROLLER:SESSIONS:POST_HANDLER:DATA_MISMATCH"
+}

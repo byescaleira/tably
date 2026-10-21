@@ -1,0 +1,7 @@
+[
+  {
+    "path": "/var/task/infra/migrations/1742688128056_alter-table-activate-account-tokens-add-column-email.js",
+    "name": "1742688128056_alter-table-activate-account-tokens-add-column-email",
+    "timestamp": 1742688128056
+  }
+]

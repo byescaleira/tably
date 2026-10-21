@@ -40,11 +40,11 @@ Aprovado pelo usuário em 20/10/2026. Continua sujeito ao registro no App Store 
 Freemium com Tably Pro, por decisão do usuário (20/10/2026). O grátis inclui tudo o que o site faz. O Pro fica com o que só o app oferece:
 
 - temas e ícones;
-- widgets;
 - leitura offline e conteúdos salvos, sincronizados pelo iCloud;
 - filtros e alertas de respostas;
-- inteligência no aparelho com Foundation Models (resumo de posts e de discussões, por exemplo), sem mandar o texto para nenhum servidor;
-- App Intents com a Siri e a Apple Intelligence.
+- inteligência no aparelho com Foundation Models (resumo de posts e de discussões, por exemplo), sem mandar o texto para nenhum servidor.
+
+Widgets, App Intents, Siri e Atalhos ficam inteiros no grátis (decisão do usuário em 20/10/2026), como manda a regra do apple-sdd.
 
 Os preços e planos ficam para a fase da loja. A 1.0 sai em iPhone, iPad, Mac, Apple TV e Apple Vision Pro, também por decisão do usuário.
 

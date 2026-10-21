@@ -15,7 +15,7 @@ O que o app sabe sobre o TabNews: conteúdos, comentários, pessoas, a conta de 
 | Target | O que fica nele |
 | --- | --- |
 | `TablyDomain` | `Publication`, `PublicationReference`, `CommentNode`, `Person`, `Account`, `Capability`, `TabcoinTotals`, `Page`, `FeedQuery`, `PublicationDraft`, os protocolos `PublicationRepository`, `PersonRepository` e `AccountRepository`, e os casos novos de `TablyError` |
-| `TablyData` | `TabNewsConversion` (payload → domínio), `TabNewsFailure` (`TabNewsError` → `TablyError`), `TabNewsPublicationRepository`, `TabNewsPersonRepository`, `TabNewsAccountRepository`, `SessionStore`, `KeychainCredentialStore`, o banco do cache (`CacheStore`, `CachedPublicationEntity`, `CachedListEntity`) |
+| `TablyData` | `TabNewsConversion` (payload → domínio), `TabNewsFailure` (`TabNewsError` → `TablyError`), `TabNewsGateway` (envio, token, cookie e expiração da sessão, por `SessionAccess`), `TabNewsPublicationRepository`, `TabNewsPersonRepository`, `TabNewsAccountRepository`, `SessionStore`, `KeychainCredentialStore`, o banco do cache (`CacheStore`, `CachedPublicationEntity`, `CachedListEntity`) |
 | `TablyDataTests` | Conversão, erros, repositórios sobre um transporte falso, sessão com um cofre falso e cache em memória |
 
 `TablyData` passa a depender de `TablyAPI`. O `Item` do template continua até a fase 5, quando o feed substitui a tela Início que o usa.
@@ -35,6 +35,7 @@ O que o app sabe sobre o TabNews: conteúdos, comentários, pessoas, a conta de 
 
 - `title` é opcional (comentários não têm); `body` falta nas listas e vem completo na leitura e na árvore.
 - `status` e `kind` têm `.unknown`; um conteúdo `.unknown` continua visível, mas não aceita ações.
+- Pai ou raiz que não está publicado chega sem dono e sem slug, então vira `TablyError.missingRecord`: a tela mostra "publicação indisponível" em vez de um link quebrado.
 - `Capability` traduz as permissões do TabNews para o que o app faz: `post` (`create:content:text_root`), `comment` (`create:content:text_child`), `edit` (`update:content`), `vote` (`update:content`), `editProfile` (`update:user`), `moderate` (`update:content:others`, `ban:user`, `review:firewall`), `nuked`. Permissão desconhecida é ignorada.
 
 ### Erros
@@ -69,7 +70,7 @@ O que o app sabe sobre o TabNews: conteúdos, comentários, pessoas, a conta de 
 ## Construção
 
 - Conversão e mapeamento de erros são funções puras, testadas com os payloads das fixtures do `TablyAPI`.
-- Repositórios são `struct` internas que recebem `TabNewsClient`, `SessionStore` e, na etapa 3.4, `CacheStore`; os testes usam um `TabNewsTransport` falso e um cofre de credenciais falso, sem rede nem Keychain.
+- Repositórios são `struct` internas que recebem o `TabNewsGateway` (cliente e sessão) e, na etapa 3.4, o `CacheStore`; os testes usam um `TabNewsTransport` falso e um cofre de credenciais falso, sem rede nem Keychain.
 
 ## O que fica com você
 
@@ -80,6 +81,6 @@ O que o app sabe sobre o TabNews: conteúdos, comentários, pessoas, a conta de 
 | Etapa | Entrega |
 | --- | --- |
 | 3.1 | Domínio: entidades, `Capability`, `Page`, `FeedQuery`, `PublicationDraft`, protocolos e os casos novos de `TablyError` com texto nos 10 idiomas — feita em 21/10/2026 |
-| 3.2 | Conversão, mapeamento de erros e os repositórios de conteúdo e de pessoas sobre o `TablyAPI` |
+| 3.2 | Conversão, mapeamento de erros e os repositórios de conteúdo e de pessoas sobre o `TablyAPI` — feita em 21/10/2026 |
 | 3.3 | Sessão: `KeychainCredentialStore`, `SessionStore` e o repositório da conta (entrar, sair, conta atual, cadastro, ativação, recuperação, editar perfil) |
 | 3.4 | Cache offline: banco local, leitura com queda para o cache, limites e testes |

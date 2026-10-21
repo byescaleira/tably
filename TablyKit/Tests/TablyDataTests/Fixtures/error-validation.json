@@ -1,0 +1,12 @@
+{
+  "name": "ValidationError",
+  "message": "\"slug\" deve conter no mínimo 1 caractere.",
+  "action": "Ajuste os dados enviados e tente novamente.",
+  "status_code": 400,
+  "error_id": "0f1a2b3c-4d5e-4f60-8a9b-0c1d2e3f4a5b",
+  "request_id": "9a8b7c6d-5e4f-4a3b-9c2d-1e0f9a8b7c6d",
+  "error_location_code": "MODEL:VALIDATOR:FINAL_SCHEMA",
+  "key": "slug",
+  "type": "string.min",
+  "context": { "limit": 1 }
+}

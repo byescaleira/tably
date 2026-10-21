@@ -13,6 +13,10 @@ O `TablyDesignSystem` é o único lugar com valores visuais. As features usam s�
 | Ícone | `Tokens/IconSize.swift` | `.icon(.xs/.s/.m/.l/.xl/.hero, weight:)` |
 | Tipografia | `Tokens/Typography.swift` | `.amountHero`, `.amountTitle`, `.amountRow`, `.amountInput`, `.chipLabel`, `.rowTitle`, `.buttonLabel`, `.titleLarge`, `.titleMedium`, `.rowDetail` |
 
+## Exceções às receitas
+
+- **Aba de lista contínua usa `List` + `readableWidth()`, não `AdaptiveList`** (decisão do usuário em 21/10/2026, `decisions.md`). Vale para listas de uma seção só que crescem por paginação, como o feed: nas colunas do `AdaptiveList` a segunda coluna ficaria vazia. Abas com várias seções continuam no `AdaptiveList`.
+
 ## Cores
 
 - Paleta retrô do sistema visual (`Color.retroMustard`, `.retroOrange`, `.retroRust`, `.retroOlive`, `.retroTeal`, `.retroDenim`, `.retroPlum`, `.retroBrown`, `.retroCream`), com variante escura.

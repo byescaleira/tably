@@ -87,3 +87,40 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
 - **O status 503 do `/status` não traz o corpo**, porque o cliente trata todo não 2xx como erro; para saber se o TabNews está fora, basta o código.
 - **Revisão de código da fase 2: um tipo público por arquivo.** Os arquivos que juntavam respostas e pedidos (`SystemPayloads`, `ContentRequests` e outros) foram separados, um tipo por arquivo, como manda o apple-sdd; os corpos internos ficam junto da rota ou do tipo que os usa.
 - **Apagar o link de origem é explícito.** `ContentUpdateBody(removesSourceUrl: true)` manda `"source_url": null`, porque `nil` nos outros campos quer dizer "não mudar" e some do corpo. Criar conteúdo também aceita `slug` e `type` (anúncio).
+
+## 21/10/2026: plano da fase 3
+
+- **O `Item` do template sai na fase 5, não na 3.** Ele é usado pela tela Início e pelo editor de exemplo; tirá-lo agora exigiria uma tela provisória só para ser jogada fora quando o feed substituir o Início.
+- **Cache em banco local separado do banco sincronizado.** O que vem do TabNews é público e recuperável, então não vai para o iCloud da pessoa; o banco sincronizado fica para o que é dela (salvos e bloqueios, nas fases 8 e 11).
+- **Validação do servidor aparece com a mensagem dele.** Os casos conhecidos (sem rede, sessão expirada, senha errada, conta não ativada, sem permissão, não encontrado, muitas tentativas, servidor fora) têm texto próprio nos 10 idiomas; o resto das validações de 400 e 422 mostra o texto do TabNews, em português, porque não há como prever cada regra.
+- **Sessão só neste aparelho.** O token fica no Keychain sem iCloud Keychain, como uma sessão do site em cada navegador; sair num aparelho não derruba os outros.
+- **A entidade é `Publication`, não `Content`.** Um tipo `Content` no domínio sombreia o `Content` do SwiftUI (o parâmetro de `ViewModifier.body(content:)` e das views genéricas) em toda tela que importa o `TablyDomain`; a `WhatsNewScreen` deixou de compilar. "Publicação" é como o TabNews chama post e comentário; os nomes da API (`ContentPayload`) continuam como no servidor.
+
+## 21/10/2026: domínio do TabNews (etapa 3.1)
+
+- **Entidades com propriedades `var` e um `init` curto** (`Publication(id:reference:status:kind:)`), porque a publicação tem 14 campos e o lint limita funções a 7 parâmetros; a conversão da fase 3.2 preenche o resto.
+- **`Account.can(_:)` responde "não" para tudo quando a conta está banida (`nuked`)**, mesmo que sobre alguma permissão, para nenhuma tela oferecer ação que o servidor vai recusar.
+- **`PublicationDraft` repete as regras do TabNews** (título obrigatório no post e até 255, corpo até 20.000, link só `http` ou `https` até 2.000), para o editor avisar antes de enviar; o servidor continua sendo quem decide.
+- **Sete erros novos com texto nos 10 idiomas** (sem internet, sessão encerrada, e-mail ou senha errados, conta não ativada, sem permissão, tentativas demais, TabNews fora do ar) e `.rejected` para a mensagem de validação do servidor.
+
+## 21/10/2026: conversão, erros e repositórios (etapa 3.2)
+
+- **Um gateway concentra o envio.** `TabNewsGateway` pega o token, manda pelo `TabNewsClient`, guarda o cookie renovado, esquece a sessão quando ela expira e traduz o erro; os repositórios só escolhem a rota e convertem. A sessão entra por um protocolo interno (`SessionAccess`), que o `SessionStore` da etapa 3.3 implementa.
+- **Rascunho inválido não sai do aparelho.** `publish` e `edit` conferem `PublicationDraft.isValid` antes de montar o pedido e devolvem `TablyError.onSave`.
+- **Escopo do feed explícito.** Posts, comentários ou tudo viram `with_root` e `with_children` sempre preenchidos, porque o feed geral e o de uma pessoa têm padrões diferentes no TabNews.
+- **Testes do `TablyData` usam `@testable import`** para testar conversão, erros e repositórios, que são internos ao alvo; o resto do app só vê os protocolos.
+
+## 21/10/2026: sessão e conta (etapa 3.3)
+
+- **`SessionStore` é o dono do login.** Um `actor` que lê e grava o token por um `CredentialStore`: no app, o Keychain (`KeychainCredentialStore`, só neste aparelho); nos testes e no banco em memória, um cofre em memória. O banco em memória nunca toca o Keychain.
+- **Sair sempre sai.** Mesmo sem internet ou com erro do servidor, o login local é apagado; só o cancelamento interrompe, e ainda assim limpa antes.
+- **O estado do login é um fluxo** (`sessionStates()`), que começa pelo estado atual e só avisa quando muda, para a fase 6 reagir a entrar, sair e sessão expirada sem consultar o Keychain a cada tela.
+- **Os repositórios do TabNews entram no pacote `Repositories`**, montados pelo `TablyDatabase` com o mesmo gateway e a mesma sessão para todos. Os campos de `Repositories` viraram `var` para um teste trocar um repositório só.
+
+## 21/10/2026: cache offline (etapa 3.4) e fim da fase 3
+
+- **O cache é um banco próprio, não uma configuração do banco do app.** Revê o "banco local separado" do plano: um `ModelContainer` à parte ("TablyCache", sem CloudKit) mantém as entidades do cache fora do schema que o `-TablyInitializeCloudSchema` envia ao CloudKit, fora do plano de migração e fora do export de dados da pessoa.
+- **Só a falta de internet cai para o cache.** Um 404 ou um erro do servidor sobem mesmo com cópia guardada, para a tela não mostrar como atual algo que o TabNews tirou do ar.
+- **A lista do cache diz de quando é** (`Page.source = .cache(data)`); publicação e comentários voltam sem marca, e a tela da fase 5 mostra o aviso de sem internet pelo próprio estado da rede.
+- **`Publication` e `CommentNode` ficaram `Codable`** para o cache guardar o domínio direto em JSON, sem um segundo modelo.
+- **Revisão de código da fase 3.** O vencimento do token pela data passou a avisar a saída no fluxo de estado; a expiração só apaga o token que foi enviado no pedido (sem derrubar um login mais novo); falhar ao ler a conta logo depois de entrar desfaz o login; o Keychain usa `kSecUseDataProtectionKeychain` para o "só neste aparelho" valer no Mac; o cache corrompido é recriado em vez de impedir o app de abrir; editar grava a versão nova no cache; e as árvores de comentários têm limite próprio (100), separado das páginas do feed (50).

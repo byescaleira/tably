@@ -17,7 +17,7 @@ let package = Package(
     targets: [
         .target(name: "TablyDomain"),
         .target(name: "TablyAPI"),
-        .target(name: "TablyData", dependencies: ["TablyDomain"]),
+        .target(name: "TablyData", dependencies: ["TablyDomain", "TablyAPI"]),
         .target(name: "TablyDesignSystem"),
         .target(name: "TablyResource", resources: [.process("Assets")]),
         .target(
@@ -44,7 +44,9 @@ let package = Package(
         .testTarget(name: "TablyDomainTests", dependencies: ["TablyDomain"]),
         .testTarget(
             name: "TablyAPITests", dependencies: ["TablyAPI"], resources: [.copy("Fixtures")]),
-        .testTarget(name: "TablyDataTests", dependencies: ["TablyDomain", "TablyData"]),
+        .testTarget(
+            name: "TablyDataTests", dependencies: ["TablyDomain", "TablyData", "TablyAPI"],
+            resources: [.copy("Fixtures")]),
         .testTarget(name: "TablyDesignSystemTests", dependencies: ["TablyDesignSystem"]),
         .testTarget(name: "TablyResourceTests", dependencies: ["TablyResource"]),
         .testTarget(

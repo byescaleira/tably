@@ -1,0 +1,18 @@
+import Foundation
+import TablyDomain
+import Testing
+
+struct TablyErrorTests {
+    @Test(arguments: [
+        TablyError.offline, .sessionExpired, .invalidCredentials, .accountNotActivated, .notAllowed,
+        .tooManyRequests, .serverUnavailable, .missingRecord, .onFetch, .onSave, .onRemove,
+    ])
+    func everyKnownErrorHasAMessage(error: TablyError) {
+        #expect(error.errorDescription?.isEmpty == false)
+    }
+
+    @Test func aRejectionShowsTheServerMessage() {
+        let message = "O conteúdo enviado parece ser duplicado."
+        #expect(TablyError.rejected(message).errorDescription == message)
+    }
+}

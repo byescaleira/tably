@@ -1,0 +1,15 @@
+{
+  "id": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+  "username": "rafaelescaleira",
+  "email": "rafael@exemplo.com.br",
+  "description": "Dev iOS. Escrevo sobre Swift.",
+  "notifications": true,
+  "features": [
+    "create:session", "read:session", "create:content", "create:content:text_root",
+    "create:content:text_child", "update:content", "update:user"
+  ],
+  "tabcoins": 120,
+  "tabcash": 34,
+  "created_at": "2025-03-02T18:00:00.000Z",
+  "updated_at": "2026-10-21T10:00:00.000Z"
+}

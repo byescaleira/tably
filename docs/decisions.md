@@ -169,3 +169,10 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
 - **Chevron do `<details>` terciário e linha de toque de 44 pt**, como as linhas que se abrem nas outras telas; na Apple TV o cartão não recebe o foco do bloco, porque o botão dele já recebe.
 - **Coluna de leitura de 1100 pt na Apple TV (560 pt nas outras plataformas).** Com 560 pt, o corpo da TV cabia em umas 35 letras por linha numa tela de 1920 pt (pedido do usuário em 21/10/2026); 1100 pt dá cerca de 70. O token `.readableColumn` muda por plataforma, então valem também as outras telas com `readableWidth()`. Atenção ao build incremental: o valor padrão do argumento de `readableWidth()` é avaliado no módulo que chama, e mudar só o token não recompila quem chama; foi preciso tocar nesses arquivos.
 - **Na Apple TV, o post vai virar duas páginas lado a lado, e não duas colunas roladas.** O usuário sugeriu duas colunas como nas telas do app; o `AdaptiveList` alterna seções independentes entre colunas, o que num post vira leitura em zigue-zague, e colunas de jornal roladas obrigam a descer a primeira e voltar ao topo para ler a segunda. O usuário escolheu páginas lado a lado viradas pelo controle, que mantêm a ordem de leitura; entra na fase 10.
+
+## 21/10/2026: plano da fase 5 (ler o TabNews)
+
+- **Fase 5 em cinco etapas, spec em `docs/feed.md`.** Feed, post, comentários, perfil e a saída do template, cada uma testável sozinha e com parada para o ok do usuário.
+- **Feed e perfil no `FeatureFeed`, post e comentários no `FeatureContent`.** O perfil é uma lista de publicações com a mesma linha do feed; o post e a árvore dividem o mesmo model e a mesma rolagem.
+- **A ordem e os números são os do site, sem filtro próprio.** Relevantes é `strategy=relevant` e Recentes é `strategy=new`; filtros e alertas ficam no Pro (fase 11).
+- **Trabalho num worktree (`.claude/worktrees/feed`).** Outra sessão do usuário estava no `feature/app-icon` com mudanças sem commit no checkout principal; a fase 5 sai da `development` num worktree para não mexer nelas.

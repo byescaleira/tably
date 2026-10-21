@@ -53,6 +53,16 @@ public enum MarkdownText {
         .joined(separator: ", ")
     }
 
+    public static func highlighted(_ code: String, language: String?) -> AttributedString {
+        var result = AttributedString()
+        for token in CodeHighlighter.tokens(code, language: language) {
+            var piece = AttributedString(token.text)
+            piece.foregroundColor = token.kind.color
+            result += piece
+        }
+        return result
+    }
+
     public static func isImageOnly(_ inlines: [MarkdownInline]) -> Bool {
         inlines.contains { if case .image = $0 { true } else { false } }
             && inlines.allSatisfy {

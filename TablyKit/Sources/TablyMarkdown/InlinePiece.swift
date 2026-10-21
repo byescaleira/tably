@@ -4,6 +4,7 @@ enum InlinePiece {
     struct Delimiter {
         let character: Character
         var count: Int
+        let length: Int
         let canOpen: Bool
         let canClose: Bool
     }

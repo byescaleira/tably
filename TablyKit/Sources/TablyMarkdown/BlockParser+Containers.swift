@@ -56,7 +56,7 @@ extension BlockParser {
                 inner += Array(repeating: "", count: blanks) + [line.droppingIndentation(4)]
                 blanks = 0
             } else if blanks == 0, let last = inner.last,
-                BlockSyntax.footnoteDefinition(line) == nil,
+                BlockSyntax.footnoteDefinition(line, patterns: context.patterns) == nil,
                 continuesParagraph(after: last, with: line)
             {
                 inner.append(line.withoutIndentation)
@@ -98,7 +98,7 @@ extension BlockParser {
     private func item(_ itemLines: [String]) -> MarkdownListItem {
         var itemLines = itemLines
         var task: MarkdownListItem.Task?
-        if let first = itemLines.first, let match = first.prefixMatch(of: /\[([ xX])\](?:[ ]|$)/) {
+        if let first = itemLines.first, let match = first.prefixMatch(of: context.patterns.task) {
             task = match.output.1 == " " ? .open : .done
             itemLines[0] = String(first.dropFirst(match.output.0.count))
         }

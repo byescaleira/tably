@@ -8,20 +8,22 @@ enum HTMLEntities {
         "deg": "°", "plusmn": "±", "larr": "←", "rarr": "→", "uarr": "↑", "darr": "↓",
     ]
 
-    static func decode(_ characters: [Character], at start: Int) -> (String, Int)? {
+    static func decode(_ characters: [Character], at start: Int, patterns: Patterns) -> (
+        String, Int
+    )? {
         let window = String(characters[start..<min(characters.count, start + 40)])
-        if let match = window.prefixMatch(of: /&#([0-9]{1,7});/),
+        if let match = window.prefixMatch(of: patterns.decimalEntity),
             let value = UInt32(match.output.1), let scalar = Unicode.Scalar(value), value != 0
         {
             return (String(Character(scalar)), match.output.0.count)
         }
-        if let match = window.prefixMatch(of: /&#[xX]([0-9a-fA-F]{1,6});/),
+        if let match = window.prefixMatch(of: patterns.hexEntity),
             let value = UInt32(match.output.1, radix: 16), let scalar = Unicode.Scalar(value),
             value != 0
         {
             return (String(Character(scalar)), match.output.0.count)
         }
-        if let match = window.prefixMatch(of: /&([A-Za-z][A-Za-z0-9]{1,31});/),
+        if let match = window.prefixMatch(of: patterns.namedEntity),
             let text = named[String(match.output.1)]
         {
             return (text, match.output.0.count)
@@ -29,7 +31,7 @@ enum HTMLEntities {
         return nil
     }
 
-    static func unescape(_ text: String) -> String {
+    static func unescape(_ text: String, patterns: Patterns) -> String {
         let characters = Array(text)
         var result = ""
         var index = 0
@@ -40,7 +42,9 @@ enum HTMLEntities {
             {
                 result.append(characters[index + 1])
                 index += 2
-            } else if character == "&", let (decoded, length) = decode(characters, at: index) {
+            } else if character == "&",
+                let (decoded, length) = decode(characters, at: index, patterns: patterns)
+            {
                 result += decoded
                 index += length
             } else {

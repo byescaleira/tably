@@ -103,4 +103,14 @@ struct MarkdownTextTests {
         #expect(document.footnoteNumbers == ["y": 1, "x": 2])
         #expect(MarkdownList(ordered: true, start: 3, items: []).number(at: 2) == 5)
     }
+
+    @Test func colorsCodeFromTheDesignSystem() {
+        let text = MarkdownText.highlighted("let nome = \"Tably\"", language: "swift")
+        #expect(String(text.characters) == "let nome = \"Tably\"")
+        #expect(text.runs.compactMap(\.foregroundColor) == [Color.retroDenim, Color.retroTeal])
+        #expect(CodeToken.Kind.comment.color == .secondary)
+        #expect(CodeToken.Kind.plain.color == nil)
+        #expect(MarkdownBlock.details(summary: [], blocks: []).receivesFocus == false)
+        #expect(MarkdownBlock.rule.receivesFocus)
+    }
 }

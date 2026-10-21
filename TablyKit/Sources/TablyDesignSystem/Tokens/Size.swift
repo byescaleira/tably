@@ -9,7 +9,11 @@ extension CGFloat {
     public static let medallion: CGFloat = 112
     public static let barHeight: CGFloat = 10
     public static let rowHeight: CGFloat = 44
-    public static let readableColumn: CGFloat = 560
+    #if os(tvOS)
+        public static let readableColumn: CGFloat = 1100
+    #else
+        public static let readableColumn: CGFloat = 560
+    #endif
     public static let inspectorMin: CGFloat = 320
     public static let inspectorIdeal: CGFloat = 400
     public static let inspectorMax: CGFloat = 480

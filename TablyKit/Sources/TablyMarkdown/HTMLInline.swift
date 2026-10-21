@@ -12,73 +12,106 @@ enum HTMLInline {
         "mark", "a",
     ]
 
-    static func resolve(_ pieces: [InlinePiece]) -> [MarkdownInline] {
-        Emphasis.resolve(pair(pieces))
+    static let dropped: Set<String> = [
+        "script", "style", "iframe", "textarea", "noscript", "template",
+    ]
+
+    static func resolve(_ pieces: [InlinePiece], patterns: Patterns) -> [MarkdownInline] {
+        let tags = pieces.map { piece -> Tag? in
+            if case .html(let raw) = piece { tag(raw, patterns: patterns) } else { nil }
+        }
+        let partners = partners(of: tags)
+        return build(pieces, tags: tags, partners: partners, range: pieces.indices, depth: 0)
     }
 
-    static func tag(_ raw: String) -> Tag? {
+    static func tag(_ raw: String, patterns: Patterns) -> Tag? {
         guard
             let match = raw.wholeMatch(
-                of: /<(\/?)([A-Za-z][A-Za-z0-9-]*)((?:\s+[^<>]*?)?)\s*\/?>/)
+                of: patterns.htmlTag)
         else { return nil }
         var attributes: [String: String] = [:]
         for attribute in String(match.output.3).matches(
-            of: /([A-Za-z_:][A-Za-z0-9_.:-]*)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))/)
+            of: patterns.htmlAttribute)
         {
             let value = attribute.output.2 ?? attribute.output.3 ?? attribute.output.4 ?? ""
             attributes[String(attribute.output.1).lowercased()] = HTMLEntities.unescape(
-                String(value))
+                String(value), patterns: patterns)
         }
         return Tag(
             name: String(match.output.2).lowercased(), isClosing: !match.output.1.isEmpty,
             attributes: attributes)
     }
 
-    private static func pair(_ pieces: [InlinePiece]) -> [InlinePiece] {
+    private static func partners(of tags: [Tag?]) -> [Int: Int] {
+        var open: [String: [Int]] = [:]
+        var partners: [Int: Int] = [:]
+        for (index, tag) in tags.enumerated() {
+            guard let tag, paired.contains(tag.name) || dropped.contains(tag.name) else { continue }
+            if !tag.isClosing {
+                open[tag.name, default: []].append(index)
+            } else if let start = open[tag.name]?.popLast() {
+                partners[start] = index
+            }
+        }
+        return partners
+    }
+
+    private static func build(
+        _ pieces: [InlinePiece], tags: [Tag?], partners: [Int: Int], range: Range<Int>, depth: Int
+    ) -> [MarkdownInline] {
         var result: [InlinePiece] = []
-        var index = 0
-        while index < pieces.count {
-            guard case .html(let raw) = pieces[index], let open = tag(raw), !open.isClosing else {
+        var index = range.lowerBound
+        while index < range.upperBound {
+            guard let tag = tags[index], !tag.isClosing else {
                 if case .html = pieces[index] {
-                    index += 1
-                    continue
+                } else {
+                    result.append(pieces[index])
                 }
-                result.append(pieces[index])
                 index += 1
                 continue
             }
-            if let void = voidNode(open) {
+            if let void = voidNode(tag) {
                 result.append(.node(void))
                 index += 1
-            } else if paired.contains(open.name),
-                let end = closing(open.name, in: pieces, after: index)
-            {
-                let content = resolve(Array(pieces[(index + 1)..<end]))
-                result.append(contentsOf: wrap(open, content).map(InlinePiece.node))
+            } else if let end = partners[index], end < range.upperBound {
+                if !dropped.contains(tag.name) {
+                    let inner = (index + 1)..<end
+                    let content =
+                        depth < ParseContext.maximumDepth
+                        ? build(
+                            pieces, tags: tags, partners: partners, range: inner, depth: depth + 1)
+                        : Emphasis.resolve(
+                            visible(pieces, tags: tags, partners: partners, range: inner))
+                    result.append(contentsOf: wrap(tag, content).map(InlinePiece.node))
+                }
                 index = end + 1
+            } else if dropped.contains(tag.name) {
+                index = range.upperBound
             } else {
                 index += 1
             }
         }
-        return result
+        return Emphasis.resolve(result)
     }
 
-    private static func closing(_ name: String, in pieces: [InlinePiece], after start: Int) -> Int?
-    {
-        var depth = 0
-        for index in (start + 1)..<pieces.count {
-            guard case .html(let raw) = pieces[index], let candidate = tag(raw),
-                candidate.name == name
-            else { continue }
-            if !candidate.isClosing {
-                depth += 1
-            } else if depth == 0 {
-                return index
-            } else {
-                depth -= 1
+    private static func visible(
+        _ pieces: [InlinePiece], tags: [Tag?], partners: [Int: Int], range: Range<Int>
+    ) -> [InlinePiece] {
+        var result: [InlinePiece] = []
+        var index = range.lowerBound
+        while index < range.upperBound {
+            if let tag = tags[index], dropped.contains(tag.name), !tag.isClosing {
+                guard let end = partners[index], end < range.upperBound else { break }
+                index = end + 1
+                continue
             }
+            if case .html = pieces[index] {
+            } else {
+                result.append(pieces[index])
+            }
+            index += 1
         }
-        return nil
+        return result
     }
 
     private static func voidNode(_ tag: Tag) -> MarkdownInline? {

@@ -6,6 +6,9 @@ final class InlineParser {
     var position = 0
     var pieces: [InlinePiece] = []
     var buffer = ""
+    var openers: [Int] = []
+    var deactivatedBelow = 0
+    var nextFound: [Character: (from: Int, found: Int?)] = [:]
 
     private init(_ text: String, context: ParseContext) {
         characters = Array(text)
@@ -15,7 +18,9 @@ final class InlineParser {
     static func parse(_ text: String, context: ParseContext) -> [MarkdownInline] {
         let parser = InlineParser(text, context: context)
         parser.scan()
-        return InlineText.decorate(HTMLInline.resolve(parser.pieces))
+        return InlineText.decorate(
+            HTMLInline.resolve(parser.pieces, patterns: context.patterns),
+            patterns: context.patterns)
     }
 
     private func scan() {
@@ -43,6 +48,19 @@ final class InlineParser {
 
     func character(at index: Int) -> Character? {
         characters.indices.contains(index) ? characters[index] : nil
+    }
+
+    func nextIndex(of target: Character, from start: Int) -> Int? {
+        if let cached = nextFound[target], cached.from <= start,
+            cached.found.map({ $0 >= start }) ?? true
+        {
+            return cached.found
+        }
+        var index = start
+        while index < characters.count, characters[index] != target { index += 1 }
+        let found = index < characters.count ? index : nil
+        nextFound[target] = (start, found)
+        return found
     }
 
     func flush() {
@@ -94,10 +112,16 @@ final class InlineParser {
         let canClose =
             mark == "_"
             ? rightFlanking && (!leftFlanking || after.isMarkdownPunctuation) : rightFlanking
-        append(
-            .delimiter(
-                InlinePiece.Delimiter(
-                    character: mark, count: end - position, canOpen: canOpen, canClose: canClose)))
+        let count = end - position
+        if count > ParseContext.maximumDepth || (mark == "~" && count > 2) {
+            buffer += String(repeating: mark, count: count)
+        } else {
+            append(
+                .delimiter(
+                    InlinePiece.Delimiter(
+                        character: mark, count: count, length: count, canOpen: canOpen,
+                        canClose: canClose)))
+        }
         position = end
     }
 }

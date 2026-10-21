@@ -16,11 +16,15 @@ struct MarkdownBlockView: View {
         case .list(let list):
             MarkdownListView(list: list)
         case .code(let language, let text):
-            MarkdownCode(title: title(MarkdownText.codeTitle(language)), text: text)
+            MarkdownCode(
+                title: title(MarkdownText.codeTitle(language)),
+                text: MarkdownText.highlighted(text, language: language))
         case .math(let text):
-            MarkdownCode(title: Text("Formula"), text: text)
+            MarkdownCode(title: Text("Formula"), text: AttributedString(text))
         case .table(let table):
             MarkdownTableView(table: table)
+        case .details(let summary, let blocks):
+            MarkdownDetails(summary: summary, blocks: blocks)
         case .rule:
             Divider()
         case .html(let html):
@@ -122,5 +126,23 @@ extension View {
         #else
             textSelection(.enabled)
         #endif
+    }
+
+    @ViewBuilder func markdownFocusable(_ isFocusable: Bool) -> some View {
+        #if os(tvOS)
+            if isFocusable {
+                focusable()
+            } else {
+                self
+            }
+        #else
+            self
+        #endif
+    }
+}
+
+extension MarkdownBlock {
+    public var receivesFocus: Bool {
+        if case .details = self { false } else { true }
     }
 }

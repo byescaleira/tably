@@ -15,10 +15,12 @@ public struct MarkdownView: View {
     }
 
     public var body: some View {
-        VStack(alignment: .leading, spacing: .spaceL) {
-            MarkdownBlocks(blocks: document.blocks)
+        LazyVStack(alignment: .leading, spacing: .spaceL) {
+            ForEach(Array(document.blocks.enumerated()), id: \.offset) { _, block in
+                MarkdownBlockView(block: block).markdownFocusable(block.receivesFocus)
+            }
             if !document.footnotes.isEmpty {
-                MarkdownFootnotes(footnotes: document.footnotes)
+                MarkdownFootnotes(footnotes: document.footnotes).markdownFocusable(true)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)

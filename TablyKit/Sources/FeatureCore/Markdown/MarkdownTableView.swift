@@ -7,7 +7,7 @@ struct MarkdownTableView: View {
     let table: MarkdownTable
 
     var body: some View {
-        ScrollView(.horizontal) {
+        MarkdownHorizontalScroll {
             Grid(alignment: .leading, horizontalSpacing: .spaceL, verticalSpacing: .spaceS) {
                 GridRow {
                     ForEach(Array(table.header.enumerated()), id: \.offset) { column, cell in

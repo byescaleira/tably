@@ -22,7 +22,7 @@ O plano do Tably em fases numeradas, a partir do [brief.md](brief.md). Cada fase
 | 7 | **Participar:** qualificar com TabCoins, comentar, publicar, editar e excluir conteúdo, editar perfil, saldo de TabCoins e TabCash | Tudo o que a conta faz no site, sempre grátis |
 | 8 | **Segurança da comunidade:** denunciar, bloquear e ocultar usuários e conteúdos no aparelho; pedido de exclusão de conta por e-mail; aviso de cliente não oficial | Exigência da revisão (diretriz 1.2) para conteúdo de terceiros |
 | 9 | **Guias e primeira abertura:** onboarding, estados vazios e de erro com Lottie, dicas (TipKit) | Explica TabCoins e TabCash para quem chega |
-| 10 | **Layout por plataforma:** iPad e Mac em colunas, Apple TV com foco e leitura de longe (ler e qualificar; publicar fica no iPhone, iPad e Mac), visionOS | As cinco plataformas da 1.0 |
+| 10 | **Layout por plataforma:** iPad e Mac em colunas, Apple TV com foco e leitura de longe, com o post em duas páginas lado a lado viradas pelo controle (ler e qualificar; publicar fica no iPhone, iPad e Mac), visionOS | As cinco plataformas da 1.0 |
 | 11 | **Tably Pro:** `FeatureStore`, paywall, salvos e leitura offline sincronizados pelo iCloud, temas e ícones, filtros e alertas de respostas | Freemium decidido no brief |
 | 12 | **Integrações (grátis):** widgets, App Intents com Siri e Apple Intelligence, Atalhos, Spotlight, notificações de respostas por atualização em segundo plano | O que o site não consegue fazer |
 | 13 | **Inteligência no aparelho:** Foundation Models para resumir o post e a discussão, atrás da flag `intelligence` até virar função de produto | Pro, sem mandar o texto para fora do aparelho |

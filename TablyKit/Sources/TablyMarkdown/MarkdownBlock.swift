@@ -10,4 +10,5 @@ public indirect enum MarkdownBlock: Hashable, Sendable {
     case table(MarkdownTable)
     case rule
     case html(String)
+    case details(summary: [MarkdownInline], blocks: [MarkdownBlock])
 }

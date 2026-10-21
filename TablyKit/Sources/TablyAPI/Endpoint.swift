@@ -12,16 +12,18 @@ public struct Endpoint<Value: Sendable>: Sendable {
     public let path: [String]
     public let query: [URLQueryItem]
     public let body: Data?
+    public let accept: String
     let decode: @Sendable (Data) throws -> Value
 
     init(
         method: HTTPMethod, path: [String], query: [URLQueryItem], body: Data?,
-        decode: @escaping @Sendable (Data) throws -> Value
+        accept: String = "application/json", decode: @escaping @Sendable (Data) throws -> Value
     ) {
         self.method = method
         self.path = path
         self.query = query
         self.body = body
+        self.accept = accept
         self.decode = decode
     }
 }
@@ -45,7 +47,7 @@ extension Endpoint where Value: Decodable {
 }
 
 extension Endpoint where Value == Data {
-    public init(raw path: [String], query: [URLQueryItem] = []) {
-        self.init(method: .get, path: path, query: query, body: nil) { $0 }
+    public init(raw path: [String], accept: String, query: [URLQueryItem] = []) {
+        self.init(method: .get, path: path, query: query, body: nil, accept: accept) { $0 }
     }
 }

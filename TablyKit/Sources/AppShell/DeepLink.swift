@@ -23,10 +23,9 @@ enum DeepLink: Equatable {
         #endif
         default:
             if let username = url.host(), !username.isEmpty, !Self.reserved.contains(username),
-                let slug = path, !slug.isEmpty
+                let route = TabNewsLink.route(path: [username] + (path.map { [$0] } ?? []))
             {
-                self = .route(
-                    .publication(PublicationReference(username: username, slug: slug)), in: .home)
+                self = .route(route, in: .home)
             } else {
                 self = .section(.home)
             }

@@ -52,6 +52,14 @@ public struct MainScreen: View {
                 navigation.open(route, in: section)
             }
         )
+        .environment(
+            \.openURL,
+            OpenURLAction { url in
+                guard let route = TabNewsLink.route(for: url) else { return .systemAction }
+                navigation.open(route, in: navigation.selectedSection)
+                return .handled
+            }
+        )
         .onChange(of: session.generation, initial: true) { launch.finish(.content) }
         .task(id: launch.isComplete) {
             try? await Task.sleep(for: launch.isComplete ? .milliseconds(600) : .seconds(8))

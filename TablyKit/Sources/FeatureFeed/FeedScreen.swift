@@ -52,6 +52,7 @@ private struct FeedOrderPicker: View {
             }
         }
         .pickerStyle(.segmented)
+        .controlSize(.large)
         .labelsHidden()
         .sensoryFeedback(.selection, trigger: feed.order)
     }
@@ -88,27 +89,13 @@ private struct FeedPublicationsSection: View {
                 }
             } else {
                 ForEach(feed.publications) { publication in
-                    FeedPublicationLink(publication: publication)
-                        .task { await feed.loadMoreIfNeeded(after: publication) }
+                    PublicationLink(
+                        publication: publication, summary: feed.summary(of: publication)
+                    )
+                    .task { await feed.loadMoreIfNeeded(after: publication) }
                 }
             }
         }
-    }
-}
-
-private struct FeedPublicationLink: View {
-    @Environment(FeedModel.self) private var feed
-    @Environment(\.open) private var open
-    @Environment(\.navigationSection) private var section
-    let publication: Publication
-
-    var body: some View {
-        Button {
-            open(.publication(publication.reference), in: section)
-        } label: {
-            PublicationRow(summary: feed.summary(of: publication))
-        }
-        .buttonStyle(.plain)
     }
 }
 
@@ -122,9 +109,7 @@ private struct FeedFooterSection: View {
             }
         } else if feed.footerError != nil {
             Section {
-                Button("Try Again", systemImage: "arrow.clockwise") {
-                    Task { await feed.retry() }
-                }
+                RetryButton { await feed.retry() }
             } footer: {
                 Text(feed.footerErrorDescription)
             }

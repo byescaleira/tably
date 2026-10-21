@@ -22,7 +22,7 @@ struct ContentComments: View {
             } else if content.commentsFailure != nil {
                 CommentsFailure()
             } else if content.hasNoComments {
-                Text(content.emptyCommentsText).font(.body).foregroundStyle(.secondary)
+                EmptySectionView(content.emptyCommentsText, animation: .conversation)
             } else {
                 ForEach(
                     content.commentRows(
@@ -64,13 +64,7 @@ private struct CommentsFailure: View {
     var body: some View {
         VStack(alignment: .leading, spacing: .spaceS) {
             Text(content.commentsFailureDescription).font(.rowDetail).foregroundStyle(.secondary)
-            Button {
-                Task { await content.loadComments() }
-            } label: {
-                Label("Try Again", systemImage: "arrow.clockwise")
-                    .frame(minHeight: .rowHeight)
-                    .contentShape(.rect)
-            }
+            RetryButton { await content.loadComments() }
         }
     }
 }
@@ -78,6 +72,8 @@ private struct CommentsFailure: View {
 private struct CommentRowView: View {
     @Environment(ContentModel.self) private var content
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.open) private var open
+    @Environment(\.navigationSection) private var section
     let row: CommentRow
 
     var body: some View {
@@ -90,6 +86,18 @@ private struct CommentRowView: View {
             .buttonStyle(.plain)
             .accessibilityLabel(row.accessibilityLabel)
             .accessibilityValue(row.isCollapsed ? Text("Collapsed") : Text("Expanded"))
+            .contextMenu {
+                if let author = row.author, let title = row.profileTitle {
+                    Button(title, systemImage: "person") {
+                        open(.person(username: author), in: section)
+                    }
+                }
+            }
+            .accessibilityActions {
+                if let author = row.author, let title = row.profileTitle {
+                    Button(title) { open(.person(username: author), in: section) }
+                }
+            }
             if !row.isCollapsed {
                 CommentBody(row: row)
             }

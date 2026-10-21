@@ -9,7 +9,8 @@ struct DeepLinkTests {
         ("tably://items/new", DeepLink.route(.item(id: nil), in: .home)),
         ("tably://items/abc", DeepLink.route(.item(id: "abc"), in: .home)),
         ("tably://settings", DeepLink.section(.settings)),
-        ("tably://unknown", DeepLink.section(.home)),
+        ("tably://unknown", DeepLink.route(.person(username: "unknown"), in: .home)),
+        ("tably://recentes", DeepLink.section(.home)),
         (
             "tably://filipe/como-aprendi-swift",
             DeepLink.route(

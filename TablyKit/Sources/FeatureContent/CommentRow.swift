@@ -13,6 +13,10 @@ public struct CommentRow: Identifiable, Hashable, Sendable {
 
     public var isRemoved: Bool { author == nil }
 
+    public var profileTitle: String? {
+        author.map { String(appLocalized: "View Profile of \($0)") }
+    }
+
     public var authorText: String { author ?? String(appLocalized: "Comment removed") }
 
     public var replyingText: String? {

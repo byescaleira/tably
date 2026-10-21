@@ -35,7 +35,7 @@ let package = Package(
             dependencies: ["TablyDomain", "TablyDesignSystem", "TablyMarkdown", "FeatureCore"]),
         .target(
             name: "FeatureFeed",
-            dependencies: ["TablyDomain", "TablyDesignSystem", "FeatureCore"]),
+            dependencies: ["TablyDomain", "TablyDesignSystem", "TablyMarkdown", "FeatureCore"]),
         .target(
             name: "FeatureHome",
             dependencies: ["TablyDomain", "TablyDesignSystem", "FeatureCore"]),

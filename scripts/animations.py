@@ -295,7 +295,28 @@ def widgets():
 
 
 
+def conversation():
+    left = icon("bubble.left.fill", "tint", 72, float_y(118, 84, 4, start=40, step=60), delay=0)
+    left["ks"]["s"] = appear(0, 30, overshoot=108, start=40)
+    right = icon("bubble.right.fill", "denim", 58, float_y(214, 104, 4, start=60, step=60), delay=18)
+    right["ks"]["s"] = appear(18, 30, overshoot=110, start=40)
+    dots = icon("ellipsis", "paper", 10, (118, 78), alpha=100,
+                opacity=anim([(30, 0), (44, 100), (100, 100), (112, 40), (124, 100)]))
+    return [left, right, dots]
+
+
+def posts():
+    page = icon("doc.text.fill", "tint", 84, float_y(150, 90, 4, start=40, step=60), delay=0)
+    page["ks"]["s"] = appear(0, 30, overshoot=106, start=50)
+    spark = icon("sparkles", "mustard", 36, (222, 52), delay=30)
+    spark["ks"]["s"] = appear(30, 26, overshoot=120, start=40)
+    pencil = icon("pencil", "ink", 32, (92, 128), delay=44, alpha=55, rotation=settle(44, [-10, 4]))
+    return [page, spark, pencil]
+
+
 ANIMATIONS = {
+    "conversation": conversation,
+    "posts": posts,
     "backup": backup,
     "done": done,
     "editor": editor,

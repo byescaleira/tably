@@ -29,6 +29,12 @@ struct PublicationSummaryTests {
         #expect(parts[3] == PublicationSummary.age(of: now.addingTimeInterval(-7_200), now: now))
     }
 
+    @Test func aProfileRowLeavesTheAuthorOut() {
+        let summary = PublicationSummary(publication(), now: now, showsAuthor: false)
+        #expect(!summary.details.contains("filipe"))
+        #expect(summary.details.components(separatedBy: " · ").count == 3)
+    }
+
     @Test func showsTheSourceDomainWithoutWWW() {
         #expect(
             PublicationSummary(publication(source: "https://www.GitHub.com/a/b"), now: now).domain
@@ -40,6 +46,18 @@ struct PublicationSummaryTests {
         #expect(
             PublicationSummary(publication(title: "  "), now: now).title
                 == String(appLocalized: "Untitled"))
+    }
+
+    @Test func aCommentUsesTheStartOfItsText() {
+        var comment = publication(title: nil)
+        comment.parentID = "root"
+        comment.body =
+            "Concordo **muito**.\nVeja [isto](https://x.com): " + String(repeating: "a", count: 300)
+        let summary = PublicationSummary(PublicationSummary.titled(comment), now: now)
+        #expect(summary.title.hasPrefix("Concordo muito. Veja isto:"))
+        #expect(PublicationSummary.titled(publication()).title == "Como aprendi Swift")
+        #expect(summary.title.count == PublicationSummary.excerptLength + 1)
+        #expect(summary.authorProfileTitle == String(appLocalized: "View Profile of \("filipe")"))
     }
 
     @Test func aFutureDateReadsAsNow() {

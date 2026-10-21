@@ -63,6 +63,41 @@ import XCTest
             XCTAssertTrue(app.buttons["Relevant"].firstMatch.waitForExistence(timeout: 10))
         }
 
+        @MainActor func testACommentCollapsesAndExpands() {
+            let app = XCUIApplication.tably()
+            app.launchArguments += [
+                "-tably.developer.openURL",
+                "tably://welovetech/sera-que-esse-sera-o-futuro-do-dev",
+            ]
+            app.launch()
+            let comment = app.buttons.matching(NSPredicate(format: "value == 'Expanded'"))
+                .firstMatch
+            var swipes = 0
+            while !(comment.exists && comment.isHittable) && swipes < 10 {
+                app.swipeUp()
+                swipes += 1
+            }
+            XCTAssertTrue(comment.isHittable)
+            let label = comment.label
+            comment.tap()
+            let collapsed = app.buttons.matching(
+                NSPredicate(format: "value == 'Collapsed' AND label BEGINSWITH %@", label)
+            )
+            .firstMatch
+            XCTAssertTrue(collapsed.waitForExistence(timeout: 5))
+            let labels = XCTAttachment(string: "expanded: \(label)\ncollapsed: \(collapsed.label)")
+            labels.name = "comment-labels"
+            labels.lifetime = .keepAlways
+            add(labels)
+            capture("comment-collapsed")
+            collapsed.tap()
+            XCTAssertTrue(
+                app.buttons.matching(
+                    NSPredicate(format: "value == 'Expanded' AND label == %@", label)
+                )
+                .firstMatch.waitForExistence(timeout: 5))
+        }
+
         @MainActor private func capture(_ name: String) {
             let screenshot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
             screenshot.name = name

@@ -4,10 +4,15 @@ import TablyDomain
 
 extension ContentModel {
     public var title: String {
-        publication.map(PublicationSummary.title(of:)) ?? ""
+        guard let publication else { return "" }
+        return publication.isComment
+            ? String(appLocalized: "Comment by \(reference.username)")
+            : PublicationSummary.title(of: publication)
     }
 
     public var author: String { reference.username }
+
+    public var bylineAuthor: String? { isComment ? nil : author }
 
     public var headerTitle: String { isLoading ? exampleTitle : title }
 
@@ -90,7 +95,8 @@ extension ContentModel {
     }
 
     public var accessibilityHeader: String {
-        ([title, author] + dateParts + [editedText].compactMap(\.self) + statsParts)
+        ([title] + [bylineAuthor].compactMap(\.self) + dateParts + [editedText].compactMap(\.self)
+            + statsParts)
             .joined(separator: ", ")
     }
 }

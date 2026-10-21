@@ -31,3 +31,24 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
 - **Brief aprovado pelo usuário, sem mudanças de público nem de posicionamento.**
 - **Nome na loja "Tably: Reader for TabNews" (en-US) e "Tably: Leitor do TabNews" (pt-BR)**, por decisão do usuário. Se a revisão recusar a marca "TabNews", a alternativa é "Tably: Tech News Community".
 - **Tably Pro**, por decisão do usuário: temas e ícones, widgets, leitura offline e salvos sincronizados pelo iCloud, filtros e alertas de respostas, inteligência no aparelho com Foundation Models e App Intents com a Siri e a Apple Intelligence. Tudo o que o site faz continua grátis. Os preços ficam para a fase da loja.
+
+## 20/10/2026: Apple TV como quinta plataforma (fase 1)
+
+- **tvOS 27 entra no mesmo pacote e no mesmo target do app**, sem target separado, como o Mac e o visionOS. O template não tinha tvOS; ele foi acrescentado ao `Package.swift`, aos quatro blocos de configuração do projeto e ao `scripts/build.sh`, que agora compila iOS, macOS, tvOS e visionOS por padrão.
+- **Os desvios do tvOS seguem o ramo do visionOS sempre que a falta é a mesma** (fundo do sistema, sem inspector, sem teclado na rolagem), para não abrir um terceiro caminho. A tabela fica em `architecture.md › Plataformas`.
+- **Sem deslizar na Apple TV.** O controle remoto não tem gesto de deslizar em linha, e toda linha com ação já tem as mesmas ações no menu de contexto (pressionar e segurar), então o deslizar some sem perder nada. Um segundo `contextMenu` empilhado esconderia o primeiro.
+- **Sem "Export Data" na tela de atualização obrigatória da Apple TV**, por decisão do usuário ("pode remover o exportar data da Apple TV"). O tvOS não tem `fileExporter` nem onde salvar arquivo. Os dados do Tably ficam na conta do TabNews e no iCloud da pessoa e continuam exportáveis pelo iPhone, iPad ou Mac. É a única exceção à regra de `force-update.md`, e a sincronização pelo iCloud na Apple TV depende dos entitlements que ainda serão conferidos (backlog, P2).
+- **Sem compartilhar na Apple TV.** O sistema não tem `ShareLink` lá, então a seção do Sobre que convida a compartilhar some.
+- **O ícone da Apple TV é gerado das camadas do `TablyIcon.icon`.** O `ictool` do Icon Composer não exporta para tvOS, então `scripts/tv-icons.swift` desenha o fundo, o cartão e a estrela como camadas separadas (que dão a profundidade ao focar) e as imagens de Top Shelf. Trocar o ícone continua sendo um passo só: `scripts/icons.sh`.
+- **`AppPlatform` ganhou `tvos`.** A Apple TV tem versão própria no App Store Connect, então a atualização obrigatória precisa de uma política própria; o admin lista a Apple TV junto das outras.
+
+## 20/10/2026: leitor de markdown próprio
+
+- **O Tably terá o próprio leitor de markdown, `TablyMarkdown`, sem dependência externa**, por decisão do usuário ("vamos ter que construir nosso leitor de markdown mais moderno"). O `AttributedString(markdown:)` da Apple não desenha tabelas, blocos de código nem imagens, e o Markly da versão anterior ficou de fora para manter a Lottie como a única dependência.
+- **Parser num motor sem UI e renderização no design system.** O parser de GFM vira uma árvore de blocos testada em Swift Testing com os posts reais do TabNews como casos. A renderização em SwiftUI recebe essa árvore e não sabe nada de markdown, como as análises do Cashly separam motor e tela.
+- **Fase própria no roadmap (fase 4), antes de "Ler".** As fases seguintes foram renumeradas.
+
+## 20/10/2026: ícone do app
+
+- **Pasta de vidro laranja com a aba no alto e um T serifado creme no centro**, versão escolhida pelo usuário "por enquanto" entre duas propostas (a outra tinha um bolso de vidro na frente cobrindo a base do T). Substitui a estrela do template, que o usuário achou ruim. A aba remete às abas do TabNews; o T vem da New York, a serifada do sistema, convertida em contorno, então o ícone não depende de fonte instalada.
+- **Mesma linguagem do Cashly:** fundo creme (noturno no escuro), peça de vidro na cor do app e símbolo creme, com as cores do template. A Apple TV recebe as mesmas camadas pelo `scripts/tv-icons.swift`.

@@ -10,7 +10,7 @@ extension ShapeStyle where Self == Color {
     public static var groupedBackground: Color {
         #if os(macOS)
             Color(nsColor: .windowBackgroundColor)
-        #elseif os(visionOS)
+        #elseif os(visionOS) || os(tvOS)
             .clear
         #else
             Color(uiColor: .systemGroupedBackground)
@@ -20,7 +20,7 @@ extension ShapeStyle where Self == Color {
     public static var groupedRow: Color {
         #if os(macOS)
             Color(nsColor: .controlBackgroundColor)
-        #elseif os(visionOS)
+        #elseif os(visionOS) || os(tvOS)
             Color.secondary.opacity(.opacityFill)
         #else
             Color(uiColor: .secondarySystemGroupedBackground)
@@ -30,7 +30,7 @@ extension ShapeStyle where Self == Color {
     public static var sheetBackground: Color {
         #if os(macOS)
             Color(nsColor: .windowBackgroundColor)
-        #elseif os(visionOS)
+        #elseif os(visionOS) || os(tvOS)
             .clear
         #else
             Color(uiColor: .systemBackground)
@@ -40,7 +40,7 @@ extension ShapeStyle where Self == Color {
     public static var sheetCard: Color {
         #if os(macOS)
             Color(nsColor: .controlBackgroundColor)
-        #elseif os(visionOS)
+        #elseif os(visionOS) || os(tvOS)
             Color.secondary.opacity(.opacityFill)
         #else
             Color(uiColor: .secondarySystemBackground)

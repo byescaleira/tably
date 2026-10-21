@@ -17,13 +17,14 @@ let package = Package(
     targets: [
         .target(name: "TablyDomain"),
         .target(name: "TablyAPI"),
+        .target(name: "TablyMarkdown", resources: [.copy("Resources")]),
         .target(name: "TablyData", dependencies: ["TablyDomain", "TablyAPI"]),
         .target(name: "TablyDesignSystem"),
         .target(name: "TablyResource", resources: [.process("Assets")]),
         .target(
             name: "FeatureCore",
             dependencies: [
-                "TablyDomain", "TablyDesignSystem", "TablyResource",
+                "TablyDomain", "TablyDesignSystem", "TablyResource", "TablyMarkdown",
                 .product(name: "Lottie", package: "lottie-spm"),
             ]),
         .target(
@@ -42,6 +43,7 @@ let package = Package(
                 "FeatureGuides", "FeatureHome", "FeatureSettings",
             ]),
         .testTarget(name: "TablyDomainTests", dependencies: ["TablyDomain"]),
+        .testTarget(name: "TablyMarkdownTests", dependencies: ["TablyMarkdown"]),
         .testTarget(
             name: "TablyAPITests", dependencies: ["TablyAPI"], resources: [.copy("Fixtures")]),
         .testTarget(
@@ -52,7 +54,7 @@ let package = Package(
         .testTarget(
             name: "FeatureCoreTests",
             dependencies: [
-                "TablyDomain", "TablyData", "TablyDesignSystem", "TablyResource",
+                "TablyDomain", "TablyData", "TablyDesignSystem", "TablyResource", "TablyMarkdown",
                 "FeatureCore",
             ]),
         .testTarget(

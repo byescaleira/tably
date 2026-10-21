@@ -131,3 +131,10 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
 - **Fórmula e diagrama aparecem como o código-fonte, por enquanto.** Desenhar TeX e mermaid nativamente é um projeto à parte; até lá, a fórmula aparece em fonte monoespaçada e o diagrama como código com o rótulo "Diagrama", sem esconder nada do que a pessoa escreveu.
 - **A renderização mora no `FeatureCore`, não no design system.** O design system não depende de nenhum alvo, e o leitor será usado pela leitura do post e pela prévia do editor (duas features).
 - **Corpo do post na fonte padrão do sistema.** A arredondada fica nas telas e títulos do app; texto longo de leitura cansa nela.
+
+## 21/10/2026: blocos do markdown (etapa 4.1)
+
+- **Parser de blocos linha a linha, com contêineres recursivos.** Citação, item de lista e nota de rodapé recortam as próprias linhas (tirando `>` ou o recuo) e chamam o parser de novo; blocos-folha (código, título, tabela, fórmula, HTML) leem direto. É mais simples que o algoritmo de contêineres abertos do CommonMark e cobre o que os posts do TabNews usam.
+- **Os trechos ficam brutos até a etapa 4.2.** Cada parágrafo, título e célula guarda um único `.text` com o texto original; a 4.2 resolve os trechos numa segunda passada, depois de todas as definições de link do documento serem conhecidas (elas podem vir depois do uso).
+- **Tabela começa na última linha do parágrafo.** Como no GFM, a linha de cabeçalho é a última do parágrafo em andamento quando aparece a linha de alinhamento com o mesmo número de colunas; o resto do parágrafo fica antes da tabela.
+- **HTML só abre bloco com tag de bloco ou com uma tag sozinha na linha.** `<details>` vira bloco; `<kbd>Ctrl</kbd> + C` no começo da linha continua parágrafo, para o HTML em linha da 4.2.

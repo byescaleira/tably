@@ -116,7 +116,7 @@ A fase 6 do [roadmap.md](roadmap.md): entrar, criar conta, ativar, recuperar a s
 
 | Etapa | Entrega |
 | --- | --- |
-| 6.1 | Aba Você sem conta, Entrar (validação, erros por campo, conta não ativada), `SessionModel` acompanhando a sessão, Sair e o alerta de sessão expirada |
+| 6.1 | Aba Você sem conta, Entrar (validação, erros por campo, conta não ativada), `SessionModel` acompanhando a sessão, Sair e o alerta de sessão expirada — feita em 21/10/2026 |
 | 6.2 | Criar conta, o passo de colar o link (`EmailLink`, `PasteButton`), ativação com entrada automática e o caminho pelo site |
 | 6.3 | Recuperar a senha: pedir o link, colar, senha nova e entrar de novo |
 | 6.4 | Aba Você com conta: perfil próprio, Editar perfil (nome, bio com prévia, e-mail com confirmação, notificações) e Excluir conta por e-mail |

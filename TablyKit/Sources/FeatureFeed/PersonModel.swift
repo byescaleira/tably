@@ -46,12 +46,15 @@ public final class PersonModel {
     @ObservationIgnored private var personRequest = 0
     @ObservationIgnored private var isRefreshing = false
 
+    public let isPlaceholder: Bool
+
     public init(
-        username: String, repositories: Repositories,
+        username: String, repositories: Repositories, isPlaceholder: Bool = false,
         now: @escaping @Sendable () -> Date = { .now }
     ) {
         self.username = username
         self.repositories = repositories
+        self.isPlaceholder = isPlaceholder
         self.now = now
     }
 
@@ -73,11 +76,13 @@ public final class PersonModel {
     public var footerError: TablyError? { refreshError ?? moreError }
 
     public func start() async {
+        guard !isPlaceholder else { return }
         if phase != .loaded { await load() }
         if listPhase != .loaded { await loadPublications() }
     }
 
     public func reload() async {
+        guard !isPlaceholder else { return }
         refreshError = nil
         await load()
         await loadPublications()

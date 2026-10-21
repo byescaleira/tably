@@ -1,3 +1,4 @@
+import FeatureAccount
 import FeatureContent
 import FeatureCore
 import FeatureFeed
@@ -17,6 +18,8 @@ struct RouteScreen: View {
             ModelHost(PersonModel(username: username, repositories: session.repositories)) {
                 PersonScreen()
             }
+        case .signIn:
+            ModelHost(SignInModel(repositories: session.repositories)) { SignInScreen() }
         #if DEBUG
             case .markdownPreview:
                 MarkdownPreviewScreen()

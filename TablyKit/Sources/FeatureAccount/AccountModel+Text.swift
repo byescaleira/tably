@@ -1,0 +1,45 @@
+import FeatureCore
+import Foundation
+import TablyDomain
+
+extension AccountModel {
+    public var title: String { String(appLocalized: "You") }
+
+    public var invitationTitle: String { String(appLocalized: "Join TabNews") }
+
+    public var invitationMessage: String {
+        String(appLocalized: "Rate, comment and publish with your TabNews account.")
+    }
+
+    public var signInTitle: String { String(appLocalized: "Sign In") }
+
+    public var retryTitle: String { String(appLocalized: "Try Again") }
+
+    public var exampleChip: String {
+        String(appLocalized: "Member since \("2022")").uppercased(with: .app)
+    }
+
+    public var exampleTabcoins: String { String(appLocalized: "\(128) tabcoins") }
+
+    public var failureTitle: String { String(appLocalized: "Couldn't load your profile") }
+
+    public var failureMessage: String {
+        if case .failed(let error) = phase { error.errorDescription ?? "" } else { "" }
+    }
+
+    public var menuTitle: String { String(appLocalized: "Account") }
+
+    public var signOutTitle: String { String(appLocalized: "Sign Out") }
+
+    public var signOutGuideTitle: String { String(appLocalized: "Sign Out of TabNews?") }
+
+    public var signOutGuideMessage: String {
+        guard let username else {
+            return String(appLocalized: "You can keep reading. Sign in again to participate.")
+        }
+        return String(
+            appLocalized:
+                "You'll leave \(username) on this device. You can keep reading and sign in again anytime."
+        )
+    }
+}

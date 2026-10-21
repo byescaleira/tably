@@ -1,0 +1,51 @@
+import FeatureCore
+import Foundation
+import Observation
+import TablyDomain
+
+@MainActor @Observable
+public final class SignInModel {
+    public enum Field: Hashable, Sendable {
+        case email, password
+    }
+
+    public var email = "" {
+        didSet { if email != oldValue { error = nil } }
+    }
+    public var password = "" {
+        didSet { if password != oldValue { error = nil } }
+    }
+    public private(set) var isBusy = false
+    public private(set) var error: TablyError?
+    public private(set) var isSignedIn = false
+    @ObservationIgnored private let repositories: Repositories
+
+    public init(repositories: Repositories) {
+        self.repositories = repositories
+    }
+
+    public var canSubmit: Bool {
+        !isBusy && AccountRules.isEmail(email) && AccountRules.isPassword(password)
+    }
+
+    public var isAwaitingActivation: Bool { error == .accountNotActivated }
+
+    public func field(after field: Field) -> Field? {
+        field == .email ? .password : nil
+    }
+
+    public func signIn() async {
+        guard canSubmit else { return }
+        isBusy = true
+        error = nil
+        defer { isBusy = false }
+        do {
+            _ = try await repositories.account.signIn(
+                email: AccountRules.trimmed(email), password: AccountRules.trimmed(password))
+            isSignedIn = true
+        } catch is CancellationError {
+        } catch {
+            self.error = error as? TablyError ?? .onSave
+        }
+    }
+}

@@ -1,0 +1,105 @@
+import FeatureCore
+import SwiftUI
+import TablyDesignSystem
+
+public struct AccountScreen<Profile: View>: View {
+    @Environment(AccountModel.self) private var account
+    private let profile: (String?) -> Profile
+
+    public init(@ViewBuilder profile: @escaping (String?) -> Profile) {
+        self.profile = profile
+    }
+
+    public var body: some View {
+        @Bindable var account = account
+        Group {
+            switch account.phase {
+            case .signedOut:
+                AccountInvitation()
+                    .navigationTitle(account.title)
+            case .loading:
+                profile(nil)
+                    .disabled(true)
+                    .navigationTitle(account.title)
+            case .failed:
+                AccountFailure()
+                    .navigationTitle(account.title)
+            case .signedIn(let username):
+                profile(username)
+                    .id(username)
+                    .toolbar { AccountMenu() }
+            }
+        }
+        .background(.groupedBackground)
+        .fontDesign(.rounded)
+        .sheet(isPresented: $account.isConfirmingSignOut) { SignOutGuide() }
+    }
+}
+
+private struct AccountInvitation: View {
+    @Environment(AccountModel.self) private var account
+    @Environment(TablyNavigation.self) private var navigation
+
+    var body: some View {
+        AnimatedEmptyStateView(
+            .account, title: account.invitationTitle, description: account.invitationMessage
+        ) {
+            Button(account.signInTitle) { navigation.present(.signIn) }
+                .primaryButton()
+        }
+    }
+}
+
+private struct AccountFailure: View {
+    @Environment(AccountModel.self) private var account
+    @Environment(\.appTint) private var appTint
+
+    var body: some View {
+        EmptyStateView(
+            title: account.failureTitle, description: account.failureMessage,
+            actionTitle: account.retryTitle, action: { Task { await account.retry() } }
+        ) {
+            VStack(spacing: .spaceS) {
+                Chip(account.exampleChip, color: appTint, shape: .capsule)
+                Text(account.exampleTabcoins).font(.amountTitle)
+            }
+            .frame(maxWidth: .infinity)
+        }
+        .frame(maxWidth: .readableColumn)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(.groupedBackground)
+    }
+}
+
+private struct AccountMenu: ToolbarContent {
+    @Environment(AccountModel.self) private var account
+
+    var body: some ToolbarContent {
+        ToolbarItem(placement: .primaryAction) {
+            Menu {
+                Button(account.signOutTitle, systemImage: "rectangle.portrait.and.arrow.right") {
+                    account.confirmSignOut()
+                }
+            } label: {
+                Label(account.menuTitle, systemImage: "ellipsis")
+            }
+            .tint(Color.primary)
+        }
+    }
+}
+
+private struct SignOutGuide: View {
+    @Environment(AccountModel.self) private var account
+
+    var body: some View {
+        GuideSheet(
+            index: 0, count: 1,
+            primary: GuideAction("Sign Out") { Task { await account.signOut() } },
+            secondary: GuideAction("Cancel") { account.cancelSignOut() }
+        ) {
+            GuidePage(verbatim: account.signOutGuideTitle, message: account.signOutGuideMessage) {
+                TablyAnimationView(.account)
+            }
+        }
+    }
+}

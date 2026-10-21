@@ -16,7 +16,7 @@ public struct MainScreen: View {
     public var body: some View {
         @Bindable var navigation = navigation
         TabView(selection: $navigation.selectedSection) {
-            ForEach(AppSection.allCases) { section in
+            ForEach(AppSection.tabs) { section in
                 Tab(
                     section.title, systemImage: section.systemImage, value: section,
                     role: section.role
@@ -67,6 +67,7 @@ public struct MainScreen: View {
         }
         .onChange(of: navigation.selectedSection) { navigation.closeInspectorOutsideSelection() }
         .modifier(DeepLinks())
+        .modifier(SessionSheets())
         .modifier(UpdateRecommendation())
     }
 }

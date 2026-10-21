@@ -79,7 +79,7 @@ Só `http`, `https` e `mailto` abrem; outros esquemas (como `javascript:`) ficam
 
 | Etapa | Entrega |
 | --- | --- |
-| 4.1 | Blocos: a árvore, o parser de blocos (títulos, parágrafos, código, citações, listas, tarefas, tabelas, linhas, HTML, fórmulas, definições de link e notas) e testes |
+| 4.1 | Blocos: a árvore, o parser de blocos (títulos, parágrafos, código, citações, listas, tarefas, tabelas, linhas, HTML, fórmulas, definições de link e notas) e testes — feita em 21/10/2026 |
 | 4.2 | Trechos: ênfase, negrito, tachado, código, links (todos os tipos), imagens, quebras, escapes, entidades, referências a notas, fórmulas em linha pela regra do TabNews, emoji e HTML em linha, e testes |
 | 4.3 | Desenho em SwiftUI no `FeatureCore`, prévia no menu Desenvolvedor, crítica e revisão de design, verificação visual no simulador |
 | 4.4 | Destaque de sintaxe nos blocos de código, `<details>` recolhível, ajustes por plataforma (Apple TV, Mac, Vision Pro), acessibilidade e desempenho com post longo |

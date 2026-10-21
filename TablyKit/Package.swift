@@ -17,6 +17,7 @@ let package = Package(
     targets: [
         .target(name: "TablyDomain"),
         .target(name: "TablyAPI"),
+        .target(name: "TablyMarkdown"),
         .target(name: "TablyData", dependencies: ["TablyDomain", "TablyAPI"]),
         .target(name: "TablyDesignSystem"),
         .target(name: "TablyResource", resources: [.process("Assets")]),
@@ -42,6 +43,7 @@ let package = Package(
                 "FeatureGuides", "FeatureHome", "FeatureSettings",
             ]),
         .testTarget(name: "TablyDomainTests", dependencies: ["TablyDomain"]),
+        .testTarget(name: "TablyMarkdownTests", dependencies: ["TablyMarkdown"]),
         .testTarget(
             name: "TablyAPITests", dependencies: ["TablyAPI"], resources: [.copy("Fixtures")]),
         .testTarget(

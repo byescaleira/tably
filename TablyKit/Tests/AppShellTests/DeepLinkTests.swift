@@ -1,4 +1,5 @@
 import Foundation
+import TablyDomain
 import Testing
 
 @testable import AppShell
@@ -9,6 +10,12 @@ struct DeepLinkTests {
         ("tably://items/abc", DeepLink.route(.item(id: "abc"), in: .home)),
         ("tably://settings", DeepLink.section(.settings)),
         ("tably://unknown", DeepLink.section(.home)),
+        (
+            "tably://filipe/como-aprendi-swift",
+            DeepLink.route(
+                .publication(PublicationReference(username: "filipe", slug: "como-aprendi-swift")),
+                in: .home)
+        ),
     ])
     func opensTheRightPlace(link: String, expected: DeepLink) throws {
         let url = try #require(URL(string: link))

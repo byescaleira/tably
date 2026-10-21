@@ -1,0 +1,192 @@
+import FeatureCore
+import SwiftUI
+import TablyDesignSystem
+
+public struct ContentScreen: View {
+    @Environment(ContentModel.self) private var content
+    @State private var headerHeight: CGFloat = 0
+    @State private var scrolledPastHeader = false
+
+    public init() {}
+
+    private var navigationTitle: String {
+        #if os(iOS)
+            scrolledPastHeader ? content.title : ""
+        #else
+            content.title
+        #endif
+    }
+
+    public var body: some View {
+        Group {
+            if content.showsEmptyState {
+                ContentEmptyState()
+            } else {
+                ScrollView {
+                    VStack(alignment: .leading, spacing: .spaceXL) {
+                        ContentHeader()
+                            .onGeometryChange(for: CGFloat.self) {
+                                $0.size.height
+                            } action: {
+                                headerHeight = $0
+                            }
+                        ContentBody()
+                    }
+                    .padding(.horizontal, .spaceInset)
+                    .padding(.vertical, .spaceL)
+                }
+                .readableWidth()
+                .onScrollGeometryChange(for: CGFloat.self) {
+                    $0.contentOffset.y + $0.contentInsets.top
+                } action: { _, offset in
+                    scrolledPastHeader = headerHeight > 0 && offset > headerHeight
+                }
+            }
+        }
+        .background(.groupedBackground)
+        .fontDesign(.rounded)
+        .toolbar { ContentToolbar() }
+        .task { await content.load() }
+        .navigationTitle(navigationTitle)
+        #if os(iOS)
+            .navigationBarTitleDisplayMode(.inline)
+        #endif
+    }
+}
+
+private struct ContentToolbar: ToolbarContent {
+    @Environment(ContentModel.self) private var content
+
+    var body: some ToolbarContent {
+        #if !os(tvOS)
+            if let url = content.shareURL {
+                FixedToolbarSpacer(placement: .primaryAction)
+                ToolbarItem(placement: .primaryAction) {
+                    ShareLink(item: url, subject: Text(content.title)) {
+                        Label("Share", systemImage: "square.and.arrow.up")
+                    }
+                    .tint(Color.primary)
+                }
+            }
+        #endif
+    }
+}
+
+private struct ContentHeader: View {
+    @Environment(ContentModel.self) private var content
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: .spaceS) {
+            VStack(alignment: .leading, spacing: .spaceS) {
+                Text(content.headerTitle)
+                    .font(.titleLarge)
+                    .accessibilityAddTraits(.isHeader)
+                VStack(alignment: .leading, spacing: .space2XS) {
+                    Text(content.author).font(.rowTitle)
+                    if let date = content.dateText {
+                        Text(date)
+                    }
+                    AdaptiveStack(spacing: .spaceS) {
+                        Text(content.statsText)
+                        if let edited = content.editedText {
+                            Chip(edited, color: .secondary)
+                        }
+                    }
+                }
+                .font(.rowDetail)
+                .foregroundStyle(.secondary)
+            }
+            .loading(content.isLoading)
+            .accessibilityElement(children: content.isLoading ? .ignore : .combine)
+            .accessibilityLabel(
+                content.isLoading ? Text("Loading post") : Text(content.accessibilityHeader))
+            ContentSource()
+        }
+    }
+}
+
+private struct ContentSource: View {
+    @Environment(ContentModel.self) private var content
+    @Environment(\.appTint) private var appTint
+
+    var body: some View {
+        if let url = content.sourceURL, let text = content.sourceText {
+            #if os(tvOS)
+                SourceLabel(text: text, isLink: false)
+                    .foregroundStyle(.secondary)
+            #else
+                Link(destination: url) { SourceLabel(text: text, isLink: true) }
+                    .foregroundStyle(appTint)
+                    .accessibilityLabel(text)
+            #endif
+        }
+    }
+}
+
+private struct SourceLabel: View {
+    let text: String
+    let isLink: Bool
+
+    var body: some View {
+        HStack(spacing: .spaceXS) {
+            Image(systemName: "link").imageScale(.small)
+            Text(text)
+            if isLink {
+                Image(systemName: "arrow.up.right")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.tertiary)
+            }
+        }
+        .font(.rowDetail.weight(.semibold))
+        .frame(minHeight: .rowHeight, alignment: .leading)
+        .contentShape(.rect)
+    }
+}
+
+private struct ContentBody: View {
+    @Environment(ContentModel.self) private var content
+
+    var body: some View {
+        if let document = content.document, content.hasBody {
+            Divider()
+            MarkdownView(document)
+        } else if content.isLoading {
+            Divider()
+            VStack(alignment: .leading, spacing: .spaceS) {
+                ForEach(ContentModel.placeholderLines, id: \.self) { line in
+                    Text(line)
+                }
+            }
+            .loading(true)
+            .accessibilityHidden(true)
+        }
+    }
+}
+
+private struct ContentEmptyState: View {
+    @Environment(ContentModel.self) private var content
+    @Environment(\.close) private var close
+
+    var body: some View {
+        EmptyStateView(
+            title: content.emptyStateTitle, description: content.emptyStateDescription,
+            actionTitle: content.emptyStateActionTitle, action: perform
+        ) {
+            VStack(alignment: .leading, spacing: .space2XS) {
+                Text(content.exampleTitle).font(.rowTitle)
+                Text(content.exampleDetails).font(.rowDetail).foregroundStyle(.secondary)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .frame(maxWidth: .readableColumn)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    private func perform() {
+        switch content.emptyStateAction {
+        case .retry: Task { await content.load() }
+        case .back: close()
+        case nil: break
+        }
+    }
+}

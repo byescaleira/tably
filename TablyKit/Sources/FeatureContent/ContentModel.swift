@@ -1,0 +1,78 @@
+import FeatureCore
+import Foundation
+import Observation
+import TablyDomain
+import TablyMarkdown
+
+@MainActor @Observable
+public final class ContentModel {
+    public enum Phase: Equatable, Sendable {
+        case loading, loaded
+        case failed(TablyError)
+    }
+
+    public static let editedThreshold: TimeInterval = 60
+
+    public let reference: PublicationReference
+    public private(set) var publication: Publication?
+    public private(set) var document: MarkdownDocument?
+    public private(set) var phase = Phase.loading
+    @ObservationIgnored private let repositories: Repositories
+    @ObservationIgnored private let now: @Sendable () -> Date
+
+    public init(
+        reference: PublicationReference, repositories: Repositories,
+        now: @escaping @Sendable () -> Date = { .now }
+    ) {
+        self.reference = reference
+        self.repositories = repositories
+        self.now = now
+    }
+
+    var currentDate: Date { now() }
+
+    public var isLoading: Bool { phase == .loading }
+
+    public var isUnavailable: Bool {
+        if case .failed(.missingRecord) = phase { return true }
+        guard phase == .loaded, let publication else { return false }
+        return !publication.isPublished
+    }
+
+    public var failure: TablyError? {
+        if case .failed(let error) = phase, error != .missingRecord { error } else { nil }
+    }
+
+    public var isEdited: Bool {
+        guard let published = publication?.publishedAt, let updated = publication?.updatedAt else {
+            return false
+        }
+        return updated.timeIntervalSince(published) > Self.editedThreshold
+    }
+
+    public var shareURL: URL? {
+        guard phase == .loaded, !isUnavailable else { return nil }
+        var components = URLComponents()
+        components.scheme = "https"
+        components.host = "www.tabnews.com.br"
+        components.path = "/\(reference.username)/\(reference.slug)"
+        return components.url
+    }
+
+    public func load() async {
+        if publication == nil { phase = .loading }
+        do {
+            let loaded = try await repositories.publications.publication(reference)
+            let body = loaded.body ?? ""
+            let parsed = await Task.detached(priority: .userInitiated) {
+                MarkdownParser.parse(body)
+            }.value
+            publication = loaded
+            document = parsed
+            phase = .loaded
+        } catch is CancellationError {
+        } catch {
+            phase = .failed(error as? TablyError ?? .onFetch)
+        }
+    }
+}

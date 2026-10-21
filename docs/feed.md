@@ -47,8 +47,8 @@ A fase 5 do [roadmap.md](roadmap.md): o feed com Relevantes e Recentes, a leitur
 | Cabeçalho | Título; autor (abre o perfil); data de publicação absoluta e relativa; TabCoins; comentários; e "Editado" quando `updatedAt` passa de 1 minuto depois de `publishedAt` |
 | Fonte | Quando há `sourceURL`, uma linha "Fonte" com o domínio que abre o link |
 | Corpo | `MarkdownView`, com o parse fora da main actor (`MarkdownParser.parse` é `Sendable`); corpo vazio não desenha nada |
-| Ações | Compartilhar (link `https://www.tabnews.com.br/<usuário>/<slug>`) e abrir no navegador; na Apple TV não há navegador nem compartilhar |
-| Status | Post excluído ou não publicado mostra o estado vazio "Este conteúdo não está disponível"; 404 idem |
+| Ações | Compartilhar o link `https://www.tabnews.com.br/<usuário>/<slug>`; sem "abrir no navegador", porque o TabNews já é um site e o app existe para não precisar dele (decisão do usuário em 21/10/2026); na Apple TV não há compartilhar |
+| Status | Post excluído ou não publicado mostra o estado vazio "Esta publicação não está disponível" com "Voltar"; 404 idem |
 | Comentário aberto direto | Um link para um comentário abre o comentário com um botão "Ver a discussão inteira", que abre o post raiz (`root(of:)`) |
 
 ### Comentários
@@ -92,7 +92,7 @@ A fase 5 do [roadmap.md](roadmap.md): o feed com Relevantes e Recentes, a leitur
 | Etapa | Entrega |
 | --- | --- |
 | 5.1 | `FeatureFeed`: aba do feed no lugar do Início, Relevantes e Recentes, paginação, atualizar, cache offline, estados de carga, vazio e erro — feita em 21/10/2026 |
-| 5.2 | `FeatureContent`: o post com cabeçalho, fonte, corpo em markdown, compartilhar e abrir no navegador, `Route.publication` e o deep link do post |
+| 5.2 | `FeatureContent`: o post com cabeçalho, fonte, corpo em markdown e compartilhar, `Route.publication` e o deep link do post — feita em 21/10/2026 |
 | 5.3 | Comentários em árvore no post: recuo com limite, recolher, comentário removido, contagem, comentário aberto direto |
 | 5.4 | Perfil público com publicações e comentários, `Route.person` e o deep link do perfil, links do TabNews dentro do post abrindo no app |
 | 5.5 | Saída do template: `FeatureHome`, `Item` e o editor de item removidos, esquema do SwiftData sem `Item`, docs e testes de interface atualizados |

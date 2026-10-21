@@ -28,6 +28,7 @@ struct PublicationRow: View {
         }
         .padding(.vertical, .space2XS)
         .frame(maxWidth: .infinity, alignment: .leading)
+        .contentShape(.rect)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(summary.accessibilityLabel)
     }

@@ -88,11 +88,27 @@ private struct FeedPublicationsSection: View {
                 }
             } else {
                 ForEach(feed.publications) { publication in
-                    PublicationRow(summary: feed.summary(of: publication))
+                    FeedPublicationLink(publication: publication)
                         .task { await feed.loadMoreIfNeeded(after: publication) }
                 }
             }
         }
+    }
+}
+
+private struct FeedPublicationLink: View {
+    @Environment(FeedModel.self) private var feed
+    @Environment(\.open) private var open
+    @Environment(\.navigationSection) private var section
+    let publication: Publication
+
+    var body: some View {
+        Button {
+            open(.publication(publication.reference), in: section)
+        } label: {
+            PublicationRow(summary: feed.summary(of: publication))
+        }
+        .buttonStyle(.plain)
     }
 }
 

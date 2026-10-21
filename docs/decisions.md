@@ -124,3 +124,10 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
 - **A lista do cache diz de quando é** (`Page.source = .cache(data)`); publicação e comentários voltam sem marca, e a tela da fase 5 mostra o aviso de sem internet pelo próprio estado da rede.
 - **`Publication` e `CommentNode` ficaram `Codable`** para o cache guardar o domínio direto em JSON, sem um segundo modelo.
 - **Revisão de código da fase 3.** O vencimento do token pela data passou a avisar a saída no fluxo de estado; a expiração só apaga o token que foi enviado no pedido (sem derrubar um login mais novo); falhar ao ler a conta logo depois de entrar desfaz o login; o Keychain usa `kSecUseDataProtectionKeychain` para o "só neste aparelho" valer no Mac; o cache corrompido é recriado em vez de impedir o app de abrir; editar grava a versão nova no cache; e as árvores de comentários têm limite próprio (100), separado das páginas do feed (50).
+
+## 21/10/2026: plano da fase 4, o leitor de markdown
+
+- **O leitor segue o markdown que o TabNews mostra, conferido no código oficial (`@tabnews/ui`).** ByteMD com `gfm`, `breaks`, `gemoji`, `math` (com a regra própria do TabNews para fórmula em linha), `highlight` e `mermaid`, e HTML pelo sanitizador padrão. O mais importante para o leitor é o `breaks`: toda quebra de linha vale como quebra, ao contrário do CommonMark puro; sem isso, os posts escritos linha a linha virariam um parágrafo corrido.
+- **Fórmula e diagrama aparecem como o código-fonte, por enquanto.** Desenhar TeX e mermaid nativamente é um projeto à parte; até lá, a fórmula aparece em fonte monoespaçada e o diagrama como código com o rótulo "Diagrama", sem esconder nada do que a pessoa escreveu.
+- **A renderização mora no `FeatureCore`, não no design system.** O design system não depende de nenhum alvo, e o leitor será usado pela leitura do post e pela prévia do editor (duas features).
+- **Corpo do post na fonte padrão do sistema.** A arredondada fica nas telas e títulos do app; texto longo de leitura cansa nela.

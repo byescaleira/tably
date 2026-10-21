@@ -1,3 +1,4 @@
+import FeatureAccount
 import FeatureCore
 import FeatureFeed
 import FeatureSettings
@@ -10,6 +11,18 @@ struct SectionScreen: View {
     @ViewBuilder var body: some View {
         switch section {
         case .home: ModelHost(FeedModel(repositories: session.repositories)) { FeedScreen() }
+        case .account:
+            ModelHost(AccountModel(session: session)) {
+                AccountScreen { username in
+                    ModelHost(
+                        PersonModel(
+                            username: username ?? "", repositories: session.repositories,
+                            isPlaceholder: username == nil)
+                    ) {
+                        PersonScreen()
+                    }
+                }
+            }
         case .settings: SettingsScreen()
         }
     }

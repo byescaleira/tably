@@ -17,6 +17,7 @@ O `TablyDesignSystem` é o único lugar com valores visuais. As features usam s�
 
 - **Tela de lista contínua usa `List` + `readableWidth()`, não `AdaptiveList`** (decisão do usuário em 21/10/2026, ampliada no mesmo dia, `decisions.md`). Vale para toda tela cujo conteúdo principal é uma lista paginada, aba ou rota, como o feed e o perfil: nas colunas do `AdaptiveList` a segunda coluna ficaria vazia. Abas de painel com várias seções independentes continuam no `AdaptiveList`.
 - **`Chip` quebra em até duas linhas nos tamanhos de acessibilidade** (decisão do usuário em 21/10/2026): a receita A1 do apple-sdd fixa uma linha, mas o texto cortava no maior Dynamic Type; nos tamanhos normais continua uma linha.
+- **Convite para entrar usa animação, não exemplo** (decisão do usuário em 21/10/2026): o estado vazio de tela inteira "falta conta" (aba Você sem conta e, na fase 7, os pedidos para entrar) usa o `AnimatedEmptyStateView` do `FeatureCore`, com a animação `account`, título, texto e o botão principal. A receita 10.1 pede um exemplo preenchido; aqui a pessoa ainda não tem nada para mostrar, e a animação conta o que a conta habilita. Os outros estados vazios de tela inteira continuam com exemplo (`EmptyStateView`).
 - **Termos próprios em japonês e chinês para "perfil" de pessoa** (decisão do usuário em 21/10/2026): プロフィール e 个人资料, como nas redes sociais; a tabela do apple-sdd (プロファイル, 档案) vem de perfis de finanças.
 
 ## Cores

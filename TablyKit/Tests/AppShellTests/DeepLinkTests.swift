@@ -10,6 +10,8 @@ struct DeepLinkTests {
         ("tably://unknown", DeepLink.route(.person(username: "unknown"), in: .home)),
         ("tably://recentes", DeepLink.section(.home)),
         ("tably://home", DeepLink.section(.home)),
+        ("tably://account", DeepLink.section(.account)),
+        ("tably://account/sign-in", DeepLink.route(.signIn, in: .account)),
         ("tably://items/new", DeepLink.section(.home)),
         (
             "tably://filipe/como-aprendi-swift",

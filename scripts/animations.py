@@ -314,7 +314,19 @@ def posts():
     return [page, spark, pencil]
 
 
+def account():
+    person = icon("person.crop.circle.fill", "tint", 88, float_y(140, 90, 4, start=40, step=60), delay=0)
+    person["ks"]["s"] = appear(0, 32, overshoot=106, start=50)
+    vote = icon("arrow.up.circle.fill", "olive", 40, (232, 56), delay=26)
+    vote["ks"]["s"] = appear(26, overshoot=114, start=40)
+    reply = icon("bubble.left.fill", "denim", 40, (238, 124), delay=40)
+    reply["ks"]["s"] = appear(40, overshoot=112, start=40)
+    pencil = icon("pencil", "ink", 30, (64, 128), delay=54, alpha=55, rotation=settle(54, [-10, 4]))
+    return [person, vote, reply, pencil]
+
+
 ANIMATIONS = {
+    "account": account,
     "conversation": conversation,
     "posts": posts,
     "backup": backup,

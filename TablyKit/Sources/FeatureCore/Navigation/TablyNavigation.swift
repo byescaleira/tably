@@ -10,7 +10,21 @@ public final class TablyNavigation {
     public private(set) var opensBeside = false
     public var inspectorPath: [Route] = []
     public var guide: Guide?
+    public var sheet: Sheet?
     public init() {}
+
+    public struct Sheet: Identifiable, Equatable {
+        public let id = UUID()
+        public let route: Route
+    }
+
+    public func present(_ route: Route) {
+        sheet = Sheet(route: route)
+    }
+
+    public func dismissSheet() {
+        sheet = nil
+    }
 
     public struct Inspector: Identifiable, Equatable {
         public let id = UUID()

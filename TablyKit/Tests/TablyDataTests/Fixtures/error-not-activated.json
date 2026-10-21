@@ -1,0 +1,9 @@
+{
+  "name": "ForbiddenError",
+  "message": "O seu usuário ainda não está ativado.",
+  "action": "Verifique seu email, pois acabamos de enviar um novo convite de ativação.",
+  "status_code": 403,
+  "error_id": "5f607182-93a4-4ebf-8021-4c5d6e7f8091",
+  "request_id": "60718293-a4b5-4fc0-9132-5d6e7f8091a2",
+  "error_location_code": "CONTROLLER:SESSIONS:POST_HANDLER:USER_NOT_ACTIVATED"
+}

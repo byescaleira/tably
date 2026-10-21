@@ -3,7 +3,7 @@ import Foundation
 public protocol PublicationRepository: Sendable {
     func feed(_ query: FeedQuery) async throws -> Page<Publication>
     func contents(of username: String, _ query: FeedQuery) async throws -> Page<Publication>
-    func content(_ reference: PublicationReference) async throws -> Publication
+    func publication(_ reference: PublicationReference) async throws -> Publication
     func comments(of reference: PublicationReference) async throws -> [CommentNode]
     func parent(of reference: PublicationReference) async throws -> Publication
     func root(of reference: PublicationReference) async throws -> Publication

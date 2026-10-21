@@ -102,3 +102,10 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
 - **`Account.can(_:)` responde "não" para tudo quando a conta está banida (`nuked`)**, mesmo que sobre alguma permissão, para nenhuma tela oferecer ação que o servidor vai recusar.
 - **`PublicationDraft` repete as regras do TabNews** (título obrigatório no post e até 255, corpo até 20.000, link só `http` ou `https` até 2.000), para o editor avisar antes de enviar; o servidor continua sendo quem decide.
 - **Sete erros novos com texto nos 10 idiomas** (sem internet, sessão encerrada, e-mail ou senha errados, conta não ativada, sem permissão, tentativas demais, TabNews fora do ar) e `.rejected` para a mensagem de validação do servidor.
+
+## 21/10/2026: conversão, erros e repositórios (etapa 3.2)
+
+- **Um gateway concentra o envio.** `TabNewsGateway` pega o token, manda pelo `TabNewsClient`, guarda o cookie renovado, esquece a sessão quando ela expira e traduz o erro; os repositórios só escolhem a rota e convertem. A sessão entra por um protocolo interno (`SessionAccess`), que o `SessionStore` da etapa 3.3 implementa.
+- **Rascunho inválido não sai do aparelho.** `publish` e `edit` conferem `PublicationDraft.isValid` antes de montar o pedido e devolvem `TablyError.onSave`.
+- **Escopo do feed explícito.** Posts, comentários ou tudo viram `with_root` e `with_children` sempre preenchidos, porque o feed geral e o de uma pessoa têm padrões diferentes no TabNews.
+- **Testes do `TablyData` usam `@testable import`** para testar conversão, erros e repositórios, que são internos ao alvo; o resto do app só vê os protocolos.

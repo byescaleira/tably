@@ -109,3 +109,10 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
 - **Rascunho inválido não sai do aparelho.** `publish` e `edit` conferem `PublicationDraft.isValid` antes de montar o pedido e devolvem `TablyError.onSave`.
 - **Escopo do feed explícito.** Posts, comentários ou tudo viram `with_root` e `with_children` sempre preenchidos, porque o feed geral e o de uma pessoa têm padrões diferentes no TabNews.
 - **Testes do `TablyData` usam `@testable import`** para testar conversão, erros e repositórios, que são internos ao alvo; o resto do app só vê os protocolos.
+
+## 21/10/2026: sessão e conta (etapa 3.3)
+
+- **`SessionStore` é o dono do login.** Um `actor` que lê e grava o token por um `CredentialStore`: no app, o Keychain (`KeychainCredentialStore`, só neste aparelho); nos testes e no banco em memória, um cofre em memória. O banco em memória nunca toca o Keychain.
+- **Sair sempre sai.** Mesmo sem internet ou com erro do servidor, o login local é apagado; só o cancelamento interrompe, e ainda assim limpa antes.
+- **O estado do login é um fluxo** (`sessionStates()`), que começa pelo estado atual e só avisa quando muda, para a fase 6 reagir a entrar, sair e sessão expirada sem consultar o Keychain a cada tela.
+- **Os repositórios do TabNews entram no pacote `Repositories`**, montados pelo `TablyDatabase` com o mesmo gateway e a mesma sessão para todos. Os campos de `Repositories` viraram `var` para um teste trocar um repositório só.

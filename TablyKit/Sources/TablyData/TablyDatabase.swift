@@ -1,15 +1,27 @@
 import Foundation
 import SwiftData
+import TablyAPI
 import TablyDomain
 
 public struct TablyDatabase: RepositoryProvider {
     public static let cloudContainer = "iCloud.tably"
     public let modelContainer: ModelContainer
     let store: TablyStore
+    let session: SessionStore
+    let gateway: TabNewsGateway
 
     public init(modelContainer: ModelContainer) {
+        self.init(modelContainer: modelContainer, credentials: MemoryCredentialStore())
+    }
+
+    init(
+        modelContainer: ModelContainer, credentials: any CredentialStore,
+        client: TabNewsClient = TabNewsClient()
+    ) {
         self.modelContainer = modelContainer
         store = TablyStore(modelContainer: modelContainer)
+        session = SessionStore(credentials: credentials)
+        gateway = TabNewsGateway(client: client, session: session)
     }
 
     public static func open(inMemory: Bool = false, cloudSync: Bool = true, storeURL: URL? = nil)
@@ -25,15 +37,22 @@ public struct TablyDatabase: RepositoryProvider {
                 ModelConfiguration(
                     schema: schema, isStoredInMemoryOnly: inMemory, cloudKitDatabase: database)
             }
+        let credentials: any CredentialStore =
+            inMemory ? MemoryCredentialStore() : KeychainCredentialStore()
         return TablyDatabase(
             modelContainer: try ModelContainer(
                 for: schema, migrationPlan: TablyMigrationPlan.self,
-                configurations: configuration))
+                configurations: configuration),
+            credentials: credentials)
     }
 
     public var storeURL: URL? { modelContainer.configurations.first?.url }
 
     public var repositories: Repositories {
-        Repositories(items: SwiftDataItemRepository(store: store))
+        Repositories(
+            items: SwiftDataItemRepository(store: store),
+            publications: TabNewsPublicationRepository(gateway: gateway),
+            people: TabNewsPersonRepository(gateway: gateway),
+            account: TabNewsAccountRepository(gateway: gateway, session: session))
     }
 }

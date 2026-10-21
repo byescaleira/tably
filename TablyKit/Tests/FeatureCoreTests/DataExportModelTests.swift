@@ -30,8 +30,10 @@ struct DataExportModelTests {
         #expect(try DataArchive.decoded(from: archive.encoded()) == archive)
     }
 
-    @Test func aFailedReadReportsTheError() async {
-        let export = DataExportModel(repositories: Repositories(items: FailingItems()))
+    @Test func aFailedReadReportsTheError() async throws {
+        var repositories = try TablyDatabase.open(inMemory: true).repositories
+        repositories.items = FailingItems()
+        let export = DataExportModel(repositories: repositories)
         await export.prepare()
         #expect(export.archive == nil)
         #expect(!export.isExporting)

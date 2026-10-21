@@ -1,6 +1,7 @@
 import Foundation
 
 public protocol AccountRepository: Sendable {
+    func sessionStates() async -> AsyncStream<SessionState>
     func currentAccount() async throws -> Account?
     func signIn(email: String, password: String) async throws -> Account
     func signOut() async throws

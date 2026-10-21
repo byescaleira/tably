@@ -6,12 +6,13 @@ struct Layer {
     let scale: CGFloat
     let translation: CGPoint
     let shadowOpacity: CGFloat
+    let opacity: CGFloat
 }
 
 struct IconDocument {
     let top: NSColor
     let bottom: NSColor
-    let layers: [Layer]
+    let groups: [[Layer]]
 
     init(url: URL) throws {
         let data = try Data(contentsOf: url.appendingPathComponent("icon.json"))
@@ -20,7 +21,7 @@ struct IconDocument {
         top = Self.color(gradient.first ?? "srgb:1,1,1,1")
         bottom = Self.color(gradient.last ?? "srgb:1,1,1,1")
         let groups = json["groups"] as? [[String: Any]] ?? []
-        layers = groups.reversed().flatMap { group -> [Layer] in
+        self.groups = groups.reversed().map { group -> [Layer] in
             let shadow = (group["shadow"] as? [String: Any])?["opacity"] as? Double ?? 0
             return (group["layers"] as? [[String: Any]] ?? []).reversed().compactMap { layer in
                 guard let name = layer["image-name"] as? String,
@@ -33,7 +34,8 @@ struct IconDocument {
                     image: image, color: Self.color(solid ?? "srgb:0,0,0,1"),
                     scale: CGFloat(position["scale"] as? Double ?? 1),
                     translation: CGPoint(x: offset.first ?? 0, y: offset.last ?? 0),
-                    shadowOpacity: CGFloat(shadow))
+                    shadowOpacity: CGFloat(shadow),
+                    opacity: CGFloat(layer["opacity"] as? Double ?? 1))
             }
         }
     }
@@ -53,7 +55,7 @@ struct IconDocument {
 
 enum Content {
     case background
-    case layer(Layer)
+    case group([Layer])
     case flat
 }
 
@@ -75,11 +77,11 @@ struct Renderer {
         switch content {
         case .background:
             drawBackground(in: canvas)
-        case .layer(let layer):
-            draw(layer, in: canvas, side: side)
+        case .group(let layers):
+            layers.forEach { draw($0, in: canvas, side: side) }
         case .flat:
             drawBackground(in: canvas)
-            document.layers.forEach { draw($0, in: canvas, side: side) }
+            document.groups.joined().forEach { draw($0, in: canvas, side: side) }
         }
         NSGraphicsContext.restoreGraphicsState()
         guard let data = bitmap.representation(using: .png, properties: [:]) else {
@@ -113,7 +115,7 @@ struct Renderer {
         shadow.shadowBlurRadius = side * 0.03
         shadow.shadowOffset = CGSize(width: 0, height: -side * 0.012)
         shadow.set()
-        tinted.draw(in: rect)
+        tinted.draw(in: rect, from: .zero, operation: .sourceOver, fraction: layer.opacity)
         NSGraphicsContext.restoreGraphicsState()
     }
 }
@@ -144,7 +146,7 @@ struct Catalog {
         let folder = root.appendingPathComponent(name)
         let contents: [(String, Content)] =
             [("Back", .background)]
-            + renderer.document.layers.enumerated().map { ("Layer \($0.offset + 1)", .layer($0.element)) }
+            + renderer.document.groups.enumerated().map { ("Layer \($0.offset + 1)", .group($0.element)) }
         try json(
             ["layers": contents.reversed().map { ["filename": "\($0.0).imagestacklayer"] }],
             at: folder)

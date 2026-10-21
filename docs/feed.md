@@ -35,7 +35,7 @@ A fase 5 do [roadmap.md](roadmap.md): o feed com Relevantes e Recentes, a leitur
 | Relevantes acaba | O pool de Relevantes é finito (posts com TabCoins dos últimos 7 dias); no fim aparece o rodapé "Você viu tudo" com um botão para Recentes |
 | Atualizar | Puxar para atualizar recarrega a página 1 e substitui a lista; voltar ao app depois de 10 minutos também recarrega |
 | Repetidos | Um id que já está na lista não entra de novo (a ordem Relevantes muda entre uma página e outra) |
-| Linha | Título em até 3 linhas; embaixo, "autor · há 2 h"; à direita, TabCoins e comentários com ícone; o domínio da fonte (`github.com`) quando houver `sourceURL`; conteúdo patrocinado (`kind == .ad`) com o chip "Patrocinado" |
+| Linha | Título em até 3 linhas; o domínio da fonte (`github.com`) com o símbolo de link quando houver `sourceURL`; embaixo, "5 tabcoins · 12 comentários · autor · há 3 h", na ordem do site; conteúdo patrocinado (`kind == .ad`) com o chip "Patrocinado" acima do título (`PublicationSummary`, no `FeatureCore`) |
 | Sem rede | Lista do cache com o chip "Offline · atualizado há 3 h"; sem cache, estado vazio "Sem conexão" com "Tentar de novo" |
 | Erro | Estado vazio com o motivo do `TablyError` e "Tentar de novo"; erro ao carregar a próxima página vira um rodapé com "Tentar de novo", sem apagar o que já está na tela |
 | Primeira carga | Linhas de exemplo com `.redacted(reason: .placeholder)`, sem spinner solto |
@@ -91,7 +91,7 @@ A fase 5 do [roadmap.md](roadmap.md): o feed com Relevantes e Recentes, a leitur
 
 | Etapa | Entrega |
 | --- | --- |
-| 5.1 | `FeatureFeed`: aba do feed no lugar do Início, Relevantes e Recentes, paginação, atualizar, cache offline, estados de carga, vazio e erro |
+| 5.1 | `FeatureFeed`: aba do feed no lugar do Início, Relevantes e Recentes, paginação, atualizar, cache offline, estados de carga, vazio e erro — feita em 21/10/2026 |
 | 5.2 | `FeatureContent`: o post com cabeçalho, fonte, corpo em markdown, compartilhar e abrir no navegador, `Route.publication` e o deep link do post |
 | 5.3 | Comentários em árvore no post: recuo com limite, recolher, comentário removido, contagem, comentário aberto direto |
 | 5.4 | Perfil público com publicações e comentários, `Route.person` e o deep link do perfil, links do TabNews dentro do post abrindo no app |

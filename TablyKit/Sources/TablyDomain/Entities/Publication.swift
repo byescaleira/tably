@@ -1,6 +1,6 @@
 import Foundation
 
-public struct Publication: Identifiable, Hashable, Sendable {
+public struct Publication: Identifiable, Hashable, Sendable, Codable {
     public enum Status: String, Sendable, Codable {
         case draft, published, deleted, firewall, unknown
     }

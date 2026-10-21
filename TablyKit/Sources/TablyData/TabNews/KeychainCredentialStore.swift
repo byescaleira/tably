@@ -37,6 +37,7 @@ struct KeychainCredentialStore: CredentialStore {
             kSecAttrService as String: Self.service,
             kSecAttrAccount as String: Self.account,
             kSecAttrSynchronizable as String: false,
+            kSecUseDataProtectionKeychain as String: true,
         ]
     }
 }

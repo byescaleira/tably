@@ -68,7 +68,8 @@ actor FakeSession: SessionAccess {
         }
     }
 
-    func expire() async {
+    func expire(token: String?) async {
+        guard token == current else { return }
         expired = true
         current = nil
     }

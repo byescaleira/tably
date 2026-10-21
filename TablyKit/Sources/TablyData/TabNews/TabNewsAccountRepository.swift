@@ -25,7 +25,12 @@ struct TabNewsAccountRepository: AccountRepository {
         if response.session == nil, let token = response.value.token {
             await session.store(token: token, expiresAt: response.value.expiresAt)
         }
-        return try account(await gateway.read(TabNewsRoutes.currentUser()).value)
+        do {
+            return try account(await gateway.read(TabNewsRoutes.currentUser()).value)
+        } catch {
+            await session.clear()
+            throw error
+        }
     }
 
     func signOut() async throws {

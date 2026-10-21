@@ -138,3 +138,14 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
 - **Os trechos ficam brutos até a etapa 4.2.** Cada parágrafo, título e célula guarda um único `.text` com o texto original; a 4.2 resolve os trechos numa segunda passada, depois de todas as definições de link do documento serem conhecidas (elas podem vir depois do uso).
 - **Tabela começa na última linha do parágrafo.** Como no GFM, a linha de cabeçalho é a última do parágrafo em andamento quando aparece a linha de alinhamento com o mesmo número de colunas; o resto do parágrafo fica antes da tabela.
 - **HTML só abre bloco com tag de bloco ou com uma tag sozinha na linha.** `<details>` vira bloco; `<kbd>Ctrl</kbd> + C` no começo da linha continua parágrafo, para o HTML em linha da 4.2.
+
+## 21/10/2026: o leitor segue o design system
+
+- **A renderização do markdown segue o design system do app**, por pedido do usuário ("o markdown tem que seguir nosso design system"): tokens de tipografia, espaçamento, raio, opacidade e cor do `TablyDesignSystem`, `.fontDesign(.rounded)` como nas outras telas e as superfícies e componentes existentes nos blocos. Revê "Corpo do post na fonte padrão do sistema" de "21/10/2026: plano da fase 4".
+
+## 21/10/2026: trechos do markdown (etapa 4.2)
+
+- **Tabela de emoji do gemoji como recurso, com a licença ao lado.** Com o ok do usuário, o `db/emoji.json` do `github/gemoji` (licença MIT) foi baixado uma vez e reduzido por `scripts/gemoji.py` a um mapa `{nome: emoji}` de 1.913 nomes (42 KB, sem os emojis próprios do GitHub). Não é dependência: é um arquivo de dados versionado, carregado uma vez.
+- **Ênfase pelas regras de delimitadores do CommonMark** (lados que abrem e fecham, `_` que não abre no meio de palavra, regra dos múltiplos de 3), para `snake_case` e `2 * 3` não virarem itálico.
+- **Tags HTML pareadas antes da ênfase.** `<b>` até o `</b>` correspondente vira negrito com a ênfase resolvida dentro; tag desconhecida e comentário somem e o texto fica, como o sanitizador do site faz.
+- **Endereço solto vira link só fora de link e de código**, com a pontuação final e o parêntese sem par cortados, como no GFM.

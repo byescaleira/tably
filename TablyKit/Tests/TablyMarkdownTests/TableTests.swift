@@ -37,7 +37,7 @@ struct TableTests {
                 .table(
                     MarkdownTable(
                         alignments: [.none, .none], header: cells("a", "b"),
-                        rows: [cells("`x | y`", "c \\| d")]))
+                        rows: [[[.code("x | y")], [.text("c | d")]]]))
             ])
     }
 

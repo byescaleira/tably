@@ -17,7 +17,7 @@ let package = Package(
     targets: [
         .target(name: "TablyDomain"),
         .target(name: "TablyAPI"),
-        .target(name: "TablyMarkdown"),
+        .target(name: "TablyMarkdown", resources: [.copy("Resources")]),
         .target(name: "TablyData", dependencies: ["TablyDomain", "TablyAPI"]),
         .target(name: "TablyDesignSystem"),
         .target(name: "TablyResource", resources: [.process("Assets")]),

@@ -5,7 +5,25 @@ func blocks(_ text: String) -> [MarkdownBlock] {
 }
 
 func paragraph(_ text: String) -> MarkdownBlock {
-    .paragraph([.text(text)])
+    .paragraph(lines(text))
+}
+
+func paragraph(_ inlines: MarkdownInline...) -> MarkdownBlock {
+    .paragraph(inlines)
+}
+
+func lines(_ text: String) -> [MarkdownInline] {
+    var inlines: [MarkdownInline] = []
+    for (index, line) in text.components(separatedBy: "\n").enumerated() {
+        if index > 0 { inlines.append(.lineBreak) }
+        if !line.isEmpty { inlines.append(.text(line)) }
+    }
+    return inlines
+}
+
+func inlines(_ text: String) -> [MarkdownInline] {
+    guard case .paragraph(let content) = MarkdownParser.parse(text).blocks.first else { return [] }
+    return content
 }
 
 func heading(_ level: Int, _ text: String) -> MarkdownBlock {

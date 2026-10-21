@@ -7,7 +7,8 @@ O leitor de markdown próprio do Tably: transforma o texto de um post ou coment�
 - **O markdown é o do TabNews, não um dialeto próprio.** O site (`@tabnews/ui`, conferido no código oficial) mostra os posts com o ByteMD e seis plugins: `gfm` (tabelas, tarefas, tachado, links automáticos, notas de rodapé), `breaks` (toda quebra de linha vale como quebra), `gemoji` (`:rocket:` vira 🚀), `math` com a regra própria de fórmula em linha (`strictInlineMathPlugin`), `highlight` (destaque de sintaxe) e `mermaid` (diagramas), e passa o HTML pelo sanitizador padrão, que deixa algumas tags simples. O leitor segue o CommonMark com essas mesmas extensões.
 - **Parser sem interface, desenho sem parser.** O `TablyMarkdown` só produz a árvore e não importa SwiftUI; a tela recebe a árvore e não sabe nada de sintaxe. Cada lado é testado sozinho.
 - **Nunca quebra, nunca some texto.** Markdown malformado vira texto comum. Das tags HTML, só as simples que o sanitizador do site aceita são interpretadas; as outras somem e o texto de dentro fica. Nada é executado.
-- **Ler é o principal.** Fonte padrão do sistema no corpo (não a arredondada das telas), Dynamic Type do menor ao maior tamanho de acessibilidade, texto selecionável onde o sistema permite, e código e tabela com rolagem horizontal própria em vez de quebrar a linha.
+- **Segue o design system do app.** Tipografia, espaçamentos, raios, opacidades e cores vêm dos tokens do `TablyDesignSystem` (com a `.fontDesign(.rounded)` das telas), e blocos como código, citação e tabela reaproveitam as superfícies e componentes que já existem; nenhum número solto (pedido do usuário em 21/10/2026).
+- **Ler é o principal.** Dynamic Type do menor ao maior tamanho de acessibilidade, texto selecionável onde o sistema permite, e código e tabela com rolagem horizontal própria em vez de quebrar a linha.
 - **Desempenho de post longo.** O corpo do TabNews chega a 20.000 caracteres; o parse roda fora da main actor e a lista de blocos é preguiçosa.
 
 ## Onde fica
@@ -51,8 +52,8 @@ O leitor de markdown próprio do Tably: transforma o texto de um post ou coment�
 | Imagem | `![alt](origem)`; sem carregar, mostra o texto alternativo |
 | Quebra | Toda quebra de linha dentro do parágrafo vale como quebra (plugin `breaks` do site) |
 | Fórmula | `$...$` e `$$...$$` dentro do texto, pela regra do TabNews: não é fórmula se o conteúdo começa ou termina com espaço ("R$ 3 e R$ 5"), nem se o `$` está colado numa letra e o conteúdo começa com dígito e tem letra ("R$3 e R$5") |
-| Emoji | `:nome:` com um nome conhecido do gemoji vira o emoji; nome desconhecido fica como texto |
-| HTML em linha | `<br>`, `<b>`/`<strong>`, `<i>`/`<em>`, `<s>`/`<del>`, `<code>`/`<kbd>`, `<sub>`, `<sup>`, `<mark>`, `<a href>` e `<img>` são interpretadas; as outras somem e o texto fica |
+| Emoji | `:nome:` com um dos 1.913 nomes do gemoji vira o emoji; nome desconhecido fica como texto. A tabela fica em `TablyMarkdown/Resources/gemoji.json`, com a licença MIT do GitHub ao lado, e é gerada por `scripts/gemoji.py` a partir do `db/emoji.json` do repositório `github/gemoji` |
+| HTML em linha | `<br>`, `<b>`/`<strong>`, `<i>`/`<em>`, `<s>`/`<del>`, `<code>`/`<kbd>`, `<sub>`, `<sup>`, `<mark>`, `<a href>` e `<img>` são interpretadas (subscrito e sobrescrito viram `.lowered` e `.raised`); as outras somem e o texto fica. Uma tag sozinha na linha é bloco HTML, como no CommonMark |
 | Escapes e entidades | `\*` e afins; `&amp;`, `&lt;`, `&gt;`, `&quot;`, `&#39;` e entidades numéricas |
 
 Só `http`, `https` e `mailto` abrem; outros esquemas (como `javascript:`) ficam como texto.
@@ -80,6 +81,6 @@ Só `http`, `https` e `mailto` abrem; outros esquemas (como `javascript:`) ficam
 | Etapa | Entrega |
 | --- | --- |
 | 4.1 | Blocos: a árvore, o parser de blocos (títulos, parágrafos, código, citações, listas, tarefas, tabelas, linhas, HTML, fórmulas, definições de link e notas) e testes — feita em 21/10/2026 |
-| 4.2 | Trechos: ênfase, negrito, tachado, código, links (todos os tipos), imagens, quebras, escapes, entidades, referências a notas, fórmulas em linha pela regra do TabNews, emoji e HTML em linha, e testes |
+| 4.2 | Trechos: ênfase, negrito, tachado, código, links (todos os tipos), imagens, quebras, escapes, entidades, referências a notas, fórmulas em linha pela regra do TabNews, emoji e HTML em linha, e testes — feita em 21/10/2026 |
 | 4.3 | Desenho em SwiftUI no `FeatureCore`, prévia no menu Desenvolvedor, crítica e revisão de design, verificação visual no simulador |
 | 4.4 | Destaque de sintaxe nos blocos de código, `<details>` recolhível, ajustes por plataforma (Apple TV, Mac, Vision Pro), acessibilidade e desempenho com post longo |

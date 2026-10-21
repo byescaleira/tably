@@ -238,3 +238,12 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
 - **As camadas saem de um gerador**, o `scripts/app-icon.py <saída.icon> <cor clara> <cor escura>`. Ele grava os SVG e o `icon.json` em quatro grupos (toldo, jornal, banca e pasta). O toldo e a pasta usam a cor da variação, e o fundo da banca e a prateleira usam tons derivados dela; as folhas são creme, com a impressão em bege. Assim, uma variação de cor é só uma chamada. Depois de gerar, rode `scripts/icons.sh`.
 - **Na Apple TV, um plano por grupo.** A pilha do tvOS aceita no máximo cinco camadas, então o `tv-icons.swift` junta as camadas de cada grupo num plano só: fundo, pasta, banca, jornal e toldo.
 
+## 21/10/2026: plano da fase 6 (conta)
+
+- **Fase 6 em cinco etapas, spec em `docs/account.md`.** Entrar e sair, criar conta e ativar, recuperar a senha, perfil próprio e edição, e a Apple TV, cada uma com parada para o ok do usuário.
+- **A conta mora numa aba própria, "Você", entre Início e Ajustes (decisão do usuário).** Sem conta, um convite com Entrar e Criar conta; com conta, o perfil próprio com Editar e Sair. É a casa natural de publicar e das respostas nas fases 7 a 9.
+- **Os links do e-mail terminam no app colando o link (decisão do usuário).** O domínio `tabnews.com.br` não é nosso, então o app não captura os links de ativação, nova senha e troca de e-mail; o `PasteButton` cola sem alerta de permissão e o app conclui pela API. Abrir o link no navegador continua funcionando pelo site.
+- **Na Apple TV, entrar pelo app do iPhone, como os apps de TV fazem (decisão do usuário).** O DeviceDiscoveryUI pareia a TV com o Tably do iPhone por uma conexão local cifrada, sem servidor nosso, e o iPhone manda a sessão. A TV usa a mesma sessão do iPhone, então sair na TV só apaga o token dela. Criar conta e recuperar a senha ficam no iPhone, iPad ou Mac.
+- **Excluir conta é um pedido por e-mail ao TabNews**, como já estava no brief: a API não tem rota para a pessoa excluir a própria conta.
+- **A fase 6 sai da `feature/feed`**, porque a fase 5 ainda não entrou na `development` (o checkout principal está nela e o merge fica com o usuário). Quando a fase 5 entrar, a `feature/account` continua encaixando sem conflito.
+

@@ -29,6 +29,24 @@ struct ContentModelTests {
         #expect(!content.showsEmptyState)
     }
 
+    @Test func comingBackKeepsThePostAndAFailedLoadKeepsIt() async throws {
+        let stub = StubContent(
+            result: .success(StubContent.post()),
+            commentsResult: .success([StubContent.comment("a", by: "ana")]))
+        let content = try model(stub)
+        await content.start()
+        await content.start()
+        #expect(stub.calls.count == 2)
+        stub.calls.fail()
+        await content.load()
+        await content.loadComments()
+        #expect(content.phase == .loaded)
+        #expect(content.commentsPhase == .loaded)
+        #expect(content.comments.count == 1)
+        #expect(!content.showsEmptyState)
+        #expect(content.commentsFailure == nil)
+    }
+
     @Test func anEmptyBodyDrawsNothing() async throws {
         let content = try model(StubContent(result: .success(StubContent.post(body: nil))))
         await content.load()

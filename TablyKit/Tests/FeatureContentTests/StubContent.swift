@@ -1,4 +1,5 @@
 import Foundation
+import Synchronization
 import TablyData
 import TablyDomain
 
@@ -8,6 +9,7 @@ struct StubContent: PublicationRepository {
     var result: Result<Publication, TablyError> = .failure(.onFetch)
     var commentsResult: Result<[CommentNode], TablyError> = .success([])
     var rootResult: Result<Publication, TablyError> = .failure(.onFetch)
+    let calls = Calls()
 
     static func comment(_ id: String, by author: String, replies: [CommentNode] = [])
         -> CommentNode
@@ -38,7 +40,9 @@ struct StubContent: PublicationRepository {
     }
 
     func publication(_ reference: PublicationReference) async throws -> Publication {
-        try result.get()
+        calls.record()
+        if calls.isFailing { throw TablyError.serverUnavailable }
+        return try result.get()
     }
 
     func feed(_ query: FeedQuery) async throws -> Page<Publication> {
@@ -50,7 +54,9 @@ struct StubContent: PublicationRepository {
     }
 
     func comments(of reference: PublicationReference) async throws -> [CommentNode] {
-        try commentsResult.get()
+        calls.record()
+        if calls.isFailing { throw TablyError.serverUnavailable }
+        return try commentsResult.get()
     }
 
     func parent(of reference: PublicationReference) async throws -> Publication {
@@ -83,5 +89,21 @@ struct StubContent: PublicationRepository {
         -> TabcoinTotals
     {
         throw TablyError.onFetch
+    }
+}
+
+final class Calls: Sendable {
+    private let storage = Mutex((count: 0, isFailing: false))
+
+    var count: Int { storage.withLock { $0.count } }
+
+    var isFailing: Bool { storage.withLock { $0.isFailing } }
+
+    func record() {
+        storage.withLock { $0.count += 1 }
+    }
+
+    func fail() {
+        storage.withLock { $0.isFailing = true }
     }
 }

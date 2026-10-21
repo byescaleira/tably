@@ -37,16 +37,13 @@ let package = Package(
             name: "FeatureFeed",
             dependencies: ["TablyDomain", "TablyDesignSystem", "TablyMarkdown", "FeatureCore"]),
         .target(
-            name: "FeatureHome",
-            dependencies: ["TablyDomain", "TablyDesignSystem", "FeatureCore"]),
-        .target(
             name: "FeatureSettings",
             dependencies: ["TablyDomain", "TablyDesignSystem", "TablyResource", "FeatureCore"]),
         .target(
             name: "AppShell",
             dependencies: [
                 "TablyDomain", "TablyData", "TablyDesignSystem", "FeatureCore",
-                "FeatureContent", "FeatureFeed", "FeatureGuides", "FeatureHome", "FeatureSettings",
+                "FeatureContent", "FeatureFeed", "FeatureGuides", "FeatureSettings",
             ]),
         .testTarget(name: "TablyDomainTests", dependencies: ["TablyDomain"]),
         .testTarget(name: "TablyMarkdownTests", dependencies: ["TablyMarkdown"]),
@@ -74,9 +71,6 @@ let package = Package(
         .testTarget(
             name: "FeatureFeedTests",
             dependencies: ["TablyDomain", "TablyData", "FeatureCore", "FeatureFeed"]),
-        .testTarget(
-            name: "FeatureHomeTests",
-            dependencies: ["TablyDomain", "TablyData", "FeatureCore", "FeatureHome"]),
         .testTarget(
             name: "FeatureSettingsTests",
             dependencies: ["TablyDomain", "TablyData", "FeatureCore", "FeatureSettings"]),

@@ -14,6 +14,8 @@ extension ContentModel {
 
     public func loadComments() async {
         guard phase == .loaded, !isUnavailable else { return }
+        commentsRequest += 1
+        let current = commentsRequest
         if comments.isEmpty { commentsPhase = .loading }
         do {
             let loaded = try await repositories.publications.comments(of: reference)
@@ -21,11 +23,14 @@ extension ContentModel {
             let documents = await Task.detached(priority: .userInitiated) {
                 bodies.mapValues { MarkdownParser.parse($0) }
             }.value
+            try Task.checkCancellation()
+            guard current == commentsRequest else { return }
             comments = loaded
             commentDocuments = documents
             commentsPhase = .loaded
         } catch is CancellationError {
         } catch {
+            guard current == commentsRequest, comments.isEmpty else { return }
             commentsPhase = .failed(error as? TablyError ?? .onFetch)
         }
     }

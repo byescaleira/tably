@@ -36,13 +36,15 @@ extension Guide {
     static var privacyPages: [TutorialPage] {
         [
             TutorialPage(
-                animation: .privacy, title: "Your Data Stays Yours",
+                animation: .privacy, title: "Straight to TabNews",
                 message:
-                    "Everything lives on your device and in your iCloud. No account, no servers, no third parties."
+                    "Tably reads TabNews directly, with no server of its own in between, no ads and no tracking."
             ),
             TutorialPage(
-                animation: .backup, title: "Sync with iCloud",
-                message: "Every device signed in to your Apple Account shows the same data."),
+                animation: .posts, title: "Read Offline",
+                message:
+                    "Posts you've opened stay on this device, so you can read them without a connection."
+            ),
         ]
     }
 }

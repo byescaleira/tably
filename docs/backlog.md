@@ -13,7 +13,14 @@ O que falta, por prioridade. Itens concluídos saem daqui; o motivo das decisõe
 - **[P1] Textos do Sobre.** "Private by design" e "No servers of its own and no account to create" vieram do template e são falsos para um cliente do TabNews (há conta e servidor de terceiros). Reescrever junto da fase 8, com o aviso de cliente não oficial.
 - **[P2] Entitlements no tvOS.** Conferir no primeiro build assinado para Apple TV se `CloudDocuments` (iCloud Drive) e o `aps-environment` são aceitos; se não, separar o arquivo de entitlements por SDK.
 
-- **[P1] Substituir o exemplo `Item`.** Sai na fase 5 do [roadmap.md](roadmap.md), quando o feed substituir a tela Início que o usa.
+- **[P1] Exportar dados volta com os salvos (fase 11).** Saiu na etapa 5.5 junto com o `Item`, por decisão do usuário, porque não havia dado da pessoa no aparelho. Os posts salvos do Pro voltam a pedir **Export Data** nos Ajustes e na tela de atualização obrigatória (`force-update.md`), e o banco SwiftData sincronizado pelo iCloud volta junto.
+- **[P2] Paginador comum.** `FeedModel` e `PersonModel` repetem fases, `loadMore`, `loadMoreIfNeeded` e o contador de pedido; um `PublicationPager` `@MainActor @Observable` que recebe a função da página tiraria a repetição (revisão de código da fase 5).
+- **[P2] Datas formatadas uma vez.** `PublicationSummary.age` cria um `RelativeDateTimeFormatter` por chamada e as linhas de comentário refazem as datas a cada desenho; guardar o texto na carga ou usar um formatador em cache.
+- **[P2] Testes de interface sem o TabNews real.** `ContentTests` depende de posts que existem hoje; um argumento `-tably.developer.fixtures` com respostas gravadas deixaria a suíte estável sem rede (Xcode Cloud).
+- **[P1] Site público com o texto do template.** `site/index.html` ainda fala de itens e de iCloud; refazer com o feed, o post e o perfil antes do lançamento.
+- **[P2] Animação `backup` sem uso.** Saiu do guia de privacidade na 5.5; fica em `TablyAnimation`, no `TablyResourceAnimation` e no `scripts/animations.py` para voltar com o backup dos salvos na fase 11 (ou sair de vez se não voltar).
+- **[P2] `CloudDocuments` nos entitlements.** Sem uso desde a 5.5; conferir e tirar junto com a configuração do iCloud da fase 11.
+- **[P2] Atalhos e App Intents (fase 12).** O atalho "New Item" do template saiu na 5.5; o `AppShortcuts.xcstrings` está vazio esperando as intents do Tably.
 - **[P2] Ícone definitivo.** O ícone atual (pasta de vidro laranja com T serifado) foi escolhido "por enquanto" pelo usuário em 20/10/2026. Se mudar, editar `TablyIcon.icon` e rodar `scripts/icons.sh`, que refaz as prévias e o ícone da Apple TV.
 - **[P1] Links do Sobre.** Preencher `TablyAppStoreID`, `TablySupportEmail`, `TablyHelpURL`, `TablyPrivacyURL`, `TablyTermsURL` e `TablyWebsiteURL` no `Info.plist`.
 - **[P2] Container e App Group.** Criar `iCloud.tably` e conferir `group.com.byescaleira` no portal da Apple antes do primeiro build assinado.

@@ -34,6 +34,8 @@ public final class FeedModel {
     @ObservationIgnored private let now: @Sendable () -> Date
     @ObservationIgnored private var loadedAt: Date?
     @ObservationIgnored private var request = 0
+    @ObservationIgnored private var isRefreshing = false
+    @ObservationIgnored private var loadedGeneration: Int?
 
     public init(
         repositories: Repositories, defaults: UserDefaults = .standard,
@@ -64,9 +66,21 @@ public final class FeedModel {
 
     public var footerError: TablyError? { refreshError ?? moreError }
 
+    public func start(generation: Int) async {
+        if loadedGeneration == generation, loadedAt != nil {
+            await refreshIfStale()
+        } else {
+            loadedGeneration = generation
+            await load()
+        }
+    }
+
     public func load() async {
         request += 1
         let current = request
+        isLoadingMore = false
+        isRefreshing = true
+        defer { if current == request { isRefreshing = false } }
         if publications.isEmpty { phase = .loading }
         do {
             let page = try await repositories.publications.feed(FeedQuery(order: order))
@@ -99,7 +113,9 @@ public final class FeedModel {
     }
 
     public func loadMore() async {
-        guard phase == .loaded, !isLoadingMore, let page = nextPage else { return }
+        guard phase == .loaded, !isLoadingMore, !isRefreshing, let page = nextPage else {
+            return
+        }
         let current = request
         isLoadingMore = true
         defer { if current == request { isLoadingMore = false } }
@@ -145,6 +161,7 @@ public final class FeedModel {
         moreError = nil
         refreshError = nil
         isLoadingMore = false
+        isRefreshing = false
         loadedAt = nil
         phase = .loading
     }

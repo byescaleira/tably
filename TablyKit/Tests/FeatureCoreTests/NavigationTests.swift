@@ -6,18 +6,18 @@ import Testing
 struct NavigationTests {
     @Test func pushesInCompactWidth() {
         let navigation = TablyNavigation()
-        navigation.open(.item(id: nil), in: .home, beside: false)
-        #expect(navigation.paths[.home] == [.item(id: nil)])
+        navigation.open(.person(username: "filipe"), in: .home, beside: false)
+        #expect(navigation.paths[.home] == [.person(username: "filipe")])
         navigation.close(in: .home, inspecting: false)
         #expect(navigation.paths[.home]?.isEmpty == true)
     }
 
     @Test func opensBesideInRegularWidthAndStacksInside() {
         let navigation = TablyNavigation()
-        navigation.open(.item(id: "a"), in: .home, beside: true)
-        #expect(navigation.inspector?.route == .item(id: "a"))
-        navigation.open(.item(id: "b"), in: .home, beside: true)
-        #expect(navigation.inspectorPath == [.item(id: "b")])
+        navigation.open(.person(username: "a"), in: .home, beside: true)
+        #expect(navigation.inspector?.route == .person(username: "a"))
+        navigation.open(.person(username: "b"), in: .home, beside: true)
+        #expect(navigation.inspectorPath == [.person(username: "b")])
         navigation.close(in: .home, inspecting: true)
         navigation.close(in: .home, inspecting: true)
         #expect(navigation.inspector == nil)
@@ -25,7 +25,7 @@ struct NavigationTests {
 
     @Test func switchingTabsClosesTheInspectorOfAnotherTab() {
         let navigation = TablyNavigation()
-        navigation.open(.item(id: "a"), in: .home, beside: true)
+        navigation.open(.person(username: "a"), in: .home, beside: true)
         navigation.selectedSection = .settings
         navigation.closeInspectorOutsideSelection()
         #expect(navigation.inspector == nil)

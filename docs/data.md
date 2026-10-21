@@ -18,7 +18,7 @@ O que o app sabe sobre o TabNews: conteúdos, comentários, pessoas, a conta de 
 | `TablyData` | `TabNewsConversion` (payload → domínio), `TabNewsFailure` (`TabNewsError` → `TablyError`), `TabNewsGateway` (envio, token, cookie e expiração da sessão, por `SessionAccess`), `TabNewsPublicationRepository`, `TabNewsPersonRepository`, `TabNewsAccountRepository`, `SessionStore`, `KeychainCredentialStore`, o cache (`CacheStore`, `CachedPublicationEntity`, `CachedListEntity`, `CachedPublicationRepository`) |
 | `TablyDataTests` | Conversão, erros, repositórios sobre um transporte falso, sessão com um cofre falso e cache em memória |
 
-`TablyData` passa a depender de `TablyAPI`. O `Item` do template continua até a fase 5, quando o feed substitui a tela Início que o usa.
+`TablyData` passa a depender de `TablyAPI`. O `Item` do template saiu na fase 5 (21/10/2026), junto com o banco SwiftData sincronizado que só ele usava; o banco do iCloud volta na fase 11, com os salvos do Pro.
 
 ## Mecânicas e regras
 
@@ -68,7 +68,7 @@ O que o app sabe sobre o TabNews: conteúdos, comentários, pessoas, a conta de 
 
 ### Cache
 
-- Banco local próprio (`CacheStore`, `@ModelActor` sobre um `ModelContainer` "TablyCache", sem CloudKit), aberto junto com o banco do app e em memória quando ele está em memória. Fica fora do schema do CloudKit, do plano de migração e do export de dados da pessoa.
+- Banco local próprio (`CacheStore`, `@ModelActor` sobre um `ModelContainer` "TablyCache", sem CloudKit), aberto pelo `TablyDatabase` e em memória nos testes. Fica fora do CloudKit e, quando o banco sincronizado voltar na fase 11, fora do plano de migração e do export de dados da pessoa.
 - Guarda cada publicação lida (`CachedPublicationEntity`, chave `usuario/slug` com o usuário em minúsculas) e cada lista ou árvore de comentários (`CachedListEntity`, chave como `feed.relevant.posts.1.30`, `contents.usuario.new.everything.2.30` ou `comments.usuario/slug`), em JSON, com a data em que foi guardada.
 - Leitura (`CachedPublicationRepository`, decorador do repositório de rede): sempre a rede primeiro, e cada resposta boa atualiza o cache. Só o erro `.offline` cai para o cache; qualquer outro erro sobe, mesmo com cópia guardada. Listas do cache voltam com `source: .cache(data)`; publicação e comentários voltam sem marca.
 - Feed, publicações de uma pessoa, publicação e comentários usam o cache. Pai, raiz, miniatura e escritas vão direto à rede; editar e excluir apagam a cópia guardada da publicação.

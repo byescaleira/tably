@@ -20,19 +20,20 @@ tably/
 
 | Target | Responsabilidade | Depende de |
 | --- | --- | --- |
-| `TablyDomain` | Entidades (`Publication`, `PublicationReference`, `CommentNode`, `Person`, `Account`, `Capability`, `TabcoinTotals`; `Item` de exemplo até a fase 5), valores (`Page`, `FeedQuery`, `VoteDirection`, `YearMonth`), rascunhos (`PublicationDraft`, `ProfileChanges`), protocolos de repositório (`PublicationRepository`, `PersonRepository`, `AccountRepository`, `ItemRepository`), `TablyError`, `AppLanguage`/`String(appLocalized:)`, `RemoteFlag` | nada |
+| `TablyDomain` | Entidades (`Publication`, `PublicationReference`, `CommentNode`, `Person`, `Account`, `Capability`, `TabcoinTotals`), valores (`Page`, `FeedQuery`, `VoteDirection`, `YearMonth`), rascunhos (`PublicationDraft`, `ProfileChanges`), protocolos de repositório (`PublicationRepository`, `PersonRepository`, `AccountRepository`), `TablyError`, `AppLanguage`/`String(appLocalized:)`, `RemoteFlag` | nada |
 | `TablyAPI` | Cliente da API do TabNews sem UI: `TabNewsClient`, `Endpoint`, `TabNewsTransport`/`URLSessionTransport`, `TabNewsError`/`TabNewsProblem`, `PageInfo`, `SessionCookie` (spec em `api.md`) | nada |
 | `TablyMarkdown` | Leitor de markdown sem UI: `MarkdownParser.parse(_:)` devolve `MarkdownDocument` (blocos, trechos, listas, tabelas, notas de rodapé) no markdown que o TabNews mostra (spec em `markdown.md`) | nada |
-| `TablyData` | `TablyDatabase` (SwiftData + CloudKit `iCloud.tably`, e o acesso ao TabNews: `TabNewsGateway`, `SessionStore` com o token no Keychain, e o cache offline `CacheStore` num banco local próprio), `TablyStore` (`@ModelActor`), entidades `@Model`, schema versionado, repositórios (`SwiftDataItemRepository`, `CachedPublicationRepository` sobre `TabNewsPublicationRepository`, `TabNewsPersonRepository`, `TabNewsAccountRepository`), `CloudKitFlagSource` | Domain, TablyAPI |
+| `TablyData` | `TablyDatabase` (o acesso ao TabNews: `TabNewsGateway`, `SessionStore` com o token no Keychain, e o cache offline `CacheStore` num banco SwiftData local próprio), repositórios (`CachedPublicationRepository` sobre `TabNewsPublicationRepository`, `TabNewsPersonRepository`, `TabNewsAccountRepository`), `CloudKitFlagSource` e `CloudKitAppReleaseSource` no banco público `iCloud.tably`. Sem banco sincronizado pelo iCloud até a fase 11 (salvos do Pro) | Domain, TablyAPI |
 | `TablyDesignSystem` | Tokens, estilos, modifiers, layouts e componentes sem regra de negócio | nada |
 | `TablyResource` | Prévia do ícone e animações Lottie embutidas (`TablyResourceAnimation`) | nada |
-| `FeatureCore` | `SessionModel`, navegação (`Route`, `AppSection`, `TablyNavigation`, `\.open`, `\.close`), `FeatureFlag`/`FeatureFlags`, guias (`Guide*`), `EmptyStateView`, `MonthPicker`, editor (`EditorStatus`, `EditorActions`, `editorLifecycle`), `errorAlert`, cores retrô, `TablyAnimationView` | Domain, DesignSystem, Resource, Lottie |
-| `FeatureHome` | Início: herói, lista e estado vazio; editor de exemplo (`ItemEditorModel`) | Domain, DesignSystem, FeatureCore |
+| `FeatureCore` | `SessionModel`, navegação (`Route`, `AppSection`, `TablyNavigation`, `\.open`, `\.close`), `FeatureFlag`/`FeatureFlags`, guias (`Guide*`), `EmptyStateView`, `EmptySectionView`, `RetryButton`, `PublicationSummary`, `TabNewsLink`, leitor de markdown (`MarkdownView`), `MonthPicker`, editor (`EditorStatus`, `EditorActions`, `editorLifecycle`), `errorAlert`, cores retrô, `TablyAnimationView` | Domain, DesignSystem, Resource, Lottie |
+| `FeatureFeed` | Início com o feed (Relevantes e Recentes) e o perfil público (`FeedModel`, `PersonModel`) | Domain, DesignSystem, TablyMarkdown, FeatureCore |
+| `FeatureContent` | O post, com cabeçalho, corpo em markdown e a árvore de comentários (`ContentModel`) | Domain, DesignSystem, TablyMarkdown, FeatureCore |
 | `FeatureGuides` | `GuideScreen` e páginas dos tutoriais | Domain, DesignSystem, FeatureCore |
 | `FeatureSettings` | Ajustes: Aparência (tema, cor de destaque), Idioma, Guias, Sobre, Desenvolvedor (flags) | Domain, DesignSystem, Resource, FeatureCore |
 | `AppShell` | `TablyWindow`, `MainScreen`, `SectionStack`, `SectionScreen`, `RouteScreen`, `InspectorScreen`, `SplashScreen`/`LaunchProgress`, `DeepLinks`, `TablyServices` | todas as features |
 
-`Item` é o exemplo vertical que nasce com o template (domínio → dados → feature → testes). Renomeie para a primeira entidade real ou remova quando ela existir.
+O exemplo `Item` do template saiu na fase 5 (21/10/2026): o Início é o feed do TabNews e não há dado do usuário guardado no aparelho além do cache offline e da sessão.
 
 ## Plataformas
 
@@ -45,7 +46,7 @@ iOS, iPadOS, macOS, tvOS e visionOS 27 com o mesmo código (`SUPPORTED_PLATFORMS
 | `GuideSheet` | Sem `presentationDetents` e com o fundo de folha do sistema, como no visionOS |
 | `routeInspector`, `InspectorScreen` | Folha no lugar do inspector, como no visionOS |
 | `MonthPicker` | Só os botões de ano, sem o gesto de arrastar |
-| `UpdateRequiredScreen`, Sobre | Sem exportar arquivo, sem compartilhar; "Rate Tably" só com o link da loja |
+| `UpdateRequiredScreen`, Sobre | Sem compartilhar; "Rate Tably" só com o link da loja |
 | `AppPlatform` | Caso `tvos`, com política própria de versão no CloudKit e no admin |
 | Ícone | `TablyTVIcon.brandassets` (ícone em camadas e Top Shelf) gerado do `TablyIcon.icon` por `scripts/tv-icons.swift`, chamado no fim de `scripts/icons.sh`; `ASSETCATALOG_COMPILER_APPICON_NAME[sdk=appletv*] = TablyTVIcon` |
 
@@ -54,8 +55,8 @@ iOS, iPadOS, macOS, tvOS e visionOS 27 com o mesmo código (`SUPPORTED_PLATFORMS
 | Link | Abre |
 | --- | --- |
 | `tably://home` | Início |
-| `tably://items/new` | Editor de item novo |
-| `tably://items/<id>` | Editor do item |
+| `tably://<usuário>` | Perfil público |
+| `tably://<usuário>/<slug>` | Post ou comentário |
 | `tably://settings` | Ajustes |
 
 ## Receita: nova feature

@@ -13,8 +13,6 @@ enum DeepLink: Equatable {
         }
         let path = url.pathComponents.dropFirst().first
         switch url.host() {
-        case "items":
-            self = .route(.item(id: path == "new" ? nil : path), in: .home)
         case "settings":
             self = .section(.settings)
         #if DEBUG
@@ -32,7 +30,7 @@ enum DeepLink: Equatable {
         }
     }
 
-    static let reserved: Set<String> = ["items", "settings", "developer"]
+    static let reserved: Set<String> = ["home", "items", "settings", "developer"]
 
     static func handles(_ url: URL) -> Bool {
         url.scheme == "tably"

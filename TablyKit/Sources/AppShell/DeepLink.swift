@@ -1,5 +1,6 @@
 import FeatureCore
 import Foundation
+import TablyDomain
 
 enum DeepLink: Equatable {
     case section(AppSection)
@@ -21,9 +22,18 @@ enum DeepLink: Equatable {
                 self = .route(.markdownPreview, in: .settings)
         #endif
         default:
-            self = .section(.home)
+            if let username = url.host(), !username.isEmpty, !Self.reserved.contains(username),
+                let slug = path, !slug.isEmpty
+            {
+                self = .route(
+                    .publication(PublicationReference(username: username, slug: slug)), in: .home)
+            } else {
+                self = .section(.home)
+            }
         }
     }
+
+    static let reserved: Set<String> = ["items", "settings", "developer"]
 
     static func handles(_ url: URL) -> Bool {
         url.scheme == "tably"

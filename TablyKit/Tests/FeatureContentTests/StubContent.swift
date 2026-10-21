@@ -1,0 +1,74 @@
+import Foundation
+import TablyData
+import TablyDomain
+
+struct StubContent: PublicationRepository {
+    static let reference = PublicationReference(username: "filipe", slug: "como-aprendi-swift")
+
+    var result: Result<Publication, TablyError> = .failure(.onFetch)
+
+    static func post(body: String? = "# Olá\n\nTexto", status: Publication.Status = .published)
+        -> Publication
+    {
+        var post = Publication(id: "1", reference: reference, status: status)
+        post.title = "Como aprendi Swift"
+        post.body = body
+        post.tabcoins = TabcoinTotals(balance: 12)
+        post.commentCount = 4
+        return post
+    }
+
+    func repositories() throws -> Repositories {
+        var repositories = try TablyDatabase.open(inMemory: true).repositories
+        repositories.publications = self
+        return repositories
+    }
+
+    func publication(_ reference: PublicationReference) async throws -> Publication {
+        try result.get()
+    }
+
+    func feed(_ query: FeedQuery) async throws -> Page<Publication> {
+        throw TablyError.onFetch
+    }
+
+    func contents(of username: String, _ query: FeedQuery) async throws -> Page<Publication> {
+        throw TablyError.onFetch
+    }
+
+    func comments(of reference: PublicationReference) async throws -> [CommentNode] {
+        throw TablyError.onFetch
+    }
+
+    func parent(of reference: PublicationReference) async throws -> Publication {
+        throw TablyError.onFetch
+    }
+
+    func root(of reference: PublicationReference) async throws -> Publication {
+        throw TablyError.onFetch
+    }
+
+    func thumbnail(of reference: PublicationReference) async throws -> Data {
+        throw TablyError.onFetch
+    }
+
+    func publish(_ draft: PublicationDraft) async throws -> Publication {
+        throw TablyError.onFetch
+    }
+
+    func edit(_ reference: PublicationReference, with draft: PublicationDraft) async throws
+        -> Publication
+    {
+        throw TablyError.onFetch
+    }
+
+    func delete(_ reference: PublicationReference) async throws {
+        throw TablyError.onFetch
+    }
+
+    func vote(_ reference: PublicationReference, _ direction: VoteDirection) async throws
+        -> TabcoinTotals
+    {
+        throw TablyError.onFetch
+    }
+}

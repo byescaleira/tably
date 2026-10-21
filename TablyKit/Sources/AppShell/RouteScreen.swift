@@ -1,3 +1,4 @@
+import FeatureContent
 import FeatureCore
 import FeatureHome
 import SwiftUI
@@ -11,6 +12,10 @@ struct RouteScreen: View {
         case .item(let id):
             ModelHost(ItemEditorModel(id: id, repositories: session.repositories)) {
                 ItemEditorScreen()
+            }
+        case .publication(let reference):
+            ModelHost(ContentModel(reference: reference, repositories: session.repositories)) {
+                ContentScreen()
             }
         #if DEBUG
             case .markdownPreview:

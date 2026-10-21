@@ -510,7 +510,7 @@ Metadata by type:
 - **transaction_type:** `credit | debit`. **ban_type:** `nuke`. **Firewall review `action`:** `confirm | undo`.
 - **Internal balance types:** `user:tabcoin, user:tabcash, ad:budget, content:tabcoin:credit|debit|initial`.
 - **Event types:** `create:user, update:user, ban:user, create:content:text_root, create:content:text_child, update:content:text_root, update:content:text_child, update:content:tabcoins, firewall:block_users, firewall:block_contents:text_root, firewall:block_contents:text_child, moderation:block_users, moderation:block_contents:text_root, moderation:block_contents:text_child, moderation:unblock_users, moderation:unblock_contents:text_root, moderation:unblock_contents:text_child, reward:user:tabcoins, system:update:tabcoins`.
-- **User features** (`models/user-features.js`, 31 values; decode unknown values gracefully):
+- **User features** (`models/user-features.js`, 28 values; decode unknown values gracefully):
 
 | Group | Features |
 |---|---|

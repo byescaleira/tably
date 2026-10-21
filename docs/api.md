@@ -79,8 +79,18 @@ Cada rota é uma função de `TabNewsRoutes` que devolve o `Endpoint` tipado; o 
 | `PATCH /contents/[username]/[slug]` | `updateContent(username:slug:_:)` | `ContentPayload`; recusa o corpo vazio antes de mandar, porque o TabNews responderia 400 |
 | `PATCH` com `status: "deleted"` | `deleteContent(username:slug:)` | `ContentPayload`; não existe `DELETE` de conteúdo |
 | `POST .../tabcoins` | `rateContent(username:slug:_:)` | `TabcoinsPayload` com os novos totais (201) |
+| `POST /sessions` | `createSession(email:password:)` | `SessionPayload` com `token` (201) + `SessionCookie.set` |
+| `DELETE /sessions` | `deleteSession()` | `SessionPayload` sem token + `SessionCookie.cleared`; só encerra a sessão atual |
+| `GET /user` | `currentUser()` | `UserPayload` com `email`, `notifications` e saldo; o TabNews renova a sessão e soma a recompensa diária aqui |
+| `POST /users` | `createUser(username:email:password:)` | `UserPayload` com só `read:activation_token` (201); e-mail já usado também responde 201, sem mandar e-mail |
+| `GET /users/[username]` | `user(username:)` | `UserPayload` público (sem e-mail) |
+| `PATCH /users/[username]` | `updateUser(username:_:)` | `UserPayload`; nome, e-mail, descrição e notificações (senha não, o TabNews ignora); e-mail novo só muda depois da confirmação |
+| `PATCH /activation` | `activate(tokenId:)` | `TokenPayload`; não faz login |
+| `PATCH /email-confirmation` | `confirmEmail(tokenId:)` | `TokenPayload` |
+| `POST /recovery` | `requestRecovery(_:)` com `.email` ou `.username` | `TokenPayload` sem `id` (201) |
+| `PATCH /recovery` | `resetPassword(tokenId:password:)` | `TokenPayload`; encerra todas as sessões e não faz login |
 
-`ContentStatus` (`draft`, `published`, `deleted`, `firewall`) e `ContentKind` (`content`, `ad`) caem em `.unknown` com valor novo, pelo `FallbackDecodable`.
+`ContentStatus` (`draft`, `published`, `deleted`, `firewall`), `ContentKind` (`content`, `ad`) e `UserFeature` (as 28 permissões de `models/user-features.js`) caem em `.unknown` com valor novo, pelo `FallbackDecodable`.
 
 ## Construção
 
@@ -98,5 +108,5 @@ Cada rota é uma função de `TabNewsRoutes` que devolve o `Endpoint` tipado; o 
 | --- | --- |
 | 2.1 | Transporte, montagem do pedido, codificação, envelope de erro, `PageInfo` pelos headers, `SessionCookie` pelo `Set-Cookie` e testes — feita em 20/10/2026 |
 | 2.2 | Conteúdos: listar (global e por usuário), ler, árvore, pai e raiz, miniatura, criar, editar, excluir (`status: "deleted"`), qualificar (TabCoins), RSS — feita em 21/10/2026 |
-| 2.3 | Sessão e usuários: entrar, sair, usuário atual, cadastro, perfil público, editar perfil, ativação, confirmação de e-mail, recuperação de senha |
+| 2.3 | Sessão e usuários: entrar, sair, usuário atual, cadastro, perfil público, editar perfil, ativação, confirmação de e-mail, recuperação de senha — feita em 21/10/2026 |
 | 2.4 | O resto: status, analytics, patrocinados, `swr`, lista de usuários, banimento, migrações e moderação (firewall) |

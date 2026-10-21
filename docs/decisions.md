@@ -25,3 +25,9 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
 - **Freemium com Tably Pro**, por decisão do usuário. Tudo o que a conta faz no site fica grátis; o Pro só leva o que o app acrescenta (ver `brief.md`).
 - **Não há ambiente local do TabNews; o código oficial é o contrato**, por decisão do usuário. O mapa `docs/research/tabnews-api.md` foi conferido rota por rota contra `filipedeschamps/tabnews.com.br` no commit `11aa57b` (19/10/2026): são 26 handlers e 34 combinações de método e caminho. Os testes da camada de rede usam respostas gravadas a partir desse contrato, não um servidor.
 - **Exigências da revisão para conteúdo de terceiros desde a spec.** Denunciar, bloquear e ocultar ficam locais, e a exclusão de conta vira um pedido por e-mail, porque a API não tem rota para isso (`DELETE /users/[username]` é banimento de moderador).
+
+## 20/10/2026: brief aprovado
+
+- **Brief aprovado pelo usuário, sem mudanças de público nem de posicionamento.**
+- **Nome na loja "Tably: Reader for TabNews" (en-US) e "Tably: Leitor do TabNews" (pt-BR)**, por decisão do usuário. Se a revisão recusar a marca "TabNews", a alternativa é "Tably: Tech News Community".
+- **Tably Pro**, por decisão do usuário: temas e ícones, widgets, leitura offline e salvos sincronizados pelo iCloud, filtros e alertas de respostas, inteligência no aparelho com Foundation Models e App Intents com a Siri e a Apple Intelligence. Tudo o que o site faz continua grátis. Os preços ficam para a fase da loja.

@@ -19,7 +19,7 @@ Quem já lê o TabNews (devs e pessoas de tecnologia que falam português) e que
 
 ## Nome na loja
 
-Proposta, até o registro passar no App Store Connect (o nome precisa estar livre, e "TabNews" é marca de terceiros):
+Aprovado pelo usuário em 20/10/2026. Continua sujeito ao registro no App Store Connect, porque o nome precisa estar livre; como "TabNews" é marca de terceiros, a alternativa sem a marca é "Tably: Tech News Community" (26), caso a revisão recuse:
 
 | Idioma | Nome (≤ 30) | Subtítulo (≤ 30) |
 | --- | --- | --- |
@@ -37,7 +37,16 @@ Proposta, até o registro passar no App Store Connect (o nome precisa estar livr
 
 ## Negócio e plataformas
 
-Freemium com Tably Pro, por decisão do usuário (20/10/2026). O grátis inclui tudo o que o site faz. O Pro fica com o que só o app oferece: temas e ícones, widgets, leitura offline e conteúdos salvos sincronizados pelo iCloud, além de filtros e alertas de respostas. Preços e planos ainda vão ser definidos. A 1.0 sai em iPhone, iPad, Mac, Apple TV e Apple Vision Pro, também por decisão do usuário.
+Freemium com Tably Pro, por decisão do usuário (20/10/2026). O grátis inclui tudo o que o site faz. O Pro fica com o que só o app oferece:
+
+- temas e ícones;
+- widgets;
+- leitura offline e conteúdos salvos, sincronizados pelo iCloud;
+- filtros e alertas de respostas;
+- inteligência no aparelho com Foundation Models (resumo de posts e de discussões, por exemplo), sem mandar o texto para nenhum servidor;
+- App Intents com a Siri e a Apple Intelligence.
+
+Os preços e planos ficam para a fase da loja. A 1.0 sai em iPhone, iPad, Mac, Apple TV e Apple Vision Pro, também por decisão do usuário.
 
 ## Exigências da App Store para conteúdo de terceiros
 

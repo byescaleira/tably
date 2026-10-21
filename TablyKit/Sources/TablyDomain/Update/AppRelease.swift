@@ -5,11 +5,13 @@ public enum UpdateState: String, CaseIterable, Codable, Sendable {
 }
 
 public enum AppPlatform: String, CaseIterable, Codable, Sendable {
-    case ios, macos, visionos
+    case ios, macos, tvos, visionos
 
     public static var current: AppPlatform {
         #if os(macOS)
             .macos
+        #elseif os(tvOS)
+            .tvos
         #elseif os(visionOS)
             .visionos
         #else

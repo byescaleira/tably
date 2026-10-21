@@ -14,7 +14,7 @@ scripts/test.sh
 scripts/audit.sh
 ```
 
-- Zero warnings em iOS, macOS, visionOS e nos testes do pacote.
+- Zero warnings em iOS, macOS, tvOS, visionOS e nos testes do pacote.
 - `scripts/test.sh` usa o simulador só pelo sim-monitor (`scripts/simulator.sh acquire`, `TABLY_TEST_DESTINATION="platform=iOS Simulator,id=<udid>"`, `release`).
 - `scripts/ui-test.sh` confere o layout em telas grandes (iPad).
 - `scripts/store-test.sh` roda o `TablyStoreTests` com o test plan `StoreKit` (ver [subscription-sandbox.md](subscription-sandbox.md#storekit-local)).
@@ -32,6 +32,7 @@ Build: `____` · Data: `__/__/____`
 - [ ] iPhone físico com a build do TestFlight (Release, ambiente de produção do CloudKit).
 - [ ] Segundo aparelho assinado com a mesma conta do iCloud (iPad ou outro iPhone).
 - [ ] Mac com o app de macOS, se a versão for para o Mac.
+- [ ] Apple TV ou simulador de tvOS, se a versão for para a Apple TV.
 - [ ] Apple Vision Pro ou simulador de visionOS, se a versão for para o visionOS.
 - [ ] Cada plataforma do envio tem capturas reais dela (ver [app-store/media/README.md](app-store/media/README.md)).
 
@@ -57,6 +58,7 @@ Build: `____` · Data: `__/__/____`
 - [ ] iPhone retrato e paisagem: criar, editar e excluir em cada editor.
 - [ ] iPad: barra lateral, inspetor, Split View e Stage Manager; rotação com editor aberto.
 - [ ] Mac: janela redimensionada, Ajustes em janela própria, atalhos de teclado e menus.
+- [ ] Apple TV: foco pelo controle remoto em todas as telas, ícone em camadas com profundidade ao focar, Top Shelf, menus de contexto no lugar dos gestos de deslizar.
 - [ ] visionOS: ornamentos, profundidade e alvos de toque.
 - [ ] Tema claro e escuro, cada cor de destaque e os 10 idiomas (textos longos em alemão e russo, sem corte).
 - [ ] Estados vazios com exemplo e guia; erros com mensagem e saída.

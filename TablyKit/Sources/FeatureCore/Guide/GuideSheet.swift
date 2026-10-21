@@ -48,9 +48,11 @@ public struct GuideSheet<Page: View>: View {
         } action: {
             height = $0
         }
-        .presentationDetents([.height(height)])
-        .presentationDragIndicator(.hidden)
-        #if !os(visionOS)
+        #if !os(tvOS)
+            .presentationDetents([.height(height)])
+            .presentationDragIndicator(.hidden)
+        #endif
+        #if !os(visionOS) && !os(tvOS)
             .presentationBackground(.sheetBackground)
         #endif
         #if os(iOS)

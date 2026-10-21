@@ -23,51 +23,53 @@ struct AboutValuesSection: View {
     }
 }
 
-struct AboutShareSection: View {
-    var body: some View {
-        Section {
-            VStack(spacing: .spaceM) {
-                VStack(spacing: .spaceXS) {
-                    Text("Know someone who'd like Tably?").font(.titleMedium)
-                    Text("Tably grows by word of mouth, one friend at a time.")
-                        .foregroundStyle(.secondary)
+#if !os(tvOS)
+    struct AboutShareSection: View {
+        var body: some View {
+            Section {
+                VStack(spacing: .spaceM) {
+                    VStack(spacing: .spaceXS) {
+                        Text("Know someone who'd like Tably?").font(.titleMedium)
+                        Text("Tably grows by word of mouth, one friend at a time.")
+                            .foregroundStyle(.secondary)
+                    }
+                    TablyAnimationView(.launch, loops: true)
+                        .frame(maxWidth: 200)
+                        .accessibilityHidden(true)
+                    AboutShareButton()
                 }
-                TablyAnimationView(.launch, loops: true)
-                    .frame(maxWidth: 200)
-                    .accessibilityHidden(true)
-                AboutShareButton()
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, .spaceS)
             }
-            .multilineTextAlignment(.center)
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, .spaceS)
         }
     }
-}
 
-private struct AboutShareButton: View {
-    @Environment(SettingsModel.self) private var settings
-    @Environment(AboutModel.self) private var about
+    private struct AboutShareButton: View {
+        @Environment(SettingsModel.self) private var settings
+        @Environment(AboutModel.self) private var about
 
-    var body: some View {
-        if let url = settings.info.appStoreURL {
-            ShareLink(
-                item: url, message: Text(about.shareMessage),
-                preview: SharePreview(
-                    "Tably", image: TablyResourceImage.appIcon(settings.appIcon.previewName))
-            ) {
-                label
-            }
-            .primaryButton()
-        } else {
-            ShareLink(item: about.shareMessage) { label }
+        var body: some View {
+            if let url = settings.info.appStoreURL {
+                ShareLink(
+                    item: url, message: Text(about.shareMessage),
+                    preview: SharePreview(
+                        "Tably", image: TablyResourceImage.appIcon(settings.appIcon.previewName))
+                ) {
+                    label
+                }
                 .primaryButton()
+            } else {
+                ShareLink(item: about.shareMessage) { label }
+                    .primaryButton()
+            }
+        }
+
+        private var label: some View {
+            Label("Share Tably with a friend", systemImage: "square.and.arrow.up")
         }
     }
-
-    private var label: some View {
-        Label("Share Tably with a friend", systemImage: "square.and.arrow.up")
-    }
-}
+#endif
 
 struct AboutLinksSection: View {
     @Environment(SettingsModel.self) private var settings
@@ -98,14 +100,30 @@ private struct AboutRateRow: View {
     @Environment(SettingsModel.self) private var settings
     @Environment(\.appTint) private var appTint
     @Environment(\.openURL) private var openURL
-    @Environment(\.requestReview) private var requestReview
+    #if !os(tvOS)
+        @Environment(\.requestReview) private var requestReview
+    #endif
 
     var body: some View {
-        Button {
-            if let url = settings.info.reviewURL { openURL(url) } else { requestReview() }
-        } label: {
-            AboutLinkLabel(title: "Rate Tably", symbol: "star", color: appTint)
-        }
+        #if os(tvOS)
+            if let url = settings.info.reviewURL {
+                Button {
+                    openURL(url)
+                } label: {
+                    label
+                }
+            }
+        #else
+            Button {
+                if let url = settings.info.reviewURL { openURL(url) } else { requestReview() }
+            } label: {
+                label
+            }
+        #endif
+    }
+
+    private var label: some View {
+        AboutLinkLabel(title: "Rate Tably", symbol: "star", color: appTint)
     }
 }
 

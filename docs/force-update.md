@@ -4,7 +4,7 @@ O Tably lê do CloudKit público uma política de versões por plataforma e deci
 
 ## Regra
 
-Registro `AppRelease` por plataforma (`ios` vale para iPhone e iPad, `macos`, `visionos`) com versão mínima, build mínima, versão recomendada e build recomendada. O app compara com a própria `CFBundleShortVersionString` e `CFBundleVersion` (`InstalledApp`):
+Registro `AppRelease` por plataforma (`ios` vale para iPhone e iPad, `macos`, `tvos`, `visionos`) com versão mínima, build mínima, versão recomendada e build recomendada. O app compara com a própria `CFBundleShortVersionString` e `CFBundleVersion` (`InstalledApp`):
 
 | `UpdateState` | Quando | O que acontece |
 | --- | --- | --- |
@@ -20,15 +20,15 @@ Registro `AppRelease` por plataforma (`ios` vale para iPhone e iPad, `macos`, `v
 
 | Target | Arquivo | O que faz |
 | --- | --- | --- |
-| `TablyDomain` | `Update/` | `AppVersion` (comparação), `AppRelease` (política e `state(for:)`), `UpdateState`, `AppPlatform` (`ios`, `macos`, `visionos`, `current`), `InstalledApp` (versão e build do bundle), protocolo `AppReleaseSource`, `AppReleaseStore` e `AppReleaseCache` (arquivo de cache) |
+| `TablyDomain` | `Update/` | `AppVersion` (comparação), `AppRelease` (política e `state(for:)`), `UpdateState`, `AppPlatform` (`ios`, `macos`, `tvos`, `visionos`, `current`), `InstalledApp` (versão e build do bundle), protocolo `AppReleaseSource`, `AppReleaseStore` e `AppReleaseCache` (arquivo de cache) |
 | `TablyData` | `Services/CloudKitAppReleaseSource.swift` | lê o registro do banco público do container `iCloud.tably` |
 | `FeatureCore` | `Update/AppUpdateModel.swift` | estado efetivo, leituras, intervalo, aviso recomendado e simulação |
 | `FeatureCore` | `Update/UpdateHoldModel.swift` | liga e desliga as conexões quando o bloqueio chega ou sai com o app aberto |
-| `AppShell` | `Update/UpdateRequiredScreen.swift` | tela de bloqueio com **Update** e **Export Data** |
+| `AppShell` | `Update/UpdateRequiredScreen.swift` | tela de bloqueio com **Update** e **Export Data** (na Apple TV só **Update**, por decisão do usuário em 20/10/2026; ver `decisions.md`) |
 
 ## Schema no CloudKit
 
-Tipo `AppRelease` no **banco público** do container `iCloud.tably`, um registro por plataforma, com `recordName` igual à plataforma (`ios`, `macos`, `visionos`):
+Tipo `AppRelease` no **banco público** do container `iCloud.tably`, um registro por plataforma, com `recordName` igual à plataforma (`ios`, `macos`, `tvos`, `visionos`):
 
 | Campo | Tipo | Exemplo |
 | --- | --- | --- |

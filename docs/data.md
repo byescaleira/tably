@@ -58,7 +58,11 @@ O que o app sabe sobre o TabNews: conteúdos, comentários, pessoas, a conta de 
 - Keychain: serviço `com.byescaleira.tably.session`, conta `session_id`, `kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly`, sem iCloud Keychain (cada aparelho tem a própria sessão, como no site).
 - Guarda o token e a validade. `SessionCookie.set` grava; `.cleared` e `TablyError.sessionExpired` apagam.
 - Token vencido pela validade guardada não é enviado (conta como sem login).
-- O `SessionStore` publica as mudanças (`AsyncStream<SessionState>`: `.signedOut`, `.signedIn`), para o `SessionModel` reagir na fase 6.
+- O `SessionStore` publica as mudanças (`AccountRepository.sessionStates()`, um `AsyncStream<SessionState>` que começa pelo estado atual e só repete quando ele muda), para o `SessionModel` reagir na fase 6.
+- Entrar guarda o cookie da resposta; se ela vier sem cookie, guarda o `token` do corpo. Depois lê `/user` para devolver a conta.
+- Sair tenta encerrar a sessão no servidor e **sempre** apaga o login local, inclusive sem internet.
+- Redefinir a senha também apaga o login local, porque o TabNews encerra todas as sessões da conta.
+- Editar o perfil lê a conta atual para saber o nome de usuário do caminho, e devolve a conta atualizada.
 
 ### Cache
 
@@ -82,5 +86,5 @@ O que o app sabe sobre o TabNews: conteúdos, comentários, pessoas, a conta de 
 | --- | --- |
 | 3.1 | Domínio: entidades, `Capability`, `Page`, `FeedQuery`, `PublicationDraft`, protocolos e os casos novos de `TablyError` com texto nos 10 idiomas — feita em 21/10/2026 |
 | 3.2 | Conversão, mapeamento de erros e os repositórios de conteúdo e de pessoas sobre o `TablyAPI` — feita em 21/10/2026 |
-| 3.3 | Sessão: `KeychainCredentialStore`, `SessionStore` e o repositório da conta (entrar, sair, conta atual, cadastro, ativação, recuperação, editar perfil) |
+| 3.3 | Sessão: `KeychainCredentialStore`, `SessionStore` e o repositório da conta (entrar, sair, conta atual, cadastro, ativação, recuperação, editar perfil) — feita em 21/10/2026 |
 | 3.4 | Cache offline: banco local, leitura com queda para o cache, limites e testes |

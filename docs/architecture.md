@@ -20,7 +20,7 @@ tably/
 
 | Target | Responsabilidade | Depende de |
 | --- | --- | --- |
-| `TablyDomain` | Entidades (`Item`), valores (`YearMonth`), protocolos de repositório, `TablyError`, `AppLanguage`/`String(appLocalized:)`, `RemoteFlag` | nada |
+| `TablyDomain` | Entidades (`Publication`, `PublicationReference`, `CommentNode`, `Person`, `Account`, `Capability`, `TabcoinTotals`; `Item` de exemplo até a fase 5), valores (`Page`, `FeedQuery`, `VoteDirection`, `YearMonth`), rascunhos (`PublicationDraft`, `ProfileChanges`), protocolos de repositório (`PublicationRepository`, `PersonRepository`, `AccountRepository`, `ItemRepository`), `TablyError`, `AppLanguage`/`String(appLocalized:)`, `RemoteFlag` | nada |
 | `TablyAPI` | Cliente da API do TabNews sem UI: `TabNewsClient`, `Endpoint`, `TabNewsTransport`/`URLSessionTransport`, `TabNewsError`/`TabNewsProblem`, `PageInfo`, `SessionCookie` (spec em `api.md`) | nada |
 | `TablyData` | `TablyDatabase` (SwiftData + CloudKit `iCloud.tably`), `TablyStore` (`@ModelActor`), entidades `@Model`, schema versionado, repositórios, `CloudKitFlagSource` | Domain |
 | `TablyDesignSystem` | Tokens, estilos, modifiers, layouts e componentes sem regra de negócio | nada |

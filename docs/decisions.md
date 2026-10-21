@@ -94,3 +94,11 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
 - **Cache em banco local separado do banco sincronizado.** O que vem do TabNews é público e recuperável, então não vai para o iCloud da pessoa; o banco sincronizado fica para o que é dela (salvos e bloqueios, nas fases 8 e 11).
 - **Validação do servidor aparece com a mensagem dele.** Os casos conhecidos (sem rede, sessão expirada, senha errada, conta não ativada, sem permissão, não encontrado, muitas tentativas, servidor fora) têm texto próprio nos 10 idiomas; o resto das validações de 400 e 422 mostra o texto do TabNews, em português, porque não há como prever cada regra.
 - **Sessão só neste aparelho.** O token fica no Keychain sem iCloud Keychain, como uma sessão do site em cada navegador; sair num aparelho não derruba os outros.
+- **A entidade é `Publication`, não `Content`.** Um tipo `Content` no domínio sombreia o `Content` do SwiftUI (o parâmetro de `ViewModifier.body(content:)` e das views genéricas) em toda tela que importa o `TablyDomain`; a `WhatsNewScreen` deixou de compilar. "Publicação" é como o TabNews chama post e comentário; os nomes da API (`ContentPayload`) continuam como no servidor.
+
+## 21/10/2026: domínio do TabNews (etapa 3.1)
+
+- **Entidades com propriedades `var` e um `init` curto** (`Publication(id:reference:status:kind:)`), porque a publicação tem 14 campos e o lint limita funções a 7 parâmetros; a conversão da fase 3.2 preenche o resto.
+- **`Account.can(_:)` responde "não" para tudo quando a conta está banida (`nuked`)**, mesmo que sobre alguma permissão, para nenhuma tela oferecer ação que o servidor vai recusar.
+- **`PublicationDraft` repete as regras do TabNews** (título obrigatório no post e até 255, corpo até 20.000, link só `http` ou `https` até 2.000), para o editor avisar antes de enviar; o servidor continua sendo quem decide.
+- **Sete erros novos com texto nos 10 idiomas** (sem internet, sessão encerrada, e-mail ou senha errados, conta não ativada, sem permissão, tentativas demais, TabNews fora do ar) e `.rejected` para a mensagem de validação do servidor.

@@ -20,9 +20,11 @@ public struct UpdateRequiredScreen: View {
                 if let url = update.appStoreURL {
                     Button("Update") { openURL(url) }.primaryButton()
                 }
-                if let export {
-                    UpdateExportButton().environment(export)
-                }
+                #if !os(tvOS)
+                    if let export {
+                        UpdateExportButton().environment(export)
+                    }
+                #endif
                 if update.isSimulating {
                     Button("Stop Simulating") { update.simulate(nil) }
                         .font(.buttonLabel)
@@ -38,22 +40,24 @@ public struct UpdateRequiredScreen: View {
     }
 }
 
-private struct UpdateExportButton: View {
-    @Environment(DataExportModel.self) private var export
+#if !os(tvOS)
+    private struct UpdateExportButton: View {
+        @Environment(DataExportModel.self) private var export
 
-    var body: some View {
-        @Bindable var export = export
-        Button {
-            Task { await export.prepare() }
-        } label: {
-            Label("Export Data", systemImage: "square.and.arrow.up")
+        var body: some View {
+            @Bindable var export = export
+            Button {
+                Task { await export.prepare() }
+            } label: {
+                Label("Export Data", systemImage: "square.and.arrow.up")
+            }
+            .font(.buttonLabel)
+            .buttonStyle(.borderless)
+            .fileExporter(
+                isPresented: $export.isExporting, item: export.archive, contentTypes: [.json],
+                defaultFilename: export.archive?.fileName, onCompletion: export.finish
+            )
+            .errorAlert($export.error)
         }
-        .font(.buttonLabel)
-        .buttonStyle(.borderless)
-        .fileExporter(
-            isPresented: $export.isExporting, item: export.archive, contentTypes: [.json],
-            defaultFilename: export.archive?.fileName, onCompletion: export.finish
-        )
-        .errorAlert($export.error)
     }
-}
+#endif

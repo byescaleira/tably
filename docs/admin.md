@@ -26,7 +26,7 @@ Painel em `https://tably.byescaleira.com/admin` para controlar o app sem publica
 
 1. **Visão geral:** estado da ponte, sessões guardadas, leituras e escritas por minuto, `429` e `503` por minuto, memória, tempo no ar e o gráfico da última hora.
 2. **Flags:** o catálogo de `admin/src/flags.mjs` com o padrão do app e o valor remoto em Desenvolvimento e em Produção, interruptor, rollout de 0 a 100% e "voltar ao padrão".
-3. **Versões:** a política `AppRelease` por plataforma (`ios`, `macos`, `visionos`) em Desenvolvimento e em Produção: versão e build mínimas e recomendadas, recomendada ≥ mínima. "Remover política" apaga o registro e o app deixa de pedir atualização.
+3. **Versões:** a política `AppRelease` por plataforma (`ios`, `macos`, `tvos`, `visionos`) em Desenvolvimento e em Produção: versão e build mínimas e recomendadas, recomendada ≥ mínima. "Remover política" apaga o registro e o app deixa de pedir atualização.
 4. **Ponte:** pausar e retomar, limite de sessões, leituras e escritas por minuto por IP, tamanho máximo do pacote e validade (até 24 h).
 5. **Registro:** as últimas ações do admin, sem dados de usuários.
 
@@ -52,7 +52,7 @@ A chave server-to-server **não cria schema**. O usuário cria em **Development*
 | `isOn` | Int64 | — |
 | `rollout` | Int64 | — |
 
-**`AppRelease`** (um registro por plataforma, `recordName` = `ios`, `macos` ou `visionos`):
+**`AppRelease`** (um registro por plataforma, `recordName` = `ios`, `macos`, `tvos` ou `visionos`):
 
 | Campo | Tipo | Índice |
 | --- | --- | --- |

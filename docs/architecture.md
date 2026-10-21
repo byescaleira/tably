@@ -32,6 +32,21 @@ tably/
 
 `Item` é o exemplo vertical que nasce com o template (domínio → dados → feature → testes). Renomeie para a primeira entidade real ou remova quando ela existir.
 
+## Plataformas
+
+iOS, iPadOS, macOS, tvOS e visionOS 27 com o mesmo código (`SUPPORTED_PLATFORMS` com `appletvos appletvsimulator`, `TARGETED_DEVICE_FAMILY = "1,2,3,7"`). O tvOS não vem do template; os desvios dele ficam só onde a API não existe na Apple TV:
+
+| Onde | No tvOS |
+| --- | --- |
+| `ShapeStyle+Grouped`, `FixedToolbarSpacer`, `DismissKeyboardOnScroll`, `WhatsNewScreen` | Mesmo ramo do visionOS: fundo do sistema, sem espaçador fixo, sem teclado na rolagem, título sem subtítulo |
+| `RowActions` | Sem deslizar; as mesmas ações já estão no menu de contexto que toda linha tem (pressionar e segurar) |
+| `GuideSheet` | Sem `presentationDetents` e com o fundo de folha do sistema, como no visionOS |
+| `routeInspector`, `InspectorScreen` | Folha no lugar do inspector, como no visionOS |
+| `MonthPicker` | Só os botões de ano, sem o gesto de arrastar |
+| `UpdateRequiredScreen`, Sobre | Sem exportar arquivo, sem compartilhar; "Rate Tably" só com o link da loja |
+| `AppPlatform` | Caso `tvos`, com política própria de versão no CloudKit e no admin |
+| Ícone | `TablyTVIcon.brandassets` (ícone em camadas e Top Shelf) gerado do `TablyIcon.icon` por `scripts/tv-icons.swift`, chamado no fim de `scripts/icons.sh`; `ASSETCATALOG_COMPILER_APPICON_NAME[sdk=appletv*] = TablyTVIcon` |
+
 ## Links
 
 | Link | Abre |

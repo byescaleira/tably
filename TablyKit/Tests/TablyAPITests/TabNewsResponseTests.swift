@@ -111,7 +111,7 @@ struct TabNewsResponseTests {
     @Test func returnsRawBytesForRawEndpoints() async throws {
         let transport = StubTransport(json: "<rss/>")
         let response = try await TabNewsClient(transport: transport).send(
-            Endpoint<Data>(raw: ["contents", "rss"]))
+            Endpoint<Data>(raw: ["contents", "rss"], accept: "text/xml"))
         #expect(String(decoding: response.value, as: UTF8.self) == "<rss/>")
     }
 }

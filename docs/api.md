@@ -62,6 +62,26 @@ O `TablyAPI` é o motor que fala com a API pública do TabNews: monta cada pedid
 
 O 401 de sessão inválida ("Usuário não possui sessão ativa.") vem com o cookie apagado e vira `sessionExpired`; a camada de dados apaga o token. O 401 de senha errada (`CONTROLLER:SESSIONS:POST_HANDLER:DATA_MISMATCH`) não apaga cookie e continua `server`. A validade do cookie é calculada pelo `Max-Age` a partir do relógio injetado.
 
+### Rotas
+
+Cada rota é uma função de `TabNewsRoutes` que devolve o `Endpoint` tipado; o cliente manda com `send(_:session:)`.
+
+| Rota | Função | Resposta |
+| --- | --- | --- |
+| `GET /contents` | `contents(_:)` | `[ContentPayload]` + `PageInfo` |
+| `GET /contents/[username]` | `contents(of:_:)` | `[ContentPayload]` + `PageInfo` (inclui comentários e anúncios da pessoa) |
+| `GET /contents/[username]/[slug]` | `content(username:slug:)` | `ContentPayload` com o markdown inteiro |
+| `GET .../children` | `children(username:slug:)` | Árvore de `ContentPayload` com `children`; nós vazios para comentários do meio que não estão publicados |
+| `GET .../parent` e `.../root` | `parent(username:slug:)`, `root(username:slug:)` | `ContentPayload`, sem título, corpo e dono quando não está publicado |
+| `GET .../thumbnail` | `thumbnail(username:slug:)` | `Data` (PNG 1200×630), `Accept: image/png` |
+| `GET /contents/rss` | `rss()` | `Data` (RSS 2.0), `Accept: application/rss+xml, text/xml` |
+| `POST /contents` | `createContent(_:)` | `ContentPayload` sem `childrenDeepCount` (201) |
+| `PATCH /contents/[username]/[slug]` | `updateContent(username:slug:_:)` | `ContentPayload`; recusa o corpo vazio antes de mandar, porque o TabNews responderia 400 |
+| `PATCH` com `status: "deleted"` | `deleteContent(username:slug:)` | `ContentPayload`; não existe `DELETE` de conteúdo |
+| `POST .../tabcoins` | `rateContent(username:slug:_:)` | `TabcoinsPayload` com os novos totais (201) |
+
+`ContentStatus` (`draft`, `published`, `deleted`, `firewall`) e `ContentKind` (`content`, `ad`) caem em `.unknown` com valor novo, pelo `FallbackDecodable`.
+
 ## Construção
 
 - `TabNewsClient.send(_:session:)` é `async throws` e devolve `TabNewsResponse<Valor>` (valor, `status`, `PageInfo?`, `SessionCookie?`).
@@ -77,6 +97,6 @@ O 401 de sessão inválida ("Usuário não possui sessão ativa.") vem com o coo
 | Etapa | Entrega |
 | --- | --- |
 | 2.1 | Transporte, montagem do pedido, codificação, envelope de erro, `PageInfo` pelos headers, `SessionCookie` pelo `Set-Cookie` e testes — feita em 20/10/2026 |
-| 2.2 | Conteúdos: listar (global e por usuário), ler, árvore, pai e raiz, miniatura, criar, editar, excluir (`status: "deleted"`), qualificar (TabCoins), RSS |
+| 2.2 | Conteúdos: listar (global e por usuário), ler, árvore, pai e raiz, miniatura, criar, editar, excluir (`status: "deleted"`), qualificar (TabCoins), RSS — feita em 21/10/2026 |
 | 2.3 | Sessão e usuários: entrar, sair, usuário atual, cadastro, perfil público, editar perfil, ativação, confirmação de e-mail, recuperação de senha |
 | 2.4 | O resto: status, analytics, patrocinados, `swr`, lista de usuários, banimento, migrações e moderação (firewall) |

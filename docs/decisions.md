@@ -65,3 +65,10 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
 - **Cancelamento continua sendo cancelamento.** `URLError.cancelled` vira `CancellationError`, para os models seguirem o padrão `catch is CancellationError {}` sem tratar cancelamento como erro de rede.
 - **Datas com e sem milissegundos.** O TabNews manda `toJSON()` com milissegundos e `Z`, mas o `/status` usa `formatISO` sem fração e com fuso; o decodificador aceita os dois.
 - **Os testes do motor rodam no simulador, como o resto.** `swift test` no Mac não carrega a suíte (o `TablyDataTests` pede um símbolo do CloudKit que o host não tem), então vale a regra do manual.
+
+## 21/10/2026: rotas de conteúdo (etapa 2.2)
+
+- **As rotas são funções de `TabNewsRoutes` que devolvem `Endpoint` tipado**, uma por combinação de método e caminho, para cada uma ser testada sem rede (caminho, método, query e corpo exatos) e a camada de dados só escolher a função.
+- **Excluir é editar.** `deleteContent` manda `PATCH` com `{"status":"deleted"}`, porque o TabNews não tem `DELETE` de conteúdo; e `updateContent` recusa o corpo vazio antes de sair do aparelho, já que o servidor responderia 400.
+- **Enums de resposta caem em `.unknown`** pelo protocolo `FallbackDecodable`, e o banco do TabNews já tem um tipo que a API não mostra (`pitch`); um valor novo não pode derrubar o feed.
+- **Rotas brutas pedem o tipo exato** (`image/png` na miniatura, XML no RSS). O `*/*` genérico também esbarrava na auditoria, que lê `/*` como comentário.

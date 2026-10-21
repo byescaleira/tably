@@ -46,7 +46,7 @@ public struct TabNewsClient: Sendable {
         request.httpMethod = endpoint.method.rawValue
         request.httpShouldHandleCookies = false
         request.timeoutInterval = 30
-        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue(endpoint.accept, forHTTPHeaderField: "Accept")
         if let body = endpoint.body {
             request.httpBody = body
             request.setValue("application/json", forHTTPHeaderField: "Content-Type")

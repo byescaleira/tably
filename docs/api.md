@@ -89,8 +89,22 @@ Cada rota é uma função de `TabNewsRoutes` que devolve o `Endpoint` tipado; o 
 | `PATCH /email-confirmation` | `confirmEmail(tokenId:)` | `TokenPayload` |
 | `POST /recovery` | `requestRecovery(_:)` com `.email` ou `.username` | `TokenPayload` sem `id` (201) |
 | `PATCH /recovery` | `resetPassword(tokenId:password:)` | `TokenPayload`; encerra todas as sessões e não faz login |
+| `GET /sponsored-beta` | `sponsored(_:)` | `[AdPayload]` (patrocinados em ordem aleatória, `type: "markdown"`) |
+| `GET /status` | `status()` | `StatusPayload` (banco e servidor); 503 vira `TabNewsError.status(503)` |
+| `GET /status/votes` | `votesGraph()` | `VotesGraphPayload` (moderação); ids de nós e arestas em `FlexibleValue`, porque vêm como texto ou número |
+| `GET /swr` | `clock()` | `ClockPayload` com o relógio do servidor em milissegundos |
+| `GET /analytics/*` | `analytics(_:)` com `.comments`, `.posts` ou `.signups` | `[AnalyticsPayload]`, um ponto por dia dos últimos dois meses (`date` em `dd/mm`) |
+| `GET /users` | `users(_:)` | `[UserPayload]` + `PageInfo` (moderação) |
+| `DELETE /users/[username]` | `banUser(username:)` | `UserPayload` com `nuked`; o corpo `{"ban_type":"nuke"}` vai no `DELETE` |
+| `GET` e `POST /migrations` | `pendingMigrations()`, `runMigrations()` | `[MigrationPayload]` (administração; formato não confirmado pelo código) |
+| `GET /events/firewall/[id]` | `firewallEvent(id:)` | `FirewallEventPayload` com os afetados e os eventos; `metadata` livre em `JSONValue` |
+| `POST /moderations/review_firewall/[id]` | `reviewFirewall(id:_:)` com `.confirm` ou `.undo` | `FirewallEventPayload` com o evento novo |
 
-`ContentStatus` (`draft`, `published`, `deleted`, `firewall`), `ContentKind` (`content`, `ad`) e `UserFeature` (as 28 permissões de `models/user-features.js`) caem em `.unknown` com valor novo, pelo `FallbackDecodable`.
+`ContentStatus` (`draft`, `published`, `deleted`, `firewall`), `ContentKind` (`content`, `ad`), `UserFeature` (as 28 permissões de `models/user-features.js`) e `EventKind` (os 19 tipos de evento) caem em `.unknown` com valor novo, pelo `FallbackDecodable`.
+
+As chaves do `metadata` dos eventos (`JSONValue`) chegam em camelCase, porque a conversão de snake_case do decodificador vale para o JSON inteiro: o `from_rule` do servidor é lido como `metadata["fromRule"]`.
+
+Para apagar o link de origem de um conteúdo, `ContentUpdateBody(removesSourceUrl: true)` manda `"source_url": null`; os outros campos `nil` simplesmente não vão no corpo.
 
 ## Construção
 
@@ -109,4 +123,4 @@ Cada rota é uma função de `TabNewsRoutes` que devolve o `Endpoint` tipado; o 
 | 2.1 | Transporte, montagem do pedido, codificação, envelope de erro, `PageInfo` pelos headers, `SessionCookie` pelo `Set-Cookie` e testes — feita em 20/10/2026 |
 | 2.2 | Conteúdos: listar (global e por usuário), ler, árvore, pai e raiz, miniatura, criar, editar, excluir (`status: "deleted"`), qualificar (TabCoins), RSS — feita em 21/10/2026 |
 | 2.3 | Sessão e usuários: entrar, sair, usuário atual, cadastro, perfil público, editar perfil, ativação, confirmação de e-mail, recuperação de senha — feita em 21/10/2026 |
-| 2.4 | O resto: status, analytics, patrocinados, `swr`, lista de usuários, banimento, migrações e moderação (firewall) |
+| 2.4 | O resto: status, analytics, patrocinados, `swr`, lista de usuários, banimento, migrações e moderação (firewall) — feita em 21/10/2026 |

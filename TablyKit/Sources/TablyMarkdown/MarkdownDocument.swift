@@ -8,6 +8,12 @@ public struct MarkdownDocument: Hashable, Sendable {
         self.blocks = blocks
         self.footnotes = footnotes
     }
+
+    public var footnoteNumbers: [String: Int] {
+        Dictionary(
+            footnotes.enumerated().map { ($0.element.label, $0.offset + 1) },
+            uniquingKeysWith: { first, _ in first })
+    }
 }
 
 public struct MarkdownFootnote: Hashable, Sendable {

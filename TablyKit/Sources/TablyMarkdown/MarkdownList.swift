@@ -12,6 +12,10 @@ public struct MarkdownList: Hashable, Sendable {
         self.isTight = isTight
         self.items = items
     }
+
+    public func number(at index: Int) -> Int {
+        start + index
+    }
 }
 
 public struct MarkdownListItem: Hashable, Sendable {

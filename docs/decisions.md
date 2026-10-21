@@ -87,3 +87,10 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
 - **O status 503 do `/status` não traz o corpo**, porque o cliente trata todo não 2xx como erro; para saber se o TabNews está fora, basta o código.
 - **Revisão de código da fase 2: um tipo público por arquivo.** Os arquivos que juntavam respostas e pedidos (`SystemPayloads`, `ContentRequests` e outros) foram separados, um tipo por arquivo, como manda o apple-sdd; os corpos internos ficam junto da rota ou do tipo que os usa.
 - **Apagar o link de origem é explícito.** `ContentUpdateBody(removesSourceUrl: true)` manda `"source_url": null`, porque `nil` nos outros campos quer dizer "não mudar" e some do corpo. Criar conteúdo também aceita `slug` e `type` (anúncio).
+
+## 21/10/2026: plano da fase 3
+
+- **O `Item` do template sai na fase 5, não na 3.** Ele é usado pela tela Início e pelo editor de exemplo; tirá-lo agora exigiria uma tela provisória só para ser jogada fora quando o feed substituir o Início.
+- **Cache em banco local separado do banco sincronizado.** O que vem do TabNews é público e recuperável, então não vai para o iCloud da pessoa; o banco sincronizado fica para o que é dela (salvos e bloqueios, nas fases 8 e 11).
+- **Validação do servidor aparece com a mensagem dele.** Os casos conhecidos (sem rede, sessão expirada, senha errada, conta não ativada, sem permissão, não encontrado, muitas tentativas, servidor fora) têm texto próprio nos 10 idiomas; o resto das validações de 400 e 422 mostra o texto do TabNews, em português, porque não há como prever cada regra.
+- **Sessão só neste aparelho.** O token fica no Keychain sem iCloud Keychain, como uma sessão do site em cada navegador; sair num aparelho não derruba os outros.

@@ -56,3 +56,12 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
 ## 20/10/2026: widgets e Siri no grátis
 
 - **Widgets, App Intents, Siri e Atalhos ficam inteiros no grátis**, por decisão do usuário ("Widget e Siri estão tudo no free"). Isso revê o escopo do Pro registrado em "20/10/2026: brief aprovado" e volta a seguir a regra do apple-sdd de que o uso do dia a dia nunca é pago. O Tably Pro fica com temas e ícones, leitura offline e salvos pelo iCloud, filtros e alertas de respostas, e Foundation Models.
+
+## 20/10/2026: transporte do cliente da API (etapa 2.1)
+
+- **`TablyAPI` é um alvo sem dependências, e o `TabNewsTransport` é o único protocolo**, porque é o que injeta a rede nos testes. Nada de servidor de teste: o `StubTransport` dos testes devolve respostas montadas das fixtures gravadas do contrato.
+- **O cliente não guarda sessão.** `send(_:session:)` recebe o token e devolve a mudança de cookie (`SessionCookie.set` ou `.cleared`); os cookies automáticos da `URLSession` ficam desligados. O Keychain será da camada de dados, para o login ter um dono só.
+- **"Sessão expirada" é o 401 que apaga o cookie.** O TabNews devolve 401 também para senha errada no login; só o 401 de sessão inválida manda `Set-Cookie: session_id=invalid`, então é esse sinal que separa os dois (`TabNewsError.sessionExpired`), não a mensagem.
+- **Cancelamento continua sendo cancelamento.** `URLError.cancelled` vira `CancellationError`, para os models seguirem o padrão `catch is CancellationError {}` sem tratar cancelamento como erro de rede.
+- **Datas com e sem milissegundos.** O TabNews manda `toJSON()` com milissegundos e `Z`, mas o `/status` usa `formatISO` sem fração e com fuso; o decodificador aceita os dois.
+- **Os testes do motor rodam no simulador, como o resto.** `swift test` no Mac não carrega a suíte (o `TablyDataTests` pede um símbolo do CloudKit que o host não tem), então vale a regra do manual.

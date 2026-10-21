@@ -1,0 +1,8 @@
+{
+  "name": "UnauthorizedError",
+  "message": "Usuário não possui sessão ativa.",
+  "action": "Verifique se este usuário está logado.",
+  "status_code": 401,
+  "error_id": "1b2c3d4e-5f60-4a7b-8c9d-0e1f2a3b4c5d",
+  "request_id": "2c3d4e5f-6071-4b8c-9d0e-1f2a3b4c5d6e"
+}

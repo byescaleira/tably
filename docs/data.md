@@ -14,8 +14,8 @@ O que o app sabe sobre o TabNews: conteúdos, comentários, pessoas, a conta de 
 
 | Target | O que fica nele |
 | --- | --- |
-| `TablyDomain` | `Content`, `ContentReference`, `CommentNode`, `Person`, `Account`, `Capability`, `TabcoinTotals`, `Page`, `FeedQuery`, `ContentDraft`, os protocolos `ContentRepository`, `PersonRepository` e `AccountRepository`, e os casos novos de `TablyError` |
-| `TablyData` | `TabNewsConversion` (payload → domínio), `TabNewsFailure` (`TabNewsError` → `TablyError`), `TabNewsContentRepository`, `TabNewsPersonRepository`, `TabNewsAccountRepository`, `SessionStore`, `KeychainCredentialStore`, o banco do cache (`CacheStore`, `CachedContentEntity`, `CachedListEntity`) |
+| `TablyDomain` | `Publication`, `PublicationReference`, `CommentNode`, `Person`, `Account`, `Capability`, `TabcoinTotals`, `Page`, `FeedQuery`, `PublicationDraft`, os protocolos `PublicationRepository`, `PersonRepository` e `AccountRepository`, e os casos novos de `TablyError` |
+| `TablyData` | `TabNewsConversion` (payload → domínio), `TabNewsFailure` (`TabNewsError` → `TablyError`), `TabNewsPublicationRepository`, `TabNewsPersonRepository`, `TabNewsAccountRepository`, `SessionStore`, `KeychainCredentialStore`, o banco do cache (`CacheStore`, `CachedPublicationEntity`, `CachedListEntity`) |
 | `TablyDataTests` | Conversão, erros, repositórios sobre um transporte falso, sessão com um cofre falso e cache em memória |
 
 `TablyData` passa a depender de `TablyAPI`. O `Item` do template continua até a fase 5, quando o feed substitui a tela Início que o usa.
@@ -26,9 +26,9 @@ O que o app sabe sobre o TabNews: conteúdos, comentários, pessoas, a conta de 
 
 | Entidade | Campos | Obrigatórios na conversão |
 | --- | --- | --- |
-| `ContentReference` | `username`, `slug` | os dois |
-| `Content` | `id`, `reference`, `ownerID`, `parentID`, `title`, `body`, `status`, `kind`, `sourceURL`, `createdAt`, `publishedAt`, `updatedAt`, `tabcoins` (`TabcoinTotals`), `commentCount` | `id`, `slug`, `ownerUsername` |
-| `CommentNode` | `.comment(Content, replies:)` ou `.hidden(id:replies:)` para o comentário do meio que não está publicado | `.comment` segue `Content`; `.hidden` só precisa de `id` |
+| `PublicationReference` | `username`, `slug` | os dois |
+| `Publication` | `id`, `reference`, `ownerID`, `parentID`, `title`, `body`, `status`, `kind`, `sourceURL`, `createdAt`, `publishedAt`, `updatedAt`, `tabcoins` (`TabcoinTotals`), `commentCount` | `id`, `slug`, `ownerUsername` |
+| `CommentNode` | `.comment(Publication, replies:)` ou `.hidden(id:replies:)` para o comentário do meio que não está publicado | `.comment` segue `Publication`; `.hidden` só precisa de `id` |
 | `Person` | `id`, `username`, `bio`, `tabcoins`, `tabcash`, `createdAt` | `id`, `username` |
 | `Account` | `person`, `email`, `notifications`, `capabilities` | os de `Person` |
 | `Page<Item>` | `items`, `page`, `nextPage`, `totalCount`, `source` (`.network` ou `.cache(Date)`) | — |
@@ -62,7 +62,7 @@ O que o app sabe sobre o TabNews: conteúdos, comentários, pessoas, a conta de 
 ### Cache
 
 - Banco local à parte (`ModelConfiguration` "Cache", sem CloudKit), aberto junto com o banco do app.
-- Guarda o payload de cada conteúdo lido (`CachedContentEntity`: `id`, `username`, `slug`, JSON, `cachedAt`) e a ordem de cada lista (`CachedListEntity`: chave como `feed.relevant.1`, ids, `cachedAt`).
+- Guarda o payload de cada conteúdo lido (`CachedPublicationEntity`: `id`, `username`, `slug`, JSON, `cachedAt`) e a ordem de cada lista (`CachedListEntity`: chave como `feed.relevant.1`, ids, `cachedAt`).
 - Leitura: sempre a rede primeiro; se o erro for `.offline`, devolve o cache com `source: .cache(data)`; sem cache, o erro sobe.
 - Limite: 500 conteúdos e 50 listas, apagando os mais antigos.
 
@@ -79,7 +79,7 @@ O que o app sabe sobre o TabNews: conteúdos, comentários, pessoas, a conta de 
 
 | Etapa | Entrega |
 | --- | --- |
-| 3.1 | Domínio: entidades, `Capability`, `Page`, `FeedQuery`, `ContentDraft`, protocolos e os casos novos de `TablyError` com texto nos 10 idiomas |
+| 3.1 | Domínio: entidades, `Capability`, `Page`, `FeedQuery`, `PublicationDraft`, protocolos e os casos novos de `TablyError` com texto nos 10 idiomas — feita em 21/10/2026 |
 | 3.2 | Conversão, mapeamento de erros e os repositórios de conteúdo e de pessoas sobre o `TablyAPI` |
 | 3.3 | Sessão: `KeychainCredentialStore`, `SessionStore` e o repositório da conta (entrar, sair, conta atual, cadastro, ativação, recuperação, editar perfil) |
 | 3.4 | Cache offline: banco local, leitura com queda para o cache, limites e testes |

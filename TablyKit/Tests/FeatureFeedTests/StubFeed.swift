@@ -9,7 +9,14 @@ struct StubFeed: PublicationRepository {
         let page: Int
     }
 
+    struct ContentKey: Hashable {
+        let scope: FeedQuery.Scope
+        let page: Int
+    }
+
     var pages: [Key: Result<Page<Publication>, TablyError>] = [:]
+    var contentPages: [ContentKey: Result<Page<Publication>, TablyError>] = [:]
+    var person: Result<Person, TablyError> = .failure(.missingRecord)
     let requests = Counter()
     let outage = Switch()
 
@@ -27,6 +34,7 @@ struct StubFeed: PublicationRepository {
     func repositories() throws -> Repositories {
         var repositories = try TablyDatabase.open(inMemory: true).repositories
         repositories.publications = self
+        repositories.people = StubPeople(result: person)
         return repositories
     }
 
@@ -41,7 +49,11 @@ struct StubFeed: PublicationRepository {
     }
 
     func contents(of username: String, _ query: FeedQuery) async throws -> Page<Publication> {
-        throw TablyError.onFetch
+        switch contentPages[ContentKey(scope: query.scope, page: query.page)] {
+        case .success(let page): return page
+        case .failure(let error): throw error
+        case nil: throw TablyError.onFetch
+        }
     }
 
     func publication(_ reference: PublicationReference) async throws -> Publication {
@@ -116,5 +128,13 @@ final class TestClock: Sendable {
 
     func advance(by seconds: TimeInterval) {
         storage.withLock { $0 = $0.addingTimeInterval(seconds) }
+    }
+}
+
+struct StubPeople: PersonRepository {
+    let result: Result<Person, TablyError>
+
+    func person(username: String) async throws -> Person {
+        try result.get()
     }
 }

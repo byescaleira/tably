@@ -86,10 +86,10 @@ private struct ContentHeader: View {
                 Text(content.headerTitle)
                     .font(.titleLarge)
                     .accessibilityAddTraits(.isHeader)
+                if let author = content.bylineAuthor {
+                    AuthorButton(author: author)
+                }
                 VStack(alignment: .leading, spacing: .space2XS) {
-                    if let author = content.bylineAuthor {
-                        Text(author).font(.rowTitle)
-                    }
                     if let date = content.dateText {
                         Text(date)
                     }
@@ -102,13 +102,51 @@ private struct ContentHeader: View {
                 }
                 .font(.rowDetail)
                 .foregroundStyle(.secondary)
+                .accessibilityElement(children: .combine)
+                .accessibilityLabel(content.accessibilityDetails)
             }
             .loading(content.isLoading)
-            .accessibilityElement(children: content.isLoading ? .ignore : .combine)
-            .accessibilityLabel(
-                content.isLoading ? Text("Loading post") : Text(content.accessibilityHeader))
+            .modifier(LoadingAccessibility(isLoading: content.isLoading, label: "Loading post"))
             ContentSource()
         }
+    }
+}
+
+private struct LoadingAccessibility: ViewModifier {
+    let isLoading: Bool
+    let label: LocalizedStringKey
+
+    func body(content: Content) -> some View {
+        if isLoading {
+            content.accessibilityElement(children: .ignore).accessibilityLabel(Text(label))
+        } else {
+            content
+        }
+    }
+}
+
+private struct AuthorButton: View {
+    @Environment(ContentModel.self) private var content
+    @Environment(\.open) private var open
+    @Environment(\.navigationSection) private var section
+    let author: String
+
+    var body: some View {
+        Button {
+            open(.person(username: author), in: section)
+        } label: {
+            HStack(spacing: .spaceXS) {
+                Text(author).font(.rowTitle)
+                Image(systemName: "chevron.forward")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.tertiary)
+            }
+            .foregroundStyle(.secondary)
+            .frame(minHeight: .rowHeight)
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(content.authorProfileTitle)
     }
 }
 

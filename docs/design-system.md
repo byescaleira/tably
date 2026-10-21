@@ -9,13 +9,15 @@ O `TablyDesignSystem` é o único lugar com valores visuais. As features usam s�
 | Espaçamento | `Tokens/Spacing.swift` | `.spaceHairline` 2, `.space2XS` 4, `.spaceXS` 6, `.spaceS` 8, `.spaceM` 12, `.spaceL` 16, `.spaceInset` 20, `.spaceXL` 24, `.space2XL` 32 |
 | Raio | `Tokens/Radius.swift` | `.radiusS` 8, `.radiusM` 16, `.radiusL` 22, `.radiusGroup` 26 |
 | Opacidade | `Tokens/Opacity.swift` | `.opacityHidden` 0,02, `.opacityFill` 0,12, `.opacityTint` 0,2, `.opacitySoft` 0,35, `.opacityStrong` 0,8 |
-| Tamanho | `Tokens/Size.swift` | `.badgeS` 28, `.badgeM` 36, `.badgeL` 44, `.badgeXL` 56, `.ring` 76, `.medallion` 112, `.barHeight` 10, `.rowHeight` 44, `.readableColumn` 560 (1100 na Apple TV, decisão de 21/10/2026 em `decisions.md`), `.inspectorMin` 320, `.inspectorIdeal` 400, `.inspectorMax` 480 |
+| Tamanho | `Tokens/Size.swift` | `.badgeS` 28, `.badgeM` 36, `.badgeL` 44, `.badgeXL` 56, `.ring` 76, `.medallion` 112, `.barHeight` 10, `.rowHeight` 44, `.emptyAnimationWidth` 260, `.readableColumn` 560 (1100 na Apple TV, decisão de 21/10/2026 em `decisions.md`), `.inspectorMin` 320, `.inspectorIdeal` 400, `.inspectorMax` 480 |
 | Ícone | `Tokens/IconSize.swift` | `.icon(.xs/.s/.m/.l/.xl/.hero, weight:)` |
 | Tipografia | `Tokens/Typography.swift` | `.amountHero`, `.amountTitle`, `.amountRow`, `.amountInput`, `.chipLabel`, `.rowTitle`, `.buttonLabel`, `.titleLarge`, `.titleMedium`, `.rowDetail` |
 
 ## Exceções às receitas
 
-- **Aba de lista contínua usa `List` + `readableWidth()`, não `AdaptiveList`** (decisão do usuário em 21/10/2026, `decisions.md`). Vale para listas de uma seção só que crescem por paginação, como o feed: nas colunas do `AdaptiveList` a segunda coluna ficaria vazia. Abas com várias seções continuam no `AdaptiveList`.
+- **Tela de lista contínua usa `List` + `readableWidth()`, não `AdaptiveList`** (decisão do usuário em 21/10/2026, ampliada no mesmo dia, `decisions.md`). Vale para toda tela cujo conteúdo principal é uma lista paginada, aba ou rota, como o feed e o perfil: nas colunas do `AdaptiveList` a segunda coluna ficaria vazia. Abas de painel com várias seções independentes continuam no `AdaptiveList`.
+- **`Chip` quebra em até duas linhas nos tamanhos de acessibilidade** (decisão do usuário em 21/10/2026): a receita A1 do apple-sdd fixa uma linha, mas o texto cortava no maior Dynamic Type; nos tamanhos normais continua uma linha.
+- **Termos próprios em japonês e chinês para "perfil" de pessoa** (decisão do usuário em 21/10/2026): プロフィール e 个人资料, como nas redes sociais; a tabela do apple-sdd (プロファイル, 档案) vem de perfis de finanças.
 
 ## Cores
 

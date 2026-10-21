@@ -94,9 +94,11 @@ extension ContentModel {
         .joined(separator: " · ")
     }
 
-    public var accessibilityHeader: String {
-        ([title] + [bylineAuthor].compactMap(\.self) + dateParts + [editedText].compactMap(\.self)
-            + statsParts)
-            .joined(separator: ", ")
+    public var accessibilityDetails: String {
+        (dateParts + [editedText].compactMap(\.self) + statsParts).joined(separator: ", ")
+    }
+
+    public var authorProfileTitle: String {
+        String(appLocalized: "View Profile of \(author)")
     }
 }

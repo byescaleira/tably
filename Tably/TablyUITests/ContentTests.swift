@@ -98,6 +98,42 @@ import XCTest
                 .firstMatch.waitForExistence(timeout: 5))
         }
 
+        @MainActor func testTheAuthorOpensTheProfile() {
+            let app = XCUIApplication.tably()
+            app.launchArguments += [
+                "-tably.developer.openURL",
+                "tably://welovetech/sera-que-esse-sera-o-futuro-do-dev",
+            ]
+            app.launch()
+            let author = app.buttons["View Profile of welovetech"].firstMatch
+            XCTAssertTrue(author.waitForExistence(timeout: 30))
+            XCTAssertGreaterThanOrEqual(author.frame.height, 44)
+            let title = app.staticTexts.matching(
+                NSPredicate(format: "label BEGINSWITH 'Será que esse será'")
+            ).firstMatch
+            let details = app.descendants(matching: .any)
+                .matching(
+                    NSPredicate(format: "label CONTAINS 'tabcoin' AND label CONTAINS 'comment'")
+                )
+                .firstMatch
+            XCTAssertTrue(title.exists)
+            XCTAssertTrue(details.exists)
+            XCTAssertLessThan(title.frame.minY, author.frame.minY)
+            XCTAssertLessThan(author.frame.minY, details.frame.minY)
+            let labels = XCTAttachment(
+                string: "title: \(title.label)\nauthor: \(author.label)\ndetails: \(details.label)")
+            labels.name = "post-header-labels"
+            labels.lifetime = .keepAlways
+            add(labels)
+            author.tap()
+            XCTAssertTrue(app.buttons["Posts"].firstMatch.waitForExistence(timeout: 30))
+            XCTAssertTrue(app.navigationBars["welovetech"].exists)
+            capture("profile")
+            XCUIDevice.shared.orientation = .landscapeLeft
+            XCTAssertTrue(app.buttons["Posts"].firstMatch.waitForExistence(timeout: 5))
+            capture("profile-landscape")
+        }
+
         @MainActor private func capture(_ name: String) {
             let screenshot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
             screenshot.name = name

@@ -58,7 +58,10 @@ extension ContentModel {
 
     public var commentsFooter: String? {
         commentsPhase == .loaded && !comments.isEmpty
-            ? String(appLocalized: "Tap an author to collapse or expand the conversation.") : nil
+            ? String(
+                appLocalized:
+                    "Tap an author to collapse or expand the conversation. Touch and hold to see the profile."
+            ) : nil
     }
 
     public var placeholderComment: (author: String, details: String, body: String) {

@@ -1,5 +1,6 @@
 import Foundation
 import TablyDomain
+import TablyMarkdown
 
 public struct PublicationSummary: Hashable, Sendable {
     public let title: String
@@ -7,21 +8,27 @@ public struct PublicationSummary: Hashable, Sendable {
     private let parts: [String]
     public let domain: String?
     public let isSponsored: Bool
+    public let author: String
 
-    public init(_ publication: Publication, now: Date) {
+    public init(_ publication: Publication, now: Date, showsAuthor: Bool = true) {
         title = Self.title(of: publication)
         domain = Self.domain(of: publication.sourceURL)
         isSponsored = publication.kind == .ad
+        author = publication.reference.username
         var parts = [
             String(appLocalized: "\(publication.tabcoins.balance) tabcoins"),
             String(appLocalized: "\(publication.commentCount ?? 0) comments"),
-            publication.reference.username,
         ]
+        if showsAuthor { parts.append(publication.reference.username) }
         if let age = Self.age(of: publication.publishedAt ?? publication.createdAt, now: now) {
             parts.append(age)
         }
         self.parts = parts
         details = parts.joined(separator: " · ")
+    }
+
+    public var authorProfileTitle: String {
+        String(appLocalized: "View Profile of \(author)")
     }
 
     public var accessibilityLabel: String {
@@ -30,9 +37,28 @@ public struct PublicationSummary: Hashable, Sendable {
             .joined(separator: ", ")
     }
 
+    public static let excerptLength = 140
+
     public static func title(of publication: Publication) -> String {
         let title = publication.title?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         return title.isEmpty ? String(appLocalized: "Untitled") : title
+    }
+
+    public static func excerpt(of markdown: String) -> String? {
+        let text = MarkdownParser.parse(markdown).plainText
+            .split(whereSeparator: \.isWhitespace)
+            .joined(separator: " ")
+        guard !text.isEmpty else { return nil }
+        return text.count > excerptLength ? String(text.prefix(excerptLength)) + "…" : text
+    }
+
+    public static func titled(_ publication: Publication) -> Publication {
+        guard publication.isComment, publication.title?.isEmpty ?? true,
+            let excerpt = publication.body.flatMap(excerpt(of:))
+        else { return publication }
+        var titled = publication
+        titled.title = excerpt
+        return titled
     }
 
     public static func domain(of url: URL?) -> String? {

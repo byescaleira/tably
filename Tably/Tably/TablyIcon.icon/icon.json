@@ -36,11 +36,10 @@
             }
           ],
           "glass": false,
-          "image-name": "Star.svg",
-          "name": "Star",
-          "opacity": 1,
+          "image-name": "Letter.svg",
+          "name": "Letter",
           "position": {
-            "scale": 0.5,
+            "scale": 1,
             "translation-in-points": [
               0,
               0
@@ -48,7 +47,7 @@
           }
         }
       ],
-      "name": "Star",
+      "name": "Letter",
       "shadow": {
         "kind": "neutral",
         "opacity": 0.3
@@ -75,8 +74,8 @@
             }
           ],
           "glass": true,
-          "image-name": "Rectangle 2.svg",
-          "name": "Rectangle 2",
+          "image-name": "Folder.svg",
+          "name": "Folder",
           "position": {
             "scale": 1,
             "translation-in-points": [
@@ -86,7 +85,7 @@
           }
         }
       ],
-      "name": "Card",
+      "name": "Folder",
       "shadow": {
         "kind": "neutral",
         "opacity": 0.5

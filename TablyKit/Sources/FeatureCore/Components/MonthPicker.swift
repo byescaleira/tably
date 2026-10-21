@@ -42,20 +42,24 @@ public struct MonthPicker: View {
                 MonthGrid(calendar: calendar, tint: appTint) { selection = $0 }
                     .id(year)
                     .transition(reduceMotion ? .opacity : .push(from: edge))
-                    .gesture(swipe)
+                    #if !os(tvOS)
+                        .gesture(swipe)
+                    #endif
             }
             .clipped()
             .sensoryFeedback(.selection, trigger: year)
         }
     }
 
-    private var swipe: some Gesture {
-        DragGesture(minimumDistance: .spaceXL).onEnded { value in
-            let width = value.translation.width
-            guard abs(width) > abs(value.translation.height) else { return }
-            move(by: width < 0 ? 1 : -1)
+    #if !os(tvOS)
+        private var swipe: some Gesture {
+            DragGesture(minimumDistance: .spaceXL).onEnded { value in
+                let width = value.translation.width
+                guard abs(width) > abs(value.translation.height) else { return }
+                move(by: width < 0 ? 1 : -1)
+            }
         }
-    }
+    #endif
 
     private func move(by years: Int) {
         edge = years > 0 ? .trailing : .leading

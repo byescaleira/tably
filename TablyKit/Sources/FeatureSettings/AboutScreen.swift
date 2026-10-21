@@ -13,7 +13,9 @@ private struct AboutPage: View {
         SettingsPage("About Tably") {
             AboutHeroSection()
             AboutValuesSection()
-            AboutShareSection()
+            #if !os(tvOS)
+                AboutShareSection()
+            #endif
             AboutLinksSection()
             AboutCreditsSection()
         }

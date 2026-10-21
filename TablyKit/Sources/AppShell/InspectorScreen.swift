@@ -22,7 +22,7 @@ struct InspectorScreen: View {
             \.close,
             CloseAction { navigation.close(in: inspector.section, inspecting: true) }
         )
-        #if !os(visionOS)
+        #if !os(visionOS) && !os(tvOS)
             .inspectorColumnWidth(min: .inspectorMin, ideal: .inspectorIdeal, max: .inspectorMax)
         #endif
     }

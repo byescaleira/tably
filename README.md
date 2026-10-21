@@ -1,6 +1,6 @@
 # Tably
 
-App SwiftUI para iOS, iPadOS, macOS e visionOS 27, com SwiftData local e sincronização CloudKit em aparelhos assinados. Criado com o template do plugin `apple-sdd`.
+App SwiftUI para iOS, iPadOS, macOS, tvOS e visionOS 27, com SwiftData local e sincronização CloudKit em aparelhos assinados. Criado com o template do plugin `apple-sdd`.
 
 - [Arquitetura](docs/architecture.md)
 - [Design system](docs/design-system.md)

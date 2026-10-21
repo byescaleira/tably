@@ -27,3 +27,5 @@ for icon in "$project_root"/Tably/Tably/TablyIcon*.icon; do
 JSON
   echo "$name"
 done
+swift "$project_root/scripts/tv-icons.swift" "$project_root/Tably/Tably/TablyIcon.icon" \
+  "$project_root/Tably/Tably/Assets.xcassets" TablyTVIcon

@@ -8,7 +8,7 @@ public struct FixedToolbarSpacer: ToolbarContent {
     }
 
     public var body: some ToolbarContent {
-        #if os(visionOS)
+        #if os(visionOS) || os(tvOS)
             ToolbarItem(placement: placement) { EmptyView() }
         #else
             ToolbarSpacer(.fixed, placement: placement)

@@ -338,3 +338,11 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
 - **Exceção de estilo: `SessionTranslator` é `@unchecked Sendable` sem trava.** O `TranslationSession` do SDK do Xcode 27 é uma classe sem `Sendable` e o método `translations(from:)` sai do ator de quem chama; com o protocolo `@MainActor` ou com `nonisolated(nonsending)` o compilador recusa ("sending self.session risks causing data races"). A sessão nunca é compartilhada: ela vive só dentro da ação do `.translationTask`, que aguarda o model até o fim, e uma execução por vez é garantida pelo model.
 - **Rodapé dos comentários:** fala em traduzir só quando algum comentário pode ser traduzido; no Mac diz "Click" e "Control-click" (revisão de design).
 
+
+## 22/10/2026: tradução ligada sem flag e voz sem as vozes do sistema
+
+- **A tradução fica ligada, sem flag** (decisão do usuário), mesmo antes da conferência num iPhone de verdade; a conferência continua no backlog (P1).
+- **A leitura em voz não usa as vozes do sistema** (`AVSpeechSynthesizer`): o usuário achou a qualidade ruim. A fase de voz parte de vozes neurais baixáveis.
+- **Vozes de pessoas reais sem autorização ficam fora**, mesmo com outro nome ou em tom cômico (direito de imagem e voz, App Store 5.2); a flag remota da voz é de operação e fica ligada na versão enviada para revisão (App Store 2.3.1).
+- **Fase Ouvir depois da fase 7, numerada 7b** (decisão do usuário): o número evita renumerar as fases seguintes, já citadas em outras docs. **Todas as vozes no Pro**; as vozes vêm de gravações próprias com autorização por escrito e de personagens cômicos originais (sem imitar pessoas reais), baixadas do CDN na VPS do usuário.
+

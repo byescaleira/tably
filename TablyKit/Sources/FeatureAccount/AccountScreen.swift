@@ -26,13 +26,14 @@ public struct AccountScreen<Profile: View>: View {
                     .navigationTitle(account.title)
             case .signedIn(let username):
                 profile(username)
-                    .id(username)
+                    .id(account.profileKey)
                     .toolbar { AccountMenu() }
             }
         }
         .background(.groupedBackground)
         .fontDesign(.rounded)
         .sheet(isPresented: $account.isConfirmingSignOut) { SignOutGuide() }
+        .sheet(isPresented: $account.isConfirmingDeletion) { DeletionGuide() }
     }
 }
 
@@ -78,6 +79,7 @@ private struct AccountFailure: View {
 
 private struct AccountMenu: ToolbarContent {
     @Environment(AccountModel.self) private var account
+    @Environment(\.open) private var open
 
     var body: some ToolbarContent {
         ToolbarItem(placement: .primaryAction) {
@@ -85,10 +87,18 @@ private struct AccountMenu: ToolbarContent {
                 Button(account.signOutTitle, systemImage: "rectangle.portrait.and.arrow.right") {
                     account.confirmSignOut()
                 }
+                Button(account.deleteTitle, systemImage: "trash", role: .destructive) {
+                    account.confirmDeletion()
+                }
             } label: {
                 Label(account.menuTitle, systemImage: "ellipsis")
             }
             .tint(Color.primary)
+        }
+        FixedToolbarSpacer(placement: .primaryAction)
+        ToolbarItem(placement: .primaryAction) {
+            Button(account.editTitle, systemImage: "pencil") { open(.editProfile, in: .account) }
+                .tint(Color.primary)
         }
     }
 }
@@ -108,3 +118,36 @@ private struct SignOutGuide: View {
         }
     }
 }
+
+struct DeletionGuide: View {
+    @Environment(AccountModel.self) private var account
+    @Environment(\.openURL) private var openURL
+
+    var body: some View {
+        GuideSheet(
+            index: 0, count: 1,
+            primary: GuideAction("Write Email", isEnabled: account.deletionURL != nil) {
+                if let url = account.deletionURL { openURL(url) }
+                account.closeDeletion()
+            },
+            secondary: GuideAction("Cancel") { account.closeDeletion() }
+        ) {
+            GuidePage(verbatim: account.deletionGuideTitle, message: account.deletionGuideMessage) {
+                TablyAnimationView(.privacy)
+            }
+        }
+    }
+}
+
+#if DEBUG
+    public struct DeletionGuidePreview: View {
+        @Environment(SessionModel.self) private var session
+
+        public init() {}
+
+        public var body: some View {
+            DeletionGuide()
+                .environment(AccountModel(session: session, sampleUsername: "tablyreader"))
+        }
+    }
+#endif

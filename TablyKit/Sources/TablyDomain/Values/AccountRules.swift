@@ -4,6 +4,7 @@ public enum AccountRules {
     public static let emailLength = 7...254
     public static let passwordLength = 8...72
     public static let usernameLength = 3...30
+    public static let bioLimit = 5000
 
     public static func trimmed(_ text: String) -> String {
         text.trimmingCharacters(in: .whitespacesAndNewlines)

@@ -7,7 +7,11 @@ public enum Route: Hashable, Sendable {
     case signIn
     case signUp
     case recovery(email: String?)
+    case editProfile
     #if DEBUG
         case markdownPreview
+        case profileEditorPreview
+        case emailConfirmationPreview
+        case deletionPreview
     #endif
 }

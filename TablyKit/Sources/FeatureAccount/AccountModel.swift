@@ -11,12 +11,23 @@ public final class AccountModel {
         case signedIn(username: String)
     }
 
+    public static let deletionAddress = "contato@tabnews.com.br"
+
     public var isConfirmingSignOut = false
+    public var isConfirmingDeletion = false
     @ObservationIgnored private let session: SessionModel
+    @ObservationIgnored private var sampleUsername: String?
 
     public init(session: SessionModel) {
         self.session = session
     }
+
+    #if DEBUG
+        init(session: SessionModel, sampleUsername: String) {
+            self.session = session
+            self.sampleUsername = sampleUsername
+        }
+    #endif
 
     public var phase: Phase {
         guard session.isSignedIn else { return .signedOut }
@@ -26,7 +37,31 @@ public final class AccountModel {
     }
 
     public var username: String? {
-        if case .signedIn(let username) = phase { username } else { nil }
+        if case .signedIn(let username) = phase { username } else { sampleUsername }
+    }
+
+    public var profileKey: Person? { session.account?.person }
+
+    public var deletionURL: URL? {
+        guard let username else { return nil }
+        var components = URLComponents()
+        components.scheme = "mailto"
+        components.path = Self.deletionAddress
+        components.queryItems = [
+            URLQueryItem(name: "subject", value: "Excluir minha conta do TabNews"),
+            URLQueryItem(
+                name: "body",
+                value: "Olá, equipe do TabNews. Peço a exclusão da minha conta \(username)."),
+        ]
+        return components.url
+    }
+
+    public func confirmDeletion() {
+        isConfirmingDeletion = true
+    }
+
+    public func closeDeletion() {
+        isConfirmingDeletion = false
     }
 
     public func confirmSignOut() {

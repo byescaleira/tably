@@ -29,6 +29,7 @@ enum TabNewsFailure {
         let location = problem.errorLocationCode ?? ""
         switch (status, problem.key) {
         case (400, "username"): return .usernameUnavailable
+        case (400, "email"): return .emailUnavailable
         case (400, "token_id"), (404, "token_id"): return .linkExpired
         default: break
         }

@@ -14,6 +14,7 @@ public enum TablyError: Error, LocalizedError, Equatable, Sendable {
     case serverUnavailable
     case usernameUnavailable
     case linkExpired
+    case emailUnavailable
     case rejected(String)
 
     public var errorDescription: String? {
@@ -36,6 +37,7 @@ public enum TablyError: Error, LocalizedError, Equatable, Sendable {
         case .usernameUnavailable: String(appLocalized: "This username isn't available.")
         case .linkExpired:
             String(appLocalized: "This link expired or was already used. Ask for a new one.")
+        case .emailUnavailable: String(appLocalized: "This email is already in use.")
         }
     }
 }

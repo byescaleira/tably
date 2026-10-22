@@ -25,6 +25,12 @@ enum DeepLink: Equatable {
         #if DEBUG
             case "developer" where path == "markdown":
                 self = .route(.markdownPreview, in: .settings)
+            case "developer" where path == "profile-editor":
+                self = .route(.profileEditorPreview, in: .settings)
+            case "developer" where path == "email-confirmation":
+                self = .route(.emailConfirmationPreview, in: .settings)
+            case "developer" where path == "delete-account":
+                self = .route(.deletionPreview, in: .settings)
         #endif
         default:
             if let username = url.host(), !username.isEmpty, !Self.reserved.contains(username),

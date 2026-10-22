@@ -60,6 +60,7 @@ struct TabNewsFailureTests {
     @Test(arguments: [
         ("error-username-taken", 400, TablyError.usernameUnavailable),
         ("error-token-expired", 404, .linkExpired),
+        ("error-email-taken", 400, .emailUnavailable),
     ])
     func accountFormsKnowWhichFieldFailed(fixture: String, status: Int, expected: TablyError)
         async throws

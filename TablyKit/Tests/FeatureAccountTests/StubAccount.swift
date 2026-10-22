@@ -18,6 +18,10 @@ final class StubAccount: AccountRepository, Sendable {
         var requested: [String] = []
         var reset: Result<Void, TablyError> = .success(())
         var resets: [(token: String, password: String)] = []
+        var update: Result<Account, TablyError>?
+        var updates: [ProfileChanges] = []
+        var confirm: Result<Void, TablyError> = .success(())
+        var confirmed: [String] = []
     }
 
     private let storage = Mutex(State())
@@ -61,6 +65,20 @@ final class StubAccount: AccountRepository, Sendable {
     }
 
     var requested: [String] { storage.withLock { $0.requested } }
+
+    var updateResult: Result<Account, TablyError>? {
+        get { storage.withLock { $0.update } }
+        set { storage.withLock { $0.update = newValue } }
+    }
+
+    var confirmResult: Result<Void, TablyError> {
+        get { storage.withLock { $0.confirm } }
+        set { storage.withLock { $0.confirm = newValue } }
+    }
+
+    var updates: [ProfileChanges] { storage.withLock { $0.updates } }
+
+    var confirmed: [String] { storage.withLock { $0.confirmed } }
 
     var resets: [(token: String, password: String)] { storage.withLock { $0.resets } }
 
@@ -114,7 +132,10 @@ final class StubAccount: AccountRepository, Sendable {
     }
 
     func confirmEmail(token: String) async throws {
-        throw TablyError.onSave
+        try storage.withLock { state in
+            state.confirmed.append(token)
+            return state.confirm
+        }.get()
     }
 
     func requestPasswordReset(email: String) async throws {
@@ -132,6 +153,15 @@ final class StubAccount: AccountRepository, Sendable {
     }
 
     func updateProfile(_ changes: ProfileChanges) async throws -> Account {
-        throw TablyError.onSave
+        try storage.withLock { state in
+            state.updates.append(changes)
+            if let update = state.update { return update }
+            var account = try state.current.get() ?? StubAccount.account()
+            if let username = changes.username { account.person.username = username }
+            if let bio = changes.bio { account.person.bio = bio }
+            if let notifications = changes.notifications { account.notifications = notifications }
+            state.current = .success(account)
+            return .success(account)
+        }.get()
     }
 }

@@ -22,6 +22,8 @@ struct RouteScreen: View {
             ModelHost(SignInModel(repositories: session.repositories)) { SignInScreen() }
         case .signUp:
             ModelHost(SignUpModel(repositories: session.repositories)) { SignUpScreen() }
+        case .editProfile:
+            ModelHost(ProfileEditorModel(session: session)) { ProfileEditorScreen() }
         case .recovery(let email):
             ModelHost(RecoveryModel(repositories: session.repositories, email: email)) {
                 RecoveryScreen()
@@ -29,6 +31,16 @@ struct RouteScreen: View {
         #if DEBUG
             case .markdownPreview:
                 MarkdownPreviewScreen()
+            case .profileEditorPreview:
+                ModelHost(ProfileEditorModel(session: session, account: .sample)) {
+                    ProfileEditorScreen()
+                }
+            case .emailConfirmationPreview:
+                ModelHost(ProfileEditorModel.confirmationSample(session: session)) {
+                    ProfileEditorScreen()
+                }
+            case .deletionPreview:
+                DeletionGuidePreview()
         #endif
         }
     }

@@ -33,6 +33,19 @@ extension AccountModel {
 
     public var signOutTitle: String { String(appLocalized: "Sign Out") }
 
+    public var editTitle: String { String(appLocalized: "Edit Profile") }
+
+    public var deleteTitle: String { String(appLocalized: "Delete Account") }
+
+    public var deletionGuideTitle: String { String(appLocalized: "Delete Your Account?") }
+
+    public var deletionGuideMessage: String {
+        String(
+            appLocalized:
+                "TabNews doesn't let apps delete accounts. Write to the team at \(Self.deletionAddress) and they'll delete it with its content."
+        )
+    }
+
     public var signOutGuideTitle: String { String(appLocalized: "Sign Out of TabNews?") }
 
     public var signOutGuideMessage: String {

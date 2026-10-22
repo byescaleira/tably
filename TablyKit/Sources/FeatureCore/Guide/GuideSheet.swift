@@ -2,6 +2,7 @@ import SwiftUI
 import TablyDesignSystem
 
 public struct GuideSheet<Page: View>: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var height: CGFloat = 560
     @State private var shownIndex = 0
     private let index: Int
@@ -26,6 +27,34 @@ public struct GuideSheet<Page: View>: View {
     }
 
     public var body: some View {
+        Group {
+            if typeSize.isAccessibilitySize {
+                ScrollView { content }
+                    .scrollBounceBehavior(.basedOnSize)
+            } else {
+                content
+                    .fixedSize(horizontal: false, vertical: true)
+                    .onGeometryChange(for: CGFloat.self) {
+                        $0.size.height
+                    } action: {
+                        height = $0
+                    }
+            }
+        }
+        #if !os(tvOS)
+            .presentationDetents(typeSize.isAccessibilitySize ? [.large] : [.height(height)])
+            .presentationDragIndicator(.hidden)
+        #endif
+        #if !os(visionOS) && !os(tvOS)
+            .presentationBackground(.sheetBackground)
+        #endif
+        #if os(iOS)
+            .modifier(GuidePlacement())
+        #endif
+        .interactiveDismissDisabled(isWorking)
+    }
+
+    private var content: some View {
         VStack(spacing: .spaceXL) {
             GuideTopBar(index: index, count: count, back: isWorking ? nil : back)
             page
@@ -42,23 +71,6 @@ public struct GuideSheet<Page: View>: View {
         .fontDesign(.rounded)
         .animation(.smooth, value: index)
         .onChange(of: index, initial: true) { shownIndex = index }
-        .fixedSize(horizontal: false, vertical: true)
-        .onGeometryChange(for: CGFloat.self) {
-            $0.size.height
-        } action: {
-            height = $0
-        }
-        #if !os(tvOS)
-            .presentationDetents([.height(height)])
-            .presentationDragIndicator(.hidden)
-        #endif
-        #if !os(visionOS) && !os(tvOS)
-            .presentationBackground(.sheetBackground)
-        #endif
-        #if os(iOS)
-            .modifier(GuidePlacement())
-        #endif
-        .interactiveDismissDisabled(isWorking)
     }
 }
 

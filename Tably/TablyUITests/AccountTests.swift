@@ -130,6 +130,66 @@ import XCTest
             capture("recovery-expired")
         }
 
+        @MainActor func testTheProfileEditorPreviewsTheBioAndAsksBeforeDiscarding() {
+            let app = XCUIApplication.tably()
+            app.launchArguments += ["-tably.developer.openURL", "tably://developer/profile-editor"]
+            app.launch()
+            let username = app.textFields["Username"]
+            XCTAssertTrue(username.waitForExistence(timeout: 30))
+            XCTAssertTrue(app.staticTexts["Your profile is at tabnews.com.br/tablyreader."].exists)
+            let save = app.navigationBars.buttons["Save"]
+            XCTAssertFalse(save.isEnabled)
+            capture("profile-editor")
+            username.tap()
+            username.typeText(" x")
+            XCTAssertTrue(
+                app.reveal(
+                    app.staticTexts["Use only letters and numbers, with no spaces or accents."]))
+            XCTAssertFalse(save.isEnabled)
+            username.typeText(XCUIKeyboardKey.delete.rawValue)
+            username.typeText(XCUIKeyboardKey.delete.rawValue)
+            let notifications = app.switches["Email Notifications"]
+            XCTAssertTrue(app.reveal(notifications))
+            notifications.switches.firstMatch.tap()
+            XCTAssertTrue(save.isEnabled)
+            let cancel = app.navigationBars.buttons["Cancel"]
+            XCTAssertTrue(cancel.waitForExistence(timeout: 5))
+            cancel.tap()
+            XCTAssertTrue(app.staticTexts["Discard Changes?"].waitForExistence(timeout: 10))
+            capture("profile-editor-discard")
+            app.buttons["Keep Editing"].tap()
+            XCTAssertTrue(save.waitForExistence(timeout: 5))
+            cancel.tap()
+            app.buttons["Discard"].firstMatch.tap()
+            XCTAssertFalse(username.waitForExistence(timeout: 5))
+        }
+
+        @MainActor func testTheEmailConfirmationAndTheDeletionGuideFitTheScreen() {
+            let confirmation = XCUIApplication.tably()
+            confirmation.launchArguments += [
+                "-tably.developer.openURL", "tably://developer/email-confirmation",
+            ]
+            confirmation.launch()
+            XCTAssertTrue(
+                confirmation.staticTexts["Confirm Your New Email"].waitForExistence(timeout: 30))
+            XCTAssertFalse(confirmation.navigationBars.buttons["Confirm"].isEnabled)
+            capture("email-confirmation")
+            XCTAssertTrue(confirmation.reveal(confirmation.textFields["Confirmation Link"]))
+            capture("email-confirmation-field")
+            confirmation.terminate()
+            let deletion = XCUIApplication.tably()
+            deletion.launchArguments += [
+                "-tably.developer.openURL", "tably://developer/delete-account",
+            ]
+            deletion.launch()
+            XCTAssertTrue(
+                deletion.staticTexts["Delete Your Account?"].waitForExistence(timeout: 30))
+            let write = deletion.buttons["Write Email"]
+            XCTAssertTrue(deletion.reveal(write))
+            XCTAssertTrue(write.isEnabled)
+            capture("deletion-guide")
+        }
+
         @MainActor private func capture(_ name: String) {
             let screenshot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
             screenshot.name = name

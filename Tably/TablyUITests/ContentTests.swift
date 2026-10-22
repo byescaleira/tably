@@ -146,6 +146,7 @@ import XCTest
             translate.tap()
             let original = app.buttons["See Original"]
             XCTAssertTrue(original.waitForExistence(timeout: 10))
+            XCTAssertGreaterThanOrEqual(original.frame.height, 44)
             XCTAssertTrue(app.staticTexts["Translated from Portuguese"].exists)
             XCTAssertTrue(app.staticTexts["SERÁ QUE ESSE SERÁ O FUTURO DO DEV?"].exists)
             capture("translation-post")

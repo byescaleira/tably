@@ -18994,7 +18994,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Não foi possível traduzir este post."
+            "value" : "Não foi possível traduzir esta publicação."
           }
         },
         "ru" : {
@@ -19006,7 +19006,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "无法翻译这篇文章。"
+            "value" : "无法翻译这个帖子。"
           }
         }
       }
@@ -19458,7 +19458,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Novo post"
+            "value" : "Nova publicação"
           }
         },
         "ru" : {
@@ -19470,7 +19470,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "新文章"
+            "value" : "新帖子"
           }
         }
       }
@@ -21546,7 +21546,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Você já tem um post que começa assim. Mude o começo do título."
+            "value" : "Você já tem uma publicação que começa assim. Mude o começo do título."
           }
         },
         "ru" : {
@@ -21558,7 +21558,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "你已有以此开头的文章。请修改标题的开头。"
+            "value" : "你已有以此开头的帖子。请修改标题的开头。"
           }
         }
       }
@@ -21604,7 +21604,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O TabNews bloqueia posts novos enquanto os seus recentes estão avaliados como não relevantes. Exclua esses primeiro."
+            "value" : "O TabNews bloqueia publicações novas enquanto as suas recentes estão avaliadas como não relevantes. Exclua essas primeiro."
           }
         },
         "ru" : {
@@ -21616,65 +21616,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "当你最近的文章被评为不相关时，TabNews 会阻止发布新文章。请先删除它们。"
-          }
-        }
-      }
-    },
-    "Deleting" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wird gelöscht"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Eliminando"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Suppression"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Eliminazione in corso"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "削除中"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "삭제 중"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Excluindo"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Удаление"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "正在删除"
+            "value" : "当你最近的帖子被评为不相关时，TabNews 会阻止发布新帖子。请先删除它们。"
           }
         }
       }
@@ -21836,7 +21778,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Editar post"
+            "value" : "Editar publicação"
           }
         },
         "ru" : {
@@ -21848,7 +21790,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "编辑文章"
+            "value" : "编辑帖子"
           }
         }
       }
@@ -22184,7 +22126,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Excluir este post?"
+            "value" : "Excluir esta publicação?"
           }
         },
         "ru" : {
@@ -22196,7 +22138,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "删除这篇文章？"
+            "value" : "删除这个帖子？"
           }
         }
       }

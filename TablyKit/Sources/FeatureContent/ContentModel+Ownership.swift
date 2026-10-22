@@ -101,8 +101,6 @@ extension ContentModel {
 
     public var moreTitle: String { String(appLocalized: "More") }
 
-    public var deletingLabel: String { String(appLocalized: "Deleting") }
-
     public var deleteGuideTitle: String {
         pendingDeletionID == publication?.id
             ? String(appLocalized: "Delete This Post?")

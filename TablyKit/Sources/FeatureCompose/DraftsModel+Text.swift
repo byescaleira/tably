@@ -37,8 +37,6 @@ extension DraftsModel {
 
     public var deleteTitle: String { String(appLocalized: "Delete Draft") }
 
-    public var deletingLabel: String { String(appLocalized: "Deleting") }
-
     public var deleteGuideTitle: String { String(appLocalized: "Delete This Draft from TabNews?") }
 
     public var deleteGuideMessage: String {

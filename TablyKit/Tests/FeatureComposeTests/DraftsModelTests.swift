@@ -17,7 +17,14 @@ struct DraftsModelTests {
         await repositories.drafts.saveSent(
             SentDraft(
                 reference: reference, title: "", body: "Texto", sourceURL: "", savedAt: .now))
-        return (DraftsModel(repositories: repositories), publisher, repositories.drafts)
+        await repositories.drafts.saveSent(
+            SentDraft(
+                reference: PublicationReference(username: "outra", slug: "dela"), title: "Dela",
+                body: "Texto", sourceURL: "", savedAt: .now))
+        return (
+            DraftsModel(repositories: repositories, owner: "leitora"), publisher,
+            repositories.drafts
+        )
     }
 
     @Test func listsTheDraftsSavedFromTheApp() async throws {
@@ -29,6 +36,20 @@ struct DraftsModelTests {
         #expect(drafts.target(of: drafts.drafts[0]) == .edit(reference))
     }
 
+    @Test func aFailedDeletionStaysOpenAndAMissingDraftLeaves() async throws {
+        let (drafts, publisher, store) = try await model()
+        await drafts.load()
+        publisher.failDeleting(with: .offline)
+        drafts.confirmDeletion(of: drafts.drafts[0])
+        await drafts.deletePending()
+        #expect(drafts.isConfirmingDeletion)
+        #expect(drafts.deleteGuideMessage == TablyError.offline.errorDescription)
+        publisher.failDeleting(with: .missingRecord)
+        await drafts.deletePending()
+        #expect(!drafts.isConfirmingDeletion)
+        #expect(await store.sentDrafts().map(\.reference.username) == ["outra"])
+    }
+
     @Test func deletingAsksFirstAndRemovesItFromTabNews() async throws {
         let (drafts, publisher, store) = try await model()
         await drafts.load()
@@ -36,7 +57,7 @@ struct DraftsModelTests {
         #expect(drafts.isConfirmingDeletion)
         await drafts.deletePending()
         #expect(publisher.deleted == [reference])
-        #expect(await store.sentDrafts().isEmpty)
+        #expect(await store.sentDrafts().map(\.reference.username) == ["outra"])
         #expect(drafts.isEmpty)
     }
 }

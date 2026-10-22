@@ -15,12 +15,6 @@ extension ContentModel {
 
     public func reply(to id: String) {
         guard canReply(to: id), let content = votable(id) else { return }
-        guard isSignedIn else {
-            pendingAction = .reply(id: id)
-            accountRequest += 1
-            return
-        }
-        pendingAction = nil
         composeRequest = .reply(parentID: id, author: content.reference.username)
     }
 
@@ -31,10 +25,16 @@ extension ContentModel {
 
     public var lastPublishedID: String? { session?.lastPublished?.id }
 
-    public func insertPublished() {
+    public func insertPublished() async {
         guard let published = session?.lastPublished, let parentID = published.parentID,
             votable(parentID) != nil, commentPublications[published.id] == nil
         else { return }
+        guard commentsPhase == .loaded else {
+            await loadComments()
+            focusedCommentID = commentPublications[published.id] == nil ? nil : published.id
+            return
+        }
+        commentsRequest += 1
         let node = CommentNode.comment(published, replies: [])
         if parentID == publication?.id {
             comments.append(node)
@@ -48,7 +48,6 @@ extension ContentModel {
         collapsed.remove(parentID)
         let count = (publication?.commentCount ?? 0) + 1
         publication?.commentCount = count
-        commentsPhase = .loaded
         focusedCommentID = published.id
     }
 

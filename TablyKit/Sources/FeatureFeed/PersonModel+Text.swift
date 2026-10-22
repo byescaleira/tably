@@ -27,6 +27,14 @@ extension PersonModel {
         (isLoading ? 0 : person?.tabcash).map { String(appLocalized: "\($0) tabcash") }
     }
 
+    public var balanceFooter: String? {
+        guard isOwnProfile, !isLoading else { return nil }
+        return String(
+            appLocalized:
+                "Tabcoins come from the ratings your content receives. Rating someone else's content costs 2 tabcoins and earns 1 tabcash."
+        )
+    }
+
     public var showsHero: Bool { heroChip != nil || tabcoinsText != nil || heroCaption != nil }
 
     public var hasBio: Bool { !(bio?.blocks.isEmpty ?? true) }

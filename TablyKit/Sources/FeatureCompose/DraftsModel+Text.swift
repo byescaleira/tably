@@ -42,10 +42,9 @@ extension DraftsModel {
     public var deleteGuideTitle: String { String(appLocalized: "Delete This Draft from TabNews?") }
 
     public var deleteGuideMessage: String {
-        String(appLocalized: "The draft will be deleted from your TabNews account.")
+        problem?.errorDescription
+            ?? String(appLocalized: "The draft will be deleted from your TabNews account.")
     }
-
-    public var errorMessage: String? { problem?.errorDescription }
 
     private func savedText(_ date: Date) -> String {
         let age = date.formatted(.relative(presentation: .named).locale(.app))

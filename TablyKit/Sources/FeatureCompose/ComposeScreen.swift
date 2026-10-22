@@ -4,6 +4,7 @@ import TablyDesignSystem
 
 public struct ComposeScreen: View {
     @Environment(ComposeModel.self) private var model
+    @Environment(TablyNavigation.self) private var navigation
     @Environment(\.close) private var close
     @FocusState private var focus: ComposeModel.Field?
 
@@ -11,19 +12,26 @@ public struct ComposeScreen: View {
 
     public var body: some View {
         @Bindable var model = model
-        Form {
-            if model.isPost {
-                ComposeTitleSection(focus: $focus)
-                ComposeSourceSection(focus: $focus)
+        Group {
+            if model.isOriginalMissing {
+                ComposeLoadFailure()
+            } else {
+                Form {
+                    if model.showsPostFields {
+                        ComposeTitleSection(focus: $focus)
+                        ComposeSourceSection(focus: $focus)
+                    }
+                    ComposeBodySection(focus: $focus)
+                    ComposePreviewSection()
+                    if model.showsTabNewsDraft {
+                        TabNewsDraftSection()
+                    }
+                    DiscardDraftSection()
+                }
             }
-            ComposeBodySection(focus: $focus)
-            ComposePreviewSection()
-            if model.isPost {
-                TabNewsDraftSection()
-            }
-            DiscardDraftSection()
         }
-        .disabled(model.isSending)
+        .disabled(model.isLocked)
+        .loading(model.isLoadingOriginal)
         .formStyle(.grouped)
         .fontDesign(.rounded)
         .readableWidth()
@@ -33,6 +41,7 @@ public struct ComposeScreen: View {
         #endif
         .dismissKeyboardOnScroll()
         .toolbar { ComposeToolbar() }
+        .interactiveDismissDisabled(model.isSending)
         .task {
             await model.start()
             focus = model.initialFocus
@@ -45,9 +54,53 @@ public struct ComposeScreen: View {
         }
         .onDisappear { Task { await model.saveDraft() } }
         .onChange(of: model.isSent) {
-            if model.isSent { close() }
+            guard model.isSent else { return }
+            close()
+            if model.wantsDrafts { navigation.openIfNeeded(.tabNewsDrafts, in: .account) }
         }
+        .sensoryFeedback(.success, trigger: model.isShowingSavedGuide) { _, isShowing in isShowing }
         .sheet(isPresented: $model.isConfirmingDiscard) { DiscardDraftGuide().environment(model) }
+        .sheet(isPresented: $model.isShowingSavedGuide, onDismiss: model.savedGuideDismissed) {
+            SavedDraftGuide().environment(model)
+        }
+    }
+}
+
+private struct SavedDraftGuide: View {
+    @Environment(ComposeModel.self) private var model
+
+    var body: some View {
+        GuideSheet(
+            index: 0, count: 1,
+            primary: GuideAction("Done") { model.chooseAfterSaving(showingDrafts: false) },
+            secondary: GuideAction("See Drafts") { model.chooseAfterSaving(showingDrafts: true) }
+        ) {
+            GuidePage(verbatim: model.savedGuideTitle, message: model.savedGuideMessage) {
+                TablyAnimationView(.editor)
+            }
+        }
+    }
+}
+
+private struct ComposeLoadFailure: View {
+    @Environment(ComposeModel.self) private var model
+
+    var body: some View {
+        GeometryReader { proxy in
+            ScrollView {
+                EmptyStateView(
+                    title: model.loadFailureTitle, description: model.loadFailureMessage,
+                    actionTitle: model.retryTitle,
+                    action: { Task { await model.retryOriginal() } }
+                ) {
+                    DraftRowLabel(title: model.exampleTitle, detail: model.exampleDetails)
+                }
+                .frame(maxWidth: .readableColumn)
+                .frame(maxWidth: .infinity, minHeight: proxy.size.height)
+            }
+            .scrollBounceBehavior(.basedOnSize)
+        }
+        .background(.groupedBackground)
     }
 }
 
@@ -63,7 +116,7 @@ private struct ComposeToolbar: ToolbarContent {
         }
         ToolbarItem(placement: .confirmationAction) {
             ProgressButton(
-                model.sendTitle, systemImage: "paperplane", workingLabel: model.sendingLabel,
+                model.sendTitle, systemImage: model.sendSymbol, workingLabel: model.sendingLabel,
                 isWorking: model.isPublishing, isEnabled: model.canSend
             ) {
                 await model.send()
@@ -135,7 +188,7 @@ private struct ComposeBodySection: View {
         } header: {
             ComposeHeader()
         } footer: {
-            FieldFooter(message: model.footer, error: model.errorMessage)
+            FieldFooter(message: model.footerText, error: model.errorMessage)
         }
     }
 }

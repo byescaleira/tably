@@ -59,7 +59,7 @@ public struct ContentScreen: View {
         .toolbar { ContentToolbar() }
         .task { await content.start() }
         .contentTranslation()
-        .modifier(VoteAccount())
+        .modifier(ContentParticipation())
         .navigationTitle(navigationTitle)
         #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
@@ -72,6 +72,20 @@ private struct ContentToolbar: ToolbarContent {
 
     var body: some ToolbarContent {
         #if !os(tvOS)
+            if let id = content.ownPostID {
+                ToolbarItem(placement: .primaryAction) {
+                    Menu {
+                        Button(content.editTitle, systemImage: "pencil") { content.edit(id) }
+                        Divider()
+                        Button(content.deleteTitle, systemImage: "trash", role: .destructive) {
+                            content.confirmDeletion(of: id)
+                        }
+                    } label: {
+                        Label(content.moreTitle, systemImage: "ellipsis")
+                    }
+                    .tint(Color.primary)
+                }
+            }
             if let url = content.shareURL {
                 FixedToolbarSpacer(placement: .primaryAction)
                 ToolbarItem(placement: .primaryAction) {
@@ -248,18 +262,28 @@ private struct ContentEmptyState: View {
     }
 }
 
-private struct VoteAccount: ViewModifier {
+private struct ContentParticipation: ViewModifier {
     @Environment(ContentModel.self) private var content
     @Environment(TablyNavigation.self) private var navigation
+    @Environment(\.close) private var close
 
     func body(content view: Content) -> some View {
-        view
+        @Bindable var content = content
+        return
+            view
             .onChange(of: content.accountRequest) { navigation.present(.signIn) }
             .onChange(of: content.composeRequest) {
                 guard let target = content.takeComposeRequest() else { return }
-                navigation.present(.compose(target))
+                navigation.present(.compose(target), isSignedIn: content.isSignedIn)
             }
-            .onChange(of: content.lastPublishedID) { content.insertPublished() }
+            .onChange(of: content.lastPublishedID) { Task { await content.insertPublished() } }
+            .onChange(of: content.lastEdited) { content.applyEdited() }
+            .onChange(of: content.isPostDeleted) {
+                if content.isPostDeleted { close() }
+            }
+            .sheet(isPresented: $content.isConfirmingDeletion) {
+                DeleteContentGuide().environment(content)
+            }
             .onChange(of: navigation.sheet == nil) { _, isClosed in
                 guard isClosed, !content.isSignedIn else { return }
                 content.cancelPendingAction()
@@ -272,5 +296,21 @@ private struct VoteAccount: ViewModifier {
                     content.previewVoteErrors()
                 }
             #endif
+    }
+}
+
+private struct DeleteContentGuide: View {
+    @Environment(ContentModel.self) private var content
+
+    var body: some View {
+        GuideSheet(
+            index: 0, count: 1, isWorking: content.isDeleting,
+            primary: GuideAction("Delete") { Task { await content.deletePending() } },
+            secondary: GuideAction("Keep") { content.cancelDeletion() }
+        ) {
+            GuidePage(verbatim: content.deleteGuideTitle, message: content.deleteGuideMessage) {
+                TablyAnimationView(.editor)
+            }
+        }
     }
 }

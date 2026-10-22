@@ -19,7 +19,7 @@ A fase 7 do [roadmap.md](roadmap.md): qualificar com TabCoins, comentar e respon
 | `FeatureContent` | Qualificar no cabeçalho do post e de cada comentário; Responder; Editar e Excluir no menu do que é seu |
 | `FeatureCompose` (novo) | `ComposeModel` e a folha do editor (título, link de fonte, corpo em markdown com prévia no `MarkdownView`), usada para post, comentário e edição |
 | `FeatureCore` | `Route.compose(ComposeTarget)` e a ação que pede a conta antes de participar |
-| `AppShell` | Botão **Publicar** (Início e Você), deep link `tably://compose`, saldo no perfil próprio |
+| `AppShell` | Botão **Novo post** (barra do Início; menu da aba Você), a abertura do post publicado e as rotas de desenvolvedor (`tably://developer/compose-post`, `compose-reply`, `compose-edit`, `drafts`, `draft-saved`, `own-profile`) |
 
 ## Mecânicas e regras
 
@@ -60,18 +60,19 @@ A fase 7 do [roadmap.md](roadmap.md): qualificar com TabCoins, comentar e respon
   - **No TabNews:** **Salvar como rascunho no TabNews** envia com `status: draft`. O TabNews não devolve rascunhos por nenhuma rota de leitura, então o app guarda a lista dos rascunhos que ele mesmo enviou (slug e cópia do texto) e os mostra em **Rascunhos no TabNews**, no menu da aba Você (vai para Publicar na fase 7b). Tocar num deles abre a folha com o texto; **Publicar** faz `PATCH` com `status: published` e abre o post; **Atualizar rascunho no TabNews** salva sem publicar; **Excluir rascunho** (deslizar, menu ou VoiceOver) confirma num guia e faz `PATCH` com `status: deleted`. Rascunhos criados no site não aparecem no app (o rodapé da lista explica), e a lista vazia mostra um exemplo e **Novo post**.
 - **Depois de publicar**, a folha fecha e o post abre na aba em que a pessoa estava.
 
-### Editar, excluir e saldo (etapa 7.4)
+### Editar, excluir e saldo (etapa 7.4, feita em 22/10/2026)
 
-- **Editar** e **Excluir** no menu do que é seu (post e comentário). Editar abre a mesma folha com o texto atual; `PATCH` só com o que mudou.
-- **Excluir** pede confirmação num guia e faz `PATCH` com `status: deleted` (não há `DELETE`); o conteúdo sai da lista e da árvore.
+- **Editar** e **Excluir** no menu "…" da barra do post seu e no menu de tocar e segurar (e nas ações do VoiceOver) do comentário seu. Editar abre a mesma folha com o texto atual, buscado do TabNews ("Edit Post"/"Edit Comment", botão **Salvar** com ✓, sem a opção de rascunho no TabNews); salvar faz `PATCH` com `status: published` e a tela mostra o texto novo na hora.
+- **Excluir** pede confirmação num guia ("Excluir este post?"/"Excluir este comentário?", "Ele será excluído do TabNews para todo mundo. Não dá para desfazer."), que fica aberto com progresso até terminar e mostra o motivo se falhar; faz `PATCH` com `status: deleted` (não há `DELETE`). O post excluído fecha a tela; o comentário excluído vira "Comentário removido" com as respostas mantidas, e o total cai um.
 - Publicado não volta a rascunho (o contrato recusa).
-- **Saldo:** o perfil próprio mostra TabCoins e TabCash no herói, com um rodapé que explica cada um ("TabCoins medem a reputação…", "TabCash vem das suas qualificações…"); valores da conta (`GET /user`), atualizados ao qualificar e ao publicar.
+- **Saldo:** o herói do perfil já mostra tabcoins e tabcash; no perfil próprio, um rodapé explica de onde vêm (código oficial `balance.rateContent`): "Os tabcoins vêm das qualificações que o seu conteúdo recebe. Qualificar o conteúdo de outra pessoa custa 2 tabcoins e rende 1 tabcash."
+- **Depois de salvar um post novo como rascunho no TabNews** (decisão do usuário): um guia "Rascunho salvo no TabNews" diz onde ele ficou, com **Ver rascunhos** (fecha a folha e abre a lista) e **Concluído**, e vibração de sucesso. Atualizar um rascunho vindo da lista só fecha a folha.
 
 ## Construção
 
 1. **Domínio:** `ComposeTarget`, regras de tamanho (`PublicationRules`) e validação do link; testes em `TablyDomainTests`.
-2. **Dados:** `DraftStore` no `TablyCache` (rascunhos locais e enviados); mapeamento dos erros novos (limite de qualificação, saldo, slug duplicado) em `TabNewsFailure`, com fixtures; testes em `TablyDataTests`.
-3. **Feature:** `VoteModel` (estado otimista por conteúdo) no `FeatureContent`; `ComposeModel` no `FeatureCompose` com a lógica, os contadores, o autossalvamento e os textos; as views só desenham. Testes com repositório falso.
+2. **Dados:** `FileDraftStore` no Application Support (rascunhos locais e enviados, separados por conta); mapeamento dos erros novos (limite de qualificação, saldo, slug duplicado) em `TabNewsFailure`, com fixtures; testes em `TablyDataTests`.
+3. **Feature:** `ContentModel+Votes` (estado otimista por conteúdo) no `FeatureContent`; `ComposeModel` no `FeatureCompose` com a lógica, os contadores, o autossalvamento e os textos; as views só desenham. Testes com repositório falso.
 4. **Navegação:** `Route.compose`, a folha global (`TablyNavigation.present`) e o pedido de conta antes de participar.
 5. **Textos:** chaves em inglês com as 9 traduções.
 6. **Verificação:** simulador do iPhone (claro, escuro, AX3) e iPad; fluxos com conta real só com a conta do usuário (abaixo).

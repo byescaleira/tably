@@ -1,107 +1,20 @@
 import FeatureCore
 import Foundation
-import Synchronization
 import TablyData
 import TablyDomain
 import Testing
 
 @testable import FeatureCompose
 
-final class StubPublisher: PublicationRepository {
-    private let state = Mutex(
-        (
-            drafts: [PublicationDraft](), edits: [PublicationReference](),
-            deleted: [PublicationReference](), fails: false
-        ))
-
-    var drafts: [PublicationDraft] { state.withLock { $0.drafts } }
-
-    var edits: [PublicationReference] { state.withLock { $0.edits } }
-
-    var deleted: [PublicationReference] { state.withLock { $0.deleted } }
-
-    func fail() {
-        state.withLock { $0.fails = true }
-    }
-
-    func publish(_ draft: PublicationDraft) async throws -> Publication {
-        let fails = state.withLock { state in
-            state.drafts.append(draft)
-            return state.fails
-        }
-        if fails { throw TablyError.offline }
-        return Self.saved(draft, as: PublicationReference(username: "leitora", slug: "c-new"))
-    }
-
-    static func saved(_ draft: PublicationDraft, as reference: PublicationReference) -> Publication
-    {
-        var content = Publication(id: "new", reference: reference)
-        content.parentID = draft.parentID
-        content.title = draft.isComment ? nil : draft.trimmedTitle
-        content.body = draft.trimmedBody
-        return content
-    }
-
-    func feed(_ query: FeedQuery) async throws -> Page<Publication> { throw TablyError.onFetch }
-
-    func contents(of username: String, _ query: FeedQuery) async throws -> Page<Publication> {
-        throw TablyError.onFetch
-    }
-
-    func publication(_ reference: PublicationReference) async throws -> Publication {
-        throw TablyError.onFetch
-    }
-
-    func comments(of reference: PublicationReference) async throws -> [CommentNode] { [] }
-
-    func parent(of reference: PublicationReference) async throws -> Publication {
-        throw TablyError.onFetch
-    }
-
-    func root(of reference: PublicationReference) async throws -> Publication {
-        throw TablyError.onFetch
-    }
-
-    func thumbnail(of reference: PublicationReference) async throws -> Data {
-        throw TablyError.onFetch
-    }
-
-    func edit(_ reference: PublicationReference, with draft: PublicationDraft) async throws
-        -> Publication
-    {
-        state.withLock { state in
-            state.edits.append(reference)
-            state.drafts.append(draft)
-        }
-        return Self.saved(draft, as: reference)
-    }
-
-    func delete(_ reference: PublicationReference) async throws {
-        state.withLock { $0.deleted.append(reference) }
-    }
-
-    func vote(_ reference: PublicationReference, _ direction: VoteDirection) async throws
-        -> TabcoinTotals
-    {
-        throw TablyError.onFetch
-    }
-}
-
 @MainActor
 struct ComposeModelTests {
     private let target = ComposeTarget.reply(parentID: "p1", author: "filipe")
 
     private func model(
-        _ target: ComposeTarget? = nil, drafts: (any DraftStore)? = nil
+        _ target: ComposeTarget? = nil, drafts: (any DraftStore)? = nil,
+        account: Person? = nil
     ) throws -> (ComposeModel, StubPublisher, SessionModel, any DraftStore) {
-        let publisher = StubPublisher()
-        var repositories = try TablyDatabase.open(inMemory: true).repositories
-        repositories.publications = publisher
-        if let drafts { repositories.drafts = drafts }
-        let session = SessionModel(repositories: repositories)
-        let compose = ComposeModel(
-            target: target ?? self.target, repositories: repositories, session: session)
-        return (compose, publisher, session, repositories.drafts)
+        try makeCompose(target ?? self.target, drafts: drafts, account: account)
     }
 
     @Test func aPostNeedsATitleAndAValidSource() throws {
@@ -119,6 +32,22 @@ struct ComposeModelTests {
         post.title = String(repeating: "a", count: PublicationDraft.titleLimit + 1)
         #expect(post.titleError != nil)
         #expect(post.screenTitle == String(appLocalized: "New Post"))
+    }
+
+    @Test func savingANewPostOnTabNewsSaysWhereItWent() async throws {
+        let (post, _, _, _) = try model(.newPost)
+        await post.start()
+        post.title = "Rascunho"
+        post.body = "Ainda não"
+        await post.saveToTabNews()
+        #expect(post.isShowingSavedGuide)
+        #expect(!post.isSent)
+        post.chooseAfterSaving(showingDrafts: true)
+        #expect(!post.isShowingSavedGuide)
+        #expect(!post.isSent)
+        post.savedGuideDismissed()
+        #expect(post.isSent)
+        #expect(post.wantsDrafts)
     }
 
     @Test func returnInTheTitleMovesToTheSource() throws {

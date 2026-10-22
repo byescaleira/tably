@@ -391,3 +391,22 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
 - **O post publicado abre sozinho:** o `SessionSheets` observa a última publicação da sessão e abre os posts (não os comentários) na aba atual.
 - **Links de desenvolvedor:** `tably://developer/compose-post` e `tably://developer/drafts`.
 
+## 22/10/2026: etapa 7.4, editar, excluir e saldo
+
+- **Aviso depois de salvar no TabNews é um guia** (decisão do usuário: avisar e dar um atalho): o design system não tem aviso temporário e o apple-sdd diz que confirmações são guias.
+- **Editar busca o texto atual no TabNews** antes de abrir os campos (com carregamento), em vez de confiar no que a tela tem, e avisa a tela pelo `SessionModel.lastEdited`, separado de `lastPublished` para não abrir o post de novo.
+- **Excluir um comentário o troca por "Comentário removido"**, o mesmo nó que o TabNews devolve para comentários apagados, para as respostas continuarem no lugar.
+- **O saldo no perfil próprio é explicado pelo código oficial** (`balance.rateContent`: quem qualifica gasta 2 tabcoins e ganha 1 tabcash; o autor ganha ou perde 1 tabcoin).
+- **Caminhos de Debug** para ver o que precisa de conta: `-tably.developer.previewOwner <usuário>` (trata o conteúdo desse autor como seu), `tably://developer/compose-edit`, `tably://developer/draft-saved` e `tably://developer/own-profile`.
+
+## 22/10/2026: revisões da fase 7
+
+- **Rascunhos separados por conta:** a chave do rascunho local leva o id de quem está conectado (fixado ao abrir a folha, esperando a conta carregar), e a lista de rascunhos no TabNews só mostra os da conta atual; num aparelho compartilhado, uma conta não vê o texto da outra.
+- **Depois de enviar, o rascunho não volta:** uma marca de "enviado" é posta logo depois da resposta do TabNews, antes de qualquer outra espera, e o autossalvamento a respeita.
+- **Responder sem conta usa a navegação**, como o Novo post: a folha de Entrar abre e o editor só aparece quando ela fecha com conta (antes, o editor podia ser fechado junto com a folha de Entrar).
+- **Editar sabe se é comentário antes de carregar** (`ComposeTarget.edit(_:isComment:)`); sem conseguir buscar o original, a folha mostra o erro com Tentar de novo e não deixa salvar.
+- **Descartar numa edição volta ao texto publicado**, e um texto igual ao publicado apaga o rascunho local.
+- **"Limite de 72 horas" só para o 400 sem código e sem campo** (`TablyError.badRequest`), que só a rota de qualificar devolve; outras recusas mostram a mensagem do servidor.
+- **Excluir que falha deixa o guia aberto com o motivo**, no post, nos comentários e na lista de rascunhos.
+- **O guia de rascunho salvo** segue a receita: Concluído é o botão principal, Ver rascunhos é o secundário, e a lista só abre depois que a folha fecha.
+- **Tentar de novo numa edição devolve o rascunho local** por cima do original, como ao abrir a folha; um envio que falha grava o texto no aparelho na hora.

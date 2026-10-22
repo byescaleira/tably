@@ -17,7 +17,7 @@ struct RouteScreen: View {
                 ContentModel(
                     reference: reference, repositories: session.repositories,
                     isTranslationOn: { [flags] in flags?.isOn(.translation) != false },
-                    session: session)
+                    session: session, previewOwner: Self.previewOwner)
             ) {
                 ContentScreen()
             }
@@ -36,7 +36,13 @@ struct RouteScreen: View {
                 ComposeScreen()
             }
         case .tabNewsDrafts:
-            ModelHost(DraftsModel(repositories: session.repositories)) { DraftsScreen() }
+            ModelHost(
+                DraftsModel(
+                    repositories: session.repositories,
+                    owner: session.account?.person.username ?? "")
+            ) {
+                DraftsScreen()
+            }
         case .editProfile:
             ModelHost(ProfileEditorModel(session: session)) { ProfileEditorScreen() }
         case .recovery(let email):
@@ -56,7 +62,25 @@ struct RouteScreen: View {
                 }
             case .deletionPreview:
                 DeletionGuidePreview()
+            case .ownProfilePreview:
+                ModelHost(
+                    PersonModel(
+                        username: "filipedeschamps", repositories: session.repositories,
+                        isOwnProfile: true)
+                ) {
+                    PersonScreen()
+                }
         #endif
         }
+    }
+}
+
+extension RouteScreen {
+    fileprivate static var previewOwner: String? {
+        #if DEBUG
+            UserDefaults.standard.string(forKey: "tably.developer.previewOwner")
+        #else
+            nil
+        #endif
     }
 }

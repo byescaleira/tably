@@ -132,6 +132,77 @@ import XCTest
             XCTAssertTrue(app.staticTexts["Your TabNews Account"].waitForExistence(timeout: 10))
         }
 
+        @MainActor func testEditingStartsFromThePublishedText() {
+            let app = XCUIApplication.tably()
+            app.launchArguments += ["-tably.developer.openURL", "tably://developer/compose-edit"]
+            app.launch()
+            XCTAssertTrue(app.navigationBars["Edit Post"].waitForExistence(timeout: 30))
+            let title = app.descendants(matching: .any)
+                .matching(NSPredicate(format: "value BEGINSWITH 'Será que'")).firstMatch
+            XCTAssertTrue(title.waitForExistence(timeout: 10))
+            XCTAssertTrue(app.buttons["Save"].waitForExistence(timeout: 10))
+            XCTAssertFalse(app.buttons["Save as TabNews Draft"].exists)
+            capture("edit-post")
+        }
+
+        @MainActor func testAnEditThatCannotLoadOffersAnotherTry() {
+            let app = XCUIApplication.tably()
+            app.launchArguments += [
+                "-tably.developer.openURL", "tably://developer/compose-edit-missing",
+            ]
+            app.launch()
+            XCTAssertTrue(app.staticTexts["Couldn't load the post"].waitForExistence(timeout: 30))
+            XCTAssertTrue(app.reveal(app.buttons["Try Again"]))
+            XCTAssertTrue(app.buttons["Try Again"].isHittable)
+            capture("edit-load-failure")
+            app.scrollViews.firstMatch.swipeUp(velocity: .slow)
+            XCTAssertTrue(app.buttons["Try Again"].isHittable)
+            capture("edit-load-failure-end")
+        }
+
+        @MainActor func testASavedDraftSaysWhereItWent() {
+            let app = XCUIApplication.tably()
+            app.launchArguments += ["-tably.developer.openURL", "tably://developer/draft-saved"]
+            app.launch()
+            XCTAssertTrue(app.staticTexts["Draft Saved on TabNews"].waitForExistence(timeout: 30))
+            capture("draft-saved-guide")
+            app.buttons["See Drafts"].tap()
+            XCTAssertTrue(app.navigationBars["TabNews Drafts"].waitForExistence(timeout: 10))
+        }
+
+        @MainActor func testYourOwnPostOffersEditAndDelete() {
+            let app = XCUIApplication.tably()
+            app.launchArguments += [
+                "-tably.developer.previewOwner", "welovetech",
+                "-tably.developer.openURL",
+                "tably://welovetech/sera-que-esse-sera-o-futuro-do-dev",
+            ]
+            app.launch()
+            let more = app.navigationBars.buttons["More"].firstMatch
+            XCTAssertTrue(more.waitForExistence(timeout: 30))
+            more.tap()
+            XCTAssertTrue(app.buttons["Edit"].waitForExistence(timeout: 5))
+            capture("own-post-menu")
+            app.buttons["Delete"].firstMatch.tap()
+            XCTAssertTrue(app.staticTexts["Delete This Post?"].waitForExistence(timeout: 10))
+            capture("delete-post-guide")
+            app.buttons["Keep"].tap()
+            XCTAssertTrue(app.staticTexts["Delete This Post?"].waitForNonExistence(timeout: 10))
+        }
+
+        @MainActor func testYourProfileExplainsTheBalance() {
+            let app = XCUIApplication.tably()
+            app.launchArguments += ["-tably.developer.openURL", "tably://developer/own-profile"]
+            app.launch()
+            let note = app.staticTexts.matching(
+                NSPredicate(format: "label BEGINSWITH 'Tabcoins come from'")
+            ).firstMatch
+            XCTAssertTrue(
+                app.staticTexts["filipedeschamps"].firstMatch.waitForExistence(timeout: 30))
+            XCTAssertTrue(app.reveal(note))
+            capture("own-profile-balance")
+        }
+
         @MainActor private func capture(_ name: String) {
             let screenshot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
             screenshot.name = name

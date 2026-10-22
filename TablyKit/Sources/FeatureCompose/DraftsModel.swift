@@ -9,13 +9,18 @@ public final class DraftsModel {
     public private(set) var isLoaded = false
     public private(set) var isDeleting = false
     public private(set) var problem: TablyError?
-    public var pendingDeletion: SentDraft?
+    public internal(set) var pendingDeletion: SentDraft?
     @ObservationIgnored let repositories: Repositories
     @ObservationIgnored let now: @Sendable () -> Date
+    @ObservationIgnored private let owner: String
     @ObservationIgnored private var request = 0
 
-    public init(repositories: Repositories, now: @escaping @Sendable () -> Date = { .now }) {
+    public init(
+        repositories: Repositories, owner: String,
+        now: @escaping @Sendable () -> Date = { .now }
+    ) {
         self.repositories = repositories
+        self.owner = owner
         self.now = now
     }
 
@@ -24,14 +29,16 @@ public final class DraftsModel {
     public func load() async {
         request += 1
         let current = request
-        let loaded = await repositories.drafts.sentDrafts()
+        let loaded = await repositories.drafts.sentDrafts().filter {
+            $0.reference.username == owner
+        }
         guard current == request, !Task.isCancelled else { return }
         drafts = loaded
         isLoaded = true
     }
 
     public func target(of draft: SentDraft) -> ComposeTarget {
-        .edit(draft.reference)
+        .edit(draft.reference, isComment: false)
     }
 
     public var isConfirmingDeletion: Bool {
@@ -47,6 +54,7 @@ public final class DraftsModel {
     public func cancelDeletion() {
         guard !isDeleting else { return }
         pendingDeletion = nil
+        problem = nil
     }
 
     public func deletePending() async {
@@ -59,8 +67,12 @@ public final class DraftsModel {
         } catch TablyError.missingRecord {
             await repositories.drafts.removeSent(draft.reference)
         } catch is CancellationError {
+            isDeleting = false
+            return
         } catch {
             problem = error as? TablyError ?? .onRemove
+            isDeleting = false
+            return
         }
         isDeleting = false
         pendingDeletion = nil

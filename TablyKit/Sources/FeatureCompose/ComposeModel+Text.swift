@@ -7,8 +7,9 @@ extension ComposeModel {
         switch target {
         case .newPost: String(appLocalized: "New Post")
         case .reply: String(appLocalized: "Reply")
-        case .edit:
-            isTabNewsDraft ? String(appLocalized: "TabNews Draft") : String(appLocalized: "Edit")
+        case .edit where isTabNewsDraft: String(appLocalized: "TabNews Draft")
+        case .edit where !isPost: String(appLocalized: "Edit Comment")
+        case .edit: String(appLocalized: "Edit Post")
         }
     }
 
@@ -65,17 +66,55 @@ extension ComposeModel {
 
     public var errorMessage: String? {
         if isBodyTooLong { return String(appLocalized: "Use up to 20,000 characters.") }
-        return problem?.errorDescription
+        return (problem ?? loadFailure)?.errorDescription
     }
 
     public var previewTitle: String { String(appLocalized: "Preview") }
 
     public var sendTitle: String {
-        isPost ? String(appLocalized: "Publish") : String(appLocalized: "Send")
+        if isEditingPublished { return String(appLocalized: "Save") }
+        return isPost ? String(appLocalized: "Publish") : String(appLocalized: "Send")
     }
 
+    public var sendSymbol: String { isEditingPublished ? "checkmark" : "paperplane" }
+
     public var sendingLabel: String {
-        isPost ? String(appLocalized: "Publishing") : String(appLocalized: "Sending")
+        if isEditingPublished { return String(appLocalized: "Saving") }
+        return isPost ? String(appLocalized: "Publishing") : String(appLocalized: "Sending")
+    }
+
+    public var footerText: String {
+        isEditingPublished
+            ? String(appLocalized: "Your changes stay on this device until you save them.")
+            : footer
+    }
+
+    public var loadFailureTitle: String {
+        isPost
+            ? String(appLocalized: "Couldn't load the post")
+            : String(appLocalized: "Couldn't load the comment")
+    }
+
+    public var loadFailureMessage: String { loadFailure?.errorDescription ?? "" }
+
+    public var retryTitle: String { String(appLocalized: "Try Again") }
+
+    public var exampleTitle: String {
+        isPost
+            ? String(appLocalized: "How I learned Swift in 30 days")
+            : String(appLocalized: "Thanks for sharing!")
+    }
+
+    public var exampleDetails: String {
+        let age = now().addingTimeInterval(-7_200).formatted(
+            .relative(presentation: .named).locale(.app))
+        return "tabnews · \(age)"
+    }
+
+    public var savedGuideTitle: String { String(appLocalized: "Draft Saved on TabNews") }
+
+    public var savedGuideMessage: String {
+        String(appLocalized: "It waits in TabNews Drafts, in the You tab, until you publish it.")
     }
 
     public var saveToTabNewsTitle: String {

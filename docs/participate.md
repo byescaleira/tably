@@ -1,0 +1,75 @@
+# Participar do TabNews (fase 7)
+
+A fase 7 do [roadmap.md](roadmap.md): qualificar com TabCoins, comentar e responder, publicar, editar e excluir o que é seu, e ver o saldo de TabCoins e TabCash. Usa o `PublicationRepository` da [data.md](data.md) (votar, publicar, editar e excluir já existem desde a fase 3) e a conta da [account.md](account.md). As decisões estão em [decisions.md](decisions.md); o que falta fazer, em [backlog.md](backlog.md).
+
+## Princípios
+
+- **Tudo grátis, como no site.** Qualificar, comentar, publicar, editar e excluir nunca ficam atrás do Pro (brief).
+- **Participar pede conta na hora certa.** Sem conta, a ação abre o convite para entrar (folha de Entrar) e, ao voltar com conta, a ação continua de onde parou.
+- **Nada do que foi escrito se perde.** O texto em edição é salvo sozinho no aparelho; erro de rede ou recusa do TabNews mantém o texto e diz o motivo embaixo do campo certo.
+- **A Apple TV só lê** (diretriz do usuário): nenhum botão desta fase aparece no tvOS.
+- **O app mostra o que o TabNews decide.** Limites e saldos vêm das respostas da API; o app não adivinha regras que o servidor pode mudar, só antecipa as que estão no contrato (abaixo).
+
+## Onde fica
+
+| Target | O que fica nele |
+| --- | --- |
+| `TablyDomain` | `PublicationDraft`, `VoteDirection`, `TabcoinTotals` (prontos); `ComposeTarget` (novo: post novo, resposta a um conteúdo, edição de um conteúdo seu) e as regras de tamanho do contrato |
+| `TablyData` | Repositório pronto; `DraftStore` (novo): rascunhos locais por alvo e a lista dos rascunhos que o app enviou ao TabNews (slug e cópia do texto), no `TablyCache` |
+| `FeatureContent` | Qualificar no cabeçalho do post e de cada comentário; Responder; Editar e Excluir no menu do que é seu |
+| `FeatureCompose` (novo) | `ComposeModel` e a folha do editor (título, link de fonte, corpo em markdown com prévia no `MarkdownView`), usada para post, comentário e edição |
+| `FeatureCore` | `Route.compose(ComposeTarget)` e a ação que pede a conta antes de participar |
+| `AppShell` | Botão **Publicar** (Início e Você), deep link `tably://compose`, saldo no perfil próprio |
+
+## Mecânicas e regras
+
+### Qualificar (etapa 7.1)
+
+- **Onde:** no post, setas ▲ e ▼ ao lado do saldo de TabCoins no cabeçalho; em cada comentário, setas compactas no cabeçalho dele, sempre visíveis, como no site (decisão do usuário).
+- **Rota:** `POST /contents/[username]/[slug]/tabcoins` com `transaction_type: credit|debit`; a resposta traz os totais novos (`tabcoins`, `tabcoins_credit`, `tabcoins_debit`), que substituem os da tela.
+- **Otimista com volta:** o saldo muda na hora (+1/−1) e volta ao valor anterior se a API recusar, com o motivo numa linha embaixo.
+- **Limite do contrato:** até 3 qualificações por pessoa por conteúdo em 72 h, crédito e débito somados; a 4ª volta 400 ("Você qualificou este conteúdo muitas vezes."). Não existe desfazer.
+- **Saldo de quem qualifica:** a API recusa com 422 quando o saldo não cobre ("Você não tem TabCoins suficientes para qualificar."). O próprio conteúdo não mostra as setas.
+- **Acessibilidade:** as setas são "Qualificar positivamente" e "Qualificar negativamente", com o saldo como valor; ações também no VoiceOver.
+
+| Situação | O que a pessoa vê |
+| --- | --- |
+| Sem conta | Tocar abre Entrar; ao voltar com conta, a qualificação acontece |
+| Conteúdo seu | Só o saldo, sem setas |
+| Enviando | Setas desligadas, saldo já atualizado |
+| Recusa (limite, saldo, rede) | Saldo volta e a linha de erro explica |
+
+### Comentar e responder (etapa 7.2)
+
+- **Responder** no post (abaixo do corpo) e em cada comentário (menu e ação do VoiceOver) abre a folha do editor com a prévia no leitor do app; no iPad e no Mac em tamanho de formulário (decisão do usuário).
+- **Rota:** `POST /contents` com `parent_id` e `body`, sempre com `status: published` (o padrão da API é rascunho).
+- **Corpo:** 1 a 20.000 caracteres; o contador aparece perto do limite.
+- **Depois de enviar:** a folha fecha, o comentário entra na árvore no lugar certo e a tela rola até ele.
+
+### Publicar (etapa 7.3)
+
+- **Publicar** no Início e na aba Você abre a folha do editor: título (1 a 255), link de fonte opcional (http/https, até 2.000) e corpo em markdown (1 a 20.000), com a prévia ao lado no iPad e no Mac e por abas no iPhone.
+- **Rota:** `POST /contents` sem `parent_id`, `status: published`. Depois de publicar, o post abre.
+- **Rascunhos, os dois (decisão do usuário):**
+  - **No aparelho:** o texto em edição é salvo sozinho (a cada pausa e ao fechar) por alvo (post novo, resposta a X, edição de Y) e volta ao reabrir; **Descartar** pergunta antes.
+  - **No TabNews:** **Salvar como rascunho** envia com `status: draft`. O TabNews não devolve rascunhos por nenhuma rota de leitura, então o app guarda a lista dos rascunhos que ele mesmo enviou (slug e cópia do texto) e os mostra na aba Você; **Publicar** um deles faz `PATCH` com `status: published`. Rascunhos criados no site não aparecem no app (o rodapé da lista explica).
+
+### Editar, excluir e saldo (etapa 7.4)
+
+- **Editar** e **Excluir** no menu do que é seu (post e comentário). Editar abre a mesma folha com o texto atual; `PATCH` só com o que mudou.
+- **Excluir** pede confirmação num guia e faz `PATCH` com `status: deleted` (não há `DELETE`); o conteúdo sai da lista e da árvore.
+- Publicado não volta a rascunho (o contrato recusa).
+- **Saldo:** o perfil próprio mostra TabCoins e TabCash no herói, com um rodapé que explica cada um ("TabCoins medem a reputação…", "TabCash vem das suas qualificações…"); valores da conta (`GET /user`), atualizados ao qualificar e ao publicar.
+
+## Construção
+
+1. **Domínio:** `ComposeTarget`, regras de tamanho (`PublicationRules`) e validação do link; testes em `TablyDomainTests`.
+2. **Dados:** `DraftStore` no `TablyCache` (rascunhos locais e enviados); mapeamento dos erros novos (limite de qualificação, saldo, slug duplicado) em `TabNewsFailure`, com fixtures; testes em `TablyDataTests`.
+3. **Feature:** `VoteModel` (estado otimista por conteúdo) no `FeatureContent`; `ComposeModel` no `FeatureCompose` com a lógica, os contadores, o autossalvamento e os textos; as views só desenham. Testes com repositório falso.
+4. **Navegação:** `Route.compose`, a folha global (`TablyNavigation.present`) e o pedido de conta antes de participar.
+5. **Textos:** chaves em inglês com as 9 traduções.
+6. **Verificação:** simulador do iPhone (claro, escuro, AX3) e iPad; fluxos com conta real só com a conta do usuário (abaixo).
+
+## O que fica com você
+
+- Uma conta do TabNews para conferir qualificar, comentar, publicar, editar e excluir de verdade (a conta de testes não pode ser criada por mim). Sugestão: publicar e excluir num post de teste.

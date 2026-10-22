@@ -15,7 +15,8 @@ struct RouteScreen: View {
             ModelHost(
                 ContentModel(
                     reference: reference, repositories: session.repositories,
-                    isTranslationOn: { [flags] in flags?.isOn(.translation) != false })
+                    isTranslationOn: { [flags] in flags?.isOn(.translation) != false },
+                    session: session)
             ) {
                 ContentScreen()
             }

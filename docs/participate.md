@@ -23,13 +23,14 @@ A fase 7 do [roadmap.md](roadmap.md): qualificar com TabCoins, comentar e respon
 
 ## Mecânicas e regras
 
-### Qualificar (etapa 7.1)
+### Qualificar (etapa 7.1, feita em 22/10/2026)
 
 - **Onde:** no post, setas ▲ e ▼ ao lado do saldo de TabCoins no cabeçalho; em cada comentário, setas compactas no cabeçalho dele, sempre visíveis, como no site (decisão do usuário).
 - **Rota:** `POST /contents/[username]/[slug]/tabcoins` com `transaction_type: credit|debit`; a resposta traz os totais novos (`tabcoins`, `tabcoins_credit`, `tabcoins_debit`), que substituem os da tela.
 - **Otimista com volta:** o saldo muda na hora (+1/−1) e volta ao valor anterior se a API recusar, com o motivo numa linha embaixo.
-- **Limite do contrato:** até 3 qualificações por pessoa por conteúdo em 72 h, crédito e débito somados; a 4ª volta 400 ("Você qualificou este conteúdo muitas vezes."). Não existe desfazer.
-- **Saldo de quem qualifica:** a API recusa com 422 quando o saldo não cobre ("Você não tem TabCoins suficientes para qualificar."). O próprio conteúdo não mostra as setas.
+- **Limite do contrato:** até 3 qualificações por pessoa por conteúdo em 72 h, crédito e débito somados; a 4ª volta 400 sem código (só a rota de qualificar devolve esse 400, então o repositório o traduz em `voteLimit`: "Você já qualificou este conteúdo vezes demais. Tente de novo em 72 horas."). Não existe desfazer.
+- **Recusas com código** (código oficial do TabNews): `TABCOINS:OWN_CONTENT` vira `ownContent`, `RATE_CONTENT:NOT_ENOUGH` vira `notEnoughTabcoins` ("Você não tem tabcoins suficientes para qualificar.") e `TABCOINS:SERIALIZATION_FAILURE` vira `tooManyRequests`. O próprio conteúdo não mostra as setas.
+- **Desenho:** no post, as setas e o saldo ("▲ 5 tabcoins ▼") ficam numa cápsula de vidro do sistema (`surface`), abaixo da data e dos comentários; nos comentários, "▲ 3 ▼" compacto à direita do autor, descendo para a linha de baixo nos tamanhos de acessibilidade. Cada seta tem 44 pt de toque. Com as setas na tela, o saldo sai do texto de detalhes do post e do comentário para não aparecer duas vezes; na Apple TV continua no texto.
 - **Acessibilidade:** as setas são "Qualificar positivamente" e "Qualificar negativamente", com o saldo como valor; ações também no VoiceOver.
 
 | Situação | O que a pessoa vê |

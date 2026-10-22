@@ -34,6 +34,7 @@ extension ContentModel {
             }
             comments = loaded
             commentDocuments = documents
+            commentPublications = Self.publications(of: loaded)
             for (id, entry) in parsed { languages[.comment(id)] = entry.1 }
             commentsPhase = .loaded
         } catch is CancellationError {
@@ -139,12 +140,22 @@ extension ContentModel {
 
     private func details(of comment: Publication?) -> String? {
         guard let comment else { return nil }
-        return [
-            PublicationSummary.age(of: comment.publishedAt ?? comment.createdAt, now: currentDate),
-            String(appLocalized: "\(comment.tabcoins.balance) tabcoins"),
-        ]
-        .compactMap(\.self)
-        .joined(separator: " · ")
+        let age = PublicationSummary.age(
+            of: comment.publishedAt ?? comment.createdAt, now: currentDate)
+        guard !Self.showsVoteControls else { return age }
+        return [age, String(appLocalized: "\(comment.tabcoins.balance) tabcoins")]
+            .compactMap(\.self)
+            .joined(separator: " · ")
+    }
+
+    private static func publications(of nodes: [CommentNode]) -> [String: Publication] {
+        var publications: [String: Publication] = [:]
+        var pending = nodes
+        while let node = pending.popLast() {
+            if let content = node.content { publications[node.id] = content }
+            pending.append(contentsOf: node.replies)
+        }
+        return publications
     }
 
     private static func bodies(of nodes: [CommentNode]) -> [String: String] {

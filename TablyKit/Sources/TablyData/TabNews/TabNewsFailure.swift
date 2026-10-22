@@ -37,6 +37,9 @@ enum TabNewsFailure {
         }
         switch status {
         case 401 where location.hasSuffix("DATA_MISMATCH"): return .invalidCredentials
+        case 422 where location.hasSuffix("TABCOINS:OWN_CONTENT"): return .ownContent
+        case 422 where location.hasSuffix("RATE_CONTENT:NOT_ENOUGH"): return .notEnoughTabcoins
+        case 422 where location.hasSuffix("TABCOINS:SERIALIZATION_FAILURE"): return .tooManyRequests
         case 403 where location.hasSuffix("USER_NOT_ACTIVATED"): return .accountNotActivated
         case 401, 403: return .notAllowed
         case 404: return .missingRecord

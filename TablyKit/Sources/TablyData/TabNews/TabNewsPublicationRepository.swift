@@ -79,11 +79,15 @@ struct TabNewsPublicationRepository: PublicationRepository {
         -> TabcoinTotals
     {
         let transaction: TabcoinsTransaction = direction == .up ? .credit : .debit
-        return TabNewsConversion.totals(
-            try await gateway.write(
-                try TabNewsRoutes.rateContent(
-                    username: reference.username, slug: reference.slug, transaction)
-            ).value)
+        do {
+            return TabNewsConversion.totals(
+                try await gateway.write(
+                    try TabNewsRoutes.rateContent(
+                        username: reference.username, slug: reference.slug, transaction)
+                ).value)
+        } catch TablyError.rejected {
+            throw TablyError.voteLimit
+        }
     }
 
     private func required(_ payload: ContentPayload) throws -> Publication {

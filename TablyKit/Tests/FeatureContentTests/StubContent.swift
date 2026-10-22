@@ -96,18 +96,33 @@ struct StubContent: PublicationRepository {
     func vote(_ reference: PublicationReference, _ direction: VoteDirection) async throws
         -> TabcoinTotals
     {
-        throw TablyError.onFetch
+        calls.recordVote()
+        if calls.isRefusingVotes { throw TablyError.voteLimit }
+        return TabcoinTotals(balance: 20, credit: 21, debit: -1)
     }
 }
 
 final class Calls: Sendable {
-    private let storage = Mutex((count: 0, isFailing: false, isEdited: false))
+    private let storage = Mutex(
+        (count: 0, isFailing: false, isEdited: false, votes: 0, isRefusingVotes: false))
 
     var count: Int { storage.withLock { $0.count } }
 
     var isFailing: Bool { storage.withLock { $0.isFailing } }
 
     var isEdited: Bool { storage.withLock { $0.isEdited } }
+
+    var votes: Int { storage.withLock { $0.votes } }
+
+    var isRefusingVotes: Bool { storage.withLock { $0.isRefusingVotes } }
+
+    func recordVote() {
+        storage.withLock { $0.votes += 1 }
+    }
+
+    func refuseVotes() {
+        storage.withLock { $0.isRefusingVotes = true }
+    }
 
     func record() {
         storage.withLock { $0.count += 1 }

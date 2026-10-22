@@ -36,10 +36,9 @@ extension ContentModel {
     public var statsText: String { statsParts.joined(separator: " · ") }
 
     private var statsParts: [String] {
-        [
-            String(appLocalized: "\(publication?.tabcoins.balance ?? 0) tabcoins"),
-            String(appLocalized: "\(publication?.commentCount ?? 0) comments"),
-        ]
+        let comments = String(appLocalized: "\(publication?.commentCount ?? 0) comments")
+        guard !Self.showsVoteControls else { return [comments] }
+        return [String(appLocalized: "\(publication?.tabcoins.balance ?? 0) tabcoins"), comments]
     }
 
     public var sourceURL: URL? { publication?.sourceURL }

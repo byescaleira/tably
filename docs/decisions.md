@@ -346,3 +346,11 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
 - **Vozes de pessoas reais sem autorização ficam fora**, mesmo com outro nome ou em tom cômico (direito de imagem e voz, App Store 5.2); a flag remota da voz é de operação e fica ligada na versão enviada para revisão (App Store 2.3.1).
 - **Fase Ouvir depois da fase 7, numerada 7b** (decisão do usuário): o número evita renumerar as fases seguintes, já citadas em outras docs. **Todas as vozes no Pro**; as vozes vêm de gravações próprias com autorização por escrito e de personagens cômicos originais (sem imitar pessoas reais), baixadas do CDN na VPS do usuário.
 
+## 22/10/2026: plano da fase 7 (participar)
+
+- **Quatro etapas** (decisão do usuário): 7.1 qualificar; 7.2 comentar e responder; 7.3 publicar; 7.4 editar, excluir e saldo. Spec em `participate.md`.
+- **Qualificar no cabeçalho do post e em cada comentário, sempre visível**, como no site (decisão do usuário); o saldo muda na hora e volta se a API recusar.
+- **Comentar numa folha com editor e prévia** no leitor do app (decisão do usuário), a mesma folha de publicar e editar, num target novo `FeatureCompose`.
+- **Rascunhos nos dois lugares** (decisão do usuário): autossalvos no aparelho e "Salvar como rascunho" no TabNews. Como o TabNews não devolve rascunhos por nenhuma rota de leitura (contrato `11aa57b`), o app guarda a lista dos rascunhos que ele mesmo enviou; rascunhos criados no site não aparecem no app.
+- **Comentário sempre com `status: published`:** o padrão da API para `POST /contents` é rascunho.
+

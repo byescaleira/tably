@@ -90,7 +90,7 @@ struct ContentVoteTests {
         #expect(content.accountRequest == 1)
         #expect(calls.votes == 0)
         await session.apply(.signedIn)
-        await content.resumePendingVote()
+        await content.resumePendingAction()
         #expect(calls.votes == 1)
         #expect(content.tabcoins(of: "1") == 20)
     }
@@ -98,10 +98,10 @@ struct ContentVoteTests {
     @Test func closingSignInWithoutAnAccountDropsTheVote() async throws {
         let (content, session, calls) = try await model(signedIn: false)
         await content.vote(on: "1", .up)
-        #expect(content.hasPendingVote)
-        content.cancelPendingVote()
+        #expect(content.hasPendingAction)
+        content.cancelPendingAction()
         await session.apply(.signedIn)
-        await content.resumePendingVote()
+        await content.resumePendingAction()
         #expect(calls.votes == 0)
         #expect(content.tabcoins(of: "1") == 12)
     }

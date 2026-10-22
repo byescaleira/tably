@@ -8,6 +8,7 @@ public enum Route: Hashable, Sendable {
     case signUp
     case recovery(email: String?)
     case editProfile
+    case compose(ComposeTarget)
     #if DEBUG
         case markdownPreview
         case profileEditorPreview
@@ -17,7 +18,7 @@ public enum Route: Hashable, Sendable {
 
     public var isSheet: Bool {
         switch self {
-        case .signIn, .signUp, .recovery: true
+        case .signIn, .signUp, .recovery, .compose: true
         default: false
         }
     }

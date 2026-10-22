@@ -18,6 +18,9 @@ struct ContentComments: View {
                     Text(footer).font(.rowDetail).foregroundStyle(.secondary)
                 }
             }
+            if let id = content.postReplyID {
+                ReplyButton(id: id)
+            }
             if content.isLoadingComments {
                 CommentPlaceholders()
             } else if content.commentsFailure != nil {
@@ -95,12 +98,14 @@ private struct CommentRowView: View {
                         }
                     }
                     CommentTranslationAction(row: row)
+                    CommentReplyAction(row: row)
                 }
                 .accessibilityActions {
                     if let author = row.author, let title = row.profileTitle {
                         Button(title) { open(.person(username: author), in: section) }
                     }
                     CommentTranslationAction(row: row)
+                    CommentReplyAction(row: row)
                     CommentVoteActions(row: row)
                 }
                 if content.showsVotes(on: row) {
@@ -113,6 +118,7 @@ private struct CommentRowView: View {
                 TranslationControl(target: .comment(row.id), showsTranslateButton: false)
             }
         }
+        .id(row.id)
         .padding(.leading, CGFloat(row.depth) * (.spaceHairline + .spaceM))
         .background(alignment: .leading) {
             HStack(spacing: .spaceM) {
@@ -242,6 +248,35 @@ private struct CommentVoteActions: View {
         if content.showsVotes(on: row), content.canVote(on: row.id) {
             ForEach(VoteDirection.allCases, id: \.self) { direction in
                 Button(direction.title) { Task { await content.vote(on: row.id, direction) } }
+            }
+        }
+    }
+}
+
+private struct ReplyButton: View {
+    @Environment(ContentModel.self) private var content
+    @Environment(\.appTint) private var appTint
+    let id: String
+
+    var body: some View {
+        Button {
+            content.reply(to: id)
+        } label: {
+            TextActionLabel(text: content.commentTitle, systemImage: "bubble.left")
+        }
+        .buttonStyle(.plain)
+        .foregroundStyle(appTint)
+    }
+}
+
+private struct CommentReplyAction: View {
+    @Environment(ContentModel.self) private var content
+    let row: CommentRow
+
+    var body: some View {
+        if content.canReply(to: row.id) {
+            Button(content.replyTitle, systemImage: "arrowshape.turn.up.left") {
+                content.reply(to: row.id)
             }
         }
     }

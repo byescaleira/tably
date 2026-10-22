@@ -1,4 +1,5 @@
 import FeatureAccount
+import FeatureCompose
 import FeatureContent
 import FeatureCore
 import FeatureFeed
@@ -28,6 +29,12 @@ struct RouteScreen: View {
             ModelHost(SignInModel(repositories: session.repositories)) { SignInScreen() }
         case .signUp:
             ModelHost(SignUpModel(repositories: session.repositories)) { SignUpScreen() }
+        case .compose(let target):
+            ModelHost(
+                ComposeModel(target: target, repositories: session.repositories, session: session)
+            ) {
+                ComposeScreen()
+            }
         case .editProfile:
             ModelHost(ProfileEditorModel(session: session)) { ProfileEditorScreen() }
         case .recovery(let email):

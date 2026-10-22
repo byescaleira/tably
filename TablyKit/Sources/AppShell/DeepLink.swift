@@ -1,3 +1,4 @@
+import FeatureCompose
 import FeatureCore
 import Foundation
 import TablyDomain
@@ -31,6 +32,12 @@ enum DeepLink: Equatable {
                 self = .route(.emailConfirmationPreview, in: .settings)
             case "developer" where path == "delete-account":
                 self = .route(.deletionPreview, in: .settings)
+            case "developer" where path == "compose-reply":
+                self = .route(.compose(.reply(parentID: "preview", author: "filipe")), in: .home)
+            case "developer" where path == "compose-long":
+                self = .route(
+                    .compose(.reply(parentID: ComposeModel.longPreviewParent, author: "filipe")),
+                    in: .home)
         #endif
         default:
             if let username = url.host(), !username.isEmpty, !Self.reserved.contains(username),

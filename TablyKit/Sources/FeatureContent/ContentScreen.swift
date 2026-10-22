@@ -6,6 +6,7 @@ public struct ContentScreen: View {
     @Environment(ContentModel.self) private var content
     @State private var headerHeight: CGFloat = 0
     @State private var scrolledPastHeader = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     public init() {}
 
@@ -22,26 +23,34 @@ public struct ContentScreen: View {
             if content.showsEmptyState {
                 ContentEmptyState()
             } else {
-                ScrollView {
-                    LazyVStack(alignment: .leading, spacing: .spaceXL) {
-                        ContentHeader()
-                            .onGeometryChange(for: CGFloat.self) {
-                                $0.size.height
-                            } action: {
-                                headerHeight = $0
-                            }
-                        ContentDiscussionLink()
-                        ContentBody()
-                        ContentComments()
+                ScrollViewReader { proxy in
+                    ScrollView {
+                        LazyVStack(alignment: .leading, spacing: .spaceXL) {
+                            ContentHeader()
+                                .onGeometryChange(for: CGFloat.self) {
+                                    $0.size.height
+                                } action: {
+                                    headerHeight = $0
+                                }
+                            ContentDiscussionLink()
+                            ContentBody()
+                            ContentComments()
+                        }
+                        .padding(.horizontal, .spaceInset)
+                        .padding(.vertical, .spaceL)
                     }
-                    .padding(.horizontal, .spaceInset)
-                    .padding(.vertical, .spaceL)
-                }
-                .readableWidth()
-                .onScrollGeometryChange(for: CGFloat.self) {
-                    $0.contentOffset.y + $0.contentInsets.top
-                } action: { _, offset in
-                    scrolledPastHeader = headerHeight > 0 && offset > headerHeight
+                    .readableWidth()
+                    .onScrollGeometryChange(for: CGFloat.self) {
+                        $0.contentOffset.y + $0.contentInsets.top
+                    } action: { _, offset in
+                        scrolledPastHeader = headerHeight > 0 && offset > headerHeight
+                    }
+                    .onChange(of: content.focusedCommentID) { _, id in
+                        guard let id else { return }
+                        withAnimation(reduceMotion ? nil : .smooth) {
+                            proxy.scrollTo(id, anchor: .top)
+                        }
+                    }
                 }
             }
         }
@@ -246,11 +255,16 @@ private struct VoteAccount: ViewModifier {
     func body(content view: Content) -> some View {
         view
             .onChange(of: content.accountRequest) { navigation.present(.signIn) }
+            .onChange(of: content.composeRequest) {
+                guard let target = content.takeComposeRequest() else { return }
+                navigation.present(.compose(target))
+            }
+            .onChange(of: content.lastPublishedID) { content.insertPublished() }
             .onChange(of: navigation.sheet == nil) { _, isClosed in
                 guard isClosed, !content.isSignedIn else { return }
-                content.cancelPendingVote()
+                content.cancelPendingAction()
             }
-            .task(id: content.isSignedIn) { await content.resumePendingVote() }
+            .task(id: content.isSignedIn) { await content.resumePendingAction() }
             #if DEBUG
                 .task(id: content.commentsPhase) {
                     guard UserDefaults.standard.bool(forKey: "tably.developer.sampleVoteError")

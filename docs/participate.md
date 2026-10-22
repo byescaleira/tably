@@ -15,7 +15,7 @@ A fase 7 do [roadmap.md](roadmap.md): qualificar com TabCoins, comentar e respon
 | Target | O que fica nele |
 | --- | --- |
 | `TablyDomain` | `PublicationDraft`, `VoteDirection`, `TabcoinTotals` (prontos); `ComposeTarget` (novo: post novo, resposta a um conteúdo, edição de um conteúdo seu) e as regras de tamanho do contrato |
-| `TablyData` | Repositório pronto; `DraftStore` (novo): rascunhos locais por alvo e a lista dos rascunhos que o app enviou ao TabNews (slug e cópia do texto), no `TablyCache` |
+| `TablyData` | Repositório pronto; `FileDraftStore` (novo, etapa 7.2): rascunhos locais por alvo em arquivos no Application Support; a lista dos rascunhos enviados ao TabNews entra na 7.3 |
 | `FeatureContent` | Qualificar no cabeçalho do post e de cada comentário; Responder; Editar e Excluir no menu do que é seu |
 | `FeatureCompose` (novo) | `ComposeModel` e a folha do editor (título, link de fonte, corpo em markdown com prévia no `MarkdownView`), usada para post, comentário e edição |
 | `FeatureCore` | `Route.compose(ComposeTarget)` e a ação que pede a conta antes de participar |
@@ -40,12 +40,15 @@ A fase 7 do [roadmap.md](roadmap.md): qualificar com TabCoins, comentar e respon
 | Enviando | Setas desligadas, saldo já atualizado |
 | Recusa (limite, saldo, rede) | Saldo volta e a linha de erro explica |
 
-### Comentar e responder (etapa 7.2)
+### Comentar e responder (etapa 7.2, feita em 22/10/2026)
 
 - **Responder** no post (abaixo do corpo) e em cada comentário (menu e ação do VoiceOver) abre a folha do editor com a prévia no leitor do app; no iPad e no Mac em tamanho de formulário (decisão do usuário).
 - **Rota:** `POST /contents` com `parent_id` e `body`, sempre com `status: published` (o padrão da API é rascunho).
 - **Corpo:** 1 a 20.000 caracteres; o contador aparece perto do limite.
-- **Depois de enviar:** a folha fecha, o comentário entra na árvore no lugar certo e a tela rola até ele.
+- **Depois de enviar:** a folha fecha, o comentário entra na árvore no lugar certo (o pai é expandido) e a tela rola até ele; o total de comentários do post sobe na hora.
+- **Onde fica:** **Comentar** logo abaixo do título Comentários; **Responder** no menu de tocar e segurar e nas ações do VoiceOver de cada comentário (o rodapé dos comentários diz "tocar e segurar para responder, ver o perfil ou traduzir"; no Mac, clique com Control). Sem conta, os dois pedem para entrar e a folha abre ao voltar com conta.
+- **Folha:** "Respondendo a @autor", o campo em markdown, a prévia no leitor do app logo abaixo, o rodapé "O rascunho fica neste aparelho até você enviar." e **Descartar rascunho** (com guia) quando há rascunho salvo. **Cancelar** fecha sem perguntar, porque o texto já está salvo.
+- **Rascunho local:** salvo sozinho a cada pausa (0,6 s depois da prévia) e ao fechar, em arquivo protegido no Application Support (não no `TablyCache`, que pode ser apagado ao limpar o cache); some ao enviar ou descartar.
 
 ### Publicar (etapa 7.3)
 

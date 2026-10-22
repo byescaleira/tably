@@ -189,6 +189,22 @@ import XCTest
             capture("vote-comment")
         }
 
+        @MainActor func testCommentingWithoutAnAccountAsksToSignIn() {
+            let app = XCUIApplication.tably()
+            app.launchArguments += [
+                "-tably.developer.openURL",
+                "tably://welovetech/sera-que-esse-sera-o-futuro-do-dev",
+            ]
+            app.launch()
+            let window = app.scrollViews.firstMatch
+            let comment = app.buttons["Add a Comment"].firstMatch
+            XCTAssertTrue(window.waitForExistence(timeout: 30))
+            scroll(window, to: comment)
+            capture("comment-button")
+            comment.tap()
+            XCTAssertTrue(app.staticTexts["Your TabNews Account"].waitForExistence(timeout: 10))
+        }
+
         @MainActor func testARefusedVoteSaysWhy() {
             let app = XCUIApplication.tably()
             app.launchArguments += [

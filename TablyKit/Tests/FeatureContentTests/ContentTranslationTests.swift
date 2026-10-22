@@ -66,7 +66,7 @@ struct ContentTranslationTests {
 
     private func drain(_ content: ContentModel, with translator: some ContentTranslator) async {
         var rounds = 0
-        while content.pendingLanguages != nil && rounds < 4 {
+        while !content.translationQueue.isEmpty && rounds < 4 {
             await content.translatePending(with: translator)
             rounds += 1
         }
@@ -140,7 +140,7 @@ struct ContentTranslationTests {
         #expect(!texts.isEmpty && texts.allSatisfy { $0 == $0.uppercased() })
     }
 
-    @Test func aSecondRunWaitsForTheFirstAndNothingRunsTwice() async throws {
+    @Test func aSecondRunIsIgnoredWhileTheFirstIsTranslating() async throws {
         let (content, _) = try model()
         await content.load()
         let gate = GateTranslator()
@@ -154,6 +154,19 @@ struct ContentTranslationTests {
         await first.value
         #expect(gate.calls == 1)
         #expect(content.translationState(of: .post) == .translated)
+        #expect(content.pendingLanguages == nil)
+    }
+
+    @Test func aTargetThatLostItsLanguageLeavesTheQueue() async throws {
+        let (content, _) = try model(comments: [StubContent.comment("a", by: "ana")])
+        await content.start()
+        let row = try #require(content.commentRows(maximumIndent: 4).first)
+        content.translate(.post)
+        content.translate(.comment(row.id))
+        content.languages[.post] = nil
+        await drain(content, with: FakeTranslator())
+        #expect(content.translationState(of: .post) == .original)
+        #expect(content.translationState(of: .comment(row.id)) == .translated)
         #expect(content.pendingLanguages == nil)
     }
 

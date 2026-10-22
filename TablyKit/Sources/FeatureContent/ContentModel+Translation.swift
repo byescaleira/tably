@@ -48,7 +48,9 @@ extension ContentModel {
     }
 
     public func translatePending(with translator: some ContentTranslator) async {
-        guard !isTranslatingQueue, let languages = pendingLanguages else { return }
+        guard !isTranslatingQueue else { return }
+        dropTargetsWithoutLanguage()
+        guard let languages = pendingLanguages else { return }
         isTranslatingQueue = true
         defer { isTranslatingQueue = false }
         while let target = translationQueue.first, pendingLanguages == languages {
@@ -58,6 +60,7 @@ extension ContentModel {
             }
             await translateOne(target, with: translator)
             translationQueue.removeFirst()
+            dropTargetsWithoutLanguage()
         }
         if !translationQueue.isEmpty { translationRequest += 1 }
     }
@@ -108,6 +111,13 @@ extension ContentModel {
             translationStates[target] = .original
         } catch {
             translationStates[target] = .failed
+        }
+    }
+
+    private func dropTargetsWithoutLanguage() {
+        while let target = translationQueue.first, languages[target] == nil {
+            translationStates[target] = .original
+            translationQueue.removeFirst()
         }
     }
 

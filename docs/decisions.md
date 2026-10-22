@@ -362,3 +362,12 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
 - **Sem conta, o voto espera só pelo Entrar que a seta abriu:** se a folha fecha sem conta, o voto pendente é descartado.
 - **Sem conta, a seta pede para entrar e a qualificação acontece ao voltar com conta.**
 
+## 22/10/2026: painel e cinco abas (plano, fase 7b)
+
+- **Cinco abas** (decisão do usuário): Início (painel), Feed, Publicar, Biblioteca e Você; os Ajustes saem da barra e vão para Você. A fase entra logo depois da 7, como 7b; Ouvir passa a 7c.
+- **Você é a aba em destaque** (decisão do usuário). Na `TabView` do iOS 26 só a aba de busca ganha o lugar separado na barra, então o destaque de Você precisa de desenho próprio (por exemplo a foto ou a inicial da conta como ícone); fica para a spec da fase.
+- **Publicar é uma tela, não uma ação**: a HIG desaconselha aba que só dispara uma ação, então a aba mostra a mesa de escrita (post novo e rascunhos) em vez de abrir o editor direto.
+- **Curtir é grátis e local; painel com extras no Pro** (decisão do usuário): curtidos, lidos e o painel básico ficam no aparelho; o perfil de gosto, a sincronização pelo iCloud e os resumos com Foundation Models entram no Pro.
+- **O que a pessoa qualificou vem do próprio app**: a API do TabNews não lista as qualificações de alguém, então o app registra as que ele faz (desde a 7.1); as feitas no site não aparecem.
+- **Sem busca no servidor**: a API não tem rota de busca; se a busca voltar, procura no que o app já tem.
+

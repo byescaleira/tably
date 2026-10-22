@@ -34,6 +34,10 @@ enum DeepLink: Equatable {
                 self = .route(.deletionPreview, in: .settings)
             case "developer" where path == "compose-reply":
                 self = .route(.compose(.reply(parentID: "preview", author: "filipe")), in: .home)
+            case "developer" where path == "compose-post":
+                self = .route(.compose(.newPost), in: .home)
+            case "developer" where path == "drafts":
+                self = .route(.tabNewsDrafts, in: .account)
             case "developer" where path == "compose-long":
                 self = .route(
                     .compose(.reply(parentID: ComposeModel.longPreviewParent, author: "filipe")),

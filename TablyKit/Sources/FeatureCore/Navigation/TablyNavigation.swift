@@ -11,6 +11,7 @@ public final class TablyNavigation {
     public var inspectorPath: [Route] = []
     public var guide: Guide?
     public var sheet: Sheet?
+    public private(set) var routeAfterSignIn: Route?
     public init() {}
 
     public struct Sheet: Identifiable, Equatable {
@@ -24,6 +25,22 @@ public final class TablyNavigation {
 
     public func dismissSheet() {
         sheet = nil
+    }
+
+    public func present(_ route: Route, isSignedIn: Bool) {
+        guard isSignedIn else {
+            routeAfterSignIn = route
+            present(.signIn)
+            return
+        }
+        routeAfterSignIn = nil
+        present(route)
+    }
+
+    public func sheetClosed(isSignedIn: Bool) {
+        guard let route = routeAfterSignIn else { return }
+        routeAfterSignIn = nil
+        if isSignedIn { present(route) }
     }
 
     public struct Inspector: Identifiable, Equatable {

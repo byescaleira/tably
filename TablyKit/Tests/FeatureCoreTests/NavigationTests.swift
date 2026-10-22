@@ -4,6 +4,23 @@ import Testing
 
 @MainActor
 struct NavigationTests {
+    @Test func aRouteThatNeedsAnAccountWaitsForSignIn() {
+        let navigation = TablyNavigation()
+        navigation.present(.compose(.newPost), isSignedIn: false)
+        #expect(navigation.sheet?.route == .signIn)
+        navigation.dismissSheet()
+        navigation.sheetClosed(isSignedIn: true)
+        #expect(navigation.sheet?.route == .compose(.newPost))
+        navigation.dismissSheet()
+        navigation.present(.compose(.newPost), isSignedIn: false)
+        navigation.dismissSheet()
+        navigation.sheetClosed(isSignedIn: false)
+        #expect(navigation.sheet == nil)
+        #expect(navigation.routeAfterSignIn == nil)
+        navigation.present(.compose(.newPost), isSignedIn: true)
+        #expect(navigation.sheet?.route == .compose(.newPost))
+    }
+
     @Test func pushesInCompactWidth() {
         let navigation = TablyNavigation()
         navigation.open(.person(username: "filipe"), in: .home, beside: false)

@@ -35,6 +35,32 @@ actor FileDraftStore: DraftStore {
         try? FileManager.default.removeItem(at: url(for: key))
     }
 
+    func sentDrafts() -> [SentDraft] {
+        guard let data = try? Data(contentsOf: sentURL),
+            let list = try? JSONDecoder().decode([SentDraft].self, from: data)
+        else { return [] }
+        return list.sorted { $0.savedAt > $1.savedAt }
+    }
+
+    func saveSent(_ draft: SentDraft) {
+        var list = sentDrafts()
+        list.removeAll { $0.reference == draft.reference }
+        list.append(draft)
+        write(list)
+    }
+
+    func removeSent(_ reference: PublicationReference) {
+        write(sentDrafts().filter { $0.reference != reference })
+    }
+
+    private var sentURL: URL { folder.appending(path: "sent.json") }
+
+    private func write(_ list: [SentDraft]) {
+        guard let data = try? JSONEncoder().encode(list) else { return }
+        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        try? data.write(to: sentURL, options: [.atomic, .completeFileProtection])
+    }
+
     private func url(for key: String) -> URL {
         let digest = SHA256.hash(data: Data(key.utf8)).map { String(format: "%02x", $0) }.joined()
         return folder.appending(path: "\(digest).json")

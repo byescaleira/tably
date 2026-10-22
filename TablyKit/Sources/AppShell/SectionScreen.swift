@@ -10,7 +10,13 @@ struct SectionScreen: View {
 
     @ViewBuilder var body: some View {
         switch section {
-        case .home: ModelHost(FeedModel(repositories: session.repositories)) { FeedScreen() }
+        case .home:
+            ModelHost(FeedModel(repositories: session.repositories)) {
+                FeedScreen()
+                    #if !os(tvOS)
+                        .toolbar { NewPostToolbar() }
+                    #endif
+            }
         case .account:
             ModelHost(AccountModel(session: session)) {
                 AccountScreen { username in
@@ -27,3 +33,19 @@ struct SectionScreen: View {
         }
     }
 }
+
+#if !os(tvOS)
+    private struct NewPostToolbar: ToolbarContent {
+        @Environment(SessionModel.self) private var session
+        @Environment(TablyNavigation.self) private var navigation
+
+        var body: some ToolbarContent {
+            ToolbarItem(placement: .primaryAction) {
+                Button(session.newPostTitle, systemImage: "square.and.pencil") {
+                    navigation.present(.compose(.newPost), isSignedIn: session.isSignedIn)
+                }
+                .tint(Color.primary)
+            }
+        }
+    }
+#endif

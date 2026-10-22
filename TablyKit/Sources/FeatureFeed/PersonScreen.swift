@@ -154,6 +154,7 @@ private struct PersonEmptyState: View {
                 Text(person.exampleName).font(.rowTitle)
                 Text(person.exampleDetails).font(.rowDetail).foregroundStyle(.secondary)
             }
+            .multilineTextAlignment(.leading)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .frame(maxWidth: .readableColumn)

@@ -18,6 +18,14 @@ struct SessionSheets: ViewModifier {
                 }
                 .presentationSizing(.form)
             }
+            .onChange(of: navigation.sheet == nil) { _, isClosed in
+                guard isClosed else { return }
+                navigation.sheetClosed(isSignedIn: session.isSignedIn)
+            }
+            .onChange(of: session.lastPublished?.id) {
+                guard let route = session.publishedRoute else { return }
+                navigation.open(route, in: navigation.selectedSection)
+            }
             .sheet(isPresented: $session.hasExpired, onDismiss: expiryClosed) {
                 SessionExpiredScreen()
             }

@@ -382,3 +382,12 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
 - **Rolar até o comentário novo usa `.smooth`**, a curva padrão (o caso não está na tabela de curvas do apple-sdd).
 - **Cancelar das folhas usa `.tint(Color.primary)`**, como os botões de barra pedem: corrigido na folha de resposta e nas de entrar, criar conta, recuperar senha e editar perfil.
 
+## 22/10/2026: etapa 7.3, publicar
+
+- **Prévia embaixo também no iPad e no Mac:** a spec previa a prévia ao lado no iPad e no Mac, mas a folha tem tamanho de formulário, estreita para duas colunas; ficou embaixo do texto, como na resposta.
+- **A mesma folha para comentar, publicar e editar rascunho:** o `ComposeModel` ganhou título e fonte quando o alvo não é resposta, e os botões Publicar e Salvar como rascunho no TabNews.
+- **Rascunhos no TabNews ficam no menu da aba Você** até a fase 7b criar a aba Publicar.
+- **Entrar e continuar virou da navegação:** `TablyNavigation.present(_:isSignedIn:)` guarda a rota e a abre quando a folha de Entrar fecha com conta (fechar sem conta descarta); o post e os comentários continuam com o seu pedido pendente próprio.
+- **O post publicado abre sozinho:** o `SessionSheets` observa a última publicação da sessão e abre os posts (não os comentários) na aba atual.
+- **Links de desenvolvedor:** `tably://developer/compose-post` e `tably://developer/drafts`.
+

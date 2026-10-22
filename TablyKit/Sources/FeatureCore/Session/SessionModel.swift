@@ -103,6 +103,11 @@ public final class SessionModel {
         lastPublished = publication
     }
 
+    public var publishedRoute: Route? {
+        guard let lastPublished, lastPublished.parentID == nil else { return nil }
+        return .publication(lastPublished.reference)
+    }
+
     public func closeExpiry(signIn: Bool) {
         wantsSignIn = signIn
         hasExpired = false

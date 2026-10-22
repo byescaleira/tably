@@ -50,13 +50,15 @@ A fase 7 do [roadmap.md](roadmap.md): qualificar com TabCoins, comentar e respon
 - **Folha:** "Respondendo a @autor", o campo em markdown, a prévia no leitor do app logo abaixo, o rodapé "O rascunho fica neste aparelho até você enviar." e **Descartar rascunho** (com guia) quando há rascunho salvo. **Cancelar** fecha sem perguntar, porque o texto já está salvo.
 - **Rascunho local:** salvo sozinho a cada pausa (0,6 s depois da prévia) e ao fechar, em arquivo protegido no Application Support (não no `TablyCache`, que pode ser apagado ao limpar o cache); some ao enviar ou descartar.
 
-### Publicar (etapa 7.3)
+### Publicar (etapa 7.3, feita em 22/10/2026)
 
-- **Publicar** no Início e na aba Você abre a folha do editor: título (1 a 255), link de fonte opcional (http/https, até 2.000) e corpo em markdown (1 a 20.000), com a prévia ao lado no iPad e no Mac e por abas no iPhone.
+- **Novo post** na barra do Início e no menu da aba Você abre a mesma folha da resposta, com título (1 a 255), fonte opcional (http/https, até 2.000, com erro embaixo do campo) e texto em markdown (1 a 20.000), e a prévia logo abaixo do texto em todos os tamanhos (a folha tem tamanho de formulário, estreita demais para dividir ao lado). Sem conta, a barra pede para entrar e abre a folha ao voltar com conta.
+- **Recusas do TabNews** (código oficial): título que começa igual a outro post seu (`CHECK_FOR_CONTENT_UNIQUENESS:ALREADY_EXISTS`, campo `slug`) e bloqueio por posts recentes mal avaliados (`NEGATIVE_USER_EARNINGS`), cada um com o seu texto.
 - **Rota:** `POST /contents` sem `parent_id`, `status: published`. Depois de publicar, o post abre.
 - **Rascunhos, os dois (decisão do usuário):**
   - **No aparelho:** o texto em edição é salvo sozinho (a cada pausa e ao fechar) por alvo (post novo, resposta a X, edição de Y) e volta ao reabrir; **Descartar** pergunta antes.
-  - **No TabNews:** **Salvar como rascunho** envia com `status: draft`. O TabNews não devolve rascunhos por nenhuma rota de leitura, então o app guarda a lista dos rascunhos que ele mesmo enviou (slug e cópia do texto) e os mostra na aba Você; **Publicar** um deles faz `PATCH` com `status: published`. Rascunhos criados no site não aparecem no app (o rodapé da lista explica).
+  - **No TabNews:** **Salvar como rascunho no TabNews** envia com `status: draft`. O TabNews não devolve rascunhos por nenhuma rota de leitura, então o app guarda a lista dos rascunhos que ele mesmo enviou (slug e cópia do texto) e os mostra em **Rascunhos no TabNews**, no menu da aba Você (vai para Publicar na fase 7b). Tocar num deles abre a folha com o texto; **Publicar** faz `PATCH` com `status: published` e abre o post; **Atualizar rascunho no TabNews** salva sem publicar; **Excluir rascunho** (deslizar, menu ou VoiceOver) confirma num guia e faz `PATCH` com `status: deleted`. Rascunhos criados no site não aparecem no app (o rodapé da lista explica), e a lista vazia mostra um exemplo e **Novo post**.
+- **Depois de publicar**, a folha fecha e o post abre na aba em que a pessoa estava.
 
 ### Editar, excluir e saldo (etapa 7.4)
 

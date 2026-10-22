@@ -63,6 +63,17 @@ struct TabNewsFailureTests {
         #expect(mapped(error, writing: true) == .rejected("\"email\" deve conter um email válido."))
     }
 
+    @Test(arguments: [
+        ("error-duplicate-slug", 400, TablyError.titleInUse),
+        ("error-negative-earnings", 403, .publishingBlocked),
+    ])
+    func publishingRefusalsSayWhy(fixture: String, status: Int, expected: TablyError)
+        async throws
+    {
+        let error = TabNewsError.server(status: status, problem: try await problem(fixture))
+        #expect(mapped(error, writing: true) == expected)
+    }
+
     @Test func aReservedUsernameIsUnavailable() async throws {
         let error = TabNewsError.server(
             status: 400, problem: try await problem("error-username-reserved"))

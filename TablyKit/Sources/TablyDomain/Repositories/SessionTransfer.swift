@@ -1,6 +1,8 @@
 import Foundation
 
 public struct SessionTransferEndpoint: Sendable {
+    public static let service = "tably-session"
+
     public let raw: any Sendable
 
     public init(_ raw: any Sendable) {
@@ -16,8 +18,13 @@ public struct SessionTransferRequest: Identifiable, Hashable, Sendable {
     }
 }
 
+public enum SessionTransferEvent: Hashable, Sendable {
+    case requested(SessionTransferRequest)
+    case withdrawn(SessionTransferRequest)
+}
+
 public protocol SessionTransfer: Sendable {
-    func requests() async -> AsyncStream<SessionTransferRequest>
+    func events() async -> AsyncStream<SessionTransferEvent>
     func answer(_ request: SessionTransferRequest, approve: Bool) async
     func receive(from endpoint: SessionTransferEndpoint) async throws
 }
@@ -25,7 +32,7 @@ public protocol SessionTransfer: Sendable {
 public struct NoSessionTransfer: SessionTransfer {
     public init() {}
 
-    public func requests() async -> AsyncStream<SessionTransferRequest> {
+    public func events() async -> AsyncStream<SessionTransferEvent> {
         AsyncStream { $0.finish() }
     }
 

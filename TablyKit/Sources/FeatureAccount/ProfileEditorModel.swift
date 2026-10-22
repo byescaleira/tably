@@ -61,7 +61,7 @@ public final class ProfileEditorModel {
         let newBio = String(bio.reversed().drop(while: \.isWhitespace).reversed())
         return ProfileChanges(
             username: trimmedUsername == original.person.username ? nil : trimmedUsername,
-            email: newEmail == original.email?.lowercased() ? nil : newEmail,
+            email: newEmail == (original.email?.lowercased() ?? "") ? nil : newEmail,
             bio: newBio == original.person.bio ? nil : newBio,
             notifications: notifications == original.notifications ? nil : notifications)
     }

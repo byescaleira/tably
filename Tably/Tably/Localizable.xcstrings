@@ -18662,6 +18662,64 @@
           }
         }
       }
+    },
+    "Sign in again with your iPhone. You can keep reading without an account." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Melde dich mit deinem iPhone erneut an. Lesen kannst du auch ohne Account."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vuelve a iniciar sesión con tu iPhone. Puedes seguir leyendo sin una cuenta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reconnectez-vous avec votre iPhone. Vous pouvez continuer à lire sans compte."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accedi di nuovo con l’iPhone. Puoi continuare a leggere anche senza account."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhoneでもう一度ログインしてください。アカウントがなくても読み続けられます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone으로 다시 로그인하세요. 계정이 없어도 계속 읽을 수 있어요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entre de novo com o seu iPhone. Dá para continuar lendo sem conta."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Войдите снова через iPhone. Читать можно и без аккаунта."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请用 iPhone 重新登录。没有账户也可以继续阅读。"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

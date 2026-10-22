@@ -81,7 +81,7 @@ private struct AccountInvitation: View {
                     Button {
                         account.pickDevice(
                             isSupported: devicePickerSupports(
-                                .applicationService(name: AccountModel.transferService),
+                                .applicationService(name: SessionTransferEndpoint.service),
                                 parameters: { .applicationService }))
                     } label: {
                         if account.isPairing {
@@ -101,7 +101,7 @@ private struct AccountInvitation: View {
             }
             .fullScreenCover(isPresented: $account.isPickingDevice) {
                 DevicePicker(
-                    .applicationService(name: AccountModel.transferService),
+                    .applicationService(name: SessionTransferEndpoint.service),
                     onSelect: { endpoint in
                         Task { await account.pair(with: SessionTransferEndpoint(endpoint)) }
                     },

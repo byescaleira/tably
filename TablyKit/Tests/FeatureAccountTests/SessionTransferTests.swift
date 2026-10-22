@@ -8,7 +8,7 @@ import Testing
 
 final class StubTransfer: SessionTransfer, Sendable {
     private struct State {
-        var continuations: [AsyncStream<SessionTransferRequest>.Continuation] = []
+        var continuations: [AsyncStream<SessionTransferEvent>.Continuation] = []
         var answers: [(SessionTransferRequest, Bool)] = []
         var receive: Result<Void, TablyError> = .success(())
         var received = 0
@@ -27,14 +27,14 @@ final class StubTransfer: SessionTransfer, Sendable {
 
     var isListening: Bool { storage.withLock { !$0.continuations.isEmpty } }
 
-    func requests() async -> AsyncStream<SessionTransferRequest> {
-        let (stream, continuation) = AsyncStream<SessionTransferRequest>.makeStream()
+    func events() async -> AsyncStream<SessionTransferEvent> {
+        let (stream, continuation) = AsyncStream<SessionTransferEvent>.makeStream()
         storage.withLock { $0.continuations.append(continuation) }
         return stream
     }
 
-    func send(_ request: SessionTransferRequest) {
-        for continuation in storage.withLock({ $0.continuations }) { continuation.yield(request) }
+    func send(_ event: SessionTransferEvent) {
+        for continuation in storage.withLock({ $0.continuations }) { continuation.yield(event) }
     }
 
     func answer(_ request: SessionTransferRequest, approve: Bool) async {
@@ -69,11 +69,11 @@ struct SessionTransferTests {
         let observing = Task { await session.observeTransfers() }
         while !transfer.isListening { await Task.yield() }
         let first = SessionTransferRequest()
-        transfer.send(first)
+        transfer.send(.requested(first))
         while !session.isShowingTransfer { await Task.yield() }
         #expect(session.transferMessage.contains("filipe"))
         let second = SessionTransferRequest()
-        transfer.send(second)
+        transfer.send(.requested(second))
         while transfer.answers.isEmpty { await Task.yield() }
         #expect(transfer.answers.first?.0 == second)
         #expect(transfer.answers.first?.1 == false)
@@ -84,15 +84,19 @@ struct SessionTransferTests {
         observing.cancel()
     }
 
-    @Test func aSignedOutIPhoneNeverShares() async throws {
+    @Test func aRequestTheTVGaveUpOnClosesTheGuide() async throws {
         let transfer = StubTransfer()
-        let session = try await session(transfer, signedIn: false)
+        let session = try await session(transfer)
         let observing = Task { await session.observeTransfers() }
         while !transfer.isListening { await Task.yield() }
-        transfer.send(SessionTransferRequest())
+        let request = SessionTransferRequest()
+        transfer.send(.requested(request))
         while !session.isShowingTransfer { await Task.yield() }
+        transfer.send(.withdrawn(SessionTransferRequest()))
+        transfer.send(.withdrawn(request))
+        while session.isShowingTransfer { await Task.yield() }
         await session.answerTransfer(approve: true)
-        #expect(transfer.answers.first?.1 == false)
+        #expect(transfer.answers.isEmpty)
         observing.cancel()
     }
 

@@ -81,12 +81,14 @@ A fase 6 do [roadmap.md](roadmap.md): entrar, criar conta, ativar, recuperar a s
 
 - Quando uma chamada protegida volta 401, o `SessionStore` apaga o token e anuncia `signedOut`. Se a pessoa não tinha pedido para sair, aparece o alerta "Sua sessão terminou. Entre de novo para continuar." com **Entrar** e **Agora não**; o feed recarrega como visitante.
 - Quem recupera a senha em outro aparelho também cai aqui, porque o TabNews encerra todas as sessões.
+- Na Apple TV o texto é "Entre de novo com o seu iPhone. Dá para continuar lendo sem conta.", e **Entrar** só leva à aba Você, onde está **Entrar com o iPhone** (a TV não mostra o formulário de senha, nem por deep link).
 
 ### Apple TV: entrar pelo iPhone (decisão do usuário)
 
 - Na TV, a aba Você sem conta mostra **Entrar com o iPhone** e o texto "Abra o Tably no iPhone ou iPad com a sua conta do TabNews."
 - O botão abre o `DevicePicker` do DeviceDiscoveryUI com o serviço `tably-session` (`NSApplicationServices`). A pessoa escolhe o iPhone; o sistema abre o Tably nele e pede para autorizar o pareamento.
-- No iPhone, o Tably escuta com `NWListener` (`.applicationService(name: "tably-session")`) e mostra "Entrar na Apple TV como <usuário>?" com **Entrar** e **Cancelar**. Ao confirmar, envia o token pela conexão cifrada do sistema; a TV guarda no Keychain e confere com `GET /user`.
+- No iPhone, o Tably escuta com `NWListener` (`.applicationService(name: "tably-session")`) e mostra "Entrar na Apple TV como <usuário>?" com **Entrar** e **Cancelar**. Ao confirmar, envia o token pela conexão cifrada do sistema; a TV confere com `GET /user` antes de anunciar a sessão, e só então a guarda de vez no Keychain. Se a conferência falhar, o token sai sem aviso de sessão expirada (sem rede, a TV diz que está offline).
+- **Tempos e desistências:** a TV espera a resposta por até 30 s; ao passar disso, ou se a conexão cair, ela cancela a conexão e mostra o erro. No iPhone, o guia fecha sozinho quando a TV desiste, quando passam 30 s ou quando o pedido é respondido em outra janela.
 - Sem conta no iPhone, ele responde "Entre no Tably neste iPhone primeiro." e a TV mostra o mesmo texto.
 - **A TV usa a mesma sessão do iPhone.** Sair na TV só apaga o token da TV (sem `DELETE /sessions`, que encerraria o iPhone junto); sair no iPhone encerra a sessão e a TV cai em sessão expirada.
 - Criar conta e recuperar a senha na TV mostram "Faça isso no iPhone, iPad ou Mac."

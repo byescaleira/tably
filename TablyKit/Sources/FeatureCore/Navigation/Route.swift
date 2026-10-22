@@ -14,4 +14,11 @@ public enum Route: Hashable, Sendable {
         case emailConfirmationPreview
         case deletionPreview
     #endif
+
+    public var isSheet: Bool {
+        switch self {
+        case .signIn, .signUp, .recovery: true
+        default: false
+        }
+    }
 }

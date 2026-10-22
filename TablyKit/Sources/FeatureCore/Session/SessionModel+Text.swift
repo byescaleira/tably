@@ -20,8 +20,14 @@ extension SessionModel {
     }
 
     public var expiredMessage: String {
-        String(
-            appLocalized:
-                "Sign in again to keep participating. You can keep reading without an account.")
+        #if os(tvOS)
+            String(
+                appLocalized:
+                    "Sign in again with your iPhone. You can keep reading without an account.")
+        #else
+            String(
+                appLocalized:
+                    "Sign in again to keep participating. You can keep reading without an account.")
+        #endif
     }
 }

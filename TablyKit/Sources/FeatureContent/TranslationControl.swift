@@ -31,11 +31,16 @@ struct TranslationControl: View {
                     if let source = content.translatedFromText(target) {
                         Chip(source, color: .secondary)
                     }
-                    Button(content.seeOriginalTitle) { content.showOriginal(target) }
-                        .buttonStyle(.plain)
-                        .font(.rowDetail.weight(.semibold))
-                        .foregroundStyle(appTint)
-                        .frame(minHeight: .rowHeight)
+                    Button {
+                        content.showOriginal(target)
+                    } label: {
+                        Text(content.seeOriginalTitle)
+                            .font(.rowDetail.weight(.semibold))
+                            .frame(minHeight: .rowHeight, alignment: .leading)
+                            .contentShape(.rect)
+                    }
+                    .buttonStyle(.plain)
+                    .foregroundStyle(appTint)
                 }
             case .failed:
                 VStack(alignment: .leading, spacing: .space2XS) {

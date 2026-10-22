@@ -24,7 +24,7 @@ public final class ComposeModel {
             guard title != oldValue else { return }
             problem = nil
             guard title.contains(where: \.isNewline) else { return }
-            title = title.filter { !$0.isNewline }
+            title = title.split(whereSeparator: \.isNewline).joined(separator: " ")
             requestedFocus = .source
         }
     }

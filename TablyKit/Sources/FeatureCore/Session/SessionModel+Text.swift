@@ -4,6 +4,21 @@ import TablyDomain
 extension SessionModel {
     public var expiredTitle: String { String(appLocalized: "Your Session Ended") }
 
+    public var transferTitle: String { String(appLocalized: "Sign In on Apple TV?") }
+
+    public var transferMessage: String {
+        guard let username = account?.person.username else {
+            return String(
+                appLocalized:
+                    "Apple TV will use your TabNews account. Signing out on Apple TV keeps you signed in here."
+            )
+        }
+        return String(
+            appLocalized:
+                "Apple TV will use your TabNews account \(username). Signing out on Apple TV keeps you signed in here."
+        )
+    }
+
     public var expiredMessage: String {
         String(
             appLocalized:

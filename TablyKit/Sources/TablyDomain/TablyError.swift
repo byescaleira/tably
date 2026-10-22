@@ -15,6 +15,9 @@ public enum TablyError: Error, LocalizedError, Equatable, Sendable {
     case usernameUnavailable
     case linkExpired
     case emailUnavailable
+    case pairingDeclined
+    case pairingSignedOut
+    case pairingFailed
     case rejected(String)
 
     public var errorDescription: String? {
@@ -38,6 +41,13 @@ public enum TablyError: Error, LocalizedError, Equatable, Sendable {
         case .linkExpired:
             String(appLocalized: "This link expired or was already used. Ask for a new one.")
         case .emailUnavailable: String(appLocalized: "This email is already in use.")
+        case .pairingDeclined: String(appLocalized: "Sign-in was canceled on the iPhone.")
+        case .pairingSignedOut:
+            String(appLocalized: "Sign in to Tably on that iPhone first, then try again.")
+        case .pairingFailed:
+            String(
+                appLocalized:
+                    "Couldn't connect to the iPhone. Keep both on the same network and try again.")
         }
     }
 }

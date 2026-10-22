@@ -120,4 +120,4 @@ A fase 6 do [roadmap.md](roadmap.md): entrar, criar conta, ativar, recuperar a s
 | 6.2 | Criar conta, o passo de colar o link (`EmailLink`, `PasteButton`), ativação com entrada automática e o caminho pelo site — feita em 22/10/2026 |
 | 6.3 | Recuperar a senha: pedir o link, colar, senha nova e entrar de novo — feita em 22/10/2026 |
 | 6.4 | Aba Você com conta: perfil próprio, Editar perfil (nome, bio com prévia, e-mail com confirmação, notificações) e Excluir conta por e-mail — feita em 22/10/2026 |
-| 6.5 | Apple TV: entrar pelo iPhone com o DeviceDiscoveryUI e sair só na TV; conferência no iPad, no Mac e no Vision Pro |
+| 6.5 | Apple TV: entrar pelo iPhone com o DeviceDiscoveryUI e sair só na TV; conferência no iPad, no Mac e no Vision Pro — feita em 22/10/2026 |

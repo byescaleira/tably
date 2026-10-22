@@ -18,6 +18,10 @@ actor SessionStore: SessionAccess {
 
     func token() async -> String? { currentToken }
 
+    func storedSession() -> StoredSession? {
+        currentToken == nil ? nil : credentials.read()
+    }
+
     func apply(_ cookie: SessionCookie) async {
         switch cookie {
         case .set(let token, let expiresAt):

@@ -8,7 +8,26 @@ extension AccountModel {
     public var invitationTitle: String { String(appLocalized: "Join TabNews") }
 
     public var invitationMessage: String {
-        String(appLocalized: "Rate, comment and publish with your TabNews account.")
+        #if os(tvOS)
+            String(
+                appLocalized:
+                    "Sign in with the Tably app on your iPhone or iPad. Create an account or reset the password there too."
+            )
+        #else
+            String(appLocalized: "Rate, comment and publish with your TabNews account.")
+        #endif
+    }
+
+    public var pairTitle: String { String(appLocalized: "Sign In with iPhone") }
+
+    public var pairingLabel: String { String(appLocalized: "Waiting for the iPhone") }
+
+    public var pairingUnavailable: String {
+        String(appLocalized: "Signing in with iPhone needs an Apple TV 4K.")
+    }
+
+    public var pairingErrorMessage: String? {
+        isPairingUnsupported ? pairingUnavailable : pairingError?.errorDescription
     }
 
     public var signInTitle: String { String(appLocalized: "Sign In") }
@@ -49,12 +68,19 @@ extension AccountModel {
     public var signOutGuideTitle: String { String(appLocalized: "Sign Out of TabNews?") }
 
     public var signOutGuideMessage: String {
-        guard let username else {
-            return String(appLocalized: "You can keep reading. Sign in again to participate.")
-        }
-        return String(
-            appLocalized:
-                "You'll leave \(username) on this device. You can keep reading and sign in again anytime."
-        )
+        #if os(tvOS)
+            String(
+                appLocalized: "You'll leave TabNews on this Apple TV. Your iPhone stays signed in."
+            )
+        #else
+            if let username {
+                String(
+                    appLocalized:
+                        "You'll leave \(username) on this device. You can keep reading and sign in again anytime."
+                )
+            } else {
+                String(appLocalized: "You can keep reading. Sign in again to participate.")
+            }
+        #endif
     }
 }

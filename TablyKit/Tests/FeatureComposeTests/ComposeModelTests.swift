@@ -125,9 +125,9 @@ struct ComposeModelTests {
         let (post, _, _, _) = try model(.newPost)
         #expect(post.initialFocus == .title)
         post.title = "Como aprendi\nSwift"
-        #expect(post.title == "Como aprendiSwift")
+        #expect(post.title == "Como aprendi Swift")
         #expect(post.requestedFocus == .source)
-        #expect(post.textKey == ["Como aprendiSwift", "", ""])
+        #expect(post.textKey == ["Como aprendi Swift", "", ""])
     }
 
     @Test func publishingAPostOpensItAndClearsTheDraft() async throws {

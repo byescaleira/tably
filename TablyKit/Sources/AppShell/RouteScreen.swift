@@ -22,6 +22,10 @@ struct RouteScreen: View {
             ModelHost(SignInModel(repositories: session.repositories)) { SignInScreen() }
         case .signUp:
             ModelHost(SignUpModel(repositories: session.repositories)) { SignUpScreen() }
+        case .recovery(let email):
+            ModelHost(RecoveryModel(repositories: session.repositories, email: email)) {
+                RecoveryScreen()
+            }
         #if DEBUG
             case .markdownPreview:
                 MarkdownPreviewScreen()

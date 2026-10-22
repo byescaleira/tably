@@ -6,6 +6,7 @@ public enum Route: Hashable, Sendable {
     case person(username: String)
     case signIn
     case signUp
+    case recovery(email: String?)
     #if DEBUG
         case markdownPreview
     #endif

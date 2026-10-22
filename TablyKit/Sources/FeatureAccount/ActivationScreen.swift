@@ -10,15 +10,11 @@ struct ActivationScreen: View {
         @Bindable var model = model
         Form {
             Section {
-                TextField(model.linkPlaceholder, text: $model.link)
-                    .linkField()
-                    .onSubmit { Task { await model.activate() } }
-                #if !os(tvOS)
-                    PasteButton(payloadType: String.self) { strings in
-                        Task { await model.paste(strings.first) }
-                    }
-                    .labelStyle(.titleAndIcon)
-                #endif
+                LinkPasteField(model.linkPlaceholder, text: $model.link) {
+                    await model.activate()
+                } paste: {
+                    await model.paste($0)
+                }
             } header: {
                 AccountHeader(title: model.heading, message: model.instructions)
             } footer: {
@@ -56,13 +52,8 @@ private struct ActivationFooter: View {
     @Environment(ActivationModel.self) private var model
 
     var body: some View {
-        if let notice = model.noticeMessage {
-            Label(notice, systemImage: "checkmark.circle")
-                .foregroundStyle(.positive)
-                .onAppear { AccessibilityNotification.Announcement(notice).post() }
-        } else {
-            FieldFooter(message: model.footer, error: model.problemMessage)
-        }
+        NoticeFooter(
+            notice: model.noticeMessage, message: model.footer, error: model.problemMessage)
     }
 }
 

@@ -11,13 +11,12 @@ extension XCUIApplication {
         return app
     }
 
-    func reveal(_ element: XCUIElement, swipes: Int = 6) -> Bool {
-        var count = 0
-        while !(element.exists && element.isHittable) && count < swipes {
-            swipeUp()
-            count += 1
+    func reveal(_ element: XCUIElement, timeout: TimeInterval = 30) -> Bool {
+        let deadline = Date.now.addingTimeInterval(timeout)
+        while !(element.exists && element.isHittable) && Date.now < deadline {
+            if !element.waitForExistence(timeout: 2) { swipeUp() }
         }
-        return element.waitForExistence(timeout: 5)
+        return element.exists
     }
 
     var windowWidth: CGFloat {

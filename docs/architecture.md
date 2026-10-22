@@ -29,7 +29,7 @@ tably/
 | `FeatureCore` | `SessionModel`, navegação (`Route`, `AppSection`, `TablyNavigation`, `\.open`, `\.close`), `FeatureFlag`/`FeatureFlags`, guias (`Guide*`), `EmptyStateView`, `EmptySectionView`, `RetryButton`, `PublicationSummary`, `TabNewsLink`, leitor de markdown (`MarkdownView`), `MonthPicker`, editor (`EditorStatus`, `EditorActions`, `editorLifecycle`), `errorAlert`, cores retrô, `TablyAnimationView` | Domain, DesignSystem, Resource, Lottie |
 | `FeatureFeed` | Início com o feed (Relevantes e Recentes) e o perfil público (`FeedModel`, `PersonModel`) | Domain, DesignSystem, TablyMarkdown, FeatureCore |
 | `FeatureContent` | O post, com cabeçalho, corpo em markdown e a árvore de comentários (`ContentModel`) | Domain, DesignSystem, TablyMarkdown, FeatureCore |
-| `FeatureAccount` | A aba Você e a conta do TabNews: convite, entrar, sair, criar conta e ativar colando o link do e-mail (`AccountModel`, `SignInModel`, `SignUpModel`, `ActivationModel`); o perfil próprio é o `PersonScreen`, composto pelo `AppShell` | Domain, DesignSystem, FeatureCore |
+| `FeatureAccount` | A aba Você e a conta do TabNews: convite, entrar, sair, criar conta e ativar colando o link do e-mail (`AccountModel`, `SignInModel`, `SignUpModel`, `ActivationModel`, `RecoveryModel`); o perfil próprio é o `PersonScreen`, composto pelo `AppShell` | Domain, DesignSystem, FeatureCore |
 | `FeatureGuides` | `GuideScreen` e páginas dos tutoriais | Domain, DesignSystem, FeatureCore |
 | `FeatureSettings` | Ajustes: Aparência (tema, cor de destaque), Idioma, Guias, Sobre, Desenvolvedor (flags) | Domain, DesignSystem, Resource, FeatureCore |
 | `AppShell` | `TablyWindow`, `MainScreen`, `SectionStack`, `SectionScreen`, `RouteScreen`, `InspectorScreen`, `SplashScreen`/`LaunchProgress`, `DeepLinks`, `TablyServices` | todas as features |
@@ -59,6 +59,7 @@ iOS, iPadOS, macOS, tvOS e visionOS 27 com o mesmo código (`SUPPORTED_PLATFORMS
 | `tably://account` | Aba Você |
 | `tably://account/sign-in` | Folha de entrar |
 | `tably://account/sign-up` | Folha de criar conta |
+| `tably://account/recovery` | Folha de recuperar a senha |
 | `tably://<usuário>` | Perfil público |
 | `tably://<usuário>/<slug>` | Post ou comentário |
 | `tably://settings` | Ajustes |

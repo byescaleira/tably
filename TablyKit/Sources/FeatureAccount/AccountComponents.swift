@@ -82,3 +82,50 @@ struct FieldFooter: View {
         }
     }
 }
+
+struct LinkPasteField: View {
+    let placeholder: String
+    @Binding var text: String
+    let submit: @MainActor () async -> Void
+    let paste: @MainActor (String?) async -> Void
+
+    init(
+        _ placeholder: String, text: Binding<String>,
+        submit: @escaping @MainActor () async -> Void,
+        paste: @escaping @MainActor (String?) async -> Void
+    ) {
+        self.placeholder = placeholder
+        _text = text
+        self.submit = submit
+        self.paste = paste
+    }
+
+    var body: some View {
+        TextField(placeholder, text: $text)
+            .linkField()
+            .submitLabel(.continue)
+            .onSubmit { Task { await submit() } }
+        #if !os(tvOS)
+            PasteButton(payloadType: String.self) { strings in
+                Task { await paste(strings.first) }
+            }
+            .labelStyle(.titleAndIcon)
+        #endif
+    }
+}
+
+struct NoticeFooter: View {
+    let notice: String?
+    let message: String
+    let error: String?
+
+    var body: some View {
+        if let notice {
+            Label(notice, systemImage: "checkmark.circle")
+                .foregroundStyle(.positive)
+                .onAppear { AccessibilityNotification.Announcement(notice).post() }
+        } else {
+            FieldFooter(message: message, error: error)
+        }
+    }
+}

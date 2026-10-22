@@ -94,6 +94,42 @@ import XCTest
             XCTAssertTrue(app.textFields["Email"].waitForExistence(timeout: 10))
         }
 
+        @MainActor func testRecoveringThePasswordWalksFromEmailToANewPassword() {
+            let app = XCUIApplication.tably()
+            app.launchArguments += ["-tably.developer.openURL", "tably://account/sign-in"]
+            app.launch()
+            let email = app.textFields["Email"]
+            XCTAssertTrue(email.waitForExistence(timeout: 30))
+            email.tap()
+            email.typeText("tably.check@example.com")
+            let forgot = app.buttons["Forgot Password?"]
+            XCTAssertTrue(app.reveal(forgot))
+            forgot.tap()
+            let send = app.navigationBars.buttons["Send Link"]
+            XCTAssertTrue(send.waitForExistence(timeout: 10))
+            XCTAssertTrue(send.isEnabled)
+            capture("recovery-email")
+            send.tap()
+            XCTAssertTrue(app.staticTexts["Paste the Link"].waitForExistence(timeout: 30))
+            capture("recovery-link")
+            let link = app.textFields["Password Link"]
+            XCTAssertTrue(app.reveal(link))
+            link.tap()
+            link.typeText("8f14e45f-ceea-4672-9b4e-2f1c3a5d6b7e")
+            app.navigationBars.buttons["Continue"].tap()
+            let password = app.secureTextFields["New Password"]
+            XCTAssertTrue(password.waitForExistence(timeout: 10))
+            password.tap()
+            password.typeText("newpass1234")
+            capture("recovery-password")
+            app.navigationBars.buttons["Save Password"].tap()
+            XCTAssertTrue(
+                app.reveal(
+                    app.staticTexts["This link expired or was already used. Ask for a new one."]))
+            XCTAssertTrue(app.reveal(app.collectionViews.buttons["Send Another Link"]))
+            capture("recovery-expired")
+        }
+
         @MainActor private func capture(_ name: String) {
             let screenshot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
             screenshot.name = name

@@ -44,6 +44,10 @@ public final class SignInModel {
             password: hasCredentials ? AccountRules.trimmed(password) : nil)
     }
 
+    public var recoveryRoute: Route {
+        .recovery(email: AccountRules.isEmail(email) ? AccountRules.trimmed(email) : nil)
+    }
+
     public func field(after field: Field) -> Field? {
         field == .email ? .password : nil
     }

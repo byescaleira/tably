@@ -8,7 +8,6 @@ public enum TabNewsLink {
         "publicar", "recentes", "rss", "status", "termos-de-uso",
     ]
     static let profilePages: Set<String> = ["conteudos", "comentarios", "classificados"]
-    static let usernameLength = 3...30
 
     public static func route(for url: URL) -> Route? {
         guard let scheme = url.scheme?.lowercased(), scheme == "https" || scheme == "http",
@@ -18,17 +17,12 @@ public enum TabNewsLink {
     }
 
     public static func route(path: [String]) -> Route? {
-        guard let username = path.first, isUsername(username),
+        guard let username = path.first, AccountRules.isUsername(username),
             !reservedPaths.contains(username.lowercased())
         else { return nil }
         guard path.count > 1, !profilePages.contains(path[1].lowercased()) else {
             return .person(username: username)
         }
         return .publication(PublicationReference(username: username, slug: path[1]))
-    }
-
-    static func isUsername(_ text: String) -> Bool {
-        usernameLength.contains(text.count)
-            && text.allSatisfy { $0.isASCII && ($0.isLetter || $0.isNumber) }
     }
 }

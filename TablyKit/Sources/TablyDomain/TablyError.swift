@@ -12,6 +12,8 @@ public enum TablyError: Error, LocalizedError, Equatable, Sendable {
     case notAllowed
     case tooManyRequests
     case serverUnavailable
+    case usernameUnavailable
+    case linkExpired
     case rejected(String)
 
     public var errorDescription: String? {
@@ -31,6 +33,9 @@ public enum TablyError: Error, LocalizedError, Equatable, Sendable {
             String(appLocalized: "Too many attempts. Wait a moment and try again.")
         case .serverUnavailable:
             String(appLocalized: "TabNews isn't responding right now. Try again in a few minutes.")
+        case .usernameUnavailable: String(appLocalized: "This username isn't available.")
+        case .linkExpired:
+            String(appLocalized: "This link expired or was already used. Ask for a new one.")
         }
     }
 }

@@ -62,3 +62,10 @@ extension String {
             })
     }
 }
+
+extension AttributedString {
+    public init(appLocalized key: String.LocalizationValue) {
+        let setting = LanguageSetting.shared
+        self.init(localized: key, bundle: setting.bundle, locale: setting.locale)
+    }
+}

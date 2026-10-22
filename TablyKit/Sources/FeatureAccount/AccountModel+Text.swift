@@ -13,6 +13,8 @@ extension AccountModel {
 
     public var signInTitle: String { String(appLocalized: "Sign In") }
 
+    public var signUpTitle: String { String(appLocalized: "Create Account") }
+
     public var retryTitle: String { String(appLocalized: "Try Again") }
 
     public var exampleChip: String {

@@ -4,6 +4,7 @@ import TablyDesignSystem
 
 public struct SignInScreen: View {
     @Environment(SignInModel.self) private var model
+    @Environment(TablyNavigation.self) private var navigation
     @Environment(\.close) private var close
     @FocusState private var focus: SignInModel.Field?
 
@@ -27,6 +28,13 @@ public struct SignInScreen: View {
                 AccountHeader(title: model.heading)
             } footer: {
                 FieldFooter(message: model.footer, error: model.errorMessage)
+            }
+            .disabled(model.isBusy)
+            Section {
+                Button(model.signUpTitle, systemImage: "person.badge.plus") {
+                    navigation.present(.signUp)
+                }
+                Button(model.activationLinkTitle, systemImage: "link") { model.openActivation() }
             }
             .disabled(model.isBusy)
         }
@@ -54,6 +62,11 @@ public struct SignInScreen: View {
         .interactiveDismissDisabled(model.isBusy)
         .onChange(of: model.isSignedIn) {
             if model.isSignedIn { close() }
+        }
+        .navigationDestination(isPresented: $model.isShowingActivation) {
+            if let activation = model.activation {
+                ActivationScreen().environment(activation)
+            }
         }
         .defaultFocus($focus, .email)
     }

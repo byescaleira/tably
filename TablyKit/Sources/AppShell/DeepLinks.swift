@@ -30,9 +30,9 @@ struct DeepLinks: ViewModifier {
         switch DeepLink(url: url) {
         case .section(let section):
             navigation.selectedSection = section
-        case .route(.signIn, let section):
+        case .route(.signIn, let section), .route(.signUp, let section):
             navigation.selectedSection = section
-            navigation.present(.signIn)
+            if case .route(let route, _) = DeepLink(url: url) { navigation.present(route) }
         case .route(let route, let section):
             navigation.open(route, in: section)
         }

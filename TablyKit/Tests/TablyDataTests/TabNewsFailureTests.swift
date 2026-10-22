@@ -58,6 +58,17 @@ struct TabNewsFailureTests {
     }
 
     @Test(arguments: [
+        ("error-username-taken", 400, TablyError.usernameUnavailable),
+        ("error-token-expired", 404, .linkExpired),
+    ])
+    func accountFormsKnowWhichFieldFailed(fixture: String, status: Int, expected: TablyError)
+        async throws
+    {
+        let error = TabNewsError.server(status: status, problem: try await problem(fixture))
+        #expect(mapped(error, writing: true) == expected)
+    }
+
+    @Test(arguments: [
         (500, TablyError.serverUnavailable), (502, .serverUnavailable), (400, .onFetch),
     ])
     func aBareStatusIsServerOrGeneric(status: Int, expected: TablyError) {

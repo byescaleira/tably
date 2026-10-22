@@ -11,10 +11,27 @@ extension View {
                 .textInputAutocapitalization(.never)
             #endif
     }
+
+    func linkField() -> some View {
+        textContentType(.URL)
+            .autocorrectionDisabled()
+            #if os(iOS) || os(visionOS) || os(tvOS)
+                .keyboardType(.URL)
+                .textInputAutocapitalization(.never)
+            #endif
+    }
+
+    func usernameField() -> some View {
+        autocorrectionDisabled()
+            #if os(iOS) || os(visionOS) || os(tvOS)
+                .textInputAutocapitalization(.never)
+            #endif
+    }
 }
 
 struct AccountHeader: View {
     let title: String
+    var message: String?
 
     var body: some View {
         VStack(spacing: .spaceM) {
@@ -27,6 +44,13 @@ struct AccountHeader: View {
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
+            if let message {
+                Text(message)
+                    .font(.body)
+                    .foregroundStyle(Color.secondary)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
         .frame(maxWidth: .infinity)
         .textCase(nil)
@@ -35,8 +59,18 @@ struct AccountHeader: View {
 }
 
 struct FieldFooter: View {
-    let message: String
+    let message: AttributedString
     let error: String?
+
+    init(message: String, error: String?) {
+        self.message = AttributedString(message)
+        self.error = error
+    }
+
+    init(message: AttributedString, error: String?) {
+        self.message = message
+        self.error = error
+    }
 
     var body: some View {
         if let error {

@@ -1,0 +1,10 @@
+{
+  "name": "NotFoundError",
+  "message": "O token de ativação utilizado não foi encontrado no sistema ou expirou.",
+  "action": "Faça login novamente para receber um novo token por email.",
+  "status_code": 404,
+  "error_id": "2c3d4e5f-6071-4b82-9ca3-b4c5d6e7f809",
+  "request_id": "7e6d5c4b-3a29-4180-9b8a-7c6d5e4f3a2b",
+  "error_location_code": "MODEL:ACTIVATION:FIND_ONE_VALID_TOKEN_BY_ID:NOT_FOUND",
+  "key": "token_id"
+}

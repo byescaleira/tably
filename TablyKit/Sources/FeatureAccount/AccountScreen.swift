@@ -44,8 +44,13 @@ private struct AccountInvitation: View {
         AnimatedEmptyStateView(
             .account, title: account.invitationTitle, description: account.invitationMessage
         ) {
-            Button(account.signInTitle) { navigation.present(.signIn) }
-                .primaryButton()
+            VStack(spacing: .spaceS) {
+                Button(account.signInTitle) { navigation.present(.signIn) }
+                    .primaryButton()
+                Button(account.signUpTitle) { navigation.present(.signUp) }
+                    .buttonStyle(.borderless)
+                    .font(.buttonLabel)
+            }
         }
     }
 }

@@ -27,6 +27,11 @@ enum TabNewsFailure {
 
     private static func server(status: Int, problem: TabNewsProblem, writing: Bool) -> TablyError {
         let location = problem.errorLocationCode ?? ""
+        switch (status, problem.key) {
+        case (400, "username"): return .usernameUnavailable
+        case (400, "token_id"), (404, "token_id"): return .linkExpired
+        default: break
+        }
         switch status {
         case 401 where location.hasSuffix("DATA_MISMATCH"): return .invalidCredentials
         case 403 where location.hasSuffix("USER_NOT_ACTIVATED"): return .accountNotActivated

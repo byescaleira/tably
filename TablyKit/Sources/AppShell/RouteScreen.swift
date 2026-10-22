@@ -20,6 +20,8 @@ struct RouteScreen: View {
             }
         case .signIn:
             ModelHost(SignInModel(repositories: session.repositories)) { SignInScreen() }
+        case .signUp:
+            ModelHost(SignUpModel(repositories: session.repositories)) { SignUpScreen() }
         #if DEBUG
             case .markdownPreview:
                 MarkdownPreviewScreen()

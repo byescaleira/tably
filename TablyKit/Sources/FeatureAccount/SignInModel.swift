@@ -18,6 +18,7 @@ public final class SignInModel {
     public private(set) var isBusy = false
     public private(set) var error: TablyError?
     public private(set) var isSignedIn = false
+    public var activation: ActivationModel?
     @ObservationIgnored private let repositories: Repositories
 
     public init(repositories: Repositories) {
@@ -29,6 +30,19 @@ public final class SignInModel {
     }
 
     public var isAwaitingActivation: Bool { error == .accountNotActivated }
+
+    public var isShowingActivation: Bool {
+        get { activation != nil }
+        set { if !newValue { activation = nil } }
+    }
+
+    public func openActivation() {
+        let hasCredentials = AccountRules.isEmail(email) && AccountRules.isPassword(password)
+        activation = ActivationModel(
+            repositories: repositories,
+            email: hasCredentials ? AccountRules.trimmed(email) : nil,
+            password: hasCredentials ? AccountRules.trimmed(password) : nil)
+    }
 
     public func field(after field: Field) -> Field? {
         field == .email ? .password : nil
@@ -46,6 +60,7 @@ public final class SignInModel {
         } catch is CancellationError {
         } catch {
             self.error = error as? TablyError ?? .onSave
+            if self.error == .accountNotActivated { openActivation() }
         }
     }
 }

@@ -46,7 +46,6 @@ struct TabNewsAccountRepository: AccountRepository {
                 } catch {}
             }
             await session.clear()
-
         #endif
     }
 

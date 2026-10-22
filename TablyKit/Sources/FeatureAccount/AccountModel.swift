@@ -12,7 +12,6 @@ public final class AccountModel {
     }
 
     public static let deletionAddress = "contato@tabnews.com.br"
-    public static let transferService = "tably-session"
 
     public var isConfirmingSignOut = false
     public var isConfirmingDeletion = false

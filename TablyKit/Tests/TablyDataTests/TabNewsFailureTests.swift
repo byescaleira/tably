@@ -57,6 +57,18 @@ struct TabNewsFailureTests {
         )
     }
 
+    @Test func aMalformedEmailShowsTheServerMessage() async throws {
+        let error = TabNewsError.server(
+            status: 400, problem: try await problem("error-email-invalid"))
+        #expect(mapped(error, writing: true) == .rejected("\"email\" deve conter um email válido."))
+    }
+
+    @Test func aReservedUsernameIsUnavailable() async throws {
+        let error = TabNewsError.server(
+            status: 400, problem: try await problem("error-username-reserved"))
+        #expect(mapped(error, writing: true) == .usernameUnavailable)
+    }
+
     @Test(arguments: [
         ("error-username-taken", 400, TablyError.usernameUnavailable),
         ("error-token-expired", 404, .linkExpired),

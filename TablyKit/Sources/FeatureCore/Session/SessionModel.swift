@@ -74,12 +74,15 @@ public final class SessionModel {
     public var isShowingTransfer: Bool { transferRequest != nil }
 
     public func observeTransfers() async {
-        for await request in await repositories.transfer.requests() {
-            guard transferRequest == nil else {
+        for await event in await repositories.transfer.events() {
+            switch event {
+            case .requested(let request) where transferRequest == nil:
+                transferRequest = request
+            case .requested(let request):
                 await repositories.transfer.answer(request, approve: false)
-                continue
+            case .withdrawn(let request):
+                if transferRequest == request { transferRequest = nil }
             }
-            transferRequest = request
         }
     }
 
@@ -92,7 +95,7 @@ public final class SessionModel {
     public func answerTransfer(approve: Bool) async {
         guard let request = transferRequest else { return }
         transferRequest = nil
-        await repositories.transfer.answer(request, approve: approve && isSignedIn)
+        await repositories.transfer.answer(request, approve: approve)
     }
 
     public func closeExpiry(signIn: Bool) {

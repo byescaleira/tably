@@ -27,9 +27,11 @@ enum TabNewsFailure {
 
     private static func server(status: Int, problem: TabNewsProblem, writing: Bool) -> TablyError {
         let location = problem.errorLocationCode ?? ""
+        let isTaken = location.hasSuffix("ALREADY_EXISTS")
         switch (status, problem.key) {
-        case (400, "username"): return .usernameUnavailable
-        case (400, "email"): return .emailUnavailable
+        case (400, "username") where isTaken || problem.type == "any.invalid":
+            return .usernameUnavailable
+        case (400, "email") where isTaken: return .emailUnavailable
         case (400, "token_id"), (404, "token_id"): return .linkExpired
         default: break
         }

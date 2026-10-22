@@ -318,3 +318,13 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
 - **Entra como etapa 6.6**, logo depois da conta, para não renumerar as fases seguintes; spec em `translation.md`.
 - **Correção no roadmap:** a fase 10 dizia "ler e qualificar" na Apple TV; com a diretriz de TV só para consumir, ficou "só leitura".
 
+## 22/10/2026: revisão de código da fase 6
+
+- **Pareamento com prazo de verdade:** a leitura da conexão na TV cancela a `NWConnection` quando a tarefa é cancelada (`withTaskCancellationHandler`), então o tempo limite de 30 s e a falha da conexão encerram a espera; antes, o grupo de tarefas esperava a leitura para sempre.
+- **A TV confere antes de anunciar:** o token recebido é gravado sem aviso (`SessionStore.stage`), conferido com `GET /user` e só então anunciado (`publish`). Se a conferência falha, ele sai sem disparar o guia de sessão expirada; sem rede, o erro é "offline".
+- **No iPhone, o pedido some quando a TV desiste:** `SessionTransfer.events()` passou a mandar `requested` e `withdrawn`; o pedido sai quando a conexão da TV fecha, depois de 30 s ou quando é respondido (o que também fecha o guia nas outras janelas do iPad). O ouvinte que falha é descartado e recriado na próxima escuta.
+- **Sem sessão no iPhone, a TV ouve "entre no iPhone primeiro"** em vez de "cancelado no iPhone": quem decide é o actor, pela sessão guardada.
+- **A TV nunca mostra o formulário de senha:** o guia de sessão expirada e os deep links de entrar, criar conta e recuperar só levam à aba Você.
+- **"Já está em uso" só quando o TabNews diz isso:** e-mail e nome de usuário tomados exigem `ALREADY_EXISTS` (ou, para o nome reservado, `any.invalid`); outras recusas de formato mostram a mensagem do servidor.
+- **O nome do serviço `tably-session` mora em `SessionTransferEndpoint.service`** (o `Info.plist` repete o texto porque não lê código).
+

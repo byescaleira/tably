@@ -190,6 +190,18 @@ import XCTest
             capture("deletion-guide")
         }
 
+        @MainActor func testTheIPhoneAsksBeforeSigningInOnAppleTV() {
+            let app = XCUIApplication.tably()
+            app.launchArguments += ["-tably.developer.openURL", "tably://developer/tv-sign-in"]
+            app.launch()
+            XCTAssertTrue(app.staticTexts["Sign In on Apple TV?"].waitForExistence(timeout: 30))
+            let cancel = app.buttons["Cancel"]
+            XCTAssertTrue(app.reveal(cancel))
+            capture("tv-sign-in-prompt")
+            cancel.tap()
+            XCTAssertFalse(app.staticTexts["Sign In on Apple TV?"].waitForExistence(timeout: 5))
+        }
+
         @MainActor private func capture(_ name: String) {
             let screenshot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
             screenshot.name = name

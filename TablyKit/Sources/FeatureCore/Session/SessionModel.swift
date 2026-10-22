@@ -9,6 +9,7 @@ public final class SessionModel {
     public private(set) var account: Account?
     public private(set) var accountError: TablyError?
     public var hasExpired = false
+    public private(set) var transferRequest: SessionTransferRequest?
     @ObservationIgnored private var isObserving = false
     @ObservationIgnored private var hasState = false
     @ObservationIgnored private var isSigningOut = false
@@ -68,6 +69,30 @@ public final class SessionModel {
             guard current == accountRequest, state == .signedIn else { return }
             accountError = error as? TablyError ?? .onFetch
         }
+    }
+
+    public var isShowingTransfer: Bool { transferRequest != nil }
+
+    public func observeTransfers() async {
+        for await request in await repositories.transfer.requests() {
+            guard transferRequest == nil else {
+                await repositories.transfer.answer(request, approve: false)
+                continue
+            }
+            transferRequest = request
+        }
+    }
+
+    #if DEBUG
+        public func previewTransfer() {
+            transferRequest = SessionTransferRequest()
+        }
+    #endif
+
+    public func answerTransfer(approve: Bool) async {
+        guard let request = transferRequest else { return }
+        transferRequest = nil
+        await repositories.transfer.answer(request, approve: approve && isSignedIn)
     }
 
     public func closeExpiry(signIn: Bool) {

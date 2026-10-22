@@ -11,13 +11,15 @@ extension XCUIApplication {
         return app
     }
 
-    func reveal(_ element: XCUIElement, timeout: TimeInterval = 30) -> Bool {
-        let deadline = Date.now.addingTimeInterval(timeout)
-        while !(element.exists && element.isHittable) && Date.now < deadline {
-            if !element.waitForExistence(timeout: 2) { swipeUp() }
+    #if !os(tvOS)
+        func reveal(_ element: XCUIElement, timeout: TimeInterval = 30) -> Bool {
+            let deadline = Date.now.addingTimeInterval(timeout)
+            while !(element.exists && element.isHittable) && Date.now < deadline {
+                if !element.waitForExistence(timeout: 2) { swipeUp() }
+            }
+            return element.exists
         }
-        return element.exists
-    }
+    #endif
 
     var windowWidth: CGFloat {
         windows.firstMatch.frame.width

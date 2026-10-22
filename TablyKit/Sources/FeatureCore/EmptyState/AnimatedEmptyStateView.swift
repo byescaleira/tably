@@ -26,7 +26,7 @@ public struct AnimatedEmptyStateView<Actions: View>: View {
                 title.font(.titleMedium)
             }
         } description: {
-            description
+            description.fixedSize(horizontal: false, vertical: true)
         } actions: {
             actions
         }

@@ -7,13 +7,19 @@ public struct TablyDatabase: RepositoryProvider {
     let session: SessionStore
     let gateway: TabNewsGateway
     let cache: CacheStore
+    let transfer: NetworkSessionTransfer
 
     init(
         credentials: any CredentialStore, cache: CacheStore, client: TabNewsClient = TabNewsClient()
     ) {
         session = SessionStore(credentials: credentials)
-        gateway = TabNewsGateway(client: client, session: session)
+        let gateway = TabNewsGateway(client: client, session: session)
+        let account = TabNewsAccountRepository(gateway: gateway, session: session)
+        self.gateway = gateway
         self.cache = cache
+        transfer = NetworkSessionTransfer(session: session) {
+            guard try await account.currentAccount() != nil else { throw TablyError.pairingFailed }
+        }
     }
 
     public static func open(inMemory: Bool = false) throws -> TablyDatabase {
@@ -28,6 +34,7 @@ public struct TablyDatabase: RepositoryProvider {
             publications: CachedPublicationRepository(
                 network: TabNewsPublicationRepository(gateway: gateway), cache: cache),
             people: TabNewsPersonRepository(gateway: gateway),
-            account: TabNewsAccountRepository(gateway: gateway, session: session))
+            account: TabNewsAccountRepository(gateway: gateway, session: session),
+            transfer: transfer)
     }
 }

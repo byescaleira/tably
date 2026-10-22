@@ -28,11 +28,5 @@ public enum AppSection: String, CaseIterable, Identifiable, Sendable {
         }
     }
 
-    public static var tabs: [AppSection] {
-        #if os(tvOS)
-            allCases.filter { $0 != .account }
-        #else
-            allCases
-        #endif
-    }
+    public static var tabs: [AppSection] { allCases }
 }

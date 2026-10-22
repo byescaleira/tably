@@ -12,9 +12,14 @@ public final class AccountModel {
     }
 
     public static let deletionAddress = "contato@tabnews.com.br"
+    public static let transferService = "tably-session"
 
     public var isConfirmingSignOut = false
     public var isConfirmingDeletion = false
+    public var isPickingDevice = false
+    public private(set) var isPairing = false
+    public private(set) var pairingError: TablyError?
+    public private(set) var isPairingUnsupported = false
     @ObservationIgnored private let session: SessionModel
     @ObservationIgnored private var sampleUsername: String?
 
@@ -54,6 +59,25 @@ public final class AccountModel {
                 value: "Olá, equipe do TabNews. Peço a exclusão da minha conta \(username)."),
         ]
         return components.url
+    }
+
+    public func pickDevice(isSupported: Bool = true) {
+        pairingError = nil
+        isPairingUnsupported = !isSupported
+        isPickingDevice = isSupported
+    }
+
+    public func pair(with endpoint: SessionTransferEndpoint) async {
+        isPickingDevice = false
+        isPairing = true
+        pairingError = nil
+        defer { isPairing = false }
+        do {
+            try await session.repositories.transfer.receive(from: endpoint)
+        } catch is CancellationError {
+        } catch {
+            pairingError = error as? TablyError ?? .pairingFailed
+        }
     }
 
     public func confirmDeletion() {

@@ -1,6 +1,12 @@
 import FeatureCore
 import SwiftUI
 import TablyDesignSystem
+import TablyDomain
+
+#if os(tvOS)
+    import DeviceDiscoveryUI
+    import Network
+#endif
 
 public struct AccountScreen<Profile: View>: View {
     @Environment(AccountModel.self) private var account
@@ -15,8 +21,13 @@ public struct AccountScreen<Profile: View>: View {
         Group {
             switch account.phase {
             case .signedOut:
-                AccountInvitation()
-                    .navigationTitle(account.title)
+                #if os(tvOS)
+                    TVAccountInvitation()
+                        .navigationTitle(account.title)
+                #else
+                    AccountInvitation()
+                        .navigationTitle(account.title)
+                #endif
             case .loading:
                 profile(nil)
                     .disabled(true)
@@ -56,6 +67,56 @@ private struct AccountInvitation: View {
     }
 }
 
+#if os(tvOS)
+    private struct TVAccountInvitation: View {
+        @Environment(AccountModel.self) private var account
+        @Environment(\.devicePickerSupports) private var devicePickerSupports
+
+        var body: some View {
+            @Bindable var account = account
+            AnimatedEmptyStateView(
+                .account, title: account.invitationTitle, description: account.invitationMessage
+            ) {
+                VStack(spacing: .spaceM) {
+                    Button {
+                        account.pickDevice(
+                            isSupported: devicePickerSupports(
+                                .applicationService(name: AccountModel.transferService),
+                                parameters: { .applicationService }))
+                    } label: {
+                        if account.isPairing {
+                            ProgressView().accessibilityLabel(account.pairingLabel)
+                        } else {
+                            Text(account.pairTitle)
+                        }
+                    }
+                    .primaryButton()
+                    .disabled(account.isPairing)
+                    if let message = account.pairingErrorMessage {
+                        Label(message, systemImage: "exclamationmark.circle")
+                            .foregroundStyle(.negative)
+                            .multilineTextAlignment(.center)
+                    }
+                }
+            }
+            .fullScreenCover(isPresented: $account.isPickingDevice) {
+                DevicePicker(
+                    .applicationService(name: AccountModel.transferService),
+                    onSelect: { endpoint in
+                        Task { await account.pair(with: SessionTransferEndpoint(endpoint)) }
+                    },
+                    label: { Text(account.pairTitle) },
+                    fallback: {
+                        Text(account.pairingUnavailable)
+                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                            .background(.groupedBackground)
+                    },
+                    parameters: { .applicationService })
+            }
+        }
+    }
+#endif
+
 private struct AccountFailure: View {
     @Environment(AccountModel.self) private var account
     @Environment(\.appTint) private var appTint
@@ -82,24 +143,35 @@ private struct AccountMenu: ToolbarContent {
     @Environment(\.open) private var open
 
     var body: some ToolbarContent {
-        ToolbarItem(placement: .primaryAction) {
-            Menu {
+        #if os(tvOS)
+            ToolbarItem(placement: .primaryAction) {
                 Button(account.signOutTitle, systemImage: "rectangle.portrait.and.arrow.right") {
                     account.confirmSignOut()
                 }
-                Button(account.deleteTitle, systemImage: "trash", role: .destructive) {
-                    account.confirmDeletion()
-                }
-            } label: {
-                Label(account.menuTitle, systemImage: "ellipsis")
             }
-            .tint(Color.primary)
-        }
-        FixedToolbarSpacer(placement: .primaryAction)
-        ToolbarItem(placement: .primaryAction) {
-            Button(account.editTitle, systemImage: "pencil") { open(.editProfile, in: .account) }
+        #else
+            ToolbarItem(placement: .primaryAction) {
+                Menu {
+                    Button(account.signOutTitle, systemImage: "rectangle.portrait.and.arrow.right")
+                    {
+                        account.confirmSignOut()
+                    }
+                    Button(account.deleteTitle, systemImage: "trash", role: .destructive) {
+                        account.confirmDeletion()
+                    }
+                } label: {
+                    Label(account.menuTitle, systemImage: "ellipsis")
+                }
                 .tint(Color.primary)
-        }
+            }
+            FixedToolbarSpacer(placement: .primaryAction)
+            ToolbarItem(placement: .primaryAction) {
+                Button(account.editTitle, systemImage: "pencil") {
+                    open(.editProfile, in: .account)
+                }
+                .tint(Color.primary)
+            }
+        #endif
     }
 }
 

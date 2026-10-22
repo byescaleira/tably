@@ -83,7 +83,7 @@ private struct FeedPublicationsSection: View {
             if feed.isLoading {
                 ForEach(FeedModel.placeholders) { publication in
                     PublicationRow(summary: feed.summary(of: publication))
-                        .redacted(reason: .placeholder)
+                        .loading(true)
                         .accessibilityHidden(publication.id != FeedModel.placeholders.first?.id)
                         .accessibilityLabel(Text("Loading posts"))
                 }

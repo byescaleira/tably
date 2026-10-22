@@ -34,7 +34,7 @@ extension SettingsModel {
     var themeSample: ThemeSample {
         ThemeSample(
             title: String(appLocalized: "Home"),
-            caption: String(appLocalized: "TabCoins today"),
+            caption: String(appLocalized: "Tabcoins today"),
             headline: 128.formatted(.number.locale(.app)),
             rows: [
                 ThemeSample.Row(

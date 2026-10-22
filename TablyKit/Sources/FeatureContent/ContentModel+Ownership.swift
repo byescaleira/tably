@@ -108,8 +108,12 @@ extension ContentModel {
     }
 
     public var deleteGuideMessage: String {
-        deletionError?.errorDescription
-            ?? String(
+        if let deletionError { return deletionError.errorDescription ?? "" }
+        return pendingDeletionID == publication?.id
+            ? String(
+                appLocalized:
+                    "The post will be deleted from TabNews for everyone. This can't be undone.")
+            : String(
                 appLocalized:
                     "It will be deleted from TabNews for everyone. This can't be undone.")
     }

@@ -13,6 +13,7 @@ struct DeepLinkTests {
         ("tably://account", DeepLink.section(.account)),
         ("tably://account/sign-in", DeepLink.route(.signIn, in: .account)),
         ("tably://account/sign-up", DeepLink.route(.signUp, in: .account)),
+        ("tably://account/recovery", DeepLink.route(.recovery(email: nil), in: .account)),
         ("tably://items/new", DeepLink.section(.home)),
         (
             "tably://filipe/como-aprendi-swift",

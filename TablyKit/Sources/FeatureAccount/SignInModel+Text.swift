@@ -11,6 +11,8 @@ extension SignInModel {
 
     public var signUpTitle: String { String(appLocalized: "Create Account") }
 
+    public var forgotPasswordTitle: String { String(appLocalized: "Forgot Password?") }
+
     public var heading: String { String(appLocalized: "Your TabNews Account") }
 
     public var footer: String {

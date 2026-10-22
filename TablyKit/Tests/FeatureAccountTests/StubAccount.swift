@@ -14,6 +14,10 @@ final class StubAccount: AccountRepository, Sendable {
         var signUpCalls: [String] = []
         var activate: Result<Void, TablyError> = .success(())
         var activated: [String] = []
+        var request: Result<Void, TablyError> = .success(())
+        var requested: [String] = []
+        var reset: Result<Void, TablyError> = .success(())
+        var resets: [(token: String, password: String)] = []
     }
 
     private let storage = Mutex(State())
@@ -45,6 +49,20 @@ final class StubAccount: AccountRepository, Sendable {
     }
 
     var signUpCalls: [String] { storage.withLock { $0.signUpCalls } }
+
+    var requestResult: Result<Void, TablyError> {
+        get { storage.withLock { $0.request } }
+        set { storage.withLock { $0.request = newValue } }
+    }
+
+    var resetResult: Result<Void, TablyError> {
+        get { storage.withLock { $0.reset } }
+        set { storage.withLock { $0.reset = newValue } }
+    }
+
+    var requested: [String] { storage.withLock { $0.requested } }
+
+    var resets: [(token: String, password: String)] { storage.withLock { $0.resets } }
 
     var activated: [String] { storage.withLock { $0.activated } }
 
@@ -100,11 +118,17 @@ final class StubAccount: AccountRepository, Sendable {
     }
 
     func requestPasswordReset(email: String) async throws {
-        throw TablyError.onSave
+        try storage.withLock { state in
+            state.requested.append(email)
+            return state.request
+        }.get()
     }
 
     func resetPassword(token: String, password: String) async throws {
-        throw TablyError.onSave
+        try storage.withLock { state in
+            state.resets.append((token, password))
+            return state.reset
+        }.get()
     }
 
     func updateProfile(_ changes: ProfileChanges) async throws -> Account {

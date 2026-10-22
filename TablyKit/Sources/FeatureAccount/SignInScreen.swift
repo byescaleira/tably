@@ -31,6 +31,9 @@ public struct SignInScreen: View {
             }
             .disabled(model.isBusy)
             Section {
+                Button(model.forgotPasswordTitle, systemImage: "key") {
+                    navigation.present(model.recoveryRoute)
+                }
                 Button(model.signUpTitle, systemImage: "person.badge.plus") {
                     navigation.present(.signUp)
                 }

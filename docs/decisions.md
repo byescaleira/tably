@@ -339,9 +339,9 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
 - **Rodapé dos comentários:** fala em traduzir só quando algum comentário pode ser traduzido; no Mac diz "Click" e "Control-click" (revisão de design).
 
 
-## 22/10/2026: tradução ligada sem flag e voz sem as vozes do sistema
+## 22/10/2026: tradução ligada atrás de flag e voz sem as vozes do sistema
 
-- **A tradução fica ligada, sem flag** (decisão do usuário), mesmo antes da conferência num iPhone de verdade; a conferência continua no backlog (P1).
+- **A tradução fica ligada, atrás da flag `translation`** (decisão do usuário; padrão ligado, dá para desligar pela flag remota do CloudKit se a conferência num iPhone de verdade, ainda no backlog como P1, mostrar problema).
 - **A leitura em voz não usa as vozes do sistema** (`AVSpeechSynthesizer`): o usuário achou a qualidade ruim. A fase de voz parte de vozes neurais baixáveis.
 - **Vozes de pessoas reais sem autorização ficam fora**, mesmo com outro nome ou em tom cômico (direito de imagem e voz, App Store 5.2); a flag remota da voz é de operação e fica ligada na versão enviada para revisão (App Store 2.3.1).
 - **Fase Ouvir depois da fase 7, numerada 7b** (decisão do usuário): o número evita renumerar as fases seguintes, já citadas em outras docs. **Todas as vozes no Pro**; as vozes vêm de gravações próprias com autorização por escrito e de personagens cômicos originais (sem imitar pessoas reais), baixadas do CDN na VPS do usuário.

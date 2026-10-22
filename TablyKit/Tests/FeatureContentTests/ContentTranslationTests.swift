@@ -47,6 +47,11 @@ final class GateTranslator: ContentTranslator {
 }
 
 @MainActor
+final class FlagSwitch {
+    var isOn = true
+}
+
+@MainActor
 struct ContentTranslationTests {
     private static let body =
         "# Olá\n\nEste é um texto em português sobre como eu aprendi a programar no meu tempo livre."
@@ -107,6 +112,33 @@ struct ContentTranslationTests {
         #expect(!content.canTranslate(.post))
         content.translate(.post)
         #expect(content.translationState(of: .post) == .original)
+        #expect(content.translationRequest == 0)
+    }
+
+    @Test func turningTheFlagOffShowsTheOriginalAgain() async throws {
+        let flag = FlagSwitch()
+        let stub = StubContent(result: .success(StubContent.post(body: Self.body)))
+        let content = ContentModel(
+            reference: StubContent.reference, repositories: try stub.repositories(),
+            isTranslationOn: { flag.isOn },
+            appLanguage: { Locale.Language(identifier: "en") })
+        await content.load()
+        content.translate(.post)
+        await content.translatePending(with: FakeTranslator())
+        #expect(content.displayedTitle == "COMO APRENDI SWIFT")
+        flag.isOn = false
+        #expect(content.displayedTitle == "Como aprendi Swift")
+        #expect(content.displayedDocument == content.document)
+    }
+
+    @Test func theFlagTurnsTranslationOff() async throws {
+        let stub = StubContent(result: .success(StubContent.post(body: Self.body)))
+        let content = ContentModel(
+            reference: StubContent.reference, repositories: try stub.repositories(),
+            isTranslationOn: { false }, appLanguage: { Locale.Language(identifier: "en") })
+        await content.load()
+        #expect(!content.canTranslate(.post))
+        content.translate(.post)
         #expect(content.translationRequest == 0)
     }
 

@@ -6,12 +6,17 @@ import SwiftUI
 
 struct RouteScreen: View {
     @Environment(SessionModel.self) private var session
+    @Environment(\.featureFlags) private var flags
     let route: Route
 
     @ViewBuilder var body: some View {
         switch route {
         case .publication(let reference):
-            ModelHost(ContentModel(reference: reference, repositories: session.repositories)) {
+            ModelHost(
+                ContentModel(
+                    reference: reference, repositories: session.repositories,
+                    isTranslationOn: { [flags] in flags?.isOn(.translation) != false })
+            ) {
                 ContentScreen()
             }
         case .person(let username):

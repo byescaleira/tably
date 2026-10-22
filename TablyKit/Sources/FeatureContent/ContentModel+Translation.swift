@@ -17,7 +17,8 @@ extension ContentModel {
     }
 
     public func canTranslate(_ target: TranslationTarget) -> Bool {
-        guard supportsTranslation, let source = languages[target]?.languageCode else {
+        guard supportsTranslation, isTranslationOn(), let source = languages[target]?.languageCode
+        else {
             return false
         }
         return source != appLanguage().languageCode
@@ -66,16 +67,20 @@ extension ContentModel {
     }
 
     public var displayedTitle: String {
-        translationState(of: .post) == .translated ? translatedTitle ?? title : title
+        isShowingTranslation(of: .post) ? translatedTitle ?? title : title
     }
 
     public var displayedDocument: MarkdownDocument? {
-        translationState(of: .post) == .translated ? translatedDocument ?? document : document
+        isShowingTranslation(of: .post) ? translatedDocument ?? document : document
     }
 
     public func displayedDocument(of row: CommentRow) -> MarkdownDocument? {
-        translationState(of: .comment(row.id)) == .translated
+        isShowingTranslation(of: .comment(row.id))
             ? translatedComments[row.id] ?? document(of: row) : document(of: row)
+    }
+
+    func isShowingTranslation(of target: TranslationTarget) -> Bool {
+        translationState(of: target) == .translated && supportsTranslation && isTranslationOn()
     }
 
     func forgetTranslation(of target: TranslationTarget) {

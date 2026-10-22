@@ -32,6 +32,7 @@ public final class ContentModel {
     var translationQueue: [TranslationTarget] = []
     @ObservationIgnored var isTranslatingQueue = false
     @ObservationIgnored let supportsTranslation: Bool
+    @ObservationIgnored let isTranslationOn: @MainActor () -> Bool
     @ObservationIgnored let appLanguage: @Sendable () -> Locale.Language
     @ObservationIgnored let repositories: Repositories
     @ObservationIgnored private let now: @Sendable () -> Date
@@ -42,12 +43,14 @@ public final class ContentModel {
         reference: PublicationReference, repositories: Repositories,
         now: @escaping @Sendable () -> Date = { .now },
         supportsTranslation: Bool = ContentModel.platformSupportsTranslation,
+        isTranslationOn: @escaping @MainActor () -> Bool = { true },
         appLanguage: @escaping @Sendable () -> Locale.Language = { Locale.app.language }
     ) {
         self.reference = reference
         self.repositories = repositories
         self.now = now
         self.supportsTranslation = supportsTranslation
+        self.isTranslationOn = isTranslationOn
         self.appLanguage = appLanguage
     }
 

@@ -34,6 +34,66 @@ import XCTest
             XCTAssertTrue(app.staticTexts["Join TabNews"].waitForExistence(timeout: 10))
         }
 
+        @MainActor func testCreatingAnAccountChecksTheUsernameBeforeSending() {
+            let app = XCUIApplication.tably()
+            app.launchArguments += ["-tably.developer.openURL", "tably://account/sign-up"]
+            app.launch()
+            let username = app.textFields["Username"]
+            XCTAssertTrue(username.waitForExistence(timeout: 30))
+            let submit = app.navigationBars.buttons["Create Account"]
+            XCTAssertFalse(submit.isEnabled)
+            username.tap()
+            username.typeText("fi lipe")
+            XCTAssertTrue(
+                app.reveal(
+                    app.staticTexts["Use only letters and numbers, with no spaces or accents."]))
+            capture("sign-up-invalid-username")
+            username.typeText(XCUIKeyboardKey.delete.rawValue)
+            username.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 5))
+            username.typeText("lipe")
+            let email = app.textFields["Email"]
+            XCTAssertTrue(app.reveal(email))
+            email.tap()
+            email.typeText("tably.check@example.com")
+            let password = app.secureTextFields["Password"]
+            XCTAssertTrue(app.reveal(password))
+            password.tap()
+            password.typeText("wrongpass123")
+            XCTAssertTrue(submit.isEnabled)
+            capture("sign-up-ready")
+            app.navigationBars.buttons["Cancel"].tap()
+            XCTAssertTrue(app.staticTexts["Join TabNews"].waitForExistence(timeout: 10))
+        }
+
+        @MainActor func testAnActivationLinkIsCheckedBeforeAndAfterSending() {
+            let app = XCUIApplication.tably()
+            app.launchArguments += ["-tably.developer.openURL", "tably://account/sign-in"]
+            app.launch()
+            XCTAssertTrue(app.textFields["Email"].waitForExistence(timeout: 30))
+            let open = app.buttons["I Have an Activation Link"]
+            XCTAssertTrue(app.reveal(open))
+            open.tap()
+            let link = app.textFields["Activation Link"]
+            XCTAssertTrue(link.waitForExistence(timeout: 10))
+            capture("activation-empty")
+            XCTAssertTrue(app.reveal(link))
+            let activate = app.navigationBars.buttons["Activate"]
+            XCTAssertFalse(activate.isEnabled)
+            link.tap()
+            link.typeText("8f14e45f-ceea-4672-9b4e-2f1c3a5d6b7e")
+            XCTAssertTrue(activate.isEnabled)
+            activate.tap()
+            let reason = app.staticTexts[
+                "This link expired or was already used. Sign in again and we'll email you a new one."
+            ]
+            XCTAssertTrue(reason.waitForExistence(timeout: 30))
+            let signIn = app.collectionViews.buttons["Sign In"]
+            XCTAssertTrue(app.reveal(signIn))
+            capture("activation-expired")
+            signIn.tap()
+            XCTAssertTrue(app.textFields["Email"].waitForExistence(timeout: 10))
+        }
+
         @MainActor private func capture(_ name: String) {
             let screenshot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
             screenshot.name = name

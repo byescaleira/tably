@@ -6,6 +6,7 @@ struct TablyErrorTests {
     @Test(arguments: [
         TablyError.offline, .sessionExpired, .invalidCredentials, .accountNotActivated, .notAllowed,
         .tooManyRequests, .serverUnavailable, .missingRecord, .onFetch, .onSave, .onRemove,
+        .usernameUnavailable, .linkExpired,
     ])
     func everyKnownErrorHasAMessage(error: TablyError) {
         #expect(error.errorDescription?.isEmpty == false)

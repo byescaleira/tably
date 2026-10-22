@@ -5,7 +5,19 @@ extension XCUIApplication {
     static func tably() -> XCUIApplication {
         let app = XCUIApplication()
         app.launchArguments += ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        if let tint = ProcessInfo.processInfo.environment["TABLY_TINT"] {
+            app.launchArguments += ["-tably.settings.tint", tint]
+        }
         return app
+    }
+
+    func reveal(_ element: XCUIElement, swipes: Int = 6) -> Bool {
+        var count = 0
+        while !(element.exists && element.isHittable) && count < swipes {
+            swipeUp()
+            count += 1
+        }
+        return element.waitForExistence(timeout: 5)
     }
 
     var windowWidth: CGFloat {

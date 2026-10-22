@@ -7,6 +7,10 @@ extension SignInModel {
 
     public var workingLabel: String { String(appLocalized: "Signing In") }
 
+    public var activationLinkTitle: String { String(appLocalized: "I Have an Activation Link") }
+
+    public var signUpTitle: String { String(appLocalized: "Create Account") }
+
     public var heading: String { String(appLocalized: "Your TabNews Account") }
 
     public var footer: String {

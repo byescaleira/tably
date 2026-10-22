@@ -3,6 +3,7 @@ import Foundation
 public enum AccountRules {
     public static let emailLength = 7...254
     public static let passwordLength = 8...72
+    public static let usernameLength = 3...30
 
     public static func trimmed(_ text: String) -> String {
         text.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -16,6 +17,14 @@ public enum AccountRules {
         let parts = email.split(separator: "@", omittingEmptySubsequences: false)
         return parts.count == 2 && !parts[0].isEmpty && parts[1].contains(".")
             && !parts[1].hasPrefix(".") && !parts[1].hasSuffix(".")
+    }
+
+    public static func isUsername(_ text: String) -> Bool {
+        usernameLength.contains(text.count) && hasUsernameCharacters(text)
+    }
+
+    public static func hasUsernameCharacters(_ text: String) -> Bool {
+        text.allSatisfy { $0.isASCII && ($0.isLetter || $0.isNumber) }
     }
 
     public static func isPassword(_ text: String) -> Bool {

@@ -16,7 +16,11 @@ enum DeepLink: Equatable {
         case "settings":
             self = .section(.settings)
         case "account":
-            self = path == "sign-in" ? .route(.signIn, in: .account) : .section(.account)
+            switch path {
+            case "sign-in": self = .route(.signIn, in: .account)
+            case "sign-up": self = .route(.signUp, in: .account)
+            default: self = .section(.account)
+            }
         #if DEBUG
             case "developer" where path == "markdown":
                 self = .route(.markdownPreview, in: .settings)

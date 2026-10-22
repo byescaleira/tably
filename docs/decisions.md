@@ -354,3 +354,11 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
 - **Rascunhos nos dois lugares** (decisão do usuário): autossalvos no aparelho e "Salvar como rascunho" no TabNews. Como o TabNews não devolve rascunhos por nenhuma rota de leitura (contrato `11aa57b`), o app guarda a lista dos rascunhos que ele mesmo enviou; rascunhos criados no site não aparecem no app.
 - **Comentário sempre com `status: published`:** o padrão da API para `POST /contents` é rascunho.
 
+## 22/10/2026: etapa 7.1, qualificar
+
+- **Os erros de qualificar vêm dos códigos oficiais** (`OWN_CONTENT`, `RATE_CONTENT:NOT_ENOUGH`, `SERIALIZATION_FAILURE`, lidos no código do TabNews); o limite de 72 h não tem código, e só a rota de qualificar devolve esse 400, então o repositório o traduz em `voteLimit`.
+- **O saldo sai do texto de detalhes quando as setas aparecem**, para não ser lido duas vezes; o controle de voto leva o saldo como valor das setas no VoiceOver.
+- **Cápsula de vidro no post, compacto no comentário (revisão de design):** no post as setas e o saldo ficam numa cápsula com o vidro do sistema (`surface(in: .capsule, interactive: true)`), que alinha o controle à margem; no comentário o controle fica à direita do autor, sem fundo, e o erro aparece na largura toda embaixo do cabeçalho. Termo único por idioma, alinhado a "qualificar" ("Rate Up"/"Rate Down"), e "tabcoins" minúsculo também nos erros.
+- **Sem conta, o voto espera só pelo Entrar que a seta abriu:** se a folha fecha sem conta, o voto pendente é descartado.
+- **Sem conta, a seta pede para entrar e a qualificação acontece ao voltar com conta.**
+

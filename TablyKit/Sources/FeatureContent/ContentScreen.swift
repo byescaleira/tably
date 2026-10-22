@@ -50,6 +50,7 @@ public struct ContentScreen: View {
         .toolbar { ContentToolbar() }
         .task { await content.start() }
         .contentTranslation()
+        .modifier(VoteAccount())
         .navigationTitle(navigationTitle)
         #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
@@ -105,6 +106,9 @@ private struct ContentHeader: View {
             }
             .loading(content.isLoading)
             .modifier(LoadingAccessibility(isLoading: content.isLoading, label: "Loading post"))
+            if let id = content.votablePostID {
+                VoteControl(id: id)
+            }
             ContentSource()
             TranslationControl(target: .post)
         }
@@ -232,5 +236,27 @@ private struct ContentEmptyState: View {
         case .back: close()
         case nil: break
         }
+    }
+}
+
+private struct VoteAccount: ViewModifier {
+    @Environment(ContentModel.self) private var content
+    @Environment(TablyNavigation.self) private var navigation
+
+    func body(content view: Content) -> some View {
+        view
+            .onChange(of: content.accountRequest) { navigation.present(.signIn) }
+            .onChange(of: navigation.sheet == nil) { _, isClosed in
+                guard isClosed, !content.isSignedIn else { return }
+                content.cancelPendingVote()
+            }
+            .task(id: content.isSignedIn) { await content.resumePendingVote() }
+            #if DEBUG
+                .task(id: content.commentsPhase) {
+                    guard UserDefaults.standard.bool(forKey: "tably.developer.sampleVoteError")
+                    else { return }
+                    content.previewVoteErrors()
+                }
+            #endif
     }
 }

@@ -1,6 +1,7 @@
 import FeatureCore
 import SwiftUI
 import TablyDesignSystem
+import TablyDomain
 
 struct ContentComments: View {
     @Environment(ContentModel.self) private var content
@@ -78,28 +79,35 @@ private struct CommentRowView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: .spaceS) {
-            Button {
-                withAnimation(reduceMotion ? nil : .snappy) { content.toggle(row.id) }
-            } label: {
-                CommentHeader(row: row)
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel(row.accessibilityLabel)
-            .accessibilityValue(row.isCollapsed ? Text("Collapsed") : Text("Expanded"))
-            .contextMenu {
-                if let author = row.author, let title = row.profileTitle {
-                    Button(title, systemImage: "person") {
-                        open(.person(username: author), in: section)
+            AdaptiveRow(spacing: .spaceL) {
+                Button {
+                    withAnimation(reduceMotion ? nil : .snappy) { content.toggle(row.id) }
+                } label: {
+                    CommentHeader(row: row)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(row.accessibilityLabel)
+                .accessibilityValue(row.isCollapsed ? Text("Collapsed") : Text("Expanded"))
+                .contextMenu {
+                    if let author = row.author, let title = row.profileTitle {
+                        Button(title, systemImage: "person") {
+                            open(.person(username: author), in: section)
+                        }
                     }
+                    CommentTranslationAction(row: row)
                 }
-                CommentTranslationAction(row: row)
-            }
-            .accessibilityActions {
-                if let author = row.author, let title = row.profileTitle {
-                    Button(title) { open(.person(username: author), in: section) }
+                .accessibilityActions {
+                    if let author = row.author, let title = row.profileTitle {
+                        Button(title) { open(.person(username: author), in: section) }
+                    }
+                    CommentTranslationAction(row: row)
+                    CommentVoteActions(row: row)
                 }
-                CommentTranslationAction(row: row)
+                if content.showsVotes(on: row) {
+                    VoteControl(id: row.id, isCompact: true)
+                }
             }
+            VoteError(id: row.id)
             if !row.isCollapsed {
                 CommentBody(row: row)
                 TranslationControl(target: .comment(row.id), showsTranslateButton: false)
@@ -221,6 +229,19 @@ private struct CommentTranslationAction: View {
                 }
             case .translating:
                 EmptyView()
+            }
+        }
+    }
+}
+
+private struct CommentVoteActions: View {
+    @Environment(ContentModel.self) private var content
+    let row: CommentRow
+
+    var body: some View {
+        if content.showsVotes(on: row), content.canVote(on: row.id) {
+            ForEach(VoteDirection.allCases, id: \.self) { direction in
+                Button(direction.title) { Task { await content.vote(on: row.id, direction) } }
             }
         }
     }

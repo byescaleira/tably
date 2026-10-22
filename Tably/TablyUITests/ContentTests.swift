@@ -33,7 +33,7 @@ import XCTest
             XCTAssertTrue(source.waitForExistence(timeout: 15))
             XCTAssertGreaterThanOrEqual(source.frame.height, 44)
             let header = app.descendants(matching: .any)
-                .matching(NSPredicate(format: "label CONTAINS 'tabcoin'"))
+                .matching(NSPredicate(format: "label CONTAINS 'comment'"))
                 .allElementsBoundByIndex
                 .first { $0.isHittable && $0.frame.maxY <= source.frame.minY + 1 }
             XCTAssertNotNil(header)
@@ -72,8 +72,7 @@ import XCTest
             app.launch()
             let comment = app.buttons.matching(NSPredicate(format: "value == 'Expanded'"))
                 .firstMatch
-            XCTAssertTrue(comment.waitForExistence(timeout: 30))
-            scroll(app.windows.firstMatch, to: comment)
+            scroll(app.scrollViews.firstMatch, to: comment)
             XCTAssertTrue(comment.isHittable)
             let label = comment.label
             comment.tap()
@@ -110,7 +109,7 @@ import XCTest
             ).firstMatch
             let details = app.descendants(matching: .any)
                 .matching(
-                    NSPredicate(format: "label CONTAINS 'tabcoin' AND label CONTAINS 'comment'")
+                    NSPredicate(format: "label CONTAINS 'comment' AND label CONTAINS 'ago'")
                 )
                 .firstMatch
             XCTAssertTrue(title.exists)
@@ -141,7 +140,7 @@ import XCTest
             app.launch()
             let translate = app.buttons["Translate"]
             XCTAssertTrue(translate.waitForExistence(timeout: 30))
-            let post = app.windows.firstMatch
+            let post = app.scrollViews.firstMatch
             scroll(post, to: translate)
             capture("translation-offer")
             translate.tap()
@@ -168,6 +167,49 @@ import XCTest
             capture("translation-comment-control")
         }
 
+        @MainActor func testVotingWithoutAnAccountAsksToSignIn() {
+            let app = XCUIApplication.tably()
+            app.launchArguments += [
+                "-tably.developer.openURL",
+                "tably://welovetech/sera-que-esse-sera-o-futuro-do-dev",
+            ]
+            app.launch()
+            let window = app.scrollViews.firstMatch
+            let upvote = app.buttons["Rate Up"].firstMatch
+            XCTAssertTrue(upvote.waitForExistence(timeout: 30))
+            scroll(window, to: upvote)
+            capture("vote-post")
+            upvote.tap()
+            XCTAssertTrue(app.staticTexts["Your TabNews Account"].waitForExistence(timeout: 10))
+            capture("vote-sign-in")
+            app.navigationBars.buttons["Cancel"].tap()
+            let comment = app.buttons.matching(NSPredicate(format: "value == 'Expanded'"))
+                .firstMatch
+            scroll(window, to: comment)
+            capture("vote-comment")
+        }
+
+        @MainActor func testARefusedVoteSaysWhy() {
+            let app = XCUIApplication.tably()
+            app.launchArguments += [
+                "-tably.developer.sampleVoteError", "YES",
+                "-tably.developer.openURL",
+                "tably://welovetech/sera-que-esse-sera-o-futuro-do-dev",
+            ]
+            app.launch()
+            let window = app.scrollViews.firstMatch
+            let message = app.staticTexts[
+                "You've rated this too many times. Try again in 72 hours."
+            ].firstMatch
+            XCTAssertTrue(message.waitForExistence(timeout: 30))
+            scroll(window, to: message)
+            capture("vote-error-post")
+            let comment = app.buttons.matching(NSPredicate(format: "value == 'Expanded'"))
+                .firstMatch
+            scroll(window, to: comment)
+            capture("vote-error-comment")
+        }
+
         @MainActor func testAFailedTranslationOffersAnotherTry() {
             let app = XCUIApplication.tably()
             app.launchArguments += [
@@ -178,7 +220,7 @@ import XCTest
             app.launch()
             let translate = app.buttons["Translate"]
             XCTAssertTrue(translate.waitForExistence(timeout: 30))
-            let post = app.windows.firstMatch
+            let post = app.scrollViews.firstMatch
             scroll(post, to: translate)
             translate.tap()
             XCTAssertTrue(
@@ -190,14 +232,10 @@ import XCTest
         }
 
         @MainActor private func scroll(_ container: XCUIElement, to element: XCUIElement) {
-            var drags = 0
-            while !(element.exists && element.isHittable) && drags < 80 {
-                container.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.8))
-                    .press(
-                        forDuration: 0.05,
-                        thenDragTo: container.coordinate(
-                            withNormalizedOffset: CGVector(dx: 0.85, dy: 0.2)))
-                drags += 1
+            var swipes = 0
+            while !(element.exists && element.isHittable) && swipes < 40 {
+                container.swipeUp(velocity: .slow)
+                swipes += 1
             }
         }
 

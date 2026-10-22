@@ -18,6 +18,9 @@ public enum TablyError: Error, LocalizedError, Equatable, Sendable {
     case pairingDeclined
     case pairingSignedOut
     case pairingFailed
+    case voteLimit
+    case notEnoughTabcoins
+    case ownContent
     case rejected(String)
 
     public var errorDescription: String? {
@@ -48,6 +51,11 @@ public enum TablyError: Error, LocalizedError, Equatable, Sendable {
             String(
                 appLocalized:
                     "Couldn't connect to the iPhone. Keep both on the same network and try again.")
+        case .voteLimit:
+            String(appLocalized: "You've rated this too many times. Try again in 72 hours.")
+        case .notEnoughTabcoins:
+            String(appLocalized: "You don't have enough tabcoins to rate this.")
+        case .ownContent: String(appLocalized: "You can't rate your own content.")
         }
     }
 }

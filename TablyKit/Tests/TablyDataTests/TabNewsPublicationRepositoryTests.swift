@@ -75,6 +75,22 @@ struct TabNewsPublicationRepositoryTests {
         #expect(body == #"{"transaction_type":"debit"}"#)
     }
 
+    @Test(arguments: [
+        ("error-vote-limit", 400, TablyError.voteLimit),
+        ("error-vote-balance", 422, .notEnoughTabcoins),
+        ("error-vote-own", 422, .ownContent),
+    ])
+    func aRefusedVoteSaysWhy(fixture: String, status: Int, expected: TablyError) async throws {
+        let transport = ScriptedTransport([
+            "POST /api/v1/contents/rafaelescaleira/post/tabcoins": try .fixture(
+                fixture, status: status)
+        ])
+        await #expect(throws: expected) {
+            try await repository(transport, session: FakeSession(token: "token"))
+                .vote(reference, .up)
+        }
+    }
+
     @Test func anInvalidDraftNeverLeavesTheDevice() async throws {
         let transport = ScriptedTransport()
         await #expect(throws: TablyError.onSave) {

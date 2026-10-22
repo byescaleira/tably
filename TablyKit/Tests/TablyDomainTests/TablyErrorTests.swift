@@ -7,7 +7,7 @@ struct TablyErrorTests {
         TablyError.offline, .sessionExpired, .invalidCredentials, .accountNotActivated, .notAllowed,
         .tooManyRequests, .serverUnavailable, .missingRecord, .onFetch, .onSave, .onRemove,
         .usernameUnavailable, .linkExpired, .emailUnavailable, .pairingDeclined,
-        .pairingSignedOut, .pairingFailed,
+        .pairingSignedOut, .pairingFailed, .voteLimit, .notEnoughTabcoins, .ownContent,
     ])
     func everyKnownErrorHasAMessage(error: TablyError) {
         #expect(error.errorDescription?.isEmpty == false)

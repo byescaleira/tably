@@ -23,6 +23,11 @@ public final class ContentModel {
     public private(set) var isOpeningDiscussion = false
     public private(set) var discussionError: TablyError?
     var commentDocuments: [String: MarkdownDocument] = [:]
+    var commentPublications: [String: Publication] = [:]
+    public internal(set) var votes: [String: VoteState] = [:]
+    public internal(set) var accountRequest = 0
+    @ObservationIgnored var pendingVote: PendingVote?
+    @ObservationIgnored let session: SessionModel?
     public internal(set) var translationStates: [TranslationTarget: TranslationState] = [:]
     public internal(set) var translationRequest = 0
     var translatedTitle: String?
@@ -44,7 +49,8 @@ public final class ContentModel {
         now: @escaping @Sendable () -> Date = { .now },
         supportsTranslation: Bool = ContentModel.platformSupportsTranslation,
         isTranslationOn: @escaping @MainActor () -> Bool = { true },
-        appLanguage: @escaping @Sendable () -> Locale.Language = { Locale.app.language }
+        appLanguage: @escaping @Sendable () -> Locale.Language = { Locale.app.language },
+        session: SessionModel? = nil
     ) {
         self.reference = reference
         self.repositories = repositories
@@ -52,6 +58,7 @@ public final class ContentModel {
         self.supportsTranslation = supportsTranslation
         self.isTranslationOn = isTranslationOn
         self.appLanguage = appLanguage
+        self.session = session
     }
 
     var currentDate: Date { now() }

@@ -81,7 +81,7 @@ struct CommentTreeTests {
         #expect(rows[0].isRemoved)
         #expect(rows[0].authorText == String(appLocalized: "Comment removed"))
         #expect(rows[0].details == nil)
-        #expect(rows[1].details != nil)
+        #expect(content.tabcoins(of: "r") == 1)
         #expect(content.commentCount == 1)
     }
 

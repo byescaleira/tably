@@ -7,15 +7,18 @@ extension Guide {
             TutorialPage(
                 animation: .launch, title: "Welcome to Tably",
                 message:
-                    "Everything starts on the Home tab. Settings keeps the choices that are yours."
+                    "Everything starts on the Home tab. Your profile is in You, and Settings keeps the choices that are yours."
             ),
             TutorialPage(
-                animation: .done, title: "Two Tabs",
+                animation: .done, title: "Three Tabs",
                 message: "Each tab keeps its own place, so you can switch without losing your way.",
                 steps: [
                     GuideStep(
                         "house", color: .retroOrange, title: "Home",
                         detail: "What matters right now, at a glance."),
+                    GuideStep(
+                        "person.crop.circle", color: .retroTeal, title: "You",
+                        detail: "Your profile, posts and drafts."),
                     GuideStep(
                         "gearshape", color: .retroDenim, title: "Settings",
                         detail: "Appearance, language, guides and more."),

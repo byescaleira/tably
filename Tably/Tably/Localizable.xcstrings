@@ -2321,64 +2321,6 @@
         }
       }
     },
-    "Everything starts on the Home tab. Settings keeps the choices that are yours." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Alles beginnt im Tab Start. In den Einstellungen liegen deine eigenen Entscheidungen."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Todo empieza en la pestaña Inicio. Ajustes guarda las decisiones que son tuyas."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tout commence dans l’onglet Accueil. Les Réglages gardent vos choix."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tutto inizia nella scheda Home. Le Impostazioni conservano le tue scelte."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "すべてはホームタブから始まります。設定にはあなたの好みが保存されます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "모든 것은 홈 탭에서 시작합니다. 설정에는 나만의 선택이 담겨 있습니다."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tudo começa na aba Início. Os Ajustes guardam as escolhas que são suas."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Всё начинается на вкладке «Главная». В настройках хранится ваш выбор."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "一切从“首页”标签开始。“设置”保存属于你的选择。"
-          }
-        }
-      }
-    },
     "General" : {
       "localizations" : {
         "de" : {
@@ -6497,64 +6439,6 @@
         }
       }
     },
-    "Two Tabs" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zwei Tabs"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dos pestañas"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Deux onglets"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Due schede"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "2つのタブ"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "두 개의 탭"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Duas Abas"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Две вкладки"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "两个标签页"
-          }
-        }
-      }
-    },
     "Update" : {
       "localizations" : {
         "de" : {
@@ -9195,13 +9079,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld TabCoin"
+                  "value" : "%lld tabcoin"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld TabCoins"
+                  "value" : "%lld tabcoins"
                 }
               }
             }
@@ -9255,7 +9139,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld tabcoin"
+                  "value" : "%lld tabcoins"
                 }
               }
             }
@@ -9267,7 +9151,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld TabCoin"
+                  "value" : "%lld tabcoins"
                 }
               }
             }
@@ -9279,7 +9163,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld TabCoin"
+                  "value" : "%lld tabcoins"
                 }
               }
             }
@@ -9345,7 +9229,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld 个 TabCoin"
+                  "value" : "%lld tabcoins"
                 }
               }
             }
@@ -9649,64 +9533,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "暂无帖子"
-          }
-        }
-      }
-    },
-    "No post earned TabCoins in the last days. Recent shows everything." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "In den letzten Tagen hat kein Beitrag TabCoins erhalten. Unter Neueste siehst du alles."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ninguna publicación recibió TabCoins en los últimos días. En Recientes ves todo."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aucune publication n’a reçu de TabCoins ces derniers jours. Récents montre tout."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nessun post ha ricevuto TabCoin negli ultimi giorni. In Recenti trovi tutto."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ここ数日、TabCoinを獲得した投稿はありません。新着ですべて見られます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "최근 며칠간 TabCoin을 받은 게시물이 없어요. 최신에서 모두 볼 수 있어요."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nenhuma publicação ganhou TabCoins nos últimos dias. Em Recentes aparece tudo."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "За последние дни ни одна публикация не получила TabCoin. В разделе «Новые» видно всё."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "最近几天没有帖子获得 TabCoin。在“最新”中可以看到全部。"
           }
         }
       }
@@ -11993,64 +11819,6 @@
         }
       }
     },
-    "TabCoins today" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "TabCoins heute"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "TabCoins de hoy"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "TabCoins du jour"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "TabCoins di oggi"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "今日のTabCoins"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "오늘의 TabCoins"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "TabCoins de hoje"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "TabCoins за сегодня"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "今日 TabCoins"
-          }
-        }
-      }
-    },
     "How I learned Swift" : {
       "localizations" : {
         "de" : {
@@ -12858,7 +12626,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "使用你的 TabNews 账户评分、评论和发布。"
+            "value" : "使用你的 TabNews 账户评价、评论和发布。"
           }
         }
       }
@@ -21604,7 +21372,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O TabNews bloqueia publicações novas enquanto as suas recentes estão avaliadas como não relevantes. Exclua essas primeiro."
+            "value" : "O TabNews bloqueia publicações novas enquanto as suas recentes estão qualificadas como não relevantes. Exclua essas primeiro."
           }
         },
         "ru" : {
@@ -22429,6 +22197,354 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "感谢分享！"
+          }
+        }
+      }
+    },
+    "The post will be deleted from TabNews for everyone. This can't be undone." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Beitrag wird für alle von TabNews gelöscht. Das lässt sich nicht rückgängig machen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La publicación se eliminará de TabNews para todos. No se puede deshacer."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La publication sera supprimée de TabNews pour tout le monde. Cette action est irréversible."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il post verrà eliminato da TabNews per tutti. Non si può annullare."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この投稿はTabNewsから全員に対して削除されます。元に戻せません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 게시물은 모든 사람에게서 TabNews에서 삭제돼요. 되돌릴 수 없어요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A publicação será excluída do TabNews para todo mundo. Não dá para desfazer."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Публикация будет удалена из TabNews для всех. Это нельзя отменить."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "该帖子将从 TabNews 中为所有人删除。此操作无法撤销。"
+          }
+        }
+      }
+    },
+    "No post earned tabcoins in the last days. Recent shows everything." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In den letzten Tagen hat kein Beitrag tabcoins erhalten. Unter Neueste siehst du alles."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ninguna publicación recibió tabcoins en los últimos días. En Recientes ves todo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune publication n’a reçu de tabcoins ces derniers jours. Récents montre tout."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessun post ha ricevuto tabcoins negli ultimi giorni. In Recenti trovi tutto."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ここ数日、tabcoinsを獲得した投稿はありません。新着ですべて見られます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최근 며칠간 tabcoins를 받은 게시물이 없어요. 최신에서 모두 볼 수 있어요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhuma publicação ganhou tabcoins nos últimos dias. Em Recentes aparece tudo."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "За последние дни ни одна публикация не получила tabcoins. В разделе «Новые» видно всё."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最近几天没有帖子获得 tabcoins。在“最新”中可以看到全部。"
+          }
+        }
+      }
+    },
+    "Tabcoins today" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabcoins heute"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabcoins de hoy"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabcoins du jour"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabcoins di oggi"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日のtabcoins"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘의 tabcoins"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabcoins de hoje"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabcoins за сегодня"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日 tabcoins"
+          }
+        }
+      }
+    },
+    "Everything starts on the Home tab. Your profile is in You, and Settings keeps the choices that are yours." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alles beginnt im Tab Übersicht. Dein Profil findest du unter Du, und in den Einstellungen liegen deine eigenen Entscheidungen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todo empieza en la pestaña Inicio. Tu perfil está en Tú, y Ajustes guarda las decisiones que son tuyas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tout commence dans l’onglet Accueil. Votre profil est dans Vous, et les Réglages gardent vos choix."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tutto inizia nella scheda Home. Il tuo profilo è in Tu, e le Impostazioni conservano le tue scelte."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "すべてはホームタブから始まります。プロフィールは「あなた」に、あなたの好みは設定にあります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "모든 것은 홈 탭에서 시작합니다. 프로필은 나 탭에, 나만의 선택은 설정에 있습니다."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tudo começa na aba Início. Seu perfil fica em Você, e os Ajustes guardam as escolhas que são suas."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Всё начинается на вкладке «Главная». Ваш профиль — во вкладке «Вы», а в настройках хранится ваш выбор."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一切从“首页”标签开始。你的个人资料在“我”中，“设置”保存属于你的选择。"
+          }
+        }
+      }
+    },
+    "Three Tabs" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drei Tabs"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tres pestañas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trois onglets"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tre schede"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3つのタブ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "세 개의 탭"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Três abas"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Три вкладки"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "三个标签页"
+          }
+        }
+      }
+    },
+    "Your profile, posts and drafts." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Profil, deine Beiträge und Entwürfe."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu perfil, tus publicaciones y borradores."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre profil, vos publications et vos brouillons."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il tuo profilo, i tuoi post e le bozze."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プロフィール、投稿、下書き。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "내 프로필, 게시물, 초안."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seu perfil, suas publicações e rascunhos."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваш профиль, публикации и черновики."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的个人资料、帖子和草稿。"
           }
         }
       }

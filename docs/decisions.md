@@ -410,3 +410,11 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
 - **Excluir que falha deixa o guia aberto com o motivo**, no post, nos comentários e na lista de rascunhos.
 - **O guia de rascunho salvo** segue a receita: Concluído é o botão principal, Ver rascunhos é o secundário, e a lista só abre depois que a folha fecha.
 - **Tentar de novo numa edição devolve o rascunho local** por cima do original, como ao abrir a folha; um envio que falha grava o texto no aparelho na hora.
+
+## 22/10/2026: revisão de design para o merge das fases 5 a 7
+
+- **Um merge só da `feature/participate`** (decisão do usuário): ela contém a `feed`, a `account` e a `translation`; o revisor avaliou o diff inteiro contra a `development`.
+- **Termos fixos:** "publicação" em português e 帖子 em chinês para post; "tabcoins" sempre minúsculo, nos 10 idiomas; "qualificar" em português e 评价 em chinês para dar tabcoins.
+- **Excluir post e excluir comentário têm textos próprios**, para a frase concordar com o gênero de cada palavra em português, francês e russo.
+- **O guia "Conheça o Tably" fala das três abas** (Início, Você e Ajustes).
+- **A aba Você substitui o menu do usuário** nas abas (exceção em `design-system.md`).

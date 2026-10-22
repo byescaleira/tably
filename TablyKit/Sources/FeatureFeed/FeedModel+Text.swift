@@ -59,7 +59,7 @@ extension FeedModel {
     public var emptyDescription: String {
         order == .relevant
             ? String(
-                appLocalized: "No post earned TabCoins in the last days. Recent shows everything.")
+                appLocalized: "No post earned tabcoins in the last days. Recent shows everything.")
             : String(appLocalized: "TabNews has no recent posts right now.")
     }
 

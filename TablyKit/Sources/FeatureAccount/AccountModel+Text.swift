@@ -54,6 +54,10 @@ extension AccountModel {
 
     public var editTitle: String { String(appLocalized: "Edit Profile") }
 
+    public var newPostTitle: String { String(appLocalized: "New Post") }
+
+    public var draftsTitle: String { String(appLocalized: "TabNews Drafts") }
+
     public var deleteTitle: String { String(appLocalized: "Delete Account") }
 
     public var deletionGuideTitle: String { String(appLocalized: "Delete Your Account?") }

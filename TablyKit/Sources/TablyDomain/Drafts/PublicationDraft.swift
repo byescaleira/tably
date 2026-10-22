@@ -5,6 +5,10 @@ public struct PublicationDraft: Hashable, Sendable {
         case missingTitle, titleTooLong, emptyBody, bodyTooLong, invalidSourceURL
     }
 
+    public enum Status: Hashable, Sendable {
+        case published, draft
+    }
+
     public static let titleLimit = 255
     public static let bodyLimit = 20_000
     public static let sourceURLLimit = 2_000
@@ -13,14 +17,17 @@ public struct PublicationDraft: Hashable, Sendable {
     public var title: String
     public var body: String
     public var sourceURL: String
+    public var status: Status
 
     public init(
-        parentID: String? = nil, title: String = "", body: String = "", sourceURL: String = ""
+        parentID: String? = nil, title: String = "", body: String = "", sourceURL: String = "",
+        status: Status = .published
     ) {
         self.parentID = parentID
         self.title = title
         self.body = body
         self.sourceURL = sourceURL
+        self.status = status
     }
 
     public var isComment: Bool { parentID != nil }

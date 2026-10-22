@@ -4,6 +4,8 @@ import TablyDomain
 extension SessionModel {
     public var expiredTitle: String { String(appLocalized: "Your Session Ended") }
 
+    public var newPostTitle: String { String(appLocalized: "New Post") }
+
     public var transferTitle: String { String(appLocalized: "Sign In on Apple TV?") }
 
     public var transferMessage: String {

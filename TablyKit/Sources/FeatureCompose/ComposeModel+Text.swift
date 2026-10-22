@@ -3,11 +3,12 @@ import Foundation
 import TablyDomain
 
 extension ComposeModel {
-    public var title: String {
+    public var screenTitle: String {
         switch target {
         case .newPost: String(appLocalized: "New Post")
         case .reply: String(appLocalized: "Reply")
-        case .edit: String(appLocalized: "Edit")
+        case .edit:
+            isTabNewsDraft ? String(appLocalized: "TabNews Draft") : String(appLocalized: "Edit")
         }
     }
 
@@ -16,7 +17,28 @@ extension ComposeModel {
         return String(appLocalized: "Replying to @\(author)")
     }
 
-    public var bodyTitle: String { String(appLocalized: "Comment") }
+    public var titleFieldTitle: String { String(appLocalized: "Title") }
+
+    public var titleError: String? {
+        isTitleTooLong ? String(appLocalized: "Use up to 255 characters in the title.") : nil
+    }
+
+    public var sourceFieldTitle: String { String(appLocalized: "Source") }
+
+    public var sourcePlaceholder: String { "https://" }
+
+    public var sourceFooter: String {
+        String(appLocalized: "Optional. Link to where the news or idea came from.")
+    }
+
+    public var sourceError: String? {
+        hasInvalidSource
+            ? String(appLocalized: "Use a full web address, starting with https://.") : nil
+    }
+
+    public var bodyTitle: String {
+        isPost ? String(appLocalized: "Text") : String(appLocalized: "Comment")
+    }
 
     public var bodyPlaceholder: String { String(appLocalized: "Write in Markdown") }
 
@@ -34,7 +56,11 @@ extension ComposeModel {
     }
 
     public var footer: String {
-        String(appLocalized: "Your draft stays on this device until you send it.")
+        isPost
+            ? String(
+                appLocalized:
+                    "Your draft stays on this device until you publish it or save it on TabNews.")
+            : String(appLocalized: "Your draft stays on this device until you send it.")
     }
 
     public var errorMessage: String? {
@@ -44,9 +70,28 @@ extension ComposeModel {
 
     public var previewTitle: String { String(appLocalized: "Preview") }
 
-    public var sendTitle: String { String(appLocalized: "Send") }
+    public var sendTitle: String {
+        isPost ? String(appLocalized: "Publish") : String(appLocalized: "Send")
+    }
 
-    public var sendingLabel: String { String(appLocalized: "Sending") }
+    public var sendingLabel: String {
+        isPost ? String(appLocalized: "Publishing") : String(appLocalized: "Sending")
+    }
+
+    public var saveToTabNewsTitle: String {
+        isTabNewsDraft
+            ? String(appLocalized: "Update TabNews Draft")
+            : String(appLocalized: "Save as TabNews Draft")
+    }
+
+    public var savingToTabNewsLabel: String { String(appLocalized: "Saving") }
+
+    public var saveToTabNewsFooter: String {
+        String(
+            appLocalized:
+                "A TabNews draft is kept in your account without being published. Tably lists the drafts saved from this app."
+        )
+    }
 
     public var discardDraftTitle: String { String(appLocalized: "Discard Draft") }
 

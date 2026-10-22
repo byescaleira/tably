@@ -33,10 +33,12 @@ enum TabNewsFailure {
             return .usernameUnavailable
         case (400, "email") where isTaken: return .emailUnavailable
         case (400, "token_id"), (404, "token_id"): return .linkExpired
+        case (400, "slug") where isTaken: return .titleInUse
         default: break
         }
         switch status {
         case 401 where location.hasSuffix("DATA_MISMATCH"): return .invalidCredentials
+        case 403 where location.hasSuffix("NEGATIVE_USER_EARNINGS"): return .publishingBlocked
         case 422 where location.hasSuffix("TABCOINS:OWN_CONTENT"): return .ownContent
         case 422 where location.hasSuffix("RATE_CONTENT:NOT_ENOUGH"): return .notEnoughTabcoins
         case 422 where location.hasSuffix("TABCOINS:SERIALIZATION_FAILURE"): return .tooManyRequests

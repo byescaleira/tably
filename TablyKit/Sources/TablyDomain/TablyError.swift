@@ -21,6 +21,8 @@ public enum TablyError: Error, LocalizedError, Equatable, Sendable {
     case voteLimit
     case notEnoughTabcoins
     case ownContent
+    case titleInUse
+    case publishingBlocked
     case rejected(String)
 
     public var errorDescription: String? {
@@ -56,6 +58,16 @@ public enum TablyError: Error, LocalizedError, Equatable, Sendable {
         case .notEnoughTabcoins:
             String(appLocalized: "You don't have enough tabcoins to rate this.")
         case .ownContent: String(appLocalized: "You can't rate your own content.")
+        case .titleInUse:
+            String(
+                appLocalized:
+                    "You already have a post that starts like this. Change the beginning of the title."
+            )
+        case .publishingBlocked:
+            String(
+                appLocalized:
+                    "TabNews blocks new posts while recent ones of yours are rated as not relevant. Delete those first."
+            )
         }
     }
 }

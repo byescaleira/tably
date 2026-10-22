@@ -91,6 +91,23 @@ struct TabNewsPublicationRepositoryTests {
         }
     }
 
+    @Test func aTabNewsDraftIsSentAsDraftAndPublishedLater() async throws {
+        let transport = ScriptedTransport([
+            "POST /api/v1/contents": try .fixture("content", status: 201),
+            "PATCH /api/v1/contents/rafaelescaleira/post": try .fixture("content"),
+        ])
+        let repository = repository(transport, session: FakeSession(token: "token"))
+        _ = try await repository.publish(
+            PublicationDraft(title: "Título", body: "Texto", status: .draft))
+        _ = try await repository.edit(
+            reference, with: PublicationDraft(title: "Título", body: "Texto"))
+        let bodies = await transport.requests.map {
+            String(decoding: $0.httpBody ?? Data(), as: UTF8.self)
+        }
+        #expect(bodies.first?.contains(#""status":"draft""#) == true)
+        #expect(bodies.last?.contains(#""status":"published""#) == true)
+    }
+
     @Test func anInvalidDraftNeverLeavesTheDevice() async throws {
         let transport = ScriptedTransport()
         await #expect(throws: TablyError.onSave) {

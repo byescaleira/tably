@@ -35,6 +35,8 @@ struct RouteScreen: View {
             ) {
                 ComposeScreen()
             }
+        case .tabNewsDrafts:
+            ModelHost(DraftsModel(repositories: session.repositories)) { DraftsScreen() }
         case .editProfile:
             ModelHost(ProfileEditorModel(session: session)) { ProfileEditorScreen() }
         case .recovery(let email):

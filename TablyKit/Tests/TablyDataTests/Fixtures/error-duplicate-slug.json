@@ -1,0 +1,10 @@
+{
+  "error_id": "6a7b8c9d-0e1f-4a2b-8c3d-4e5f60718293",
+  "request_id": "3a2b1c0d-9e8f-4b7a-8c6d-5e4f3a2b1c0d",
+  "name": "ValidationError",
+  "message": "O conteúdo enviado parece ser duplicado.",
+  "action": "Utilize um \"title\" ou \"slug\" com começo diferente.",
+  "status_code": 400,
+  "error_location_code": "MODEL:CONTENT:CHECK_FOR_CONTENT_UNIQUENESS:ALREADY_EXISTS",
+  "key": "slug"
+}

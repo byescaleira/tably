@@ -140,6 +140,7 @@ private struct AccountFailure: View {
 
 private struct AccountMenu: ToolbarContent {
     @Environment(AccountModel.self) private var account
+    @Environment(TablyNavigation.self) private var navigation
     @Environment(\.open) private var open
 
     var body: some ToolbarContent {
@@ -152,6 +153,13 @@ private struct AccountMenu: ToolbarContent {
         #else
             ToolbarItem(placement: .primaryAction) {
                 Menu {
+                    Button(account.newPostTitle, systemImage: "square.and.pencil") {
+                        navigation.present(.compose(.newPost))
+                    }
+                    Button(account.draftsTitle, systemImage: "tray") {
+                        open(.tabNewsDrafts, in: .account)
+                    }
+                    Divider()
                     Button(account.signOutTitle, systemImage: "rectangle.portrait.and.arrow.right")
                     {
                         account.confirmSignOut()

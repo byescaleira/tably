@@ -43,10 +43,10 @@ O TabNews escreve quase tudo em português e o Tably mira o mercado internaciona
 ## Como ficou (22/10/2026)
 
 - **Trechos:** cada parágrafo, título, item, citação e célula vira trechos de texto corrido; código, matemática, teclas, imagens, notas e quebras de linha separam os trechos e ficam como estão; o texto de um link é traduzido e o endereço fica. **Negrito, itálico, tachado e marca-texto dentro de uma frase se juntam à frase** para a tradução sair inteira, então a versão traduzida perde esse destaque (o original continua a um toque).
-- **Sessão:** a view guarda a `TranslationSession.Configuration` e chama `.translationTask`; cada pedido do model (`translationRequest`) cria ou invalida a configuração, e a ação entrega a sessão ao model, que traduz um alvo por vez em lote (`translations(from:)`).
+- **Sessão:** a view guarda a `TranslationSession.Configuration` e chama `.translationTask`; cada pedido do model (`translationRequest`) cria ou invalida a configuração, e a ação entrega a sessão ao model. O model só pede uma sessão quando a fila estava parada, roda uma execução por vez e, na mesma sessão, esvazia a fila enquanto o par de idiomas for o mesmo, cada alvo num lote (`translations(from:)`); a tradução só vale se o texto de origem não mudou até a resposta chegar, e um alvo que ficou sem idioma sai da fila.
 - **Falhas:** o sistema avisa quando o aparelho não traduz ou falta o idioma; o app mostra "Não foi possível traduzir" com "Tentar de novo". Cancelar volta ao original sem erro.
 - **Recarregar** o post ou os comentários com um texto novo descarta a tradução antiga.
-- **Debug:** `-tably.developer.sampleTranslation YES` troca o tradutor por um que põe tudo em maiúsculas, para ver e testar o layout traduzido no simulador.
+- **Debug:** `-tably.developer.sampleTranslation YES` troca o tradutor por um que põe tudo em maiúsculas, para ver e testar o layout traduzido no simulador; com o valor `fail` ele sempre falha, para o estado de erro.
 
 ## O que fica com você
 

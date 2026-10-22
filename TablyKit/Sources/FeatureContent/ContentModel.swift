@@ -15,7 +15,7 @@ public final class ContentModel {
 
     public let reference: PublicationReference
     public internal(set) var publication: Publication?
-    public private(set) var document: MarkdownDocument?
+    public internal(set) var document: MarkdownDocument?
     public private(set) var phase = Phase.loading
     public internal(set) var comments: [CommentNode] = []
     public internal(set) var commentsPhase = Phase.loading
@@ -29,7 +29,12 @@ public final class ContentModel {
     @ObservationIgnored var pendingAction: PendingAction?
     public internal(set) var composeRequest: ComposeTarget?
     public internal(set) var focusedCommentID: String?
+    public internal(set) var pendingDeletionID: String?
+    public internal(set) var isDeleting = false
+    public internal(set) var deletionError: TablyError?
+    public internal(set) var isPostDeleted = false
     @ObservationIgnored let session: SessionModel?
+    @ObservationIgnored let previewOwner: String?
     public internal(set) var translationStates: [TranslationTarget: TranslationState] = [:]
     public internal(set) var translationRequest = 0
     var translatedTitle: String?
@@ -52,7 +57,7 @@ public final class ContentModel {
         supportsTranslation: Bool = ContentModel.platformSupportsTranslation,
         isTranslationOn: @escaping @MainActor () -> Bool = { true },
         appLanguage: @escaping @Sendable () -> Locale.Language = { Locale.app.language },
-        session: SessionModel? = nil
+        session: SessionModel? = nil, previewOwner: String? = nil
     ) {
         self.reference = reference
         self.repositories = repositories
@@ -61,6 +66,7 @@ public final class ContentModel {
         self.isTranslationOn = isTranslationOn
         self.appLanguage = appLanguage
         self.session = session
+        self.previewOwner = previewOwner
     }
 
     var currentDate: Date { now() }

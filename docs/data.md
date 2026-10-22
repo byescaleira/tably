@@ -14,7 +14,7 @@ O que o app sabe sobre o TabNews: conteúdos, comentários, pessoas, a conta de 
 
 | Target | O que fica nele |
 | --- | --- |
-| `TablyDomain` | `Publication`, `PublicationReference`, `CommentNode`, `Person`, `Account`, `Capability`, `TabcoinTotals`, `Page`, `FeedQuery`, `PublicationDraft`, os protocolos `PublicationRepository`, `PersonRepository` e `AccountRepository`, e os casos novos de `TablyError` |
+| `TablyDomain` | `Publication`, `PublicationReference`, `CommentNode`, `Person`, `Account`, `Capability`, `TabcoinTotals`, `Page`, `FeedQuery`, `PublicationDraft` (com `status`), `ComposeTarget`, `LocalDraft`, `SentDraft`, os protocolos `DraftStore`, `PublicationRepository`, `PersonRepository` e `AccountRepository`, e os casos novos de `TablyError` |
 | `TablyData` | `TabNewsConversion` (payload → domínio), `TabNewsFailure` (`TabNewsError` → `TablyError`), `TabNewsGateway` (envio, token, cookie e expiração da sessão, por `SessionAccess`), `TabNewsPublicationRepository`, `TabNewsPersonRepository`, `TabNewsAccountRepository`, `SessionStore`, `KeychainCredentialStore`, o cache (`CacheStore`, `CachedPublicationEntity`, `CachedListEntity`, `CachedPublicationRepository`) |
 | `TablyDataTests` | Conversão, erros, repositórios sobre um transporte falso, sessão com um cofre falso e cache em memória |
 

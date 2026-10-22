@@ -23,7 +23,7 @@ struct SectionScreen: View {
                     ModelHost(
                         PersonModel(
                             username: username ?? "", repositories: session.repositories,
-                            isPlaceholder: username == nil)
+                            isPlaceholder: username == nil, isOwnProfile: true)
                     ) {
                         PersonScreen()
                     }

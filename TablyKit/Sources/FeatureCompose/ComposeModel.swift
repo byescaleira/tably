@@ -42,10 +42,17 @@ public final class ComposeModel {
     public private(set) var problem: TablyError?
     public private(set) var hasSavedDraft = false
     public private(set) var sentDraft: SentDraft?
+    public private(set) var original: Publication?
+    public private(set) var isLoadingOriginal = false
+    public private(set) var loadFailure: TablyError?
+    public var isShowingSavedGuide = false
+    public private(set) var wantsDrafts = false
     @ObservationIgnored private let repositories: Repositories
     @ObservationIgnored private let session: SessionModel?
-    @ObservationIgnored private let now: @Sendable () -> Date
+    @ObservationIgnored let now: @Sendable () -> Date
     @ObservationIgnored private var isRestored = false
+    @ObservationIgnored private var isFinished = false
+    @ObservationIgnored private var ownerID: String?
 
     public init(
         target: ComposeTarget, repositories: Repositories, session: SessionModel? = nil,
@@ -57,57 +64,37 @@ public final class ComposeModel {
         self.now = now
     }
 
-    public var isPost: Bool {
-        if case .reply = target { false } else { true }
+    public var localKey: String {
+        "\(ownerID ?? session?.account?.person.id ?? "")/\(target.draftKey)"
     }
-
-    public var isTabNewsDraft: Bool { sentDraft != nil }
-
-    public var isSending: Bool { submission != nil }
-
-    public var isPublishing: Bool { submission == .publishing }
-
-    public var isSavingToTabNews: Bool { submission == .savingDraft }
-
-    public var initialFocus: Field? { hasText ? nil : firstField }
-
-    public var textKey: [String] { [title, sourceURL, body] }
-
-    public func draft(_ status: PublicationDraft.Status = .published) -> PublicationDraft {
-        PublicationDraft(
-            parentID: target.parentID, title: isPost ? title : "", body: body,
-            sourceURL: isPost ? sourceURL : "", status: status)
-    }
-
-    public var isBodyTooLong: Bool { draft().problems.contains(.bodyTooLong) }
-
-    public var isTitleTooLong: Bool { draft().problems.contains(.titleTooLong) }
-
-    public var hasInvalidSource: Bool { draft().problems.contains(.invalidSourceURL) }
-
-    public var canSend: Bool { !isSending && draft().isValid }
-
-    public var canSaveToTabNews: Bool { isPost && canSend }
-
-    public var hasText: Bool { !draft().trimmedBody.isEmpty || !draft().trimmedTitle.isEmpty }
-
-    public var firstField: Field { isPost && title.isEmpty ? .title : .body }
 
     #if DEBUG
         nonisolated public static let longPreviewParent = "preview-long"
+        nonisolated public static let editPreview = PublicationReference(
+            username: "welovetech", slug: "sera-que-esse-sera-o-futuro-do-dev")
+        nonisolated public static let savedGuidePreview = PublicationReference(
+            username: "tably", slug: "preview-saved")
+        nonisolated public static let missingPreview = PublicationReference(
+            username: "tably", slug: "tably-post-that-does-not-exist")
     #endif
 
     public func start() async {
         guard !isRestored else { return }
         isRestored = true
+        if let session, session.isLoadingAccount { await session.loadAccount() }
+        ownerID = session?.account?.person.id ?? ""
         #if DEBUG
+            if target == .edit(Self.savedGuidePreview) {
+                isShowingSavedGuide = true
+                return
+            }
             if target.parentID == Self.longPreviewParent {
                 body = String(repeating: "TabNews ", count: PublicationDraft.bodyLimit / 8 + 1)
                 await renderPreview()
                 return
             }
         #endif
-        if case .edit(let reference) = target,
+        if case .edit(let reference, _) = target,
             let sent = await repositories.drafts.sentDrafts().first(where: {
                 $0.reference == reference
             })
@@ -116,14 +103,19 @@ public final class ComposeModel {
             title = sent.title
             sourceURL = sent.sourceURL
             body = sent.body
+        } else if case .edit(let reference, _) = target {
+            await loadOriginal(reference)
         }
-        if let saved = await repositories.drafts.draft(for: target.draftKey) {
-            title = saved.title
-            sourceURL = saved.sourceURL
-            body = saved.body
-            hasSavedDraft = true
-        }
+        await restoreLocalDraft()
         await renderPreview()
+    }
+
+    private func restoreLocalDraft() async {
+        guard let saved = await repositories.drafts.draft(for: localKey) else { return }
+        title = saved.title
+        sourceURL = saved.sourceURL
+        body = saved.body
+        hasSavedDraft = true
     }
 
     public func textChanged() async {
@@ -136,13 +128,18 @@ public final class ComposeModel {
     }
 
     public func saveDraft() async {
-        guard isRestored, !isSent else { return }
+        guard isRestored, !isSent, !isFinished, submission == nil else { return }
         let local = LocalDraft(
             title: isPost ? title : "", body: body, sourceURL: isPost ? sourceURL : "",
             updatedAt: now())
-        guard !matchesSentDraft(local) || hasSavedDraft else { return }
-        await repositories.drafts.save(local, for: target.draftKey)
-        hasSavedDraft = !local.isEmpty
+        guard !matchesStoredCopy(local) else {
+            guard hasSavedDraft else { return }
+            hasSavedDraft = false
+            await repositories.drafts.remove(localKey)
+            return
+        }
+        await repositories.drafts.save(local, for: localKey)
+        hasSavedDraft = true
     }
 
     public func renderPreview() async {
@@ -170,15 +167,52 @@ public final class ComposeModel {
 
     public func discard() async {
         isConfirmingDiscard = false
-        title = sentDraft?.title ?? ""
-        sourceURL = sentDraft?.sourceURL ?? ""
-        body = sentDraft?.body ?? ""
+        title = original?.title ?? sentDraft?.title ?? ""
+        sourceURL = original?.sourceURL?.absoluteString ?? sentDraft?.sourceURL ?? ""
+        body = original?.body ?? sentDraft?.body ?? ""
         hasSavedDraft = false
-        await repositories.drafts.remove(target.draftKey)
+        await repositories.drafts.remove(localKey)
         await renderPreview()
     }
 
-    private func matchesSentDraft(_ local: LocalDraft) -> Bool {
+    public func chooseAfterSaving(showingDrafts: Bool) {
+        wantsDrafts = showingDrafts
+        isShowingSavedGuide = false
+    }
+
+    public func savedGuideDismissed() {
+        isSent = true
+    }
+
+    public func retryOriginal() async {
+        guard case .edit(let reference, _) = target else { return }
+        loadFailure = nil
+        await loadOriginal(reference)
+        await restoreLocalDraft()
+        await renderPreview()
+    }
+
+    private func loadOriginal(_ reference: PublicationReference) async {
+        isLoadingOriginal = true
+        defer { isLoadingOriginal = false }
+        do {
+            let loaded = try await repositories.publications.publication(reference)
+            original = loaded
+            title = loaded.title ?? ""
+            sourceURL = loaded.sourceURL?.absoluteString ?? ""
+            body = loaded.body ?? ""
+        } catch is CancellationError {
+        } catch {
+            loadFailure = error as? TablyError ?? .onFetch
+        }
+    }
+
+    private func matchesStoredCopy(_ local: LocalDraft) -> Bool {
+        if let original {
+            return local.title == (isPost ? original.title ?? "" : "")
+                && local.body == original.body ?? ""
+                && local.sourceURL == (isPost ? original.sourceURL?.absoluteString ?? "" : "")
+        }
         guard let sentDraft else { return local.isEmpty }
         return local.title == sentDraft.title && local.body == sentDraft.body
             && local.sourceURL == sentDraft.sourceURL
@@ -191,12 +225,13 @@ public final class ComposeModel {
         let draft = draft(status)
         do {
             let saved: Publication
-            if case .edit(let reference) = target {
+            if case .edit(let reference, _) = target {
                 saved = try await repositories.publications.edit(reference, with: draft)
             } else {
                 saved = try await repositories.publications.publish(draft)
             }
-            await repositories.drafts.remove(target.draftKey)
+            isFinished = true
+            await repositories.drafts.remove(localKey)
             hasSavedDraft = false
             switch status {
             case .draft:
@@ -205,14 +240,26 @@ public final class ComposeModel {
                         reference: saved.reference, title: draft.trimmedTitle,
                         body: draft.trimmedBody, sourceURL: draft.trimmedSourceURL,
                         savedAt: now()))
+                guard target == .newPost else {
+                    isSent = true
+                    return
+                }
+                isShowingSavedGuide = true
+                return
             case .published:
                 await repositories.drafts.removeSent(saved.reference)
-                session?.didPublish(saved)
+                if original != nil {
+                    session?.didEdit(saved)
+                } else {
+                    session?.didPublish(saved)
+                }
             }
             isSent = true
         } catch is CancellationError {
         } catch {
+            submission = nil
             problem = error as? TablyError ?? .onSave
+            await saveDraft()
         }
     }
 }

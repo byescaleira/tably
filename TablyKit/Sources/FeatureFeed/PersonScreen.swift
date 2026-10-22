@@ -40,6 +40,10 @@ private struct PersonHeroSection: View {
             if person.showsHero {
                 PersonHero()
             }
+        } footer: {
+            if let note = person.balanceFooter {
+                Text(note)
+            }
         }
     }
 }

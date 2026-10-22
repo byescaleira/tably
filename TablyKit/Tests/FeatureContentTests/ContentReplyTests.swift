@@ -38,14 +38,28 @@ struct ContentReplyTests {
         #expect(content.composeRequest == nil)
     }
 
-    @Test func withoutAnAccountTheReplyWaitsForSignIn() async throws {
-        let (content, session) = try await model(signedIn: false)
+    @Test func withoutAnAccountTheReplyGoesThroughSignIn() async throws {
+        let (content, _) = try await model(signedIn: false)
         content.reply(to: "1")
-        #expect(content.accountRequest == 1)
-        #expect(content.composeRequest == nil)
-        await session.apply(.signedIn)
-        await content.resumePendingAction()
+        #expect(content.accountRequest == 0)
+        #expect(content.isSignedIn == false)
         #expect(content.composeRequest == .reply(parentID: "1", author: "filipe"))
+    }
+
+    @Test func aReplyWhileTheCommentsFailedReloadsThem() async throws {
+        let stub = StubContent(
+            result: .success(StubContent.post()), commentsResult: .failure(.offline))
+        var repositories = try stub.repositories()
+        repositories.account = SignedInAccount(username: "leitora")
+        let session = SessionModel(repositories: repositories)
+        await session.apply(.signedIn)
+        let content = ContentModel(
+            reference: StubContent.reference, repositories: repositories, session: session)
+        await content.start()
+        session.didPublish(published("z", under: "1"))
+        await content.insertPublished()
+        #expect(content.commentsFailure == .offline)
+        #expect(content.focusedCommentID == nil)
     }
 
     @Test func aPublishedReplyJoinsTheTreeOnce() async throws {
@@ -53,8 +67,8 @@ struct ContentReplyTests {
         let before = content.publication?.commentCount ?? 0
         content.toggle("a")
         session.didPublish(published("b", under: "a"))
-        content.insertPublished()
-        content.insertPublished()
+        await content.insertPublished()
+        await content.insertPublished()
         let rows = content.commentRows(maximumIndent: 4)
         #expect(rows.map(\.id) == ["a", "b"])
         #expect(rows.last?.depth == 1)
@@ -66,14 +80,14 @@ struct ContentReplyTests {
     @Test func aCommentOnThePostGoesToTheEnd() async throws {
         let (content, session) = try await model()
         session.didPublish(published("c", under: "1"))
-        content.insertPublished()
+        await content.insertPublished()
         #expect(content.commentRows(maximumIndent: 4).map(\.id) == ["a", "c"])
     }
 
     @Test func aReplyFromAnotherThreadIsIgnored() async throws {
         let (content, session) = try await model()
         session.didPublish(published("x", under: "elsewhere"))
-        content.insertPublished()
+        await content.insertPublished()
         #expect(content.commentRows(maximumIndent: 4).map(\.id) == ["a"])
         #expect(content.focusedCommentID == nil)
     }

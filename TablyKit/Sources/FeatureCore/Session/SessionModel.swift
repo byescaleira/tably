@@ -11,6 +11,7 @@ public final class SessionModel {
     public var hasExpired = false
     public private(set) var transferRequest: SessionTransferRequest?
     public private(set) var lastPublished: Publication?
+    public private(set) var lastEdited: Publication?
     @ObservationIgnored private var isObserving = false
     @ObservationIgnored private var hasState = false
     @ObservationIgnored private var isSigningOut = false
@@ -101,6 +102,10 @@ public final class SessionModel {
 
     public func didPublish(_ publication: Publication) {
         lastPublished = publication
+    }
+
+    public func didEdit(_ publication: Publication) {
+        lastEdited = publication
     }
 
     public var publishedRoute: Route? {

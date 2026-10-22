@@ -108,6 +108,17 @@ struct TabNewsPublicationRepositoryTests {
         #expect(bodies.last?.contains(#""status":"published""#) == true)
     }
 
+    @Test func aVoteRefusedForAnotherReasonKeepsTheServerMessage() async throws {
+        let transport = ScriptedTransport([
+            "POST /api/v1/contents/rafaelescaleira/post/tabcoins": try .fixture(
+                "error-validation", status: 400)
+        ])
+        await #expect(throws: TablyError.rejected("\"slug\" deve conter no mínimo 1 caractere.")) {
+            try await repository(transport, session: FakeSession(token: "token"))
+                .vote(reference, .up)
+        }
+    }
+
     @Test func anInvalidDraftNeverLeavesTheDevice() async throws {
         let transport = ScriptedTransport()
         await #expect(throws: TablyError.onSave) {

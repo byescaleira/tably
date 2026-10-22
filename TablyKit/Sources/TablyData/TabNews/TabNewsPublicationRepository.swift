@@ -85,7 +85,7 @@ struct TabNewsPublicationRepository: PublicationRepository {
                     try TabNewsRoutes.rateContent(
                         username: reference.username, slug: reference.slug, transaction)
                 ).value)
-        } catch TablyError.rejected {
+        } catch TablyError.badRequest {
             throw TablyError.voteLimit
         }
     }

@@ -74,6 +74,14 @@ struct ContentVoteTests {
         #expect(content.voteErrorText(on: "a") == TablyError.voteLimit.errorDescription)
     }
 
+    @Test func aCancelledVoteGoesBackWithoutAnError() async throws {
+        let (content, _, calls) = try await model()
+        calls.cancelVotes()
+        await content.vote(on: "1", .up)
+        #expect(content.tabcoins(of: "1") == 12)
+        #expect(content.voteErrorText(on: "1") == nil)
+    }
+
     @Test func theOptimisticTotalsMoveOneStep() {
         let totals = TabcoinTotals(balance: 5, credit: 6, debit: -1)
         #expect(

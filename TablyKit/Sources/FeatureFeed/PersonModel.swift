@@ -48,13 +48,16 @@ public final class PersonModel {
 
     public let isPlaceholder: Bool
 
+    public let isOwnProfile: Bool
+
     public init(
         username: String, repositories: Repositories, isPlaceholder: Bool = false,
-        now: @escaping @Sendable () -> Date = { .now }
+        isOwnProfile: Bool = false, now: @escaping @Sendable () -> Date = { .now }
     ) {
         self.username = username
         self.repositories = repositories
         self.isPlaceholder = isPlaceholder
+        self.isOwnProfile = isOwnProfile
         self.now = now
     }
 

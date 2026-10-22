@@ -38,7 +38,7 @@ private struct DraftsList: View {
                     DraftRow(draft: draft)
                 }
             } footer: {
-                FieldFooter(message: model.footer, error: model.errorMessage)
+                Text(model.footer)
             }
         }
         .readableWidth()
@@ -71,7 +71,7 @@ private struct DraftRow: View {
     }
 }
 
-private struct DraftRowLabel: View {
+struct DraftRowLabel: View {
     let title: String
     let detail: String
 

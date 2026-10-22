@@ -99,6 +99,7 @@ private struct CommentRowView: View {
                     }
                     CommentTranslationAction(row: row)
                     CommentReplyAction(row: row)
+                    OwnCommentActions(row: row)
                 }
                 .accessibilityActions {
                     if let author = row.author, let title = row.profileTitle {
@@ -107,6 +108,7 @@ private struct CommentRowView: View {
                     CommentTranslationAction(row: row)
                     CommentReplyAction(row: row)
                     CommentVoteActions(row: row)
+                    OwnCommentActions(row: row)
                 }
                 if content.showsVotes(on: row) {
                     VoteControl(id: row.id, isCompact: true)
@@ -277,6 +279,22 @@ private struct CommentReplyAction: View {
         if content.canReply(to: row.id) {
             Button(content.replyTitle, systemImage: "arrowshape.turn.up.left") {
                 content.reply(to: row.id)
+            }
+        }
+    }
+}
+
+private struct OwnCommentActions: View {
+    @Environment(ContentModel.self) private var content
+    let row: CommentRow
+
+    var body: some View {
+        if content.isOwn(row.id) {
+            Divider()
+            Button(content.editTitle, systemImage: "pencil") { content.edit(row.id) }
+            Divider()
+            Button(content.deleteTitle, systemImage: "trash", role: .destructive) {
+                content.confirmDeletion(of: row.id)
             }
         }
     }

@@ -10,7 +10,6 @@ public struct VoteState: Equatable, Sendable {
 
 enum PendingAction: Equatable {
     case vote(id: String, direction: VoteDirection)
-    case reply(id: String)
 }
 
 extension ContentModel {
@@ -67,7 +66,6 @@ extension ContentModel {
         pendingAction = nil
         switch pending {
         case .vote(let id, let direction): await vote(on: id, direction)
-        case .reply(let id): reply(to: id)
         }
     }
 

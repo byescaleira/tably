@@ -61,6 +61,16 @@ public final class TablyNavigation {
         opensBeside = Self.opensRoutesBeside && width >= .readableColumn + .inspectorIdeal
     }
 
+    public func openIfNeeded(_ route: Route, in section: AppSection) {
+        guard paths[section]?.last != route, inspector?.route != route,
+            inspectorPath.last != route
+        else {
+            selectedSection = section
+            return
+        }
+        open(route, in: section)
+    }
+
     public func open(_ route: Route, in section: AppSection) {
         open(route, in: section, beside: opensBeside)
     }

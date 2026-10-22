@@ -11,9 +11,9 @@ public struct ContentScreen: View {
 
     private var navigationTitle: String {
         #if os(iOS)
-            scrolledPastHeader ? content.title : ""
+            scrolledPastHeader ? content.displayedTitle : ""
         #else
-            content.title
+            content.displayedTitle
         #endif
     }
 
@@ -49,6 +49,7 @@ public struct ContentScreen: View {
         .fontDesign(.rounded)
         .toolbar { ContentToolbar() }
         .task { await content.start() }
+        .contentTranslation()
         .navigationTitle(navigationTitle)
         #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
@@ -105,6 +106,7 @@ private struct ContentHeader: View {
             .loading(content.isLoading)
             .modifier(LoadingAccessibility(isLoading: content.isLoading, label: "Loading post"))
             ContentSource()
+            TranslationControl(target: .post)
         }
     }
 }
@@ -189,7 +191,7 @@ private struct ContentBody: View {
     @Environment(ContentModel.self) private var content
 
     var body: some View {
-        if let document = content.document, content.hasBody {
+        if let document = content.displayedDocument, content.hasBody {
             Divider()
             MarkdownView(document)
         } else if content.isLoading {

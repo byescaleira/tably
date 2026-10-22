@@ -92,14 +92,17 @@ private struct CommentRowView: View {
                         open(.person(username: author), in: section)
                     }
                 }
+                CommentTranslationAction(row: row)
             }
             .accessibilityActions {
                 if let author = row.author, let title = row.profileTitle {
                     Button(title) { open(.person(username: author), in: section) }
                 }
+                CommentTranslationAction(row: row)
             }
             if !row.isCollapsed {
                 CommentBody(row: row)
+                TranslationControl(target: .comment(row.id), showsTranslateButton: false)
             }
         }
         .padding(.leading, CGFloat(row.depth) * (.spaceHairline + .spaceM))
@@ -159,7 +162,7 @@ private struct CommentBody: View {
     let row: CommentRow
 
     var body: some View {
-        if let document = content.document(of: row), !document.blocks.isEmpty {
+        if let document = content.displayedDocument(of: row), !document.blocks.isEmpty {
             MarkdownView(document)
         }
     }
@@ -195,6 +198,29 @@ struct ContentDiscussionLink: View {
                 if let error = content.discussionErrorText {
                     Text(error).font(.rowDetail).foregroundStyle(.secondary)
                 }
+            }
+        }
+    }
+}
+
+private struct CommentTranslationAction: View {
+    @Environment(ContentModel.self) private var content
+    let row: CommentRow
+
+    var body: some View {
+        let target = TranslationTarget.comment(row.id)
+        if content.canTranslate(target) {
+            switch content.translationState(of: target) {
+            case .original, .failed:
+                Button(content.translateTitle, systemImage: "translate") {
+                    content.translate(target)
+                }
+            case .translated:
+                Button(content.seeOriginalTitle, systemImage: "text.bubble") {
+                    content.showOriginal(target)
+                }
+            case .translating:
+                EmptyView()
             }
         }
     }

@@ -23,6 +23,16 @@ public final class ContentModel {
     public private(set) var isOpeningDiscussion = false
     public private(set) var discussionError: TablyError?
     var commentDocuments: [String: MarkdownDocument] = [:]
+    public internal(set) var translationStates: [TranslationTarget: TranslationState] = [:]
+    public internal(set) var translationRequest = 0
+    var translatedTitle: String?
+    var translatedDocument: MarkdownDocument?
+    var translatedComments: [String: MarkdownDocument] = [:]
+    var languages: [TranslationTarget: Locale.Language] = [:]
+    var translationQueue: [TranslationTarget] = []
+    @ObservationIgnored var isTranslatingQueue = false
+    @ObservationIgnored let supportsTranslation: Bool
+    @ObservationIgnored let appLanguage: @Sendable () -> Locale.Language
     @ObservationIgnored let repositories: Repositories
     @ObservationIgnored private let now: @Sendable () -> Date
     @ObservationIgnored private var request = 0
@@ -30,11 +40,15 @@ public final class ContentModel {
 
     public init(
         reference: PublicationReference, repositories: Repositories,
-        now: @escaping @Sendable () -> Date = { .now }
+        now: @escaping @Sendable () -> Date = { .now },
+        supportsTranslation: Bool = ContentModel.platformSupportsTranslation,
+        appLanguage: @escaping @Sendable () -> Locale.Language = { Locale.app.language }
     ) {
         self.reference = reference
         self.repositories = repositories
         self.now = now
+        self.supportsTranslation = supportsTranslation
+        self.appLanguage = appLanguage
     }
 
     var currentDate: Date { now() }
@@ -95,13 +109,19 @@ public final class ContentModel {
         do {
             let loaded = try await repositories.publications.publication(reference)
             let body = loaded.body ?? ""
-            let parsed = await Task.detached(priority: .userInitiated) {
-                MarkdownParser.parse(body)
+            let title = loaded.isComment ? "" : loaded.title ?? ""
+            let (parsed, language) = await Task.detached(priority: .userInitiated) {
+                let parsed = MarkdownParser.parse(body)
+                return (parsed, LanguageDetector.language(of: title + "\n" + parsed.plainText))
             }.value
             try Task.checkCancellation()
             guard current == request else { return }
+            if parsed != document || loaded.title != publication?.title {
+                forgetTranslation(of: .post)
+            }
             publication = loaded
             document = parsed
+            languages[.post] = language
             phase = .loaded
         } catch is CancellationError {
         } catch {

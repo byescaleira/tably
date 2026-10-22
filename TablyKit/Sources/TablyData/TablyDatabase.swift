@@ -8,15 +8,19 @@ public struct TablyDatabase: RepositoryProvider {
     let gateway: TabNewsGateway
     let cache: CacheStore
     let transfer: NetworkSessionTransfer
+    let drafts: any DraftStore
 
     init(
-        credentials: any CredentialStore, cache: CacheStore, client: TabNewsClient = TabNewsClient()
+        credentials: any CredentialStore, cache: CacheStore,
+        client: TabNewsClient = TabNewsClient(),
+        drafts: any DraftStore = MemoryDraftStore()
     ) {
         session = SessionStore(credentials: credentials)
         let gateway = TabNewsGateway(client: client, session: session)
         let account = TabNewsAccountRepository(gateway: gateway, session: session)
         self.gateway = gateway
         self.cache = cache
+        self.drafts = drafts
         transfer = NetworkSessionTransfer(session: session) {
             guard try await account.currentAccount() != nil else { throw TablyError.pairingFailed }
         }
@@ -26,7 +30,8 @@ public struct TablyDatabase: RepositoryProvider {
         let credentials: any CredentialStore =
             inMemory ? MemoryCredentialStore() : KeychainCredentialStore()
         return TablyDatabase(
-            credentials: credentials, cache: try CacheStore.open(inMemory: inMemory))
+            credentials: credentials, cache: try CacheStore.open(inMemory: inMemory),
+            drafts: inMemory ? MemoryDraftStore() : FileDraftStore.standard())
     }
 
     public var repositories: Repositories {
@@ -35,6 +40,6 @@ public struct TablyDatabase: RepositoryProvider {
                 network: TabNewsPublicationRepository(gateway: gateway), cache: cache),
             people: TabNewsPersonRepository(gateway: gateway),
             account: TabNewsAccountRepository(gateway: gateway, session: session),
-            transfer: transfer)
+            transfer: transfer, drafts: drafts)
     }
 }

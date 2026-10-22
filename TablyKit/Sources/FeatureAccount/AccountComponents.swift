@@ -58,31 +58,6 @@ struct AccountHeader: View {
     }
 }
 
-struct FieldFooter: View {
-    let message: AttributedString
-    let error: String?
-
-    init(message: String, error: String?) {
-        self.message = AttributedString(message)
-        self.error = error
-    }
-
-    init(message: AttributedString, error: String?) {
-        self.message = message
-        self.error = error
-    }
-
-    var body: some View {
-        if let error {
-            Label(error, systemImage: "exclamationmark.circle")
-                .foregroundStyle(.negative)
-                .onAppear { AccessibilityNotification.Announcement(error).post() }
-        } else {
-            Text(message)
-        }
-    }
-}
-
 struct LinkPasteField: View {
     let placeholder: String
     @Binding var text: String

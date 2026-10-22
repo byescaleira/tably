@@ -31,8 +31,11 @@ public struct ProfileEditorScreen: View {
             Section {
                 TextField(model.bioTitle, text: $model.bio, axis: .vertical)
                     .lineLimit(4...12)
-                CharacterCounter(text: model.bioCounter, label: model.bioCounterLabel)
-                    .frame(maxWidth: .infinity, alignment: .trailing)
+                CharacterCounter(
+                    text: model.bioCounter, label: model.bioCounterLabel,
+                    isOverLimit: model.isBioTooLong
+                )
+                .frame(maxWidth: .infinity, alignment: .trailing)
             } header: {
                 Text(model.bioTitle).sectionTitle()
             } footer: {
@@ -79,6 +82,7 @@ public struct ProfileEditorScreen: View {
                     Button("Cancel", systemImage: "xmark") {
                         if model.requestDiscard() { close() }
                     }
+                    .tint(Color.primary)
                     .disabled(model.isBusy)
                 }
             }
@@ -99,19 +103,6 @@ public struct ProfileEditorScreen: View {
         .navigationDestination(isPresented: $model.isShowingConfirmation) {
             EmailConfirmationScreen().environment(model)
         }
-    }
-}
-
-private struct CharacterCounter: View {
-    let text: String
-    let label: String
-
-    var body: some View {
-        Text(text)
-            .font(.rowDetail)
-            .foregroundStyle(.secondary)
-            .monospacedDigit()
-            .accessibilityLabel(label)
     }
 }
 

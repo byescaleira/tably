@@ -371,3 +371,14 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
 - **O que a pessoa qualificou vem do próprio app**: a API do TabNews não lista as qualificações de alguém, então o app registra as que ele faz (desde a 7.1); as feitas no site não aparecem.
 - **Sem busca no servidor**: a API não tem rota de busca; se a busca voltar, procura no que o app já tem.
 
+## 22/10/2026: etapa 7.2, comentar e responder
+
+- **Rascunho em arquivo, não no cache:** o `FileDraftStore` grava um JSON protegido por alvo no Application Support; o `TablyCache` pode ser apagado ao limpar o cache e levaria o texto junto.
+- **Cancelar não pergunta:** o rascunho já está salvo; quem quer apagar usa **Descartar rascunho**, que confirma num guia.
+- **Comentar fica embaixo do título Comentários**, na mesma família de botão de texto do Traduzir; responder a um comentário fica no menu e nas ações do VoiceOver, como Traduzir.
+- **O comentário publicado chega à tela pelo `SessionModel.lastPublished`:** a folha e o post não se conhecem (rotas), então o post observa a última publicação da sessão, insere o comentário no pai certo e rola até ele.
+- **Link de desenvolvedor `tably://developer/compose-reply`** abre a folha de resposta sem conta, para testar e conferir o desenho.
+- **Revisão de design da 7.2:** o rodapé com erro e o contador viraram componentes do `FeatureCore` (`FieldFooter`, que avisa o VoiceOver, e `CharacterCounter`, com `numericText`), usados também no editor de perfil; Traduzir e Comentar usam o mesmo `TextActionLabel`; o botão do post é "Add a Comment" (verbo) e o campo é "Comment" (substantivo); "Descartar" usa o mesmo verbo em todas as chaves de cada idioma (em russo deixou de ser igual a Cancelar).
+- **Rolar até o comentário novo usa `.smooth`**, a curva padrão (o caso não está na tabela de curvas do apple-sdd).
+- **Cancelar das folhas usa `.tint(Color.primary)`**, como os botões de barra pedem: corrigido na folha de resposta e nas de entrar, criar conta, recuperar senha e editar perfil.
+

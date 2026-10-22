@@ -10,6 +10,7 @@ public final class SessionModel {
     public private(set) var accountError: TablyError?
     public var hasExpired = false
     public private(set) var transferRequest: SessionTransferRequest?
+    public private(set) var lastPublished: Publication?
     @ObservationIgnored private var isObserving = false
     @ObservationIgnored private var hasState = false
     @ObservationIgnored private var isSigningOut = false
@@ -96,6 +97,10 @@ public final class SessionModel {
         guard let request = transferRequest else { return }
         transferRequest = nil
         await repositories.transfer.answer(request, approve: approve)
+    }
+
+    public func didPublish(_ publication: Publication) {
+        lastPublished = publication
     }
 
     public func closeExpiry(signIn: Bool) {

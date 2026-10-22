@@ -17,13 +17,13 @@ struct TranslationControl: View {
                     Button {
                         content.translate(target)
                     } label: {
-                        TranslationLabel(text: content.translateTitle)
+                        TextActionLabel(text: content.translateTitle, systemImage: "translate")
                     }
                     .buttonStyle(.plain)
                     .foregroundStyle(appTint)
                 }
             case .translating:
-                TranslationLabel(text: content.translatingLabel)
+                TextActionLabel(text: content.translatingLabel, systemImage: "translate")
                     .symbolEffect(.pulse, isActive: !reduceMotion)
                     .foregroundStyle(.secondary)
             case .translated:
@@ -49,11 +49,12 @@ struct TranslationControl: View {
     }
 }
 
-private struct TranslationLabel: View {
+struct TextActionLabel: View {
     let text: String
+    let systemImage: String
 
     var body: some View {
-        Label(text, systemImage: "translate")
+        Label(text, systemImage: systemImage)
             .font(.rowDetail.weight(.semibold))
             .frame(minHeight: .rowHeight, alignment: .leading)
             .contentShape(.rect)

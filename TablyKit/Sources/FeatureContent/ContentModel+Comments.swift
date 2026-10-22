@@ -76,21 +76,26 @@ extension ContentModel {
             return hasTranslatableComment
                 ? String(
                     appLocalized:
-                        "Click an author to collapse or expand the conversation. Control-click to see the profile or translate."
+                        "Click an author to collapse or expand the conversation. Control-click to reply, see the profile or translate."
                 )
                 : String(
                     appLocalized:
-                        "Click an author to collapse or expand the conversation. Control-click to see the profile."
+                        "Click an author to collapse or expand the conversation. Control-click to reply or see the profile."
                 )
+        #elseif os(tvOS)
+            return String(
+                appLocalized:
+                    "Tap an author to collapse or expand the conversation. Touch and hold to see the profile."
+            )
         #else
             return hasTranslatableComment
                 ? String(
                     appLocalized:
-                        "Tap an author to collapse or expand the conversation. Touch and hold to see the profile or translate."
+                        "Tap an author to collapse or expand the conversation. Touch and hold to reply, see the profile or translate."
                 )
                 : String(
                     appLocalized:
-                        "Tap an author to collapse or expand the conversation. Touch and hold to see the profile."
+                        "Tap an author to collapse or expand the conversation. Touch and hold to reply or see the profile."
                 )
         #endif
     }

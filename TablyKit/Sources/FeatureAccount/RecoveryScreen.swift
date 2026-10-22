@@ -38,6 +38,7 @@ public struct RecoveryScreen: View {
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
                 Button("Cancel", systemImage: "xmark") { close() }
+                    .tint(Color.primary)
                     .disabled(model.isBusy)
             }
             ToolbarItem(placement: .confirmationAction) {

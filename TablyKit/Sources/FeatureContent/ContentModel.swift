@@ -14,7 +14,7 @@ public final class ContentModel {
     public static let editedThreshold: TimeInterval = 60
 
     public let reference: PublicationReference
-    public private(set) var publication: Publication?
+    public internal(set) var publication: Publication?
     public private(set) var document: MarkdownDocument?
     public private(set) var phase = Phase.loading
     public internal(set) var comments: [CommentNode] = []
@@ -26,7 +26,9 @@ public final class ContentModel {
     var commentPublications: [String: Publication] = [:]
     public internal(set) var votes: [String: VoteState] = [:]
     public internal(set) var accountRequest = 0
-    @ObservationIgnored var pendingVote: PendingVote?
+    @ObservationIgnored var pendingAction: PendingAction?
+    public internal(set) var composeRequest: ComposeTarget?
+    public internal(set) var focusedCommentID: String?
     @ObservationIgnored let session: SessionModel?
     public internal(set) var translationStates: [TranslationTarget: TranslationState] = [:]
     public internal(set) var translationRequest = 0

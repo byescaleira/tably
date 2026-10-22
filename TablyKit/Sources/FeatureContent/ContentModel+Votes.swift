@@ -8,9 +8,9 @@ public struct VoteState: Equatable, Sendable {
     public var error: TablyError?
 }
 
-struct PendingVote: Equatable {
-    let id: String
-    let direction: VoteDirection
+enum PendingAction: Equatable {
+    case vote(id: String, direction: VoteDirection)
+    case reply(id: String)
 }
 
 extension ContentModel {
@@ -45,11 +45,11 @@ extension ContentModel {
     public func vote(on id: String, _ direction: VoteDirection) async {
         guard canVote(on: id), !isSendingVote(on: id), let content = votable(id) else { return }
         guard session?.isSignedIn == true else {
-            pendingVote = PendingVote(id: id, direction: direction)
+            pendingAction = .vote(id: id, direction: direction)
             accountRequest += 1
             return
         }
-        pendingVote = nil
+        pendingAction = nil
         let previous = votes[id]?.totals ?? content.tabcoins
         votes[id] = VoteState(totals: Self.optimistic(previous, direction), isSending: true)
         do {
@@ -62,10 +62,13 @@ extension ContentModel {
         }
     }
 
-    public func resumePendingVote() async {
-        guard session?.isSignedIn == true, let pending = pendingVote else { return }
-        pendingVote = nil
-        await vote(on: pending.id, pending.direction)
+    public func resumePendingAction() async {
+        guard session?.isSignedIn == true, let pending = pendingAction else { return }
+        pendingAction = nil
+        switch pending {
+        case .vote(let id, let direction): await vote(on: id, direction)
+        case .reply(let id): reply(to: id)
+        }
     }
 
     public var votablePostID: String? {
@@ -91,15 +94,15 @@ extension ContentModel {
         }
     #endif
 
-    public func cancelPendingVote() {
-        pendingVote = nil
+    public func cancelPendingAction() {
+        pendingAction = nil
     }
 
     public func tabcoinsText(on id: String) -> String {
         String(appLocalized: "\(tabcoins(of: id)) tabcoins")
     }
 
-    var hasPendingVote: Bool { pendingVote != nil }
+    var hasPendingAction: Bool { pendingAction != nil }
 
     func votable(_ id: String) -> Publication? {
         if let publication, publication.id == id { return publication }

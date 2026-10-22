@@ -14,7 +14,7 @@ extension ContentModel {
 
     public var bylineAuthor: String? { isComment ? nil : author }
 
-    public var headerTitle: String { isLoading ? exampleTitle : title }
+    public var headerTitle: String { isLoading ? exampleTitle : displayedTitle }
 
     public static let placeholderLines = (1...6).map { String(repeating: "Tably ", count: 10 + $0) }
 

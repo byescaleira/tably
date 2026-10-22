@@ -13,9 +13,8 @@ O TabNews escreve quase tudo em português e o Tably mira o mercado internaciona
 
 | Target | O que fica nele |
 | --- | --- |
-| `TablyMarkdown` | Extrair os trechos traduzíveis de um `MarkdownDocument` e montar o documento de volta com as traduções, sem tocar em código e links (puro, testado) |
-| `FeatureContent` | `ContentModel` com o estado da tradução (original, traduzindo, traduzido, erro), o idioma de origem detectado e o de destino (o idioma do app); botão "Traduzir"/"Ver original" no post e no menu de cada comentário |
-| `FeatureCore` | Um adaptador fino do `TranslationSession` atrás de um protocolo, para os testes trocarem por um tradutor falso |
+| `TablyMarkdown` | `MarkdownDocument.translatableTexts` e `translated(_:)`: os trechos traduzíveis e o documento montado de volta com as traduções, sem tocar em código e links (puro, testado) |
+| `FeatureContent` | `ContentModel` com o estado da tradução por alvo (post ou comentário: original, traduzindo, traduzido, erro), o idioma detectado e o do app; o protocolo `ContentTranslator` e o `SessionTranslator` sobre o `TranslationSession` (só iPhone, iPad e Mac); `TranslationControl` no cabeçalho do post e embaixo de cada comentário traduzido; Traduzir/Ver original no menu de cada comentário |
 
 ## Mecânicas e regras
 
@@ -41,6 +40,14 @@ O TabNews escreve quase tudo em português e o Tably mira o mercado internaciona
 4. **Textos:** chaves novas nos 10 idiomas.
 5. **Verificação:** no simulador do iPhone e no Mac (o simulador baixa os idiomas como o aparelho), no escuro e no AX3.
 
+## Como ficou (22/10/2026)
+
+- **Trechos:** cada parágrafo, título, item, citação e célula vira trechos de texto corrido; código, matemática, teclas, imagens, notas e quebras de linha separam os trechos e ficam como estão; o texto de um link é traduzido e o endereço fica. **Negrito, itálico, tachado e marca-texto dentro de uma frase se juntam à frase** para a tradução sair inteira, então a versão traduzida perde esse destaque (o original continua a um toque).
+- **Sessão:** a view guarda a `TranslationSession.Configuration` e chama `.translationTask`; cada pedido do model (`translationRequest`) cria ou invalida a configuração, e a ação entrega a sessão ao model, que traduz um alvo por vez em lote (`translations(from:)`).
+- **Falhas:** o sistema avisa quando o aparelho não traduz ou falta o idioma; o app mostra "Não foi possível traduzir" com "Tentar de novo". Cancelar volta ao original sem erro.
+- **Recarregar** o post ou os comentários com um texto novo descarta a tradução antiga.
+- **Debug:** `-tably.developer.sampleTranslation YES` troca o tradutor por um que põe tudo em maiúsculas, para ver e testar o layout traduzido no simulador.
+
 ## O que fica com você
 
-- Conferir a qualidade da tradução de posts técnicos reais (código, termos em inglês) no seu aparelho.
+- Conferir a qualidade da tradução de posts técnicos reais (código, termos em inglês) no seu aparelho. **O simulador não traduz** (o framework responde que o aparelho não tem suporte) e o app do Mac exige macOS 27, que este Mac ainda não tem; a tradução real só foi vista pelo caminho de erro.

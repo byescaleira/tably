@@ -20,13 +20,21 @@ extension ContentModel {
         do {
             let loaded = try await repositories.publications.comments(of: reference)
             let bodies = Self.bodies(of: loaded)
-            let documents = await Task.detached(priority: .userInitiated) {
-                bodies.mapValues { MarkdownParser.parse($0) }
+            let parsed = await Task.detached(priority: .userInitiated) {
+                bodies.mapValues { body in
+                    let document = MarkdownParser.parse(body)
+                    return (document, LanguageDetector.language(of: document.plainText))
+                }
             }.value
             try Task.checkCancellation()
             guard current == commentsRequest else { return }
+            let documents = parsed.mapValues(\.0)
+            for (id, document) in commentDocuments where documents[id] != document {
+                forgetTranslation(of: .comment(id))
+            }
             comments = loaded
             commentDocuments = documents
+            for (id, entry) in parsed { languages[.comment(id)] = entry.1 }
             commentsPhase = .loaded
         } catch is CancellationError {
         } catch {
@@ -62,11 +70,32 @@ extension ContentModel {
     public var emptyCommentsText: String { String(appLocalized: "No comments yet") }
 
     public var commentsFooter: String? {
-        commentsPhase == .loaded && !comments.isEmpty
-            ? String(
-                appLocalized:
-                    "Tap an author to collapse or expand the conversation. Touch and hold to see the profile."
-            ) : nil
+        guard commentsPhase == .loaded, !comments.isEmpty else { return nil }
+        #if os(macOS)
+            return hasTranslatableComment
+                ? String(
+                    appLocalized:
+                        "Click an author to collapse or expand the conversation. Control-click to see the profile or translate."
+                )
+                : String(
+                    appLocalized:
+                        "Click an author to collapse or expand the conversation. Control-click to see the profile."
+                )
+        #else
+            return hasTranslatableComment
+                ? String(
+                    appLocalized:
+                        "Tap an author to collapse or expand the conversation. Touch and hold to see the profile or translate."
+                )
+                : String(
+                    appLocalized:
+                        "Tap an author to collapse or expand the conversation. Touch and hold to see the profile."
+                )
+        #endif
+    }
+
+    public var hasTranslatableComment: Bool {
+        commentDocuments.keys.contains { canTranslate(.comment($0)) }
     }
 
     public var placeholderComment: (author: String, details: String, body: String) {

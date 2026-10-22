@@ -328,3 +328,13 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
 - **"Já está em uso" só quando o TabNews diz isso:** e-mail e nome de usuário tomados exigem `ALREADY_EXISTS` (ou, para o nome reservado, `any.invalid`); outras recusas de formato mostram a mensagem do servidor.
 - **O nome do serviço `tably-session` mora em `SessionTransferEndpoint.service`** (o `Info.plist` repete o texto porque não lê código).
 
+## 22/10/2026: etapa 6.6, traduzir posts e comentários
+
+- **Destaques dentro da frase somem na tradução:** negrito, itálico, tachado e marca-texto se juntam ao texto em volta para o tradutor receber a frase inteira; traduzir pedaço por pedaço quebraria a ordem das palavras. Código, links, matemática e quebras de linha continuam separando os trechos. A tradução com `AttributedString` e `skipsTranslation` (iOS 26.4) pode manter os destaques, mas depende de o framework preservar atributos próprios, o que só dá para conferir num aparelho; fica no backlog.
+- **O tradutor mora no `FeatureContent`**, não no `FeatureCore` como a spec previa: só o post e os comentários usam, e o `TranslationSession` só existe no iPhone, iPad e Mac.
+- **Comentário traduz pelo menu (tocar e segurar) e pelas ações do VoiceOver**, para não pôr um botão em cada comentário; o rodapé dos comentários passou a dizer "ver o perfil ou traduzir" onde a tradução existe.
+- **Idioma de origem:** `NLLanguageRecognizer` sobre os primeiros 2.000 caracteres; abaixo de 60% de confiança, português.
+- **Uma sessão por vez (revisão de código):** o model só pede uma sessão quando a fila estava parada; a execução esvazia a fila enquanto o par de idiomas for o mesmo e ignora uma segunda execução simultânea. A tradução guarda o texto de origem e só vale se ele não mudou até a resposta chegar.
+- **Exceção de estilo: `SessionTranslator` é `@unchecked Sendable` sem trava.** O `TranslationSession` do SDK do Xcode 27 é uma classe sem `Sendable` e o método `translations(from:)` sai do ator de quem chama; com o protocolo `@MainActor` ou com `nonisolated(nonsending)` o compilador recusa ("sending self.session risks causing data races"). A sessão nunca é compartilhada: ela vive só dentro da ação do `.translationTask`, que aguarda o model até o fim, e uma execução por vez é garantida pelo model.
+- **Rodapé dos comentários:** fala em traduzir só quando algum comentário pode ser traduzido; no Mac diz "Click" e "Control-click" (revisão de design).
+

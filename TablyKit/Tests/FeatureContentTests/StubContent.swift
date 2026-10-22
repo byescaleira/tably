@@ -42,7 +42,9 @@ struct StubContent: PublicationRepository {
     func publication(_ reference: PublicationReference) async throws -> Publication {
         calls.record()
         if calls.isFailing { throw TablyError.serverUnavailable }
-        return try result.get()
+        var post = try result.get()
+        if calls.isEdited { post.body = (post.body ?? "") + "\n\nAtualizado depois." }
+        return post
     }
 
     func feed(_ query: FeedQuery) async throws -> Page<Publication> {
@@ -56,7 +58,13 @@ struct StubContent: PublicationRepository {
     func comments(of reference: PublicationReference) async throws -> [CommentNode] {
         calls.record()
         if calls.isFailing { throw TablyError.serverUnavailable }
-        return try commentsResult.get()
+        let nodes = try commentsResult.get()
+        guard calls.isEdited else { return nodes }
+        return nodes.map { node in
+            guard case .comment(var comment, let replies) = node else { return node }
+            comment.body = (comment.body ?? "") + " Atualizado depois."
+            return .comment(comment, replies: replies)
+        }
     }
 
     func parent(of reference: PublicationReference) async throws -> Publication {
@@ -93,11 +101,13 @@ struct StubContent: PublicationRepository {
 }
 
 final class Calls: Sendable {
-    private let storage = Mutex((count: 0, isFailing: false))
+    private let storage = Mutex((count: 0, isFailing: false, isEdited: false))
 
     var count: Int { storage.withLock { $0.count } }
 
     var isFailing: Bool { storage.withLock { $0.isFailing } }
+
+    var isEdited: Bool { storage.withLock { $0.isEdited } }
 
     func record() {
         storage.withLock { $0.count += 1 }
@@ -105,5 +115,9 @@ final class Calls: Sendable {
 
     func fail() {
         storage.withLock { $0.isFailing = true }
+    }
+
+    func edit() {
+        storage.withLock { $0.isEdited = true }
     }
 }

@@ -72,11 +72,8 @@ import XCTest
             app.launch()
             let comment = app.buttons.matching(NSPredicate(format: "value == 'Expanded'"))
                 .firstMatch
-            var swipes = 0
-            while !(comment.exists && comment.isHittable) && swipes < 10 {
-                app.swipeUp()
-                swipes += 1
-            }
+            XCTAssertTrue(comment.waitForExistence(timeout: 30))
+            scroll(app.windows.firstMatch, to: comment)
             XCTAssertTrue(comment.isHittable)
             let label = comment.label
             comment.tap()
@@ -132,6 +129,76 @@ import XCTest
             XCUIDevice.shared.orientation = .landscapeLeft
             XCTAssertTrue(app.buttons["Posts"].firstMatch.waitForExistence(timeout: 5))
             capture("profile-landscape")
+        }
+
+        @MainActor func testThePostAndACommentTranslateInPlace() {
+            let app = XCUIApplication.tably()
+            app.launchArguments += [
+                "-tably.developer.sampleTranslation", "YES",
+                "-tably.developer.openURL",
+                "tably://welovetech/sera-que-esse-sera-o-futuro-do-dev",
+            ]
+            app.launch()
+            let translate = app.buttons["Translate"]
+            XCTAssertTrue(translate.waitForExistence(timeout: 30))
+            let post = app.windows.firstMatch
+            scroll(post, to: translate)
+            capture("translation-offer")
+            translate.tap()
+            let original = app.buttons["See Original"]
+            XCTAssertTrue(original.waitForExistence(timeout: 10))
+            XCTAssertTrue(app.staticTexts["Translated from Portuguese"].exists)
+            XCTAssertTrue(app.staticTexts["SERÁ QUE ESSE SERÁ O FUTURO DO DEV?"].exists)
+            capture("translation-post")
+            original.tap()
+            XCTAssertTrue(translate.waitForExistence(timeout: 5))
+            XCTAssertTrue(app.staticTexts["Será que esse será o futuro do dev?"].exists)
+            let comment = app.buttons.matching(NSPredicate(format: "value == 'Expanded'"))
+                .firstMatch
+            scroll(post, to: comment)
+            XCTAssertTrue(comment.isHittable)
+            comment.press(forDuration: 1)
+            let menuTranslate = app.collectionViews.buttons["Translate"]
+            XCTAssertTrue(menuTranslate.waitForExistence(timeout: 5))
+            menuTranslate.tap()
+            let commentOriginal = app.buttons["See Original"]
+            XCTAssertTrue(commentOriginal.waitForExistence(timeout: 10))
+            capture("translation-comment")
+            scroll(post, to: commentOriginal)
+            capture("translation-comment-control")
+        }
+
+        @MainActor func testAFailedTranslationOffersAnotherTry() {
+            let app = XCUIApplication.tably()
+            app.launchArguments += [
+                "-tably.developer.sampleTranslation", "fail",
+                "-tably.developer.openURL",
+                "tably://welovetech/sera-que-esse-sera-o-futuro-do-dev",
+            ]
+            app.launch()
+            let translate = app.buttons["Translate"]
+            XCTAssertTrue(translate.waitForExistence(timeout: 30))
+            let post = app.windows.firstMatch
+            scroll(post, to: translate)
+            translate.tap()
+            XCTAssertTrue(
+                app.staticTexts["Couldn't translate this post."].waitForExistence(timeout: 10))
+            let retry = app.buttons["Try Again"]
+            XCTAssertTrue(retry.exists)
+            scroll(post, to: retry)
+            capture("translation-failure")
+        }
+
+        @MainActor private func scroll(_ container: XCUIElement, to element: XCUIElement) {
+            var drags = 0
+            while !(element.exists && element.isHittable) && drags < 80 {
+                container.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.8))
+                    .press(
+                        forDuration: 0.05,
+                        thenDragTo: container.coordinate(
+                            withNormalizedOffset: CGVector(dx: 0.85, dy: 0.2)))
+                drags += 1
+            }
         }
 
         @MainActor private func capture(_ name: String) {

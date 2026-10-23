@@ -64,6 +64,7 @@ struct ContentVoteTests {
         #expect(content.tabcoins(of: "1") == 20)
         #expect(content.voteErrorText(on: "1") == nil)
         #expect(!content.isSendingVote(on: "1"))
+        #expect(content.celebrations == 1)
     }
 
     @Test func aRefusedVoteGoesBackAndSaysWhy() async throws {
@@ -72,6 +73,7 @@ struct ContentVoteTests {
         await content.vote(on: "a", .down)
         #expect(content.tabcoins(of: "a") == 1)
         #expect(content.voteErrorText(on: "a") == TablyError.voteLimit.errorDescription)
+        #expect(content.celebrations == 0)
     }
 
     @Test func aCancelledVoteGoesBackWithoutAnError() async throws {

@@ -83,6 +83,11 @@ public struct ContentScreen: View {
                     .onDisappear {
                         Task { await content.readingProgressChanged(reading.progress, force: true) }
                     }
+                    .onChange(of: content.commentsScrollRequest) {
+                        withAnimation(reduceMotion ? nil : .smooth) {
+                            proxy.scrollTo(ContentModel.commentsAnchor, anchor: .top)
+                        }
+                    }
                     .onChange(of: content.focusedCommentID) { _, id in
                         guard let id else { return }
                         withAnimation(reduceMotion ? nil : .smooth) {
@@ -92,10 +97,15 @@ public struct ContentScreen: View {
                 }
             }
         }
+        .overlay {
+            ConfettiRain(trigger: content.celebrations).ignoresSafeArea()
+        }
+        .sensoryFeedback(.impact(weight: .light), trigger: content.celebrations)
         .background(.groupedBackground)
         .fontDesign(.rounded)
         .toolbar { ContentToolbar() }
         .task { await content.start() }
+        .modifier(ListenPreparation())
         .contentTranslation()
         .modifier(ContentParticipation())
         .navigationTitle(navigationTitle)
@@ -114,6 +124,7 @@ private struct ContentToolbar: ToolbarContent {
     @Environment(ContentModel.self) private var content
 
     var body: some ToolbarContent {
+        ContentListenItem()
         if content.canLike {
             ToolbarItem(placement: .primaryAction) {
                 Button(content.likeTitle, systemImage: "heart") {
@@ -151,122 +162,6 @@ private struct ContentToolbar: ToolbarContent {
                 }
             }
         #endif
-    }
-}
-
-private struct ContentHeader: View {
-    @Environment(ContentModel.self) private var content
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: .spaceS) {
-            VStack(alignment: .leading, spacing: .spaceS) {
-                Text(content.headerTitle)
-                    .font(.titleLarge)
-                    .accessibilityAddTraits(.isHeader)
-                if let author = content.bylineAuthor {
-                    AuthorButton(author: author)
-                }
-                VStack(alignment: .leading, spacing: .space2XS) {
-                    if let date = content.dateText {
-                        Text(date)
-                    }
-                    AdaptiveStack(spacing: .spaceS) {
-                        Text(content.statsText)
-                        if let edited = content.editedText {
-                            Chip(edited, color: .secondary)
-                        }
-                    }
-                }
-                .font(.rowDetail)
-                .foregroundStyle(.secondary)
-                .accessibilityElement(children: .combine)
-                .accessibilityLabel(content.accessibilityDetails)
-            }
-            .loading(content.isLoading)
-            .modifier(LoadingAccessibility(isLoading: content.isLoading, label: "Loading post"))
-            if let id = content.votablePostID {
-                VoteControl(id: id)
-            }
-            ContentSource()
-            TranslationControl(target: .post)
-            SummaryControl()
-        }
-    }
-}
-
-private struct LoadingAccessibility: ViewModifier {
-    let isLoading: Bool
-    let label: LocalizedStringKey
-
-    func body(content: Content) -> some View {
-        if isLoading {
-            content.accessibilityElement(children: .ignore).accessibilityLabel(Text(label))
-        } else {
-            content
-        }
-    }
-}
-
-private struct AuthorButton: View {
-    @Environment(ContentModel.self) private var content
-    @Environment(\.open) private var open
-    @Environment(\.navigationSection) private var section
-    let author: String
-
-    var body: some View {
-        Button {
-            open(.person(username: author), in: section)
-        } label: {
-            HStack(spacing: .spaceXS) {
-                Text(author).font(.rowTitle)
-                Image(systemName: "chevron.forward")
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(.tertiary)
-            }
-            .foregroundStyle(.secondary)
-            .frame(minHeight: .rowHeight)
-            .contentShape(.rect)
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel(content.authorProfileTitle)
-    }
-}
-
-private struct ContentSource: View {
-    @Environment(ContentModel.self) private var content
-    @Environment(\.appTint) private var appTint
-
-    var body: some View {
-        if let url = content.sourceURL, let text = content.sourceText {
-            #if os(tvOS)
-                SourceLabel(text: text, isLink: false)
-                    .foregroundStyle(.secondary)
-            #else
-                Link(destination: url) { SourceLabel(text: text, isLink: true) }
-                    .foregroundStyle(appTint)
-                    .accessibilityLabel(text)
-            #endif
-        }
-    }
-}
-
-private struct SourceLabel: View {
-    let text: String
-    let isLink: Bool
-
-    var body: some View {
-        HStack(spacing: .spaceXS) {
-            Image(systemName: "link").imageScale(.small)
-            Text(text)
-            if isLink {
-                Image(systemName: "arrow.up.right")
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(.tertiary)
-            }
-        }
-        .font(.rowDetail.weight(.semibold))
-        .frame(minHeight: .rowHeight, alignment: .leading)
-        .contentShape(.rect)
     }
 }
 

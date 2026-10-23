@@ -110,8 +110,11 @@ struct ContentModelTests {
         #expect(content.sourceDomain == "github.com")
         #expect(content.sourceText == String(appLocalized: "Source: \("github.com")"))
         #expect(content.dateText?.contains(" · ") == true)
-        #expect(!content.statsText.contains("tabcoins"))
-        #expect(!content.accessibilityDetails.contains(" · "))
+        #expect(content.statsText == nil)
+        #expect(!content.bylineDetails.contains(" · "))
+        #expect(
+            content.commentsCountText == String(appLocalized: "\(post.commentCount ?? 0) comments"))
+        #expect(content.authorSymbol == "f.circle.fill")
         #expect(content.tabcoinsText(on: "1") == String(appLocalized: "\(12) tabcoins"))
         #expect(content.authorProfileTitle == String(appLocalized: "View Profile of \("filipe")"))
     }

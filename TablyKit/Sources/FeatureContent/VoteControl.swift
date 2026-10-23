@@ -8,13 +8,14 @@ struct VoteControl: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let id: String
     var isCompact = false
+    var showsError = true
 
     var body: some View {
         VStack(alignment: .leading, spacing: .space2XS) {
             VoteButtons(id: id, isCompact: isCompact)
                 .animation(reduceMotion ? nil : .snappy, value: content.tabcoins(of: id))
-                .modifier(VoteSurface(isOn: !isCompact && content.canVote(on: id)))
-            if !isCompact {
+                .modifier(VoteSurface(isOn: !isCompact, isInteractive: content.canVote(on: id)))
+            if !isCompact && showsError {
                 VoteError(id: id)
             }
         }
@@ -43,17 +44,20 @@ private struct VoteButtons: View {
     var body: some View {
         HStack(spacing: .space2XS) {
             if content.canVote(on: id) {
-                VoteButton(id: id, direction: .up)
+                VoteButton(id: id, direction: .up, isCompact: isCompact)
             }
             Text(content.tabcoinsCountText(on: id, isCompact: isCompact))
-                .font(.rowDetail.weight(.semibold))
+                .font(isCompact ? .rowDetail.weight(.semibold) : .subheadline.weight(.bold))
                 .monospacedDigit()
+                .lineLimit(1)
                 .contentTransition(.numericText(value: Double(content.tabcoins(of: id))))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(isCompact ? AnyShapeStyle(.secondary) : AnyShapeStyle(.primary))
+                .padding(.horizontal, isCompact || content.canVote(on: id) ? 0 : .spaceL)
+                .frame(minHeight: isCompact ? nil : .rowHeight)
                 .accessibilityLabel(content.tabcoinsText(on: id))
                 .accessibilityHidden(content.canVote(on: id))
             if content.canVote(on: id) {
-                VoteButton(id: id, direction: .down)
+                VoteButton(id: id, direction: .down, isCompact: isCompact)
             }
         }
     }
@@ -61,10 +65,11 @@ private struct VoteButtons: View {
 
 private struct VoteSurface: ViewModifier {
     let isOn: Bool
+    let isInteractive: Bool
 
     func body(content: Content) -> some View {
         if isOn {
-            content.surface(in: .capsule, interactive: true)
+            content.surface(in: .capsule, interactive: isInteractive)
         } else {
             content
         }
@@ -76,13 +81,15 @@ private struct VoteButton: View {
     @Environment(\.appTint) private var appTint
     let id: String
     let direction: VoteDirection
+    let isCompact: Bool
 
     var body: some View {
         Button {
             Task { await content.vote(on: id, direction) }
         } label: {
             Image(systemName: direction.symbol)
-                .font(.footnote.weight(.semibold))
+                .font(isCompact ? .footnote.weight(.semibold) : .subheadline.weight(.bold))
+                .symbolEffect(.bounce, value: content.tabcoins(of: id))
                 .frame(minWidth: .rowHeight, minHeight: .rowHeight)
                 .contentShape(.rect)
         }

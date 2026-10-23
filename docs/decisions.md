@@ -546,3 +546,23 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
 - **Saíram o catálogo da VPS, o leitor de zip, o transporte de download e as ferramentas Piper:** ficaram sem uso com o Pocket TTS.
 - **O app apaga a pasta `fluidaudio` do teste técnico:** os modelos baixados nos builds de desenvolvimento ficavam lá, com uns 2,4 GB.
 - **A voz padrão se chama Tabby** (decisão do usuário): um personagem original com a voz do Rafael, sem o nome dele. A ideia de um personagem que lembrasse o Filipe Deschamps ficou de fora porque passaria a impressão de ser a voz dele, ou um endosso.
+
+## 23/10/2026: etapa 7c.4b (ouvir o post)
+
+- **Streaming numa sessão só:** gerar frase a frase repetia o processamento da voz a cada chamada, e frases curtas travavam o áudio (relato do usuário). Agora o post vai numa `PocketTtsSession` e o áudio toca em `AVAudioEngine` conforme chega.
+- **CPU em vez de CPU e GPU:** com a tela bloqueada o iOS nega a GPU e a leitura falhava. A velocidade só na CPU ainda precisa ser medida no aparelho.
+- **Parar encerra tudo** (pedido do usuário): acessório, sessão de áudio e Now Playing somem juntos.
+- **Rodapé do player redesenhado** (crítica do usuário: "tudo mini, mal distribuído"): controles grandes e opções em três colunas, num painel de vidro com a largura toda.
+- **Interrupções pela notificação nova do iOS 27** (`didBecomeInactiveNotification`); a antiga ficou obsoleta.
+
+## 23/10/2026: cabeçalho do post e confete
+
+- **Crítica antes do redesenho** (feita a pedido do usuário):
+  - tudo ficava empilhado à esquerda e a metade direita, vazia;
+  - Traduzir e Resumir gastavam uma linha inteira cada;
+  - os tabcoins eram uma cápsula pequena e cinza;
+  - o autor era só um texto.
+- **O novo cabeçalho** usa a largura em duas linhas de cápsulas, e o autor vira uma linha com avatar.
+- **O total de comentários saiu da linha de metadados e virou ação:** leva até a discussão.
+- **Confete ao dar um tabcoin** (pedido do usuário): aparece no toque, junto com o total otimista, e não espera a resposta do servidor. Só no voto para cima. O háptico é leve e não de sucesso, porque o voto ainda pode ser recusado.
+

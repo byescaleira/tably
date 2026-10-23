@@ -33,12 +33,9 @@ extension ContentModel {
         isEdited ? String(appLocalized: "Edited") : nil
     }
 
-    public var statsText: String { statsParts.joined(separator: " · ") }
-
-    private var statsParts: [String] {
-        let comments = String(appLocalized: "\(publication?.commentCount ?? 0) comments")
-        guard !Self.showsVoteControls else { return [comments] }
-        return [String(appLocalized: "\(publication?.tabcoins.balance ?? 0) tabcoins"), comments]
+    public var statsText: String? {
+        guard !Self.showsVoteControls else { return nil }
+        return String(appLocalized: "\(publication?.tabcoins.balance ?? 0) tabcoins")
     }
 
     public var sourceURL: URL? { publication?.sourceURL }
@@ -93,8 +90,32 @@ extension ContentModel {
         .joined(separator: " · ")
     }
 
-    public var accessibilityDetails: String {
-        (dateParts + [editedText].compactMap(\.self) + statsParts).joined(separator: ", ")
+    public var bylineDetails: String {
+        (dateParts + [editedText].compactMap(\.self)).joined(separator: ", ")
+    }
+
+    public var showsPostTools: Bool {
+        let translates =
+            canTranslate(.post)
+            && [.original, .translating].contains(translationState(of: .post))
+        let summarizes = canSummarize && [.idle, .working].contains(summaryState)
+        return translates || summarizes
+    }
+
+    public var authorSymbol: String {
+        InitialSymbol.of(author, fallback: "person.crop.circle.fill")
+    }
+
+    public var commentsCountText: String {
+        String(appLocalized: "\(publication?.commentCount ?? 0) comments")
+    }
+
+    public var showsCommentsAction: Bool { phase == .loaded && !isUnavailable }
+
+    public static let commentsAnchor = "content.comments"
+
+    public func showComments() {
+        commentsScrollRequest += 1
     }
 
     public var authorProfileTitle: String {

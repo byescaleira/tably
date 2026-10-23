@@ -102,6 +102,14 @@ public final class VoiceLibrary {
         try await engine.speak(text, voice: voice)
     }
 
+    public func stream(_ requests: [SpeechRequest]) -> AsyncThrowingStream<SpeechFrame, any Error> {
+        engine.stream(requests)
+    }
+
+    public func warmUp(_ language: VoiceLanguage) async {
+        await engine.warmUp(language)
+    }
+
     private func report(_ value: Double, for language: VoiceLanguage) {
         guard case .downloading(let current) = models[language],
             value >= current + 0.01 || value >= 1

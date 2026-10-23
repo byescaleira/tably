@@ -29,6 +29,8 @@ public final class ContentModel {
     @ObservationIgnored var pendingAction: PendingAction?
     public internal(set) var composeRequest: ComposeTarget?
     public internal(set) var focusedCommentID: String?
+    public internal(set) var commentsScrollRequest = 0
+    public internal(set) var celebrations = 0
     public internal(set) var pendingDeletionID: String?
     public internal(set) var isDeleting = false
     public internal(set) var deletionError: TablyError?

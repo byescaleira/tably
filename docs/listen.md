@@ -84,7 +84,7 @@ A fase 7c do [roadmap.md](roadmap.md) faz o Tably ler o post e os comentários e
   - Cada trecho usa a voz escolhida para o idioma dele, detectado com o `LanguageDetector` que já existe.
   - Se o post está mostrando a tradução, lê-se a versão traduzida.
   - Sem voz para o idioma, o botão Ouvir explica e leva à tela de vozes.
-- **Divisão:** o texto vira frases (`NLTokenizer(.sentence)`), e a frase seguinte é gerada enquanto a atual toca, para não haver silêncio entre elas.
+- **Divisão:** o texto vira frases (`NLTokenizer(.sentence)`). O post inteiro vai numa só sessão de streaming do Pocket TTS (`PocketTtsSession`): a voz é processada uma vez e o áudio chega em quadros de 80 ms, marcados com a frase de origem. Assim frases curtas não travam esperando a próxima, e o destaque segue o quadro que está tocando.
 
 ## Player
 
@@ -96,7 +96,9 @@ A fase 7c do [roadmap.md](roadmap.md) faz o Tably ler o post e os comentários e
   - Sessão `.playback` com `.spokenAudio` e o modo de fundo `audio`.
   - `MPNowPlayingInfoCenter` com título, autor e progresso por frases.
   - `MPRemoteCommandCenter` para tocar, pausar, avançar e voltar.
-  - Interrupções e fones desconectados pausam.
+  - Interrupções (a sessão fica inativa) e fones desconectados pausam.
+  - O modelo roda só na CPU: o iOS não deixa usar a GPU com o app em segundo plano.
+  - **Parar** (`xmark` no player e no menu do mini player) encerra tudo: some o acessório, a sessão de áudio é desativada e a tela bloqueada perde o Now Playing.
 - **AirPlay e Apple TV:** `AVRoutePickerView` no player. Na Apple TV, o post ganha Ouvir e o player ocupa a tela, controlado pelo controle remoto.
 - **Onde aparece:**
   - **Post:** botão **Listen** (`headphones`) na barra, num grupo próprio antes do coração.
@@ -107,6 +109,8 @@ A fase 7c do [roadmap.md](roadmap.md) faz o Tably ler o post e os comentários e
     - **Apple TV:** o player ocupa a tela inteira com o texto do post rolando como a letra no Música da TV, e responde ao controle remoto (pausar, avançar e voltar frase a frase). Depende do motor no tvOS (backlog).
     - **Vision Pro:** os controles ficam num ornamento embaixo da janela, como no Música do visionOS.
   - **Player cheio:** título, autor, barra de progresso (nunca anel), velocidade, voltar e avançar, AirPlay e a voz.
+    - **Rodapé** (pedido do usuário: "tudo mini, mal distribuído"): num painel de vidro com a largura toda. Em cima a barra e a frase atual; no meio voltar, play (72 pt, proeminente) e avançar, espalhados; embaixo três colunas iguais: velocidade (o valor, como "1×"), AirPlay e vozes. O texto do rodapé para em xxxLarge para a leitura continuar visível em AX.
+    - Título e rodapé são `safeAreaBar`, então o texto passa desfocado por baixo dos dois (`scrollEdgeEffectStyle(.soft)`; no visionOS fica sem o efeito).
     - **O texto acompanha a leitura, como a letra no Música** (pedido do usuário em 23/10/2026): o post aparece frase a frase, a que está sendo lida fica em destaque e o texto rola sozinho para mantê-la à vista. As já lidas ficam mais apagadas, e tocar numa frase pula para ela.
     - Com Reduzir movimento, o texto pula para a frase atual em vez de rolar animado.
     - O VoiceOver lê a frase atual como valor do texto, sem anunciar cada rolagem.

@@ -11,6 +11,30 @@ public struct SpeechClip: Sendable {
     }
 }
 
+public struct SpeechRequest: Hashable, Sendable {
+    public let line: Int
+    public let text: String
+    public let voice: Voice
+
+    public init(line: Int, text: String, voice: Voice) {
+        self.line = line
+        self.text = text
+        self.voice = voice
+    }
+}
+
+public struct SpeechFrame: Sendable {
+    public static let sampleRate = 24_000
+
+    public let line: Int
+    public let samples: [Float]
+
+    public init(line: Int, samples: [Float]) {
+        self.line = line
+        self.samples = samples
+    }
+}
+
 public protocol VoiceStore: Sendable {
     func voices() async -> [Voice]
 }
@@ -23,6 +47,8 @@ public protocol SpeechEngine: Sendable {
     ) async throws
     func deleteModel(for language: VoiceLanguage) async throws
     func speak(_ text: String, voice: Voice) async throws -> SpeechClip
+    func warmUp(_ language: VoiceLanguage) async
+    func stream(_ requests: [SpeechRequest]) -> AsyncThrowingStream<SpeechFrame, any Error>
 }
 
 public struct MemoryVoiceStore: VoiceStore {
@@ -82,6 +108,37 @@ public final class MemorySpeechEngine: SpeechEngine {
     public func speak(_ text: String, voice: Voice) async throws -> SpeechClip {
         if let failure = state.withLock({ $0.failure }) { throw failure }
         state.withLock { $0.spoken.append(text) }
-        return SpeechClip(audio: Data(), duration: Double(text.count) / 15)
+        let duration = min(Double(text.count) / 15, 0.4)
+        return SpeechClip(audio: Self.silence(seconds: duration), duration: duration)
+    }
+
+    public func warmUp(_ language: VoiceLanguage) async {}
+
+    public func stream(_ requests: [SpeechRequest]) -> AsyncThrowingStream<SpeechFrame, any Error> {
+        let failure = state.withLock { $0.failure }
+        state.withLock { state in state.spoken.append(contentsOf: requests.map(\.text)) }
+        return AsyncThrowingStream { continuation in
+            if let failure {
+                continuation.finish(throwing: failure)
+                return
+            }
+            for request in requests {
+                continuation.yield(
+                    SpeechFrame(line: request.line, samples: Array(repeating: 0, count: 1_920)))
+            }
+            continuation.finish()
+        }
+    }
+
+    static func silence(seconds: Double, rate: Int = 24_000) -> Data {
+        func bytes<Value: FixedWidthInteger>(_ value: Value) -> Data {
+            withUnsafeBytes(of: value.littleEndian) { Data($0) }
+        }
+        let size = UInt32(Int(seconds * Double(rate)) * 2)
+        var data = Data("RIFF".utf8) + bytes(UInt32(36) + size) + Data("WAVE".utf8)
+        data += Data("fmt ".utf8) + bytes(UInt32(16)) + bytes(UInt16(1)) + bytes(UInt16(1))
+        data += bytes(UInt32(rate)) + bytes(UInt32(rate * 2)) + bytes(UInt16(2)) + bytes(UInt16(16))
+        data += Data("data".utf8) + bytes(size) + Data(count: Int(size))
+        return data
     }
 }

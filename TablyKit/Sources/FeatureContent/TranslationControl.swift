@@ -8,6 +8,7 @@ struct TranslationControl: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let target: TranslationTarget
     var showsTranslateButton = true
+    var showsProgress = true
 
     var body: some View {
         if content.canTranslate(target) {
@@ -23,9 +24,11 @@ struct TranslationControl: View {
                     .foregroundStyle(appTint)
                 }
             case .translating:
-                TextActionLabel(text: content.translatingLabel, systemImage: "translate")
-                    .symbolEffect(.pulse, isActive: !reduceMotion)
-                    .foregroundStyle(.secondary)
+                if showsProgress {
+                    TextActionLabel(text: content.translatingLabel, systemImage: "translate")
+                        .symbolEffect(.pulse, isActive: !reduceMotion)
+                        .foregroundStyle(.secondary)
+                }
             case .translated:
                 AdaptiveStack(spacing: .spaceS) {
                     if let source = content.translatedFromText(target) {

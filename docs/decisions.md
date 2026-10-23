@@ -566,3 +566,11 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
 - **O total de comentários saiu da linha de metadados e virou ação:** leva até a discussão.
 - **Confete ao dar um tabcoin** (pedido do usuário; depois, também a pedido dele, passou de chuva pela tela a explosão saindo do botão ▲): aparece no toque, junto com o total otimista, e não espera a resposta do servidor. Só no voto para cima. O háptico é leve e não de sucesso, porque o voto ainda pode ser recusado.
 
+## 23/10/2026: plano da etapa 7c.5 (criar a própria voz)
+
+- **Clonagem no aparelho pelo FluidAudio:** `PocketTtsManager.cloneVoice(from:)` roda o encoder Mimi do pacote do idioma (cerca de 28 MB, baixado na primeira vez). Nada sai do aparelho.
+- **Trecho de até 10 s, não 20:** o encoder tem entrada fixa de 10 s; o resto seria cortado. O app sugere os melhores 10 s e aceita a partir de 5 s.
+- **Uma voz serve a todos os idiomas baixados:** o trecho fica guardado e cada idioma gera o próprio arquivo de voz. Assim a pessoa ouve posts em inglês com a própria voz, e um idioma baixado depois ganha a voz sem regravar.
+- **Sincronizar o trecho, não o arquivo de voz:** o arquivo depende do modelo e do idioma; o trecho é a fonte. Cada aparelho gera o seu.
+- **Em três sub-etapas** (motor e lista, criação, sincronização), com parada para o ok entre elas.
+

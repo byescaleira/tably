@@ -3468,7 +3468,7 @@
       }
     },
     "Click an author to collapse or expand the conversation. Control-click to reply or see the profile." : {
-      "extractionState" : "stale",
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -3527,7 +3527,7 @@
       }
     },
     "Click an author to collapse or expand the conversation. Control-click to reply, see the profile or translate." : {
-      "extractionState" : "stale",
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -14315,64 +14315,6 @@
         }
       }
     },
-    "Only use your own voice, or the voice of someone who agreed to it. Tably keeps it private on your devices." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Verwende nur deine eigene Stimme oder die einer Person, die zugestimmt hat. Tably behält sie privat auf deinen Geräten."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Usa solo tu voz o la de alguien que haya aceptado. Tably la guarda en privado en tus dispositivos."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "N’utilisez que votre propre voix, ou celle d’une personne qui a donné son accord. Tably la garde privée sur vos appareils."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Usa solo la tua voce o quella di qualcuno che ha dato il consenso. Tably la tiene privata sui tuoi dispositivi."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "自分の声か、同意を得た人の声だけを使ってください。Tablyはその声をあなたのデバイス内で非公開で保管します。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "내 목소리나 동의한 사람의 목소리만 사용하세요. Tably는 기기에 비공개로 보관해요."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Use só a sua voz ou a de alguém que concordou. O Tably guarda tudo em particular nos seus aparelhos."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Используйте только свой голос или голос человека, который дал согласие. Tably хранит его в тайне на ваших устройствах."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "只能使用你自己的声音，或经本人同意的声音。Tably 会将其私密地保存在你的设备上。"
-          }
-        }
-      }
-    },
     "Open a post and it shows up here, with how far you read." : {
       "localizations" : {
         "de" : {
@@ -17621,64 +17563,6 @@
         }
       }
     },
-    "Record or pick 5 to 10 seconds of one person speaking clearly, with no music. It never leaves your devices." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nimm 5 bis 10 Sekunden einer Person auf, die deutlich spricht, ohne Musik, oder wähle sie aus. Das verlässt nie deine Geräte."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Graba o elige de 5 a 10 segundos de una persona hablando con claridad, sin música. Nunca sale de tus dispositivos."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enregistrez ou choisissez 5 à 10 secondes d’une personne qui parle clairement, sans musique. Rien ne quitte vos appareils."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Registra o scegli da 5 a 10 secondi di una persona che parla chiaramente, senza musica. Non lascia mai i tuoi dispositivi."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1人がはっきり話している5〜10秒の音声（音楽なし）を録音するか選んでください。デバイスの外には出ません。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "한 사람이 또렷하게 말하는 5~10초 분량을 음악 없이 녹음하거나 골라 주세요. 기기 밖으로 나가지 않아요."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Grave ou escolha de 5 a 10 segundos de uma pessoa falando com clareza, sem música. Nada sai dos seus aparelhos."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Запишите или выберите 5–10 секунд чёткой речи одного человека без музыки. Это никогда не покидает ваши устройства."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "录制或选择 5 到 10 秒一个人清晰说话的声音，不要有音乐。它不会离开你的设备。"
-          }
-        }
-      }
-    },
     "Record or pick a few seconds of audio" : {
       "localizations" : {
         "de" : {
@@ -20412,7 +20296,7 @@
       }
     },
     "Sign in again with your iPhone. You can keep reading without an account." : {
-      "extractionState" : "stale",
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -20645,7 +20529,7 @@
       }
     },
     "Sign in with the Tably app on your iPhone or iPad. Create an account or reset the password there too." : {
-      "extractionState" : "stale",
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -23433,7 +23317,7 @@
       }
     },
     "Tap an author to collapse or expand the conversation. Touch and hold to see the profile." : {
-      "extractionState" : "stale",
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -29351,7 +29235,7 @@
       }
     },
     "You'll leave TabNews on this Apple TV. Your iPhone stays signed in." : {
-      "extractionState" : "stale",
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -30913,6 +30797,122 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "本周 −%@"
+          }
+        }
+      }
+    },
+    "Record or pick 5 to 10 seconds of one person speaking clearly, with no music. It stays private to you." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nimm 5 bis 10 Sekunden einer Person auf, die deutlich spricht, ohne Musik, oder wähle sie aus. Sie bleibt privat bei dir."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Graba o elige de 5 a 10 segundos de una persona hablando con claridad, sin música. Se queda solo contigo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistrez ou choisissez 5 à 10 secondes d’une personne qui parle clairement, sans musique. Elle reste privée."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registra o scegli da 5 a 10 secondi di una persona che parla chiaramente, senza musica. Resta privata per te."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1人がはっきり話している5〜10秒の音声（音楽なし）を録音するか選んでください。あなただけの非公開のままです。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "한 사람이 또렷하게 말하는 5~10초 분량을 음악 없이 녹음하거나 골라 주세요. 나만 볼 수 있게 비공개로 유지돼요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grave ou escolha de 5 a 10 segundos de uma pessoa falando com clareza, sem música. Fica só com você."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запишите или выберите 5–10 секунд чёткой речи одного человека без музыки. Это останется только у вас."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "录制或选择 5 到 10 秒一个人清晰说话的声音，不要有音乐。它只属于你，保持私密。"
+          }
+        }
+      }
+    },
+    "Only use your own voice, or the voice of someone who agreed to it. Tably keeps it private to you." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verwende nur deine eigene Stimme oder die einer Person, die zugestimmt hat. Tably behält sie privat bei dir."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa solo tu voz o la de alguien que haya aceptado. Tably la mantiene privada, solo para ti."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "N’utilisez que votre propre voix, ou celle d’une personne qui a donné son accord. Tably la garde privée, rien que pour vous."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa solo la tua voce o quella di qualcuno che ha dato il consenso. Tably la tiene privata, solo per te."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自分の声か、同意を得た人の声だけを使ってください。Tablyはその声をあなただけの非公開で保管します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "내 목소리나 동의한 사람의 목소리만 사용하세요. Tably는 나만 쓸 수 있게 비공개로 보관해요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use só a sua voz ou a de alguém que concordou. O Tably guarda tudo só com você."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Используйте только свой голос или голос человека, который дал согласие. Tably хранит его только для вас."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只能使用你自己的声音，或经本人同意的声音。Tably 会将其私密保存，只供你使用。"
           }
         }
       }

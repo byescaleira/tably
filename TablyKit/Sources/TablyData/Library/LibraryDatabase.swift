@@ -5,7 +5,9 @@ import TablyDomain
 @ModelActor
 actor LibraryDatabase: LibraryStore {
     static func open(inMemory: Bool, syncs: Bool = false) throws -> LibraryDatabase {
-        let schema = Schema([ReadEntity.self, LikeEntity.self, VoteEntity.self, BalanceEntity.self])
+        let schema = Schema([
+            ReadEntity.self, LikeEntity.self, VoteEntity.self, BalanceEntity.self, VoiceEntity.self,
+        ])
         if syncs, !inMemory {
             let cloud = ModelConfiguration(
                 "TablyLibrary", schema: schema,

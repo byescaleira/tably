@@ -1,6 +1,9 @@
+import CoreTransferable
 import FeatureCore
 import Foundation
 import Observation
+import PhotosUI
+import SwiftUI
 import TablyDomain
 
 #if !os(tvOS)
@@ -52,13 +55,8 @@ import TablyDomain
             set { if !newValue { failure = nil } }
         }
 
-        public var bars: [Float] { sample?.envelope(bars: Self.barCount) ?? [] }
-
-        public var issues: [VoiceSample.Issue] {
-            guard let sample else { return [] }
-            let found = sample.issues(in: window)
-            return VoiceSample.Issue.allCases.filter(found.contains)
-        }
+        public private(set) var bars: [Float] = []
+        public private(set) var issues: [VoiceSample.Issue] = []
 
         public var windowStart: Double {
             guard let count = sample?.samples.count, count > 0 else { return 0 }
@@ -78,6 +76,14 @@ import TablyDomain
 
         public var canCreate: Bool {
             !trimmedName.isEmpty && trimmedName.count <= OwnVoice.nameLimit && !isCreating
+        }
+
+        public var meterLevels: [Float] {
+            Array(repeating: 0, count: max(Self.meterLength - levels.count, 0)) + levels
+        }
+
+        public func dragWindow(at location: Double, width: Double) {
+            moveWindow(to: location / max(width, 1) - windowLength / 2)
         }
 
         public func isSelected(bar index: Int) -> Bool {
@@ -132,6 +138,7 @@ import TablyDomain
             let first = Int((start * Double(count)).rounded())
             let clamped = min(max(first, 0), count - window.count)
             window = clamped..<(clamped + window.count)
+            updateIssues()
         }
 
         public func next() async {
@@ -163,8 +170,26 @@ import TablyDomain
         public func startOver() {
             stopPlayback()
             sample = nil
+            bars = []
+            issues = []
             window = 0..<0
             step = .source
+        }
+
+        public func importPhoto(_ item: PhotosPickerItem) async {
+            stopPlayback()
+            isLoading = true
+            defer { isLoading = false }
+            guard let movie = try? await item.loadTransferable(type: PickedMovie.self) else {
+                failure = importFailure
+                return
+            }
+            defer { try? FileManager.default.removeItem(at: movie.url) }
+            do {
+                use(try await importer.samples(from: movie.url))
+            } catch {
+                failure = Self.message(for: error, fallback: importFailure)
+            }
         }
 
         public func togglePlayback() {
@@ -228,8 +253,16 @@ import TablyDomain
                 return
             }
             sample = candidate
+            bars = candidate.envelope(bars: Self.barCount)
             window = candidate.bestWindow()
+            updateIssues()
             step = .excerpt
+        }
+
+        private func updateIssues() {
+            guard let sample else { return }
+            let found = sample.issues(in: window)
+            issues = VoiceSample.Issue.allCases.filter(found.contains)
         }
 
         private func meter(_ level: Float) {
@@ -253,6 +286,19 @@ import TablyDomain
                 }
             #endif
             return MicrophoneRecorder()
+        }
+    }
+
+    nonisolated struct PickedMovie: Transferable {
+        let url: URL
+
+        static var transferRepresentation: some TransferRepresentation {
+            FileRepresentation(importedContentType: .movie) { received in
+                let copy = FileManager.default.temporaryDirectory.appending(
+                    path: "\(UUID().uuidString).\(received.file.pathExtension)")
+                try FileManager.default.copyItem(at: received.file, to: copy)
+                return PickedMovie(url: copy)
+            }
         }
     }
 #endif

@@ -81,9 +81,7 @@ public final class VoiceLibrary {
             while let (voice, language) = nextMissing(skipping: attempted) {
                 attempted.insert("\(voice.id)-\(language.rawValue)")
                 generating.insert(voice.id)
-                try? await engine.cloneVoice(
-                    from: voice.reference, language: language,
-                    to: store.voiceFile(of: voice.id, language: language))
+                try? await generate(voice, in: language)
                 await reloadOwnVoices()
                 generating.remove(voice.id)
             }
@@ -95,14 +93,13 @@ public final class VoiceLibrary {
 
     public func createVoice(named name: String, reference: [Float]) async throws -> OwnVoice {
         guard canCreateVoice else { throw TablyError.notAllowed }
-        let voice = try await store.createVoice(named: name, reference: reference)
+        let voice = try await store.createVoice(
+            named: try Self.validName(name), reference: reference)
         generating.insert(voice.id)
         defer { generating.remove(voice.id) }
         do {
             for language in readyLanguages {
-                try await engine.cloneVoice(
-                    from: voice.reference, language: language,
-                    to: store.voiceFile(of: voice.id, language: language))
+                try await generate(voice, in: language)
             }
         } catch {
             try? await store.deleteVoice(voice.id)
@@ -114,12 +111,28 @@ public final class VoiceLibrary {
     }
 
     public func renameVoice(_ id: String, to name: String) async throws {
+        try await store.renameVoice(id, to: try Self.validName(name))
+        await reloadOwnVoices()
+    }
+
+    private func generate(_ voice: OwnVoice, in language: VoiceLanguage) async throws {
+        let file = FileManager.default.temporaryDirectory.appending(
+            path: "\(UUID().uuidString).bin")
+        do {
+            try await engine.cloneVoice(from: voice.reference, language: language, to: file)
+            try await store.installVoiceFile(file, of: voice.id, language: language)
+        } catch {
+            try? FileManager.default.removeItem(at: file)
+            throw error
+        }
+    }
+
+    private static func validName(_ name: String) throws -> String {
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty, trimmed.count <= OwnVoice.nameLimit else {
             throw TablyError.invalidInput("name")
         }
-        try await store.renameVoice(id, to: trimmed)
-        await reloadOwnVoices()
+        return trimmed
     }
 
     public func deleteVoice(_ id: String) async {

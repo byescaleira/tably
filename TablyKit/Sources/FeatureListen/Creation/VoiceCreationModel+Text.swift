@@ -20,7 +20,7 @@ import TablyDomain
             case .source:
                 String(
                     appLocalized:
-                        "Record or pick 5 to 10 seconds of one person speaking clearly, with no music. It never leaves your devices."
+                        "Record or pick 5 to 10 seconds of one person speaking clearly, with no music. It stays private to you."
                 )
             case .recording:
                 String(
@@ -35,7 +35,7 @@ import TablyDomain
             case .consent:
                 String(
                     appLocalized:
-                        "Only use your own voice, or the voice of someone who agreed to it. Tably keeps it private on your devices."
+                        "Only use your own voice, or the voice of someone who agreed to it. Tably keeps it private to you."
                 )
             case .name:
                 namingMessage

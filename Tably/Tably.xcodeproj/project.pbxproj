@@ -542,7 +542,7 @@
 				INFOPLIST_FILE = Tably/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Tably;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.news";
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Tably records a few seconds of your voice to create a voice that reads posts to you. The recording stays on your devices.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Tably records a few seconds of your voice to create a voice that reads posts to you. The recording stays private to you.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -595,7 +595,7 @@
 				INFOPLIST_FILE = Tably/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Tably;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.news";
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Tably records a few seconds of your voice to create a voice that reads posts to you. The recording stays on your devices.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Tably records a few seconds of your voice to create a voice that reads posts to you. The recording stays private to you.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;

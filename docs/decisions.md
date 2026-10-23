@@ -621,3 +621,21 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
   - as cápsulas mostram só o texto;
   - as setas de voto compactas encostam no texto sem perder o alvo de 44 pt.
 
+## 23/10/2026: etapa 7c.5c (vozes no iCloud do Pro)
+
+- **As vozes entram no banco da Biblioteca (SwiftData com CloudKit privado), e não num container separado:** dois stores espelhando a mesma zona do CloudKit podem disputar as mudanças. A entidade nova é `VoiceEntity` (id, nome, data e o trecho com `externalStorage`, cerca de 1 MB).
+- **Sincroniza só o trecho e o nome:** cada aparelho gera os arquivos de voz dos idiomas que tem, o que também sobrevive a uma troca de versão do modelo.
+- **A reconciliação acontece ao carregar as vozes, uma operação de cada vez** (o store é um `actor` com fila), lendo o aparelho antes do iCloud:
+  - uma voz que só existe no iCloud é restaurada, até o limite de 10;
+  - uma voz que não está no iCloud sobe, nunca é apagada;
+  - só uma **marca de remoção** (`VoiceEntity.removed`, gravada ao apagar, com o trecho limpo) apaga a voz nos outros aparelhos.
+  - Assim, um save que falhou, uma conta do iCloud trocada ou o espelho limpo pelo CloudKit nunca apagam a voz da pessoa (bloqueador da revisão de código).
+  - O nome segue o do iCloud. Ouvir a notificação de mudança remota (`NSPersistentStoreRemoteChange`) fica no backlog, como na Biblioteca.
+- **O banco da Biblioteca guarda as vozes também sem o Pro** (sem espelho na nuvem): a marca de remoção fica registrada, e uma voz apagada sem o Pro não volta quando o Pro liga.
+- **O arquivo de voz clonado é gerado num temporário e só entra se a voz ainda existir;** pastas sem `voice.json` são limpas ao listar. Apagar uma voz durante a clonagem não deixa sobra.
+- **A listagem não carrega os trechos** (`propertiesToFetch`); o trecho só é lido para restaurar.
+- **O texto mudou de "nunca sai dos seus aparelhos" para "fica só com você",** no guia, no consentimento e na permissão do microfone: com o Pro, o trecho vai para o iCloud privado da pessoa.
+- **Exceção registrada (decisão do usuário):** o rodapé do player e o mini player param de crescer em xxxLarge. São controles de transporte, e o acessório da barra de abas tem altura fixa; o texto lido no player rola e escala sem limite.
+- **Chaves por plataforma no catálogo ficam como `manual`:** a extração só lê o build do iOS e marcava como antigas as frases do tvOS e do macOS, que continuam em uso.
+- **Na Apple TV, o menu da voz criada não oferece Renomear nem Apagar,** porque a TV é só consumo.
+

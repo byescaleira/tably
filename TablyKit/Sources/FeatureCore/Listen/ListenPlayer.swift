@@ -26,7 +26,14 @@ public final class ListenPlayer {
             syncNowPlaying()
         }
     }
+    public var readsComments: Bool {
+        didSet {
+            defaults.set(readsComments, forKey: Key.comments)
+            applyCommentChoice()
+        }
+    }
     public let library: VoiceLibrary
+    @ObservationIgnored private var restartsOnResume = false
     @ObservationIgnored private let output: any SpeechAudioOutput
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private var queued: [Int] = []
@@ -44,7 +51,17 @@ public final class ListenPlayer {
         self.defaults = defaults
         let saved = defaults.double(forKey: Key.rate)
         rate = Self.rates.contains(saved) ? saved : 1
+        readsComments = defaults.object(forKey: Key.comments) as? Bool ?? true
         self.output.setRate(rate)
+    }
+
+    public var hasComments: Bool { script?.firstComment != nil }
+
+    public var lines: [SpeechLine] { Array(script?.lines.prefix(playableCount) ?? []) }
+
+    var playableCount: Int {
+        guard let script else { return 0 }
+        return readsComments ? script.lines.count : script.firstComment ?? script.lines.count
     }
 
     public var currentLine: SpeechLine? {
@@ -53,8 +70,9 @@ public final class ListenPlayer {
     }
 
     public var progress: Double {
-        guard let count = script?.lines.count, count > 0 else { return 0 }
-        return phase == .finished ? 1 : Double(index) / Double(count)
+        let count = playableCount
+        guard count > 0 else { return 0 }
+        return phase == .finished ? 1 : min(Double(index) / Double(count), 1)
     }
 
     public var isPlaying: Bool { phase == .playing || phase == .loading }
@@ -106,6 +124,8 @@ public final class ListenPlayer {
         case .playing, .loading:
             output.pause()
             phase = .paused
+        case .paused where restartsOnResume:
+            if index < playableCount { play(from: index) } else { phase = .finished }
         case .paused:
             output.start()
             phase = queued.isEmpty ? (isStreamFinished ? .finished : .loading) : .playing
@@ -127,7 +147,7 @@ public final class ListenPlayer {
     }
 
     public func next() {
-        guard let script, index + 1 < script.lines.count else { return }
+        guard index + 1 < playableCount else { return }
         jump(to: index + 1)
     }
 
@@ -136,7 +156,7 @@ public final class ListenPlayer {
     }
 
     public func jump(to line: Int) {
-        guard let script, script.lines.indices.contains(line) else { return }
+        guard line >= 0, line < playableCount else { return }
         play(from: line)
     }
 
@@ -153,7 +173,8 @@ public final class ListenPlayer {
     }
 
     private func play(from line: Int) {
-        guard let script, script.lines.indices.contains(line) else { return }
+        guard let script, line >= 0, line < playableCount else { return }
+        restartsOnResume = false
         streamTask?.cancel()
         output.reset()
         generation += 1
@@ -161,7 +182,7 @@ public final class ListenPlayer {
         queued = []
         isStreamFinished = false
         index = line
-        let requests = script.lines[line...].compactMap { line in
+        let requests = script.lines[line..<playableCount].compactMap { line in
             voice(for: line.language).map {
                 SpeechRequest(line: line.id, text: line.text, voice: $0)
             }
@@ -224,8 +245,8 @@ public final class ListenPlayer {
 
     private func syncNowPlaying() {
         nowPlaying.update(
-            script: phase == .idle ? nil : script, index: index, isPlaying: phase == .playing,
-            rate: rate)
+            script: phase == .idle ? nil : script, index: index, count: playableCount,
+            isPlaying: phase == .playing, rate: rate)
     }
 
     private func voice(for language: VoiceLanguage) -> Voice? {
@@ -241,7 +262,26 @@ public final class ListenPlayer {
             : String(appLocalized: "Download a voice in Voices to listen to posts.")
     }
 
+    private func applyCommentChoice() {
+        guard script != nil, phase != .idle else { return }
+        guard index < playableCount else {
+            streamTask?.cancel()
+            output.reset()
+            generation += 1
+            queued = []
+            index = max(playableCount - 1, 0)
+            phase = .finished
+            return
+        }
+        switch phase {
+        case .playing, .loading: play(from: index)
+        case .paused: restartsOnResume = true
+        case .idle, .finished, .failed: break
+        }
+    }
+
     private enum Key {
+        static let comments = "tably.listen.comments"
         static let rate = "tably.listen.rate"
     }
 }

@@ -67,4 +67,39 @@ struct SpeechScriptTests {
         #expect(lines[1].text == "By ana.")
         #expect(lines.last?.text == "Code block skipped.")
     }
+
+    @Test func commentsFollowThePostWithWhoWroteThem() {
+        let comments = [
+            SpeechComment(
+                author: "bia", isReply: false,
+                document: MarkdownParser.parse("Muito bom o post, aprendi bastante com ele.")),
+            SpeechComment(
+                author: "caio", isReply: true,
+                document: MarkdownParser.parse("I agree with that, it was a great read for me.")),
+        ]
+        let script = SpeechScript(
+            reference: reference, title: "Como aprendi Swift em 30 dias", author: "ana",
+            document: MarkdownParser.parse("Hoje eu quero contar como foi a minha jornada."),
+            comments: comments)
+        let first = script.firstComment
+        #expect(first == 3)
+        #expect(
+            script.lines.suffix(5).map(\.text) == [
+                "2 comentários.", "bia comentou.", "Muito bom o post, aprendi bastante com ele.",
+                "caio replied.", "I agree with that, it was a great read for me.",
+            ])
+        #expect(script.lines.last?.language == .english)
+        #expect(script.lines.suffix(5).allSatisfy { $0.isComment })
+    }
+
+    @Test func readsAtMostFiftyComments() {
+        let comments = (0..<60).map {
+            SpeechComment(author: "u\($0)", isReply: false, document: nil)
+        }
+        let script = SpeechScript(
+            reference: reference, title: "Um post", author: "ana", document: nil,
+            comments: comments)
+        #expect(script.lines.filter { $0.kind == .byline && $0.isComment }.count == 50)
+        #expect(script.lines.contains { $0.text == "50 comentários." })
+    }
 }

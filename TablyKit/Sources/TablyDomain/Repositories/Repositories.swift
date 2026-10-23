@@ -5,12 +5,14 @@ public struct Repositories: Sendable {
     public var transfer: any SessionTransfer
     public var drafts: any DraftStore
     public var library: any LibraryStore
+    public var voices: any VoiceStore
 
     public init(
         publications: any PublicationRepository, people: any PersonRepository,
         account: any AccountRepository, transfer: any SessionTransfer = NoSessionTransfer(),
         drafts: any DraftStore = MemoryDraftStore(),
-        library: any LibraryStore = MemoryLibraryStore()
+        library: any LibraryStore = MemoryLibraryStore(),
+        voices: any VoiceStore = MemoryVoiceStore()
     ) {
         self.publications = publications
         self.people = people
@@ -18,5 +20,6 @@ public struct Repositories: Sendable {
         self.transfer = transfer
         self.drafts = drafts
         self.library = library
+        self.voices = voices
     }
 }

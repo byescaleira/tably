@@ -7,12 +7,14 @@ public struct TablyWindow {
     public let session: SessionModel
     public let navigation: TablyNavigation
     public let library: LibraryState
+    public let voices: VoiceLibrary
 
     public init(provider: any RepositoryProvider) {
         let repositories = provider.repositories
         session = SessionModel(repositories: repositories)
         navigation = TablyNavigation()
         library = LibraryState(store: repositories.library)
+        voices = VoiceLibrary(store: repositories.voices)
     }
 }
 
@@ -21,6 +23,7 @@ extension View {
         environment(window.session)
             .environment(window.navigation)
             .environment(window.library)
+            .environment(window.voices)
             .task { await window.library.load() }
     }
 }

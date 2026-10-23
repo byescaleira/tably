@@ -25,6 +25,8 @@ public enum TablyError: Error, LocalizedError, Equatable, Sendable {
     case publishingBlocked
     case rejected(String)
     case badRequest(String)
+    case damagedDownload
+    case notEnoughSpace
 
     public var errorDescription: String? {
         switch self {
@@ -65,6 +67,12 @@ public enum TablyError: Error, LocalizedError, Equatable, Sendable {
             String(
                 appLocalized:
                     "You already have a post that starts like this. Change the beginning of the title."
+            )
+        case .damagedDownload:
+            String(appLocalized: "The download arrived damaged. Try again.")
+        case .notEnoughSpace:
+            String(
+                appLocalized: "There isn't enough space on this device. Free some up and try again."
             )
         case .publishingBlocked:
             String(

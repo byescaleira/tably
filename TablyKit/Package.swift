@@ -49,6 +49,9 @@ let package = Package(
             name: "FeatureLibrary",
             dependencies: ["TablyDomain", "TablyDesignSystem", "FeatureCore"]),
         .target(
+            name: "FeatureListen",
+            dependencies: ["TablyDomain", "TablyDesignSystem", "FeatureCore"]),
+        .target(
             name: "FeatureSettings",
             dependencies: ["TablyDomain", "TablyDesignSystem", "TablyResource", "FeatureCore"]),
         .target(
@@ -56,7 +59,7 @@ let package = Package(
             dependencies: [
                 "TablyDomain", "TablyData", "TablyDesignSystem", "FeatureCore",
                 "FeatureAccount", "FeatureCompose", "FeatureContent", "FeatureFeed",
-                "FeatureGuides", "FeatureHome", "FeatureLibrary",
+                "FeatureGuides", "FeatureHome", "FeatureLibrary", "FeatureListen",
                 "FeatureSettings",
             ]),
         .testTarget(name: "TablyDomainTests", dependencies: ["TablyDomain"]),
@@ -101,6 +104,9 @@ let package = Package(
         .testTarget(
             name: "FeatureLibraryTests",
             dependencies: ["TablyDomain", "TablyData", "FeatureCore", "FeatureLibrary"]),
+        .testTarget(
+            name: "FeatureListenTests",
+            dependencies: ["TablyDomain", "TablyData", "FeatureCore", "FeatureListen"]),
         .testTarget(
             name: "FeatureSettingsTests",
             dependencies: ["TablyDomain", "TablyData", "FeatureCore", "FeatureSettings"]),

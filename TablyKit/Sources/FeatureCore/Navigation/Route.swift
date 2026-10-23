@@ -10,6 +10,7 @@ public enum Route: Hashable, Sendable {
     case editProfile
     case compose(ComposeTarget)
     case tabNewsDrafts
+    case voices
     #if DEBUG
         case markdownPreview
         case profileEditorPreview

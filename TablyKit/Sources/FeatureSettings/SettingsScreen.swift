@@ -81,6 +81,7 @@ private struct SettingsSections<Top: View, Bottom: View>: View {
         }
         if flags?.isOn(.pro) == true {
             ProPreviewSection()
+            VoicesSection()
         }
         bottom
         DevelopmentRow()
@@ -103,6 +104,25 @@ private struct DevelopmentRow: View {
                 }
             }
         #endif
+    }
+}
+
+private struct VoicesSection: View {
+    @Environment(\.featureFlags) private var flags
+    @Environment(\.opensRoutes) private var opensRoutes
+    @Environment(\.open) private var open
+    @Environment(\.navigationSection) private var section
+
+    var body: some View {
+        if opensRoutes, flags?.isOn(.voices) == true {
+            Section {
+                SettingsRouteRow("Voices", symbol: "waveform", color: RetroColor.teal.color) {
+                    open(.voices, in: section)
+                }
+            } footer: {
+                Text("Download a voice to hear posts and comments read out loud.")
+            }
+        }
     }
 }
 

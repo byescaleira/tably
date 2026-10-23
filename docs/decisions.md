@@ -491,3 +491,16 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
     - Piper com dicionário: falha em palavras fora dele.
     - Supertonic 3: não permite vozes próprias.
 - **O Mac de desenvolvimento não roda modelos de voz** (pedido do usuário: falta espaço): a produção fica no notebook Windows (WSL2) e numa GPU alugada; os scripts são Python puro.
+
+## 23/10/2026: etapa 7c.2 (catálogo, download e tela de vozes)
+
+- **Estado das vozes na janela:** o `VoiceLibrary` (`FeatureCore`) fica na janela, como o `LibraryState`.
+  - Guarda o catálogo, as vozes instaladas, os downloads em andamento e a voz escolhida por idioma, esta em `UserDefaults`.
+  - Assim, o download segue quando a pessoa sai da tela, e o post (7c.3) vai saber se há voz para o idioma.
+- **Download em primeiro plano nesta etapa:** `URLSession` com retomada por `Range` e `sha256`; a sessão em segundo plano, que continua com o app fechado, vai para a 7c.4, junto com a reprodução em segundo plano.
+- **Leitor de zip próprio:** o espeak-ng-data vem em zip, e o iOS não abre zip sem biblioteca. O `ZipArchive` lê o diretório central e descompacta com o Compression, recusando caminhos que saem da pasta, sem acrescentar dependência.
+- **Apple TV em Caches:** o tvOS não mantém arquivos em Application Support; se o sistema apagar, a voz volta a aparecer para baixar.
+- **Linha da voz:** ouvir e a ação ficam sempre nas mesmas colunas, e a voz baixada mostra a marca de escolha no lugar da ação. Nos tamanhos de acessibilidade, a linha empilha e o ícone do tipo sai.
+- **Apagar sem papel destrutivo no deslize:** o botão do deslize não usa `role: .destructive`, porque a `List` então espera que a linha suma, e a voz apagada continua na lista como disponível (o app fechava com "Invalid number of items").
+- **Animação `voices`** (fone, onda e citação) gerada pelo `scripts/animations.py`, para o guia de apagar e, na 7c.3, para o Ouvir.
+

@@ -43,3 +43,7 @@ O que falta, por prioridade. Itens concluídos saem daqui; o motivo das decisõe
   - Rodar o `make-dataset.py` com o Chatterbox e o treino do Piper pela primeira vez numa GPU alugada; nenhum dos dois foi executado na etapa 7c.1.
   - Conferir se o checkpoint `lj-med_1000` carrega no piper1-gpl.
   - As frases pt do Common Voice misturam português de Portugal ("toda a gente"); trocar por frases brasileiras se a voz soar lusitana.
+- **[P1] Catálogo de vozes na VPS.** Publicar em `https://tably.byescaleira.com/voices/` o `catalog.json` e a prévia de `scripts/voices/example/`, com a voz de teste. Sem isso, a tela de vozes no aparelho mostra "Couldn't Load the Voices".
+- **[P2] Estilo da voz traduzido.** O catálogo traz o estilo em inglês ("Calm") e a tela o mostra como veio. Um mapa de estilos conhecidos para chaves do catálogo de textos, ou nomes por idioma no `catalog.json`, resolveria.
+- **[P2] Vozes na janela de Ajustes do Mac.** A linha Voices só aparece na aba Você, onde há navegação por rotas; a janela de Ajustes do Mac (⌘,) não a mostra.
+

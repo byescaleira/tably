@@ -54,6 +54,8 @@ enum DeepLink: Equatable {
                 self = .route(.compose(.edit(ComposeModel.savedGuidePreview)), in: .home)
             case "developer" where path == "own-profile":
                 self = .route(.ownProfilePreview, in: .account)
+            case "developer" where path == "voices":
+                self = .route(.voices, in: .account)
             case "developer" where path == "home-sample":
                 self = .route(.homePreview, in: .home)
             case "developer" where path == "compose-long":

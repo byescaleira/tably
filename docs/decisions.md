@@ -566,3 +566,20 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
 - **O total de comentários saiu da linha de metadados e virou ação:** leva até a discussão.
 - **Confete ao dar um tabcoin** (pedido do usuário): aparece no toque, junto com o total otimista, e não espera a resposta do servidor. Só no voto para cima. O háptico é leve e não de sucesso, porque o voto ainda pode ser recusado.
 
+## 23/10/2026: perfil e linha de comentário no layout novo
+
+- **Crítica antes do redesenho:**
+  - o perfil usava lista `insetGrouped`, com a bio e as publicações em cartões;
+  - o herói centralizado (chip "MEMBER SINCE", tabcoins enorme e tabcash pequeno) ocupava uns 400 pt antes de qualquer conteúdo e não tinha avatar;
+  - o seletor de escopo ficava no cabeçalho de seção, fora do padrão do Feed e da Biblioteca;
+  - no comentário, o autor vinha em `rowTitle`, com os votos à direita do cabeçalho, e responder ficava escondido no menu de contexto.
+- **Perfil:**
+  - passa para lista plain, com o cabeçalho à esquerda (avatar, tabcoins, tabcash e "Member since");
+  - o escopo vai para o menu da barra;
+  - as publicações ganham um título de seção com o escopo, para ficar claro o que está na lista.
+- **Comentário:**
+  - a byline segue a da `PublicationRow`;
+  - votos e Reply ficam numa linha abaixo do texto.
+  - O texto de ajuda ("Touch and hold to reply…") ficou como estava, porque responder continua também no menu.
+- **O `VoteControl` não mudou:** a linha usa o modo compacto como antes, só em outro lugar.
+

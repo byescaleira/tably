@@ -41,9 +41,7 @@ O que falta, por prioridade. Itens concluídos saem daqui; o motivo das decisõe
 - **[P2] Estilo da voz traduzido.** O catálogo traz o estilo em inglês ("Calm") e a tela o mostra como veio. Um mapa de estilos conhecidos para chaves do catálogo de textos, ou nomes por idioma no registro `Voice` do CloudKit, resolveria.
 - **[P2] Vozes na janela de Ajustes do Mac.** A linha Voices só aparece na aba Você, onde há navegação por rotas; a janela de Ajustes do Mac (⌘,) não a mostra.
 
-- **[P1] Perfil e comentários no layout novo** (pedido do usuário em 23/10/2026):
-  - A tela de perfil da pessoa ainda não segue as diretrizes que o Feed e a Biblioteca ganharam na 7b: lista plain e a linha nova do `PublicationRow`.
-  - A linha do comentário precisa ser redesenhada como foi a linha da notícia.
+- **[P2] Cápsulas do cabeçalho do post em AX.** No escuro com AX3, a cápsula "1 comment" quebra o número e a palavra em linhas soltas, com o ícone grande à esquerda; vale empilhar ícone e texto ou limitar o tamanho do texto nas cápsulas (visto ao conferir os comentários em 23/10/2026).
 - **[P1] Download enxuto do modelo de 24 camadas.** O FluidAudio baixa a pasta inteira (1,9 GB), com as 27 vozes de exemplo (658 MB) e os pesos fp16 que não usamos. Baixar só os arquivos do caminho int8 deixaria o download perto de 700 MB.
 - **[P1] Memória em iPhones mais antigos.** 961 MB foi medido num iPhone 17 Pro. Medir num aparelho com 6 GB de RAM e, se não couber, usar o modelo de 12 camadas nesses aparelhos.
 - **[P2] Crédito da Kyutai no Sobre.** Os pesos do Pocket TTS são CC-BY-4.0 e pedem atribuição.

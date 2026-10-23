@@ -1,0 +1,167 @@
+# Painel e cinco abas (fase 7b)
+
+A fase 7b do [roadmap.md](roadmap.md): o Início vira um painel pessoal, o feed ganha aba própria, e as abas passam a ser **Início · Feed · Publicar · Biblioteca · Você**, com Você em destaque e os Ajustes dentro dela. O app passa a lembrar o que a pessoa leu, curtiu e qualificou, tudo no aparelho. Os extras Pro (perfil de gosto, iCloud e resumos) entram na última etapa, atrás de flag. Usa o feed da [feed.md](feed.md), a conta da [account.md](account.md) e a participação da [participate.md](participate.md). As decisões estão em [decisions.md](decisions.md); o que falta fazer, em [backlog.md](backlog.md).
+
+## Princípios
+
+- **O histórico é da pessoa e fica no aparelho.** Lidos, curtidos, qualificados e o saldo de cada dia ficam num banco local. Nada vai para servidor nosso. A sincronização entre aparelhos é pelo iCloud privado da pessoa, e só no Pro.
+- **Curtir é grátis e não é qualificar.** Curtir guarda o post na Biblioteca e não conta para o TabNews. Qualificar continua sendo a ação do site, com tabcoins.
+- **O painel mostra só o que existe.** Cada cartão do Início aparece quando tem dado. Sem conta ou sem histórico, o painel começa pelos destaques do dia, nunca por um cartão vazio.
+- **O app só sabe o que ele viu.** A API do TabNews não lista leituras, qualificações nem o histórico do saldo. O app registra o que acontece nele, desde a instalação, e diz isso onde a pessoa poderia esperar mais.
+- **A Apple TV só lê.** Na TV há Início, Feed, Biblioteca e Você. Não há Publicar, e curtir fica no menu do post, porque é uma marca local, não participação.
+
+## Abas
+
+| Aba | `AppSection` | Ícone | O que mostra |
+| --- | --- | --- | --- |
+| Início | `.home` | `house` | O painel (abaixo) |
+| Feed | `.feed` | `newspaper` | O feed de hoje, com Relevantes e Recentes (`FeedScreen`, sem mudança) |
+| Publicar | `.publish` | `square.and.pencil` | A mesa de escrita: Novo post, rascunhos do aparelho e rascunhos no TabNews |
+| Biblioteca | `.library` | `books.vertical` | Curtidos, Lidos e Qualificados |
+| Você | `.account` | `person.crop.circle` (com conta, a foto ou a inicial) | Conta, perfil, atividade e Ajustes, com `TabRole.prominent` (iOS 27), que dá à aba o lugar separado na barra |
+
+- **iPad e Mac:** barra lateral adaptável (`.sidebarAdaptable`), na mesma ordem. No Mac, a janela Ajustes (⌘,) continua existindo, além da seção dentro de Você.
+- **Apple TV:** quatro abas, sem Publicar.
+- **Deep links:** `tably://home`, `tably://feed`, `tably://publish`, `tably://library` e `tably://account`. `tably://settings` passa a abrir Você, com os Ajustes à vista.
+
+## Mecânicas e regras
+
+### Banco da Biblioteca (etapa 7b.2)
+
+O banco é um SwiftData local próprio, `TablyLibrary`, separado do cache (`TablyCache`), porque limpar o cache não pode apagar o histórico. Desde o início, o desenho é compatível com CloudKit: todo atributo é opcional ou tem valor padrão, não há `@Attribute(.unique)` e as relações são opcionais. Assim, a etapa 7b.5 só liga a sincronização.
+
+| Modelo | Campos | Regra |
+| --- | --- | --- |
+| `ReadEntry` | `key` (`usuario/slug`), `title`, `author`, `openedAt`, `progress` (0 a 1), `anchor` (bloco onde parou) | Um por post: abrir de novo atualiza `openedAt`. Guarda até 500 registros e poda os mais antigos |
+| `LikeEntry` | `key`, `title`, `author`, `likedAt` | Um por post: curtir de novo não duplica, descurtir apaga |
+| `VoteEntry` | `key`, `owner` (id da conta), `direction`, `votedAt`, `title`, `isComment` | Uma linha por qualificação aceita pelo TabNews. Uma qualificação recusada não entra |
+| `BalanceEntry` | `owner`, `day` (início do dia), `tabcoins`, `tabcash` | Uma por conta por dia: a leitura mais recente do dia substitui a anterior. Guarda 90 dias |
+
+- **Lido:** o post conta como aberto quando a carga dá certo (`ContentModel.start`). O `progress` é a fração do corpo que passou pela tela, gravada no máximo a cada 2 s e ao sair. A partir de 0,9 o post conta como lido até o fim.
+- **Continuar lendo:** posts abertos nos últimos 7 dias com `progress` entre 0,1 e 0,9, do mais recente para o mais antigo. Ao abrir, o post rola até o `anchor`.
+- **Saldo:** o `SessionModel` grava um `BalanceEntry` toda vez que a conta carrega (ao abrir o app, ao voltar depois de 10 min e depois de qualificar).
+- **Por conta:** `VoteEntry` e `BalanceEntry` levam o id da conta (`person.id`), porque cada conta tem o seu. `ReadEntry` e `LikeEntry` são do aparelho.
+- **Apagar:** a Biblioteca tem **Limpar histórico** (Lidos) e **Remover** em cada linha, ambos com guia de confirmação. Sair da conta não apaga nada.
+
+### Curtir (etapa 7b.2)
+
+- **Onde:**
+  - **no post:** botão de coração na barra (`heart` / `heart.fill`), num grupo próprio antes de Compartilhar;
+  - **no feed e na Biblioteca:** no menu de contexto da linha, e na Biblioteca também deslizando.
+- **Resposta:** o coração usa `symbolEffect(.bounce)` (ou nada, com Reduzir movimento) e um háptico leve.
+- **Sem conta:** funciona, porque é local.
+- **Na TV:** só no menu do post.
+- **Acessibilidade:** os rótulos são "Like" e "Unlike"; no VoiceOver o estado vale "Liked".
+
+### Biblioteca (etapa 7b.2)
+
+- Picker segmentado com **Curtidos · Lidos · Qualificados**, guardado em `UserDefaults` (`tably.library.scope`). A lista é contínua: `List` + `readableWidth()`, pela exceção da [design-system.md](design-system.md).
+- Cada linha é a `PublicationRow` do feed, com a data da ação no lugar da data do post ("Liked 2 days ago"). Em Lidos, uma barra fina mostra o `progress`; em Qualificados, ▲ ou ▼.
+- **Qualificados** só aparece com conta e diz no rodapé: "Only ratings made in Tably appear here."
+- **Offline:** tudo abre pelo cache. Um post que saiu do cache abre pela rede, e sem rede mostra o estado de post indisponível que já existe.
+- **Estados vazios:** um por escopo, com exemplo, como a receita pede. Curtidos, por exemplo: "Posts you like stay here", com um exemplo de linha e o coração.
+
+### Publicar (etapa 7b.3)
+
+- **Herói:** o botão **Novo post** (principal), que abre o editor (`Route.compose(.newPost)`) depois de pedir a conta, como hoje. Ele sai da barra do Feed e do menu de Você e passa a morar aqui.
+- **No aparelho:** os rascunhos locais da conta (posts novos, respostas e edições), do mais recente para o mais antigo. Cada linha mostra o título ou o começo do texto, o tipo ("Post", "Reply to @fulano", "Edit") e "Saved 5 min ago". Tocar reabre o editor no mesmo alvo; deslizar descarta, com guia.
+  - Para listar, o `LocalDraft` passa a guardar a chave e o alvo (`target: ComposeTarget?`). Os rascunhos gravados antes da 7b não têm alvo e aparecem como "Draft" com o começo do texto.
+- **No TabNews:** a lista que hoje é a `DraftsScreen` vira uma seção desta tela. A rota `tabNewsDrafts` continua existindo para o guia "Ver rascunhos".
+- **Sem conta:** convite para entrar (`AnimatedEmptyStateView`), com os rascunhos do aparelho ainda visíveis, se houver.
+- **Dicas:** um rodapé curto com o link para Markdown no TabNews e o limite do título.
+
+### Você (etapa 7b.1)
+
+- **Ícone:** com conta, a foto do TabNews em círculo ou, sem foto, a inicial sobre a cor de destaque. Sem conta, `person.crop.circle`.
+- **Conteúdo, de cima para baixo:**
+  1. **Cartão da conta:** foto, nome, tabcoins e tabcash. Tocar abre o perfil próprio (`PersonScreen` com `isOwnProfile`, já com o rodapé do saldo logo abaixo do herói, por decisão do usuário). Sem conta, o convite para entrar ou criar conta.
+  2. **Atividade** (com conta): Suas publicações (perfil, escopo posts), Seus comentários (perfil, escopo comentários) e Rascunhos (abre Publicar).
+  3. **Ajustes:** as mesmas seções de hoje (Geral, Ajuda e, no Debug, Developer), via `SettingsSections`.
+  4. **Conta** (com conta): Editar perfil, Sair e Excluir conta, como no menu atual, que deixa de existir.
+- **Mac:** a janela Ajustes mostra só os Ajustes, como hoje.
+
+### Painel do Início (etapas 7b.1 e 7b.4)
+
+O painel é uma aba de várias seções independentes, então usa `AdaptiveList` (duas colunas no iPad e no Mac). As seções, em ordem:
+
+| Seção | Aparece quando | Conteúdo | Etapa |
+| --- | --- | --- | --- |
+| Herói do saldo | Com conta | Tabcoins em `.amountHero`, tabcash ao lado, chip "+12 this week" com a variação de 7 dias (só com 2 ou mais `BalanceEntry`) | 7b.1 (valor) e 7b.4 (variação) |
+| Continuar lendo | Há posts em andamento | Até 3 posts, com a barra de progresso | 7b.2 |
+| Destaques do dia | Sempre que o feed carrega | Os 3 primeiros de Relevantes publicados nas últimas 24 h; sem nenhum, os 3 primeiros de Relevantes. "See All" abre a aba Feed | 7b.1 |
+| Evolução do saldo | Com conta e 3 ou mais dias registrados | Barras de tabcoins por dia nos últimos 14 dias (Swift Charts `BarMark`; nada de anel), com o rodapé "Tably records your balance each day you open the app." | 7b.4 |
+| Suas qualificações | Com conta e ao menos 1 `VoteEntry` | As 3 últimas, com ▲ ou ▼, e "See All" para Biblioteca › Qualificados | 7b.4 |
+| Curtidos | Ao menos 1 curtido | Os 3 últimos, com "See All" para Biblioteca › Curtidos | 7b.4 |
+| Para você (Pro) | Flag `pro` ligada e ao menos 5 sinais de gosto | Até 5 posts do feed atual ordenados pelo perfil de gosto, com chip do motivo | 7b.5 |
+
+- **Sem conta e sem histórico:** só os Destaques do dia e um cartão convidando a entrar ("Sign in to see your tabcoins here").
+- **Atualizar:** puxar para atualizar recarrega os destaques e a conta. Voltar à aba depois de 10 min também.
+- **Carga:** os cartões usam o `.loading(true)` com o mesmo desenho do conteúdo.
+
+### Pro atrás da flag (etapa 7b.5)
+
+Não há loja até a fase 11, então tudo isto fica atrás da flag local e remota `pro` (`FeatureFlag.pro`, desligada por padrão; liga em Ajustes › Developer). Quando a loja chegar, a flag passa a valer junto com a assinatura.
+
+- **Perfil de gosto:** pontos por autor e por termo do título.
+  - Os pesos de cada sinal são: curtir +3, ler até o fim +2, abrir +1, qualificar ▲ +2 e ▼ −2.
+  - Os pontos perdem metade do valor a cada 30 dias.
+  - Os termos são os substantivos e nomes próprios do título, extraídos com `NLTagger` (`.lexicalClass` e `.nameType`).
+  - "Para você" reordena só o que o feed já trouxe, sem chamada nova. O chip diz o motivo: "Because you like @fulano" ou "About Swift".
+  - O perfil fica no aparelho e há **Reiniciar perfil de gosto** em Ajustes.
+- **iCloud:** o `TablyLibrary` passa a usar `cloudKitDatabase: .private("iCloud.tably")` quando a flag está ligada e a conta do iCloud existe. Sem iCloud, continua local, sem erro. Os lidos, curtidos, qualificados e o saldo sincronizam entre os aparelhos da pessoa.
+- **Resumos:** o botão **Summarize** fica no post (texto, junto de Traduzir).
+  - Usa o Foundation Models no aparelho (`LanguageModelSession`) para gerar até 3 tópicos curtos no idioma do app, pulando os blocos de código.
+  - Só aparece quando `SystemLanguageModel.default.availability == .available`. Nos outros casos, nada aparece.
+  - O resumo não sai do aparelho e fica guardado só enquanto o post está aberto.
+  - Na TV não existe.
+
+## Construção
+
+1. **Domínio** (`TablyDomain`):
+   - `LibraryStore` (protocolo) com ler, curtir, qualificar e saldo, mais `MemoryLibraryStore` para testes;
+   - `ReadingProgress` (as regras de 0,1 a 0,9 e de 7 dias);
+   - `BalanceTrend` (a variação de 7 dias e as barras de 14 dias);
+   - `TasteProfile` (pesos e meia-vida).
+
+   Testes: `ReadingProgressTests`, `BalanceTrendTests` e `TasteProfileTests`.
+2. **Dados** (`TablyData`): o `LibraryDatabase` com SwiftData (`TablyLibrary`) e os quatro modelos. Testes com banco em memória: poda, um registro por post e por dia, e por conta.
+3. **Navegação** (`FeatureCore`):
+   - `AppSection` com cinco casos e `role` (`.prominent` em Você);
+   - `Route.library(LibraryScope)` para "See All";
+   - `TablyNavigation.open(section:)`.
+
+   Teste: `NavigationTests`.
+4. **Features:**
+   - `FeatureHome` (novo): `HomeModel`/`HomeScreen`, com o painel;
+   - `FeatureLibrary` (novo): `LibraryModel`/`LibraryScreen`;
+   - `FeatureCompose`: `PublishModel`/`PublishScreen`, a mesa de escrita;
+   - `FeatureAccount`: Você;
+   - `FeatureContent`: curtir, progresso e resumo;
+   - `FeatureFeed`: curtir no menu da linha.
+
+   Os textos ficam nos `+Text.swift`; os testes de cada model usam fontes falsas.
+5. **Integrações:** `FeatureFlag.pro` e a captura do saldo no `SessionModel`. Swift Charts e Foundation Models são importados só nos targets que usam.
+6. **Textos:** chaves em inglês no catálogo, com as 9 traduções. Os termos fixos são "Library" (Biblioteca), "Like" (Curtir), "Publish" (Publicar) e "You" (Você).
+7. **Testes de interface** (iPhone, claro e escuro+AX3):
+   - as cinco abas e Você em destaque;
+   - curtir e achar na Biblioteca;
+   - continuar lendo;
+   - a mesa de escrita;
+   - o painel com e sem conta.
+
+   Para ter histórico e saldo sem conta real, há links de desenvolvedor: `tably://developer/home-sample` e `tably://developer/library-sample`.
+
+## Etapas
+
+| Etapa | Entrega |
+| --- | --- |
+| 7b.1 | Abas novas (Início, Feed e Você em destaque; a aba Ajustes sai), Você com conta, atividade e Ajustes, o rodapé do saldo abaixo do herói e o Início com o herói do saldo e os Destaques do dia |
+| 7b.2 | O banco `TablyLibrary`, lido e progresso, continuar lendo, curtir e a aba Biblioteca |
+| 7b.3 | A aba Publicar: Novo post, rascunhos do aparelho com alvo e rascunhos no TabNews |
+| 7b.4 | O painel completo: saldo de cada dia, variação, evolução em barras, suas qualificações e curtidos |
+| 7b.5 | Pro atrás da flag `pro`: perfil de gosto e "Para você", sincronização pelo iCloud e resumos com Foundation Models |
+
+## O que fica com você
+
+- **CloudKit Console (antes da 7b.5 sair da flag):** conferir o container `iCloud.tably` (criado pelo Xcode em 22/10/2026) e publicar em Production o esquema que o SwiftData cria em Development.
+- **Aparelho:** conferir os resumos no iPhone com Apple Intelligence ligada; o simulador e o Mac daqui não rodam o modelo.

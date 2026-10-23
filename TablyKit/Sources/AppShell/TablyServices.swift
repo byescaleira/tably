@@ -10,12 +10,12 @@ public final class TablyServices {
 
     private init() {}
 
-    public func database() async throws -> TablyDatabase {
+    public func database(syncsLibrary: Bool = false) async throws -> TablyDatabase {
         if let opening {
             do { return try await opening.value } catch { self.opening = nil }
         }
         let task = Task.detached(priority: .userInitiated) {
-            try TablyDatabase.open()
+            try TablyDatabase.open(syncsLibrary: syncsLibrary)
         }
         opening = task
         do {

@@ -25,22 +25,30 @@ public final class HomeModel {
     public internal(set) var trend = BalanceTrend(records: [])
     public internal(set) var votes: [VoteRecord] = []
     public internal(set) var likes: [LikeRecord] = []
+    public internal(set) var profile: TasteProfile?
+    public internal(set) var knownKeys: Set<String> = []
+    public internal(set) var suggestions: [Suggestion] = []
     @ObservationIgnored private let repositories: Repositories
     @ObservationIgnored private let session: SessionModel?
     @ObservationIgnored let library: LibraryState?
     @ObservationIgnored let samplePerson: Person?
+    @ObservationIgnored let isProOn: @MainActor () -> Bool
+    @ObservationIgnored let defaults: UserDefaults
     @ObservationIgnored private let now: @Sendable () -> Date
     @ObservationIgnored private var loadedAt: Date?
     @ObservationIgnored private var request = 0
 
     public init(
         repositories: Repositories, session: SessionModel? = nil, library: LibraryState? = nil,
-        samplePerson: Person? = nil, now: @escaping @Sendable () -> Date = { .now }
+        samplePerson: Person? = nil, isProOn: @escaping @MainActor () -> Bool = { false },
+        defaults: UserDefaults = .standard, now: @escaping @Sendable () -> Date = { .now }
     ) {
         self.repositories = repositories
         self.session = session
         self.library = library
         self.samplePerson = samplePerson
+        self.isProOn = isProOn
+        self.defaults = defaults
         self.now = now
     }
 
@@ -91,6 +99,7 @@ public final class HomeModel {
             }
             loadedAt = currentDate
             phase = .loaded
+            refreshSuggestions()
         } catch is CancellationError {
         } catch {
             guard current == request else { return }

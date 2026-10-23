@@ -49,9 +49,88 @@
                         direction: index == 1 ? .down : .up, votedAt: date))
                 await store.saveLike(LikeRecord(publication: publication, likedAt: date))
             }
+            for index in 0..<3 {
+                var read = Publication(
+                    id: "swift-\(index)",
+                    reference: PublicationReference(username: "filipe", slug: "swift-\(index)"))
+                read.title = "Swift concurrency \(index)"
+                await store.saveRead(
+                    ReadingRecord(publication: read, openedAt: now, progress: 1))
+            }
+            var sampled = repositories
+            sampled.publications = SampleFeed(base: repositories.publications, now: now)
             return HomeModel(
-                repositories: repositories, library: LibraryState(store: store),
-                samplePerson: person)
+                repositories: sampled, library: LibraryState(store: store),
+                samplePerson: person, isProOn: { true })
+        }
+    }
+
+    struct SampleFeed: PublicationRepository {
+        let base: any PublicationRepository
+        let now: Date
+
+        func feed(_ query: FeedQuery) async throws -> Page<Publication> {
+            let posts: [(String, String)] = [
+                ("filipe", "Swift macros explained"),
+                ("ana", "Rust or Go for a new service?"),
+                ("tabnews", "TabNews weekly digest"),
+                ("bruno", "Swift testing in practice"),
+            ]
+            let items = posts.enumerated().map { index, post in
+                var publication = Publication(
+                    id: "feed-\(index)",
+                    reference: PublicationReference(username: post.0, slug: "feed-\(index)"))
+                publication.title = post.1
+                publication.tabcoins = TabcoinTotals(balance: 8 - index, credit: 8, debit: index)
+                publication.commentCount = index + 1
+                publication.publishedAt = now.addingTimeInterval(Double(-1_800 * (index + 1)))
+                return publication
+            }
+            return Page(items: items, page: 1, nextPage: nil)
+        }
+
+        func contents(of username: String, _ query: FeedQuery) async throws -> Page<Publication> {
+            try await base.contents(of: username, query)
+        }
+
+        func publication(_ reference: PublicationReference) async throws -> Publication {
+            try await base.publication(reference)
+        }
+
+        func comments(of reference: PublicationReference) async throws -> [CommentNode] {
+            try await base.comments(of: reference)
+        }
+
+        func parent(of reference: PublicationReference) async throws -> Publication {
+            try await base.parent(of: reference)
+        }
+
+        func root(of reference: PublicationReference) async throws -> Publication {
+            try await base.root(of: reference)
+        }
+
+        func thumbnail(of reference: PublicationReference) async throws -> Data {
+            try await base.thumbnail(of: reference)
+        }
+
+        func publish(_ draft: PublicationDraft) async throws -> Publication {
+            try await base.publish(draft)
+        }
+
+        func edit(_ reference: PublicationReference, with draft: PublicationDraft) async throws
+            -> Publication
+        {
+            try await base.edit(reference, with: draft)
+        }
+
+        func delete(_ reference: PublicationReference) async throws {
+            try await base.delete(reference)
+        }
+
+        func vote(_ reference: PublicationReference, _ direction: VoteDirection) async throws
+            -> TabcoinTotals
+        {
+            try await base.vote(reference, direction)
         }
     }
 #endif

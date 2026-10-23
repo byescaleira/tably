@@ -23,6 +23,7 @@ public final class SettingsModel {
         }
     }
     public let appIcon = AppIcon.standard
+    public var isConfirmingTasteReset = false
     public let info: AppInfo
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private let languageSetting: LanguageSetting
@@ -44,6 +45,22 @@ public final class SettingsModel {
     }
 
     public var locale: Locale { languageSetting.locale }
+
+    public var tasteResetTitle: String { String(appLocalized: "Reset Your Taste Profile?") }
+
+    public var tasteResetMessage: String {
+        String(
+            appLocalized: "For You starts over from what you do from now on. Your Library stays.")
+    }
+
+    public func confirmTasteReset() {
+        isConfirmingTasteReset = true
+    }
+
+    public func resetTaste(at date: Date = .now) {
+        defaults.set(date, forKey: TasteProfile.resetKey)
+        isConfirmingTasteReset = false
+    }
 
     private enum Key {
         static let appearance = "tably.settings.appearance"

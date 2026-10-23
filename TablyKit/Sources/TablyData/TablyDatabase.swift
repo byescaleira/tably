@@ -29,13 +29,15 @@ public struct TablyDatabase: RepositoryProvider {
         }
     }
 
-    public static func open(inMemory: Bool = false) throws -> TablyDatabase {
+    public static func open(inMemory: Bool = false, syncsLibrary: Bool = false) throws
+        -> TablyDatabase
+    {
         let credentials: any CredentialStore =
             inMemory ? MemoryCredentialStore() : KeychainCredentialStore()
         return TablyDatabase(
             credentials: credentials, cache: try CacheStore.open(inMemory: inMemory),
             drafts: inMemory ? MemoryDraftStore() : FileDraftStore.standard(),
-            library: try LibraryDatabase.open(inMemory: inMemory))
+            library: try LibraryDatabase.open(inMemory: inMemory, syncs: syncsLibrary))
     }
 
     public var repositories: Repositories {

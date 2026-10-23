@@ -459,3 +459,11 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
 - **"See All" leva ao escopo certo da Biblioteca:** o Início pede o escopo pelo `LibraryState.requestedScope` e muda de aba; o escopo (`LibraryScope`) foi para o `FeatureCore`.
 - **Painel de amostra em Debug** (`tably://developer/home-sample`), para conferir o desenho com conta sem uma conta real.
 - **`tably://publish` na Apple TV abre o Início**, já que a aba não existe lá.
+
+## 22/10/2026: etapa 7b.5, Pro atrás da flag
+
+- **Flag `pro` ("Tably Pro Preview")** desligada por padrão, até a loja da fase 11.
+- **Perfil de gosto calculado na hora a partir da Biblioteca**, sem guardar nada novo; reiniciar grava só a data a partir da qual os sinais contam.
+- **"Para você" só reordena o que o Início já buscou**, sem chamada nova e sem repetir o que a pessoa já curtiu ou leu.
+- **iCloud só no aparelho e decidido ao abrir o app:** no simulador o CloudKit sem a capacidade derruba o app; ligar a flag pede reabrir o Tably.
+- **Resumos pelo Foundation Models com `@Generable`**, até 3 pontos no idioma do app, sem código; o aviso de que pode errar fica no próprio cartão.

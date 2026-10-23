@@ -54,6 +54,14 @@ private final class TablyBootstrap {
         hold = UpdateHoldModel(update: update)
     }
 
+    private var syncsLibrary: Bool {
+        #if targetEnvironment(simulator)
+            false
+        #else
+            flags.isOn(.pro)
+        #endif
+    }
+
     func prepare() async {
         guard database == nil else { return }
         error = nil
@@ -63,7 +71,7 @@ private final class TablyBootstrap {
             Task { await update.refresh() }
         }
         do {
-            database = try await TablyServices.shared.database()
+            database = try await TablyServices.shared.database(syncsLibrary: syncsLibrary)
             Task { await flags.refresh() }
             await hold.attach([])
         } catch {

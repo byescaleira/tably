@@ -20,6 +20,9 @@ public struct HomeScreen: View {
             if !home.shownContinuing.isEmpty {
                 HomeContinuingSection()
             }
+            if !home.suggestions.isEmpty {
+                HomeSuggestionsSection()
+            }
             HomeHighlightsSection()
             if !home.bars.isEmpty {
                 HomeEvolutionSection()
@@ -250,6 +253,23 @@ private struct HomeSectionHeader: View {
             Button(home.seeAllTitle, action: seeAll)
                 .font(.subheadline.weight(.semibold))
                 .textCase(nil)
+        }
+    }
+}
+
+private struct HomeSuggestionsSection: View {
+    @Environment(HomeModel.self) private var home
+
+    var body: some View {
+        Section {
+            ForEach(home.suggestions) { suggestion in
+                PublicationLink(
+                    publication: suggestion.publication, summary: home.summary(of: suggestion))
+            }
+        } header: {
+            Text(home.suggestionsTitle)
+        } footer: {
+            Text(home.suggestionsFooter)
         }
     }
 }

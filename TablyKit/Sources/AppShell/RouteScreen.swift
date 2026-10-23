@@ -12,6 +12,14 @@ struct RouteScreen: View {
     @Environment(\.featureFlags) private var flags
     let route: Route
 
+    private var summarizer: (any PostSummarizer)? {
+        guard flags?.isOn(.pro) == true else { return nil }
+        #if DEBUG
+            if SampleSummarizer.isRequested { return SampleSummarizer() }
+        #endif
+        return SystemSummarizer.available
+    }
+
     @ViewBuilder var body: some View {
         switch route {
         case .publication(let reference):
@@ -19,7 +27,9 @@ struct RouteScreen: View {
                 ContentModel(
                     reference: reference, repositories: session.repositories,
                     isTranslationOn: { [flags] in flags?.isOn(.translation) != false },
-                    session: session, library: library, previewOwner: Self.previewOwner)
+                    session: session, library: library,
+                    summarizer: summarizer,
+                    previewOwner: Self.previewOwner)
             ) {
                 ContentScreen()
             }

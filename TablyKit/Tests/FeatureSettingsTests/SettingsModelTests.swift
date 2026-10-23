@@ -40,4 +40,15 @@ struct SettingsModelTests {
         #expect(info.version == "1.2 (7)")
         #expect(info.links.map(\.kind) == [.privacy])
     }
+
+    @Test func resettingTheTasteProfileRemembersWhen() throws {
+        let defaults = try defaults()
+        let settings = SettingsModel(defaults: defaults, languageSetting: LanguageSetting())
+        settings.confirmTasteReset()
+        #expect(settings.isConfirmingTasteReset)
+        let date = Date(timeIntervalSince1970: 1_792_587_605)
+        settings.resetTaste(at: date)
+        #expect(!settings.isConfirmingTasteReset)
+        #expect(defaults.object(forKey: TasteProfile.resetKey) as? Date == date)
+    }
 }

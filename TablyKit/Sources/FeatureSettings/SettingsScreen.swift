@@ -79,6 +79,9 @@ private struct SettingsSections<Top: View, Bottom: View>: View {
         } header: {
             Text("Help")
         }
+        if flags?.isOn(.pro) == true {
+            ProPreviewSection()
+        }
         bottom
         DevelopmentRow()
     }
@@ -100,5 +103,44 @@ private struct DevelopmentRow: View {
                 }
             }
         #endif
+    }
+}
+
+private struct ProPreviewSection: View {
+    @Environment(SettingsModel.self) private var settings
+
+    var body: some View {
+        @Bindable var settings = settings
+        Section {
+            Button {
+                settings.confirmTasteReset()
+            } label: {
+                IconRow(
+                    "Reset Taste Profile", symbol: "arrow.counterclockwise",
+                    color: RetroColor.plum.color)
+            }
+            .buttonStyle(.plain)
+        } header: {
+            Text("Tably Pro Preview")
+        } footer: {
+            Text("For You learns from what you like, read and rate on this device.")
+        }
+        .sheet(isPresented: $settings.isConfirmingTasteReset) { TasteResetGuide() }
+    }
+}
+
+private struct TasteResetGuide: View {
+    @Environment(SettingsModel.self) private var settings
+
+    var body: some View {
+        GuideSheet(
+            index: 0, count: 1,
+            primary: GuideAction("Reset") { settings.resetTaste() },
+            secondary: GuideAction("Cancel") { settings.isConfirmingTasteReset = false }
+        ) {
+            GuidePage(verbatim: settings.tasteResetTitle, message: settings.tasteResetMessage) {
+                TablyAnimationView(.posts)
+            }
+        }
     }
 }

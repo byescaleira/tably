@@ -647,3 +647,10 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
 - **Apple TV:** continua pelo AirPlay a partir do iPhone; o motor no tvOS segue no backlog.
 - **Os controles do player vão ser redesenhados pelo usuário** (pedido em 23/10/2026); o botão de comentários entrou no rodapé atual e acompanha o redesenho.
 
+## 23/10/2026: 7c.7 adiada e plano da fase 8
+
+- **A etapa 7c.7 fica para o lançamento (fase 14)** (decisão do usuário): os pacotes do Background Assets precisam ser gerados numa máquina com disco (o Mac de trabalho não baixa modelos) e enviados ao App Store Connect, e as vozes prontas dependem de gravações autorizadas. O download pelo Hugging Face continua.
+- **Sem denúncia** (decisão do usuário): a API do TabNews não tem rota de denúncia para quem não modera, e o Tably não cria canal próprio. A diretriz 1.2 pede denúncia; o risco de a revisão cobrar fica registrado, e a resposta seria acrescentar o canal depois.
+- **Termos aceitos uma vez antes de participar** (decisão do usuário): um guia na primeira qualificação, comentário, resposta ou publicação.
+- **Ocultar e bloquear moram no banco da Biblioteca:** são grátis, ficam no aparelho e sincronizam no Pro como o resto da Biblioteca.
+

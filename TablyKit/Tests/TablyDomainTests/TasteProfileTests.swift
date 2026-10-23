@@ -61,6 +61,13 @@ struct TasteProfileTests {
         #expect(ranked.last?.1 == .topic("swift"))
     }
 
+    @Test func termsLeaveCommonOpeningsOut() {
+        let terms = TasteProfile.terms(in: "Como migrei para Swift")
+        #expect(terms.contains("swift"))
+        #expect(!terms.contains("como"))
+        #expect(!TasteProfile.terms(in: "Por que eu uso Rust").contains("por"))
+    }
+
     @Test func aResetIgnoresWhatCameBefore() {
         let likes = (0..<5).map { like(post("\($0)", by: "ana", title: "Swift"), daysAgo: 2) }
         let profile = TasteProfile(

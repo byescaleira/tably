@@ -145,6 +145,7 @@ public final class ContentModel {
             guard current == request else { return }
             if parsed != document || loaded.title != publication?.title {
                 forgetTranslation(of: .post)
+                summaryState = .idle
             }
             publication = loaded
             document = parsed

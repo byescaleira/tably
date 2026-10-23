@@ -13,11 +13,15 @@ struct RouteScreen: View {
     let route: Route
 
     private var summarizer: (any PostSummarizer)? {
-        guard flags?.isOn(.pro) == true else { return nil }
-        #if DEBUG
-            if SampleSummarizer.isRequested { return SampleSummarizer() }
+        #if os(tvOS)
+            return nil
+        #else
+            guard flags?.isOn(.pro) == true else { return nil }
+            #if DEBUG
+                if SampleSummarizer.isRequested { return SampleSummarizer() }
+            #endif
+            return SystemSummarizer.available
         #endif
-        return SystemSummarizer.available
     }
 
     @ViewBuilder var body: some View {

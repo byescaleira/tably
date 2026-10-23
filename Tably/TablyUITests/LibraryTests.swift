@@ -25,7 +25,7 @@ import XCTest
             capture("post-liked")
             let scroll = app.scrollViews.firstMatch
             let isLarge = scroll.staticTexts.firstMatch.frame.height > 80
-            for _ in 0..<(isLarge ? 12 : 1) {
+            for _ in 0..<(isLarge ? 12 : 2) {
                 scroll.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7))
                     .press(
                         forDuration: 0.1,
@@ -44,6 +44,16 @@ import XCTest
             XCTAssertTrue(app.openSection("Home"))
             XCTAssertTrue(app.reveal(app.staticTexts["Continue Reading"]))
             capture("home-continue")
+            let continuing = app.buttons.matching(
+                NSPredicate(format: "label CONTAINS 'futuro do dev'")
+            ).firstMatch
+            XCTAssertTrue(app.reveal(continuing))
+            continuing.tap()
+            let title = app.navigationBars.staticTexts.matching(
+                NSPredicate(format: "label CONTAINS 'futuro do dev'")
+            ).firstMatch
+            XCTAssertTrue(title.waitForExistence(timeout: 15))
+            capture("post-resumed")
         }
 
         @MainActor private func clearHistory() {

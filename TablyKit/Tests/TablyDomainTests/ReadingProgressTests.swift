@@ -53,6 +53,28 @@ struct ReadingProgressTests {
         #expect(moved.restoreOffset(for: 0.6) == 200)
     }
 
+    @Test func recordingAReadKeepsTheBestProgress() async {
+        let store = MemoryLibraryStore()
+        let publication = Publication(
+            id: "a", reference: PublicationReference(username: "filipe", slug: "a"))
+        _ = await store.recordRead(publication, openedAt: now, progress: 0.5)
+        let reopened = await store.recordRead(
+            publication, openedAt: now.addingTimeInterval(60), progress: 0)
+        #expect(reopened.progress == 0.5)
+        #expect(reopened.openedAt == now.addingTimeInterval(60))
+        let scrolled = await store.recordRead(publication, openedAt: nil, progress: 0.3)
+        #expect(scrolled.progress == 0.5)
+        #expect(scrolled.openedAt == now.addingTimeInterval(60))
+    }
+
+    @Test func aDraftSavedBeforeTheKeyStillOpens() throws {
+        let json = Data(#"{"title":"Velho","body":"Texto","sourceURL":"","updatedAt":0}"#.utf8)
+        let draft = try JSONDecoder().decode(LocalDraft.self, from: json)
+        #expect(draft.title == "Velho")
+        #expect(draft.key == nil)
+        #expect(draft.target == nil)
+    }
+
     @Test func theKeyIsTheUserAndTheSlug() {
         #expect(PublicationReference(username: "filipe", slug: "post").key == "filipe/post")
     }

@@ -37,7 +37,11 @@ public struct HomeScreen: View {
         .fontDesign(.rounded)
         .refreshable { await home.refresh() }
         .task { await home.start() }
-        .task(id: HomeLibraryKey(revision: home.libraryRevision, owner: home.person?.id)) {
+        .task(
+            id: HomeLibraryKey(
+                revision: home.libraryRevision, owner: home.person?.id,
+                tabcoins: home.person?.tabcoins)
+        ) {
             await home.loadLibrary()
         }
         .onChange(of: scenePhase) { _, phase in
@@ -51,6 +55,7 @@ public struct HomeScreen: View {
 private struct HomeLibraryKey: Hashable {
     let revision: Int
     let owner: String?
+    let tabcoins: Int?
 }
 
 private struct HomeBalanceSection: View {

@@ -13,6 +13,7 @@ struct ContentLibraryTests {
             commentsResult: .success([StubContent.comment("a", by: "ana")]))
         var repositories = try stub.repositories()
         repositories.account = SignedInAccount(username: "leitora")
+        repositories.library = store
         let session = SessionModel(repositories: repositories)
         await session.apply(.signedIn)
         let library = LibraryState(store: store)
@@ -48,10 +49,22 @@ struct ContentLibraryTests {
         #expect(content.likeTitle == String(appLocalized: "Unlike"))
     }
 
-    @Test func anAcceptedVoteJoinsRated() async throws {
+    @Test func anAcceptedVoteJoinsRatedAndRefreshesTheBalance() async throws {
         let store = MemoryLibraryStore()
         let (content, _) = try await model(store: store)
+        let before = await store.balances(owner: "9")
         await content.vote(on: "1", .up)
         #expect(await store.votes(owner: "9").map(\.direction) == [.up])
+        #expect(before.count == 1)
+        #expect(await store.balances(owner: "9").count == 1)
+        await store.saveBalance(
+            BalanceRecord(owner: "9", day: .distantPast, tabcoins: 0, tabcash: 0))
+        await content.vote(on: "1", .up)
+        #expect(await store.balances(owner: "9").count == 2)
+    }
+
+    @Test func theBodyIsReadyForReadingOnlyOnceLoaded() async throws {
+        let (content, _) = try await model(store: MemoryLibraryStore())
+        #expect(content.isReadyForReading)
     }
 }

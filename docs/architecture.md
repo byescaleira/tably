@@ -23,13 +23,15 @@ tably/
 | `TablyDomain` | Entidades (`Publication`, `PublicationReference`, `CommentNode`, `Person`, `Account`, `Capability`, `TabcoinTotals`), valores (`Page`, `FeedQuery`, `VoteDirection`, `YearMonth`), rascunhos (`ComposeTarget`, `LocalDraft`, `SentDraft`, o protocolo `DraftStore` e o `MemoryDraftStore`; `PublicationDraft`, `ProfileChanges`), protocolos de repositório (`PublicationRepository`, `PersonRepository`, `AccountRepository`), `TablyError`, `AppLanguage`/`String(appLocalized:)`, `RemoteFlag` | nada |
 | `TablyAPI` | Cliente da API do TabNews sem UI: `TabNewsClient`, `Endpoint`, `TabNewsTransport`/`URLSessionTransport`, `TabNewsError`/`TabNewsProblem`, `PageInfo`, `SessionCookie` (spec em `api.md`) | nada |
 | `TablyMarkdown` | Leitor de markdown sem UI: `MarkdownParser.parse(_:)` devolve `MarkdownDocument` (blocos, trechos, listas, tabelas, notas de rodapé) no markdown que o TabNews mostra (spec em `markdown.md`) | nada |
-| `TablyData` | `TablyDatabase` (os rascunhos em `FileDraftStore`, no Application Support; o acesso ao TabNews: `TabNewsGateway`, `SessionStore` com o token no Keychain, e o cache offline `CacheStore` num banco SwiftData local próprio), repositórios (`CachedPublicationRepository` sobre `TabNewsPublicationRepository`, `TabNewsPersonRepository`, `TabNewsAccountRepository`), `CloudKitFlagSource` e `CloudKitAppReleaseSource` no banco público `iCloud.tably`. Sem banco sincronizado pelo iCloud até a fase 11 (salvos do Pro) | Domain, TablyAPI |
+| `TablyData` | `TablyDatabase` (os rascunhos em `FileDraftStore`, no Application Support; o acesso ao TabNews: `TabNewsGateway`, `SessionStore` com o token no Keychain, e o cache offline `CacheStore` num banco SwiftData local próprio), repositórios (`CachedPublicationRepository` sobre `TabNewsPublicationRepository`, `TabNewsPersonRepository`, `TabNewsAccountRepository`), `CloudKitFlagSource` e `CloudKitAppReleaseSource` no banco público `iCloud.tably`, e a Biblioteca `LibraryDatabase` (banco SwiftData `TablyLibrary`: lidos, curtidos, qualificados e saldo diário), que sincroniza pelo iCloud privado só com a flag `pro` e só no aparelho | Domain, TablyAPI |
 | `TablyDesignSystem` | Tokens, estilos, modifiers, layouts e componentes sem regra de negócio | nada |
 | `TablyResource` | Prévia do ícone e animações Lottie embutidas (`TablyResourceAnimation`) | nada |
-| `FeatureCore` | `SessionModel`, navegação (`Route`, `AppSection`, `TablyNavigation`, `\.open`, `\.close`), `FeatureFlag`/`FeatureFlags`, guias (`Guide*`), `EmptyStateView`, `EmptySectionView`, `RetryButton`, `PublicationSummary`, `TabNewsLink`, leitor de markdown (`MarkdownView`), `MonthPicker`, editor (`EditorStatus`, `EditorActions`, `editorLifecycle`), `errorAlert`, cores retrô, `TablyAnimationView` | Domain, DesignSystem, Resource, Lottie |
-| `FeatureFeed` | Início com o feed (Relevantes e Recentes) e o perfil público (`FeedModel`, `PersonModel`) | Domain, DesignSystem, TablyMarkdown, FeatureCore |
+| `FeatureCore` | `SessionModel` (que grava o saldo do dia ao carregar a conta), `LibraryState` (o estado compartilhado da Biblioteca: curtidos, progresso, escopo pedido), navegação (`Route`, `AppSection` com cinco abas e Você em `.prominent`, `TablyNavigation`, `\.open`, `\.close`), `FeatureFlag`/`FeatureFlags`, a linha de publicação (`PublicationRow`, `PublicationLink`), guias (`Guide*`), `EmptyStateView`, `EmptySectionView`, `RetryButton`, `PublicationSummary`, `TabNewsLink`, leitor de markdown (`MarkdownView`), `MonthPicker`, editor (`EditorStatus`, `EditorActions`, `editorLifecycle`), `errorAlert`, cores retrô, `TablyAnimationView` | Domain, DesignSystem, Resource, Lottie |
+| `FeatureHome` | O painel do Início (`HomeModel`/`HomeScreen`: saldo e variação, continuar lendo, destaques, evolução em barras, qualificações, curtidos e, no Pro, "Para você") | Domain, DesignSystem, FeatureCore, Swift Charts |
+| `FeatureFeed` | A aba Feed (Relevantes e Recentes) e o perfil público (`FeedModel`, `PersonModel`) | Domain, DesignSystem, TablyMarkdown, FeatureCore |
+| `FeatureLibrary` | A aba Biblioteca (`LibraryModel`/`LibraryScreen`: curtidos, lidos e qualificados) | Domain, DesignSystem, FeatureCore |
 | `FeatureContent` | O post, com cabeçalho, corpo em markdown e a árvore de comentários (`ContentModel`), qualificar (`ContentModel+Votes`, `VoteControl`), responder, editar e excluir o que é seu (`+Replies`, `+Ownership`) e traduzir (`+Translation`) | Domain, DesignSystem, TablyMarkdown, FeatureCore |
-| `FeatureCompose` | A folha de escrever (`ComposeModel`/`ComposeScreen`: resposta, post novo, edição, rascunho local por conta e rascunho no TabNews) e a lista de rascunhos no TabNews (`DraftsModel`/`DraftsScreen`) | Domain, DesignSystem, TablyMarkdown, FeatureCore |
+| `FeatureCompose` | A folha de escrever (`ComposeModel`/`ComposeScreen`: resposta, post novo, edição, rascunho local por conta e rascunho no TabNews) a lista de rascunhos no TabNews (`DraftsModel`/`DraftsScreen`) e a aba Publicar (`PublishModel`/`PublishScreen`) | Domain, DesignSystem, TablyMarkdown, FeatureCore |
 | `FeatureAccount` | A aba Você e a conta do TabNews: convite, entrar, sair, criar conta e ativar colando o link do e-mail, recuperar a senha, editar o perfil e pedir a exclusão (`AccountModel`, `SignInModel`, `SignUpModel`, `ActivationModel`, `RecoveryModel`, `ProfileEditorModel`); o perfil próprio é o `PersonScreen`, composto pelo `AppShell` | Domain, DesignSystem, TablyMarkdown, FeatureCore |
 | `FeatureGuides` | `GuideScreen` e páginas dos tutoriais | Domain, DesignSystem, FeatureCore |
 | `FeatureSettings` | Ajustes: Aparência (tema, cor de destaque), Idioma, Guias, Sobre, Desenvolvedor (flags) | Domain, DesignSystem, Resource, FeatureCore |
@@ -57,13 +59,16 @@ iOS, iPadOS, macOS, tvOS e visionOS 27 com o mesmo código (`SUPPORTED_PLATFORMS
 | Link | Abre |
 | --- | --- |
 | `tably://home` | Início |
+| `tably://feed` | Feed |
+| `tably://publish` | Publicar (na Apple TV, o Início) |
+| `tably://library` | Biblioteca |
 | `tably://account` | Aba Você |
 | `tably://account/sign-in` | Folha de entrar |
 | `tably://account/sign-up` | Folha de criar conta |
 | `tably://account/recovery` | Folha de recuperar a senha |
 | `tably://<usuário>` | Perfil público |
 | `tably://<usuário>/<slug>` | Post ou comentário |
-| `tably://settings` | Ajustes |
+| `tably://settings` | Aba Você, onde ficam os Ajustes |
 
 ## Receita: nova feature
 

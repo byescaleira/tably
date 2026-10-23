@@ -16,6 +16,13 @@ public struct TasteProfile: Sendable {
     public static let minimumSignals = 5
     public static let shownCount = 5
     public static let resetKey = "tably.taste.resetAt"
+    public static let stopWords: Set<String> = [
+        "como", "por", "que", "para", "porque", "qual", "quais", "quando", "onde", "meu", "minha",
+        "meus", "minhas", "seu", "sua", "uma", "uns", "umas", "isso", "este", "esta", "esse",
+        "essa", "ainda", "sobre", "mais", "menos", "muito", "pouco", "sem", "com", "dos", "das",
+        "the", "how", "why", "what", "when", "where", "who", "which", "this", "that", "my", "your",
+        "our", "and", "for", "with", "about", "from", "into", "you", "are", "is", "not",
+    ]
 
     public private(set) var authors: [String: Double] = [:]
     public private(set) var topics: [String: Double] = [:]
@@ -78,12 +85,12 @@ public struct TasteProfile: Sendable {
         var terms: [String] = []
         tagger.enumerateTags(
             in: title.startIndex..<title.endIndex, unit: .word, scheme: .lexicalClass,
-            options: [.omitWhitespace, .omitPunctuation, .joinNames]
+            options: [.omitWhitespace, .omitPunctuation]
         ) { tag, range in
             let original = String(title[range])
             let word = original.lowercased()
             let isName = original.first?.isUppercase == true
-            if tag == .noun || tag == .otherWord || isName, word.count >= 3,
+            if tag == .noun || isName, word.count >= 3, !stopWords.contains(word),
                 !terms.contains(word)
             {
                 terms.append(word)

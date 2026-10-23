@@ -71,10 +71,13 @@
 
         func feed(_ query: FeedQuery) async throws -> Page<Publication> {
             let posts: [(String, String)] = [
-                ("filipe", "Swift macros explained"),
+                ("carla", "Kubernetes in a weekend"),
+                ("diego", "Postgres indexes, explained"),
                 ("ana", "Rust or Go for a new service?"),
+                ("filipe", "Swift macros explained"),
                 ("tabnews", "TabNews weekly digest"),
                 ("bruno", "Swift testing in practice"),
+                ("eva", "Designing a CLI"),
             ]
             let items = posts.enumerated().map { index, post in
                 var publication = Publication(

@@ -85,4 +85,20 @@ struct LibraryDatabaseTests {
         #expect(await library.balances(owner: "1").map(\.tabcoins) == [12, 15])
         #expect(await library.balances(owner: "2").count == 1)
     }
+
+    @Test func balancesKeepNinetyDaysAndReadsKeepTheBestProgress() async throws {
+        let library = try LibraryDatabase.open(inMemory: true)
+        for day in 0..<(BalanceTrend.keptDays + 3) {
+            await library.saveBalance(
+                BalanceRecord(
+                    owner: "1", day: date.addingTimeInterval(Double(day) * 86_400), tabcoins: day,
+                    tabcash: 0))
+        }
+        let balances = await library.balances(owner: "1")
+        #expect(balances.count == BalanceTrend.keptDays)
+        #expect(balances.first?.tabcoins == 3)
+        _ = await library.recordRead(post("a"), openedAt: date, progress: 0.7)
+        let reopened = await library.recordRead(post("a"), openedAt: date, progress: 0.1)
+        #expect(reopened.progress == 0.7)
+    }
 }

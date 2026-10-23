@@ -16,10 +16,13 @@ public struct FeedScreen: View {
                 FeedEmptyState()
             } else {
                 List {
-                    FeedOrderSection()
+                    #if os(tvOS)
+                        FeedOrderSection()
+                    #endif
                     FeedPublicationsSection()
                     FeedFooterSection()
                 }
+                .listStyle(.plain)
                 .readableWidth()
             }
         }
@@ -32,48 +35,77 @@ public struct FeedScreen: View {
             guard phase == .active else { return }
             Task { await feed.refreshIfStale() }
         }
-        .navigationTitle("Home")
+        .navigationTitle("Feed")
+        #if !os(tvOS)
+            .toolbar { FeedOrderMenu() }
+        #endif
     }
 }
+
+#if !os(tvOS)
+    private struct FeedOrderMenu: ToolbarContent {
+        @Environment(FeedModel.self) private var feed
+
+        var body: some ToolbarContent {
+            @Bindable var feed = feed
+            ToolbarItem(placement: .primaryAction) {
+                Menu {
+                    Picker(selection: $feed.order) {
+                        ForEach(FeedModel.orders, id: \.self) { order in
+                            Label(
+                                FeedModel.title(of: order), systemImage: FeedModel.symbol(of: order)
+                            )
+                            .tag(order)
+                        }
+                    } label: {
+                        Text("Order")
+                    }
+                } label: {
+                    Label(
+                        FeedModel.title(of: feed.order),
+                        systemImage: FeedModel.symbol(of: feed.order))
+                }
+                .tint(Color.primary)
+                .sensoryFeedback(.selection, trigger: feed.order)
+            }
+        }
+    }
+#endif
 
 private struct FeedLoadKey: Hashable {
     let order: FeedQuery.Order
     let generation: Int
 }
 
-private struct FeedOrderPicker: View {
-    @Environment(FeedModel.self) private var feed
+#if os(tvOS)
+    private struct FeedOrderPicker: View {
+        @Environment(FeedModel.self) private var feed
 
-    var body: some View {
-        @Bindable var feed = feed
-        Picker("Order", selection: $feed.order) {
-            ForEach(FeedModel.orders, id: \.self) { order in
-                Text(FeedModel.title(of: order)).tag(order)
-            }
-        }
-        .pickerStyle(.segmented)
-        .controlSize(.large)
-        .labelsHidden()
-        .sensoryFeedback(.selection, trigger: feed.order)
-    }
-}
-
-private struct FeedOrderSection: View {
-    @Environment(FeedModel.self) private var feed
-
-    var body: some View {
-        Section {
-        } header: {
-            VStack(alignment: .leading, spacing: .spaceM) {
-                FeedOrderPicker()
-                if let offline = feed.offlineText {
-                    Chip(offline, color: .secondary)
+        var body: some View {
+            @Bindable var feed = feed
+            Picker("Order", selection: $feed.order) {
+                ForEach(FeedModel.orders, id: \.self) { order in
+                    Text(FeedModel.title(of: order)).tag(order)
                 }
             }
-            .textCase(nil)
+            .pickerStyle(.segmented)
+            .controlSize(.large)
+            .labelsHidden()
+            .sensoryFeedback(.selection, trigger: feed.order)
         }
     }
-}
+#endif
+
+#if os(tvOS)
+    private struct FeedOrderSection: View {
+        var body: some View {
+            Section {
+            } header: {
+                FeedOrderPicker().textCase(nil)
+            }
+        }
+    }
+#endif
 
 private struct FeedPublicationsSection: View {
     @Environment(FeedModel.self) private var feed
@@ -94,6 +126,10 @@ private struct FeedPublicationsSection: View {
                     )
                     .task { await feed.loadMoreIfNeeded(after: publication) }
                 }
+            }
+        } header: {
+            if let offline = feed.offlineText {
+                Chip(offline, color: .secondary).textCase(nil)
             }
         }
     }
@@ -128,9 +164,11 @@ private struct FeedEmptyState: View {
 
     var body: some View {
         VStack(spacing: .spaceL) {
-            FeedOrderPicker()
-                .padding(.horizontal, .spaceInset)
-                .padding(.top, .spaceS)
+            #if os(tvOS)
+                FeedOrderPicker()
+                    .padding(.horizontal, .spaceInset)
+                    .padding(.top, .spaceS)
+            #endif
             EmptyStateView(
                 title: feed.emptyStateTitle, description: feed.emptyStateDescription,
                 actionTitle: feed.emptyStateActionTitle,

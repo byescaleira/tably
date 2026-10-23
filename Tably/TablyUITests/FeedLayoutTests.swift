@@ -12,15 +12,17 @@ import XCTest
 
         @MainActor func testTheFeedFitsTheReadingColumnInLandscape() {
             let app = XCUIApplication.tably()
+            app.launchArguments += ["-tably.developer.openURL", "tably://feed"]
             app.launch()
-            let relevant = app.buttons["Relevant"].firstMatch
-            XCTAssertTrue(relevant.waitForExistence(timeout: 30))
+            let row = app.buttons.matching(NSPredicate(format: "label CONTAINS 'tabcoin'"))
+                .firstMatch
+            XCTAssertTrue(row.waitForExistence(timeout: 30))
             capture("feed-portrait")
             XCUIDevice.shared.orientation = .landscapeLeft
-            XCTAssertTrue(relevant.waitForExistence(timeout: 5))
+            XCTAssertTrue(row.waitForExistence(timeout: 5))
             let window = app.windows.firstMatch.frame
             XCTAssertGreaterThan(window.width, window.height)
-            XCTAssertLessThanOrEqual(relevant.frame.width, window.width)
+            XCTAssertLessThanOrEqual(row.frame.width, window.width)
             capture("feed-landscape")
         }
 

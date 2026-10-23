@@ -13,6 +13,8 @@ import XCTest
             let guides = app.buttons["Guides"].firstMatch
             XCTAssertTrue(app.reveal(guides))
             guides.tap()
+            XCTAssertTrue(app.navigationBars["Guides"].waitForExistence(timeout: 10))
+            app.swipeDown()
             let tour = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Meet Tably'"))
                 .firstMatch
             XCTAssertTrue(app.reveal(tour))

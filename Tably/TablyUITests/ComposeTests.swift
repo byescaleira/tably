@@ -29,7 +29,7 @@ import XCTest
             XCTAssertTrue(app.buttons["Send"].isEnabled)
             capture("compose-preview")
             app.navigationBars.buttons["Cancel"].tap()
-            XCTAssertTrue(app.buttons["Settings"].firstMatch.waitForExistence(timeout: 10))
+            XCTAssertTrue(app.buttons["Feed"].firstMatch.waitForExistence(timeout: 10))
             app.terminate()
             app.launch()
             let restored = app.buttons["Discard Draft"]
@@ -124,6 +124,7 @@ import XCTest
 
         @MainActor func testNewPostWithoutAnAccountAsksToSignIn() {
             let app = XCUIApplication.tably()
+            app.launchArguments += ["-tably.developer.openURL", "tably://feed"]
             app.launch()
             let newPost = app.navigationBars.buttons["New Post"].firstMatch
             XCTAssertTrue(newPost.waitForExistence(timeout: 30))

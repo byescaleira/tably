@@ -26,13 +26,25 @@ extension XCUIApplication {
     }
 
     func waitForSections() -> Bool {
-        buttons["Settings"].firstMatch.waitForExistence(timeout: 30)
+        buttons["Feed"].firstMatch.waitForExistence(timeout: 30)
     }
 
     #if !os(tvOS)
-        func openSettings() -> Bool {
-            buttons["Settings"].firstMatch.tap()
-            return navigationBars["Settings"].waitForExistence(timeout: 10)
+        func chooseOrder(_ title: String) -> Bool {
+            let menu = navigationBars.buttons.matching(
+                NSPredicate(format: "label IN %@", ["Relevant", "Recent"])
+            ).firstMatch
+            guard menu.waitForExistence(timeout: 30) else { return false }
+            menu.tap()
+            let option = buttons[title].firstMatch
+            guard option.waitForExistence(timeout: 5) else { return false }
+            option.tap()
+            return true
         }
     #endif
+
+    func openSection(_ title: String) -> Bool {
+        buttons[title].firstMatch.tap()
+        return navigationBars[title].waitForExistence(timeout: 10)
+    }
 }

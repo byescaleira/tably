@@ -36,19 +36,28 @@ extension AccountModel {
 
     public var retryTitle: String { String(appLocalized: "Try Again") }
 
-    public var exampleChip: String {
-        String(appLocalized: "Member since \("2022")").uppercased(with: .app)
-    }
-
-    public var exampleTabcoins: String { String(appLocalized: "\(128) tabcoins") }
-
     public var failureTitle: String { String(appLocalized: "Couldn't load your profile") }
 
     public var failureMessage: String {
         if case .failed(let error) = phase { error.errorDescription ?? "" } else { "" }
     }
 
-    public var menuTitle: String { String(appLocalized: "Account") }
+    public var accountSectionTitle: String { String(appLocalized: "Account") }
+
+    public var activityTitle: String { String(appLocalized: "Activity") }
+
+    public var profileTitle: String { String(appLocalized: "Your Profile") }
+
+    public var balanceText: String? {
+        guard let person = session.account?.person else { return nil }
+        let tabcoins = String(appLocalized: "\(person.tabcoins ?? 0) tabcoins")
+        let tabcash = String(appLocalized: "\(person.tabcash ?? 0) tabcash")
+        return "\(tabcoins) · \(tabcash)"
+    }
+
+    public var cardAccessibilityLabel: String {
+        [username, balanceText, profileTitle].compactMap(\.self).joined(separator: ", ")
+    }
 
     public var signOutTitle: String { String(appLocalized: "Sign Out") }
 

@@ -19,7 +19,7 @@ public final class AccountModel {
     public private(set) var isPairing = false
     public private(set) var pairingError: TablyError?
     public private(set) var isPairingUnsupported = false
-    @ObservationIgnored private let session: SessionModel
+    @ObservationIgnored let session: SessionModel
     @ObservationIgnored private var sampleUsername: String?
 
     public init(session: SessionModel) {

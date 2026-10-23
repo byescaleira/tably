@@ -2,29 +2,30 @@ import SwiftUI
 import TablyDomain
 
 public enum AppSection: String, CaseIterable, Identifiable, Sendable {
-    case home, account, settings
+    case home, feed, account
 
     public var id: String { rawValue }
 
     public var title: String {
         switch self {
         case .home: String(appLocalized: "Home")
+        case .feed: String(appLocalized: "Feed")
         case .account: String(appLocalized: "You")
-        case .settings: String(appLocalized: "Settings")
         }
     }
 
     public var systemImage: String {
         switch self {
         case .home: "house"
+        case .feed: "newspaper"
         case .account: "person.crop.circle"
-        case .settings: "gearshape"
         }
     }
 
     public var role: TabRole? {
         switch self {
-        case .home, .account, .settings: nil
+        case .home, .feed: nil
+        case .account: .prominent
         }
     }
 

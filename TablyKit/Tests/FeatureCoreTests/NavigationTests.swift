@@ -43,7 +43,7 @@ struct NavigationTests {
     @Test func switchingTabsClosesTheInspectorOfAnotherTab() {
         let navigation = TablyNavigation()
         navigation.open(.person(username: "a"), in: .home, beside: true)
-        navigation.selectedSection = .settings
+        navigation.selectedSection = .feed
         navigation.closeInspectorOutsideSelection()
         #expect(navigation.inspector == nil)
     }

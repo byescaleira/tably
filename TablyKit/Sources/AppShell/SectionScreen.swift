@@ -1,8 +1,10 @@
 import FeatureAccount
 import FeatureCore
 import FeatureFeed
+import FeatureHome
 import FeatureSettings
 import SwiftUI
+import TablyDesignSystem
 
 struct SectionScreen: View {
     @Environment(SessionModel.self) private var session
@@ -11,6 +13,10 @@ struct SectionScreen: View {
     @ViewBuilder var body: some View {
         switch section {
         case .home:
+            ModelHost(HomeModel(repositories: session.repositories, session: session)) {
+                HomeScreen()
+            }
+        case .feed:
             ModelHost(FeedModel(repositories: session.repositories)) {
                 FeedScreen()
                     #if !os(tvOS)
@@ -19,17 +25,13 @@ struct SectionScreen: View {
             }
         case .account:
             ModelHost(AccountModel(session: session)) {
-                AccountScreen { username in
-                    ModelHost(
-                        PersonModel(
-                            username: username ?? "", repositories: session.repositories,
-                            isPlaceholder: username == nil, isOwnProfile: true)
-                    ) {
-                        PersonScreen()
-                    }
+                SettingsScreen(title: "You") {
+                    AccountTopSections()
+                } bottom: {
+                    AccountBottomSections()
                 }
+                .modifier(AccountGuides())
             }
-        case .settings: SettingsScreen()
         }
     }
 }
@@ -46,6 +48,7 @@ struct SectionScreen: View {
                 }
                 .tint(Color.primary)
             }
+            FixedToolbarSpacer(placement: .primaryAction)
         }
     }
 #endif

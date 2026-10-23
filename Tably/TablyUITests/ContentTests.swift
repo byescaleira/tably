@@ -12,9 +12,9 @@ import XCTest
 
         @MainActor func testThePostReadsItsHeaderAndSourceSeparately() {
             let app = XCUIApplication.tably()
+            app.launchArguments += ["-tably.developer.openURL", "tably://feed"]
             app.launch()
-            XCTAssertTrue(app.buttons["Relevant"].firstMatch.waitForExistence(timeout: 30))
-            app.buttons["Recent"].firstMatch.tap()
+            XCTAssertTrue(app.chooseOrder("Recent"))
             let withSource = app.buttons.matching(
                 NSPredicate(
                     format: "label MATCHES %@",
@@ -60,7 +60,7 @@ import XCTest
                 app.staticTexts["This post isn't available"].waitForExistence(timeout: 30))
             capture("post-missing")
             app.buttons["Back"].firstMatch.tap()
-            XCTAssertTrue(app.buttons["Relevant"].firstMatch.waitForExistence(timeout: 10))
+            XCTAssertTrue(app.navigationBars["Home"].waitForExistence(timeout: 10))
         }
 
         @MainActor func testACommentCollapsesAndExpands() {

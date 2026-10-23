@@ -91,7 +91,7 @@ import TablyDomain
                 SourceChoices()
             case .recording:
                 Text(creation.elapsedText)
-                    .font(.headline.weight(.semibold))
+                    .font(.rowTitle)
                     .monospacedDigit()
                     .foregroundStyle(.secondary)
                     .contentTransition(.numericText(value: creation.elapsed))
@@ -147,14 +147,7 @@ import TablyDomain
             .onChange(of: item) {
                 guard let item else { return }
                 self.item = nil
-                Task {
-                    guard let movie = try? await item.loadTransferable(type: PickedMovie.self)
-                    else {
-                        return
-                    }
-                    await creation.importFile(movie.url)
-                    try? FileManager.default.removeItem(at: movie.url)
-                }
+                Task { await creation.importPhoto(item) }
             }
         }
     }
@@ -182,11 +175,8 @@ import TablyDomain
         @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
         var body: some View {
-            let levels = creation.levels
-            let padding = Array(
-                repeating: Float(0), count: VoiceCreationModel.meterLength - levels.count)
             HStack(alignment: .center, spacing: .space2XS) {
-                ForEach(Array((padding + levels).enumerated()), id: \.offset) { _, level in
+                ForEach(Array(creation.meterLevels.enumerated()), id: \.offset) { _, level in
                     Capsule()
                         .fill(appTint.opacity(level > 0 ? 1 : .opacitySoft))
                         .frame(height: max(.spaceXS, CGFloat(level) * .ring))
@@ -217,8 +207,7 @@ import TablyDomain
                 .contentShape(.rect)
                 .gesture(
                     DragGesture(minimumDistance: 0).onChanged { value in
-                        let center = value.location.x / max(proxy.size.width, 1)
-                        creation.moveWindow(to: center - creation.windowLength / 2)
+                        creation.dragWindow(at: value.location.x, width: proxy.size.width)
                     })
             }
             .frame(height: .ring)
@@ -280,16 +269,4 @@ import TablyDomain
         }
     }
 
-    private nonisolated struct PickedMovie: Transferable {
-        let url: URL
-
-        static var transferRepresentation: some TransferRepresentation {
-            FileRepresentation(importedContentType: .movie) { received in
-                let copy = FileManager.default.temporaryDirectory.appending(
-                    path: "\(UUID().uuidString).\(received.file.pathExtension)")
-                try FileManager.default.copyItem(at: received.file, to: copy)
-                return PickedMovie(url: copy)
-            }
-        }
-    }
 #endif

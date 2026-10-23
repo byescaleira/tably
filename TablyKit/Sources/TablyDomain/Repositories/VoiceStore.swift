@@ -5,7 +5,7 @@ public protocol VoiceStore: Sendable {
     func voices() async -> [Voice]
     func ownVoices() async -> [OwnVoice]
     func createVoice(named name: String, reference: [Float]) async throws -> OwnVoice
-    func voiceFile(of id: String, language: VoiceLanguage) -> URL
+    func installVoiceFile(_ file: URL, of id: String, language: VoiceLanguage) async throws
     func renameVoice(_ id: String, to name: String) async throws
     func deleteVoice(_ id: String) async throws
 }
@@ -27,18 +27,7 @@ public final class MemoryVoiceStore: VoiceStore {
 
     public func voices() async -> [Voice] { standard }
 
-    public func ownVoices() async -> [OwnVoice] {
-        own.withLock { $0 }.map { voice in
-            var voice = voice
-            for language in VoiceLanguage.allCases where voice.files[language] == nil {
-                let file = voiceFile(of: voice.id, language: language)
-                if FileManager.default.fileExists(atPath: file.path(percentEncoded: false)) {
-                    voice.files[language] = file
-                }
-            }
-            return voice
-        }
-    }
+    public func ownVoices() async -> [OwnVoice] { own.withLock { $0 } }
 
     public func createVoice(named name: String, reference: [Float]) async throws -> OwnVoice {
         guard own.withLock({ $0.count }) < OwnVoice.limit else { throw TablyError.notAllowed }
@@ -52,9 +41,18 @@ public final class MemoryVoiceStore: VoiceStore {
         return voice
     }
 
-    public func voiceFile(of id: String, language: VoiceLanguage) -> URL {
-        directory.appending(path: id, directoryHint: .isDirectory)
+    public func installVoiceFile(_ file: URL, of id: String, language: VoiceLanguage) async throws {
+        defer { try? FileManager.default.removeItem(at: file) }
+        let target = directory.appending(path: id, directoryHint: .isDirectory)
             .appending(path: "\(language.rawValue).bin")
+        try own.withLock { list in
+            guard let index = list.firstIndex(where: { $0.id == id }) else {
+                throw TablyError.missingRecord
+            }
+            try? FileManager.default.removeItem(at: target)
+            try FileManager.default.copyItem(at: file, to: target)
+            list[index].files[language] = target
+        }
     }
 
     public func renameVoice(_ id: String, to name: String) async throws {

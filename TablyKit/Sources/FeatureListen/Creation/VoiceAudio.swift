@@ -23,33 +23,43 @@ import TablyDomain
             guard await AVAudioApplication.requestRecordPermission() else {
                 throw TablyError.notAllowed
             }
-            #if !os(macOS)
-                try AVAudioSession.sharedInstance().setCategory(.playAndRecord, mode: .default)
-                try AVAudioSession.sharedInstance().setActive(true)
-            #endif
-            let input = engine.inputNode
-            let format = input.outputFormat(forBus: 0)
-            guard let resampler = Resampler(from: format) else { throw TablyError.onFetch }
-            collected.reset()
-            let buffer = collected
-            try input.installAudioTap(onBus: 0, bufferSize: 2_048, format: format) { chunk, _ in
-                let samples = resampler.convert(AVAudioPCMBuffer(copying: chunk))
-                buffer.append(samples)
-                let value = VoiceAudio.level(of: samples)
-                Task { @MainActor in level(value) }
+            do {
+                #if !os(macOS)
+                    try AVAudioSession.sharedInstance().setCategory(.playAndRecord, mode: .default)
+                    try AVAudioSession.sharedInstance().setActive(true)
+                #endif
+                let input = engine.inputNode
+                let format = input.outputFormat(forBus: 0)
+                guard let resampler = Resampler(from: format) else { throw TablyError.onFetch }
+                collected.reset()
+                let buffer = collected
+                try input.installAudioTap(onBus: 0, bufferSize: 2_048, format: format) {
+                    chunk, _ in
+                    let samples = resampler.convert(AVAudioPCMBuffer(copying: chunk))
+                    buffer.append(samples)
+                    let value = VoiceAudio.level(of: samples)
+                    Task { @MainActor in level(value) }
+                }
+                engine.prepare()
+                try engine.start()
+            } catch {
+                release()
+                throw error
             }
-            engine.prepare()
-            try engine.start()
         }
 
         func stop() -> [Float] {
+            release()
+            return collected.take()
+        }
+
+        private func release() {
             engine.inputNode.removeTap(onBus: 0)
             engine.stop()
             #if !os(macOS)
                 try? AVAudioSession.sharedInstance().setActive(
                     false, options: .notifyOthersOnDeactivation)
             #endif
-            return collected.take()
         }
     }
 
@@ -95,7 +105,12 @@ import TablyDomain
                 start: .zero, duration: CMTime(seconds: longest, preferredTimescale: 600))
             let output = FileManager.default.temporaryDirectory.appending(
                 path: "\(UUID().uuidString).m4a")
-            try await session.export(to: output, as: .m4a)
+            do {
+                try await session.export(to: output, as: .m4a)
+            } catch {
+                try? FileManager.default.removeItem(at: output)
+                throw error
+            }
             return output
         }
     }

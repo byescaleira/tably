@@ -33,6 +33,18 @@ Usadas na tela de vozes (fase 7c) e em qualquer lista de itens que se baixam:
 - **Remover o download:** pelo deslize, sem papel destrutivo porque a linha continua na lista, e pelo menu de contexto. Os dois abrem um guia que mostra o espaço liberado.
 - **Tamanhos de acessibilidade:** a linha empilha (`AdaptiveRow`) e o ícone do tipo sai.
 
+## Cabeçalho do post
+
+Pedido do usuário em 23/10/2026 ("não está aproveitando o espaço"):
+- **Autor como linha:** avatar da inicial (`InitialSymbol`, hierárquico na cor de destaque), nome e data com o chip "Edited" ao lado; a linha inteira abre o perfil.
+- **Barra de ações em cápsulas de vidro** que dividem a largura: tabcoins (votar) e comentários (rola até a discussão) numa linha; Traduzir e Resumir na outra, só enquanto a ação está disponível. Em AX, cada linha empilha (`ViewThatFits`).
+- **Estados depois da ação** (traduzido, resumo, falhas) aparecem abaixo da barra, como antes.
+- **Fonte** fica numa linha leve abaixo do autor.
+
+## Confete
+
+`ConfettiRain(trigger:)` no design system: chuva rápida (1,6 s) feita com `Canvas` e `TimelineView`, com as cores da paleta retrô, sem toque e oculta do VoiceOver. Com Reduzir movimento não aparece. Usada ao dar um tabcoin (voto para cima, no post e nos comentários), junto com um háptico leve (não de sucesso, porque aparece antes da resposta do servidor).
+
 ## Cores
 
 - Paleta retrô do sistema visual (`Color.retroMustard`, `.retroOrange`, `.retroRust`, `.retroOlive`, `.retroTeal`, `.retroDenim`, `.retroPlum`, `.retroBrown`, `.retroCream`), com variante escura.

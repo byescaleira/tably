@@ -62,12 +62,60 @@ import TablyDomain
             return SpeechClip(audio: audio, duration: WaveInfo(audio)?.duration ?? 0)
         }
 
+        func warmUp(_ language: VoiceLanguage) async {
+            _ = try? await manager(for: language)
+        }
+
+        nonisolated func stream(_ requests: [SpeechRequest])
+            -> AsyncThrowingStream<SpeechFrame, any Error>
+        {
+            AsyncThrowingStream { continuation in
+                let task = Task {
+                    do {
+                        var start = requests.startIndex
+                        while start < requests.endIndex {
+                            let voice = requests[start].voice
+                            var end = start
+                            while end < requests.endIndex, requests[end].voice == voice { end += 1 }
+                            try await speak(Array(requests[start..<end]), voice: voice) {
+                                continuation.yield($0)
+                            }
+                            start = end
+                        }
+                        continuation.finish()
+                    } catch {
+                        continuation.finish(throwing: error)
+                    }
+                }
+                continuation.onTermination = { _ in task.cancel() }
+            }
+        }
+
+        private func speak(
+            _ run: [SpeechRequest], voice: Voice, yield: @Sendable (SpeechFrame) -> Void
+        ) async throws {
+            let manager = try await manager(for: voice.language)
+            let data = try manager.loadClonedVoice(from: voice.file)
+            let session = try await manager.makeSession(voiceData: data)
+            for request in run { session.enqueue(request.text) }
+            session.finish()
+            try await withTaskCancellationHandler {
+                for try await frame in session.frames {
+                    try Task.checkCancellation()
+                    let position = min(frame.utteranceIndex ?? 0, run.count - 1)
+                    yield(SpeechFrame(line: run[position].line, samples: frame.samples))
+                }
+            } onCancel: {
+                Task { await session.cancel() }
+            }
+        }
+
         private func manager(for language: VoiceLanguage) async throws -> PocketTtsManager {
             if let manager = managers[language] { return manager }
             guard isComplete(language) else { throw TablyError.missingRecord }
             let manager = PocketTtsManager(
                 language: language.pocketLanguage, directory: directory, precision: precision,
-                computeUnits: .avoidNeuralEngine)
+                computeUnits: .uniform(.cpuOnly))
             try await manager.initialize()
             managers[language] = manager
             return manager

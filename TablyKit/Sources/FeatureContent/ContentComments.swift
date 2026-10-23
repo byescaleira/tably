@@ -18,6 +18,7 @@ struct ContentComments: View {
                     Text(footer).font(.rowDetail).foregroundStyle(.secondary)
                 }
             }
+            .id(ContentModel.commentsAnchor)
             if let id = content.postReplyID {
                 ReplyButton(id: id)
             }

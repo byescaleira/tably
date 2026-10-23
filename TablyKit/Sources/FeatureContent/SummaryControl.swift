@@ -6,11 +6,12 @@ struct SummaryControl: View {
     @Environment(ContentModel.self) private var content
     @Environment(\.appTint) private var appTint
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    var showsAction = true
 
     var body: some View {
         if content.canSummarize {
             switch content.summaryState {
-            case .idle:
+            case .idle where showsAction:
                 Button {
                     Task { await content.summarize() }
                 } label: {
@@ -18,12 +19,14 @@ struct SummaryControl: View {
                 }
                 .buttonStyle(.plain)
                 .foregroundStyle(appTint)
-            case .working:
+            case .working where showsAction:
                 TextActionLabel(text: content.summarizingLabel, systemImage: "text.append")
                     .symbolEffect(.pulse, isActive: !reduceMotion)
                     .foregroundStyle(.secondary)
             case .done:
                 SummaryCard()
+            case .idle, .working:
+                EmptyView()
             case .failed:
                 VStack(alignment: .leading, spacing: .space2XS) {
                     Text(content.summaryFailure).font(.rowDetail).foregroundStyle(.secondary)

@@ -49,6 +49,7 @@ extension ContentModel {
             return
         }
         pendingAction = nil
+        if direction == .up { celebrations += 1 }
         let previous = votes[id]?.totals ?? content.tabcoins
         votes[id] = VoteState(totals: Self.optimistic(previous, direction), isSending: true)
         do {

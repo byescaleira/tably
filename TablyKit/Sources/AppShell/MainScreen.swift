@@ -28,6 +28,7 @@ public struct MainScreen: View {
         }
         .id(locale.identifier)
         .tabViewStyle(.sidebarAdaptable)
+        .modifier(ListenAccessory())
         .overlay {
             if !launch.isDismissed {
                 SplashScreen(progress: launch.fraction, status: launch.status)

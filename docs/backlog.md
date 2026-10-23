@@ -35,3 +35,11 @@ O que falta, por prioridade. Itens concluídos saem daqui; o motivo das decisõe
 - **[P2] Ícones alternativos do Tably Pro.** Hoje a banca de jornal varia só por cor (`scripts/app-icon.py <saída> <clara> <escura>`); variar o conteúdo da prateleira pede um parâmetro novo no gerador. Na fase de temas e ícones, falta escolher as coleções, acrescentar os `case` em `AppIcon` (hoje só `standard`) e ligar a troca pelo `AppIconSwitching`; o `ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES` já está no projeto.
 - **[P1] Links do Sobre.** Preencher `TablyAppStoreID`, `TablySupportEmail`, `TablyHelpURL`, `TablyPrivacyURL`, `TablyTermsURL` e `TablyWebsiteURL` no `Info.plist`.
 - **[P2] Container e App Group.** Criar `iCloud.tably` e conferir `group.com.byescaleira` no portal da Apple antes do primeiro build assinado.
+- **[P1] Tably como GPL antes do Ouvir.** O espeak-ng embutido pelo sherpa-onnx 1.13.8 é GPL (decisão de 23/10/2026). Antes de distribuir as vozes:
+  - acrescentar o `LICENSE` GPL-3.0 e publicar o código;
+  - listar as licenças de terceiros no Sobre;
+  - conferir as condições da App Store para apps GPL.
+- **[P1] Primeiras vozes do Ouvir.** Produzir pelo menos 5 vozes (2 ou mais em pt-BR e 2 ou mais em inglês) com `scripts/voices/README.md`.
+  - Rodar o `make-dataset.py` com o Chatterbox e o treino do Piper pela primeira vez numa GPU alugada; nenhum dos dois foi executado na etapa 7c.1.
+  - Conferir se o checkpoint `lj-med_1000` carrega no piper1-gpl.
+  - As frases pt do Common Voice misturam português de Portugal ("toda a gente"); trocar por frases brasileiras se a voz soar lusitana.

@@ -1,0 +1,30 @@
+Bem-vindo ao Tably, o jeito mais confortável de ler o TabNews.
+Publicado por filipedeschamps, com 42 tabcoins e 17 comentários.
+A versão 3.2.1 corrigiu o bug de login no Safari.
+O post foi publicado em 23 de outubro de 2026, às 14h05.
+Rode npm install e depois npm run dev para subir o projeto.
+O endpoint GET barra api barra v1 devolve a lista de conteúdos.
+A empresa contratou 1.500 pessoas e faturou 3,7 bilhões de reais.
+Use o ChatGPT, o Claude ou o Gemini, mas revise sempre a resposta.
+O iPhone 17 Pro tem 12 gigas de memória RAM.
+Bloco de código pulado.
+Tabela pulada.
+O comentário de maria_dev respondeu ao de joao123.
+A CPU chegou a 98 por cento e a memória a 7,5 GB.
+Instalei o Ubuntu 24.04 LTS no notebook antigo.
+O PR número 1024 foi aprovado depois de 3 revisões.
+Você prefere tabs ou espaços? Eu prefiro espaços.
+O HTML, o CSS e o JavaScript são a base da web.
+O framework SwiftUI simplificou muito as minhas telas.
+Ela trabalha com DevOps, CI/CD e infraestrutura como código.
+Citação: o melhor código é aquele que você não precisa escrever.
+Item 1: instalar o Docker. Item 2: subir o banco.
+O dólar fechou a 5,42 e o bitcoin passou de 100 mil dólares.
+A URL do projeto está no perfil, é só clicar no link.
+O README tem as instruções em inglês e em português.
+Será que vale a pena aprender COBOL em 2026?
+O teste levou 0,3 segundos e passou de primeira.
+O app do Nubank e o do Itaú usam autenticação em dois fatores.
+O Linus Torvalds criou o Linux e o Git.
+Respondendo ao Felipe: sim, dá para usar o SQLite em produção.
+Obrigado pela leitura, e até o próximo post!

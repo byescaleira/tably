@@ -1,6 +1,6 @@
 # Ouvir (fase 7c)
 
-A fase 7c do [roadmap.md](roadmap.md) faz o Tably ler o post e os comentários em voz, como um podcast. As vozes são neurais e rodam no aparelho, sem internet depois de baixadas. São próprias: gravações autorizadas e personagens cômicos originais, criados no VoiceStudio/OmniVoice e treinados como vozes Piper leves. O app as baixa da VPS do usuário. Tudo é Pro e fica atrás da flag remota `voices`. As decisões estão em [decisions.md](decisions.md); o que falta fazer, em [backlog.md](backlog.md).
+A fase 7c do [roadmap.md](roadmap.md) faz o Tably ler o post e os comentários em voz, como um podcast. As vozes são neurais e rodam no aparelho, sem internet depois de baixadas. São próprias: uma referência curta de quem autorizou, clonada pelo Chatterbox para gerar o conjunto de treino e treinada como voz Piper leve. O app as baixa da VPS do usuário. Tudo é Pro e fica atrás da flag remota `voices`. As decisões estão em [decisions.md](decisions.md); o que falta fazer, em [backlog.md](backlog.md).
 
 ## Princípios
 
@@ -12,30 +12,29 @@ A fase 7c do [roadmap.md](roadmap.md) faz o Tably ler o post e os comentários e
 
 ## Como as vozes são feitas (fora do app)
 
-Este é o processo que o usuário roda uma vez por voz, num PC Windows com placa NVIDIA (o Mac daqui não tem memória para isso). O app só consome o resultado.
+O passo a passo completo, com comandos, está em [scripts/voices/README.md](../scripts/voices/README.md). O app só consome o resultado.
 
-- **Máquina:** Windows com placa NVIDIA de 8 GB de memória de vídeo ou mais (12 GB deixa o treino mais rápido), 16 a 32 GB de RAM e 50 GB livres.
-- **Onde roda cada parte:** o VoiceStudio roda direto no Windows, com CUDA. O script de conjunto de treino e o treino do Piper rodam no WSL2 (Ubuntu), que enxerga a GPU NVIDIA. O envio para a VPS sai do WSL2 com `rsync` ou `scp`.
-- **Sem placa NVIDIA:** o VoiceStudio roda na CPU, mais devagar. O treino do Piper vai para uma GPU alugada por hora na nuvem, com os mesmos scripts.
-- **Os scripts** (`scripts/voices/`) são Python puro, sem nada exclusivo do Mac, e o README tem o passo a passo para Windows e WSL2.
-
-1. **Criar a voz no VoiceStudio** ([debpalash/VoiceStudio](https://github.com/debpalash/VoiceStudio), que usa o [OmniVoice](https://huggingface.co/k2-fsa/OmniVoice) do k2-fsa):
-   - **Gravação própria:** 10 a 30 segundos de fala limpa e a transcrição exata.
-   - **Personagem original:** o *voice design* cria a voz por descrição em texto (idade, timbre, ritmo, humor), sem referência de pessoa real.
-2. **Gerar o conjunto de treino.** O OmniVoice lê de 1.500 a 3.000 frases por voz (1 a 3 horas de áudio), por idioma. As frases são `scripts/voices/sentences-pt.txt` e `sentences-en.txt` (etapa 7c.1): frases de tecnologia no estilo do TabNews, com números, siglas e nomes de linguagens.
-   - O script `scripts/voices/make-dataset.py` chama o pacote `omnivoice` em lote e grava WAV a 22.050 Hz e mono, no formato LJSpeech (`metadata.csv`) que o Piper treina.
-3. **Treinar a voz Piper.** O ajuste fino parte de uma voz base `medium` do mesmo idioma (pt-BR ou en-US), com GPU por algumas horas.
-   - Exporta `voice.onnx` (20 a 60 MB) e `voice.onnx.json`.
-   - O passo a passo fica em `scripts/voices/README.md`.
-4. **Conferir e publicar.**
-   - Ouvir as 30 frases de teste do script: números, siglas, código entre crases, nomes em inglês dentro de frase em português.
-   - Gerar a prévia (`preview.m4a`, 10 s).
-   - Subir para a VPS e acrescentar a voz ao `catalog.json`.
-5. **Licenças, antes de ir ao Pro:**
-   - **VoiceStudio:** é AGPL. Usar como ferramenta é livre; não pode entrar no app.
-   - **OmniVoice:** conferir se os pesos e o áudio gerado podem treinar outro modelo para uso comercial.
-   - **Voz base do Piper:** cada uma tem a licença do conjunto de dados de origem; escolher só as de uso comercial.
-   - **Gravações próprias:** autorização por escrito de quem gravou.
+- **Onde roda:**
+  - O Mac de desenvolvimento não tem espaço nem memória, então não roda nada disso.
+  - No notebook Windows (WSL2): gravar a referência, testar a clonagem com 5 frases na CPU e ouvir.
+  - Numa GPU alugada por hora (Ubuntu, NVIDIA de 24 GB): gerar o conjunto de treino, treinar, exportar e conferir. Custa de US$ 3 a 8 por voz.
+1. **Referência:** de 10 a 15 segundos de fala limpa, de quem autorizou por escrito. Um personagem é interpretado por essa pessoa, nunca imita alguém real.
+2. **Conjunto de treino:**
+   - `make-dataset.py` faz o Chatterbox Multilingual (MIT) clonar a referência lendo 2.000 frases (`sentences-pt.txt` ou `sentences-en.txt`): 60 de tecnologia no estilo do TabNews e o resto do Common Voice (CC0).
+   - Saem de 1,5 a 3 horas de WAV a 22.050 Hz, mono, no formato LJSpeech.
+   - Gravações próprias lidas frase a frase entram pelo mesmo script (`--engine recordings`).
+3. **Treino:**
+   - Ajuste fino do Piper (piper1-gpl) a partir da `en_US-ljspeech-medium`, que é domínio público, nos dois idiomas, com o espeak em `pt-br` ou `en-us`.
+   - Mais ou menos 1.000 épocas, ouvindo os checkpoints no caminho.
+4. **Conferir e publicar:**
+   - `prepare-voice.py` grava o modelo com os metadados do sherpa-onnx e o `tokens.txt`, e fala as 30 frases de teste (`test-pt.txt` e `test-en.txt`) e a prévia com o sherpa-onnx 1.13.8, o mesmo motor do app.
+   - `make-catalog.py` mede os arquivos e monta o `catalog.json`, conferido pelo `catalog.schema.json`.
+5. **Licenças:**
+   - **Chatterbox:** MIT; o áudio gerado leva uma marca d'água inaudível.
+   - **OmniVoice e VoiceStudio:** os pesos são CC-BY-NC, então servem só para testar ideias, nunca para vozes do Pro.
+   - **Base do Piper:** só a LJSpeech, porque as bases pt-BR vêm da `lessac`, que tem licença de dados incerta.
+   - **espeak-ng:** é GPL e vai embutido no app pelo sherpa-onnx 1.13.8, por isso o Tably será publicado como GPL.
+   - **Referências:** sempre com autorização por escrito, guardada.
 
 ## Catálogo e downloads
 
@@ -44,32 +43,36 @@ Este é o processo que o usuário roda uma vez por voz, num PC Windows com placa
 ```json
 {
   "version": 1,
-  "phonemizer": { "url": ".../espeak-ng-data-1.zip", "size": 18500000, "sha256": "..." },
+  "phonemizer": { "url": ".../espeak-ng-data.zip", "size": 9037020, "sha256": "...", "format": "zip", "revision": 1 },
   "voices": [
     {
       "id": "luna-pt",
+      "revision": 1,
       "name": "Luna",
       "language": "pt-BR",
       "style": "Calm",
       "kind": "character",
-      "model": { "url": ".../luna-pt-1.onnx", "size": 63200000, "sha256": "..." },
-      "config": { "url": ".../luna-pt-1.onnx.json", "sha256": "..." },
-      "preview": ".../luna-pt-1.m4a",
+      "sampleRate": 22050,
+      "model": { "url": ".../luna-pt-1.onnx", "size": 63531507, "sha256": "..." },
+      "tokens": { "url": ".../luna-pt-1.tokens.txt", "size": 940, "sha256": "..." },
+      "preview": { "url": ".../luna-pt-1.preview.m4a", "size": 36932, "sha256": "..." },
       "minimumApp": "1.0"
     }
   ]
 }
 ```
 
+- **Formato:** `scripts/voices/catalog.schema.json`; `scripts/voices/example/catalog.json` tem uma voz de teste em inglês (LJSpeech, domínio público) com arquivos reais no Hugging Face, para o desenvolvimento.
 - **Lançamento:** 5 vozes ou mais, entre português (pt-BR) e inglês (en), com pelo menos 2 por idioma.
-  - `kind` diz se é `recording` (gravação própria) ou `character` (personagem original).
+  - `kind` diz se é `recording` (a voz de quem gravou) ou `character` (um personagem interpretado por quem gravou).
   - A tela mostra isso em linguagem simples ("Recorded voice", "Original character").
 - **Downloads:**
-  - Vão para `Application Support/Voices/<id>/` e o phonemizer (`espeak-ng-data`), compartilhado por todas as vozes, para `Application Support/Voices/phonemizer/`.
+  - Vão para `Application Support/Voices/<id>/` (modelo e `tokens.txt`).
+  - O phonemizer (`espeak-ng-data`, zip de 9 MB) é compartilhado por todas as vozes e é descompactado em `Application Support/Voices/phonemizer/`.
   - Usam `URLSession` em segundo plano, com progresso, retomada e conferência do `sha256`. Se o arquivo não confere, ele é apagado e a tela mostra o erro com Tentar de novo.
   - Os arquivos são marcados como excluídos do backup do iCloud, porque são grandes e baixáveis de novo.
 - **Apagar:** cada voz tem Apagar, que mostra o tamanho que libera. Apagar a última voz apaga também o phonemizer.
-- **Atualizar:** uma voz com versão nova no catálogo mostra "Update", e a antiga continua tocando até a nova terminar de baixar.
+- **Atualizar:** uma voz com `revision` maior no catálogo mostra "Update", e a antiga continua tocando até a nova terminar de baixar.
 
 ## Leitura
 
@@ -109,15 +112,16 @@ Este é o processo que o usuário roda uma vez por voz, num PC Windows com placa
 ## Construção
 
 1. **Ferramentas (7c.1):**
-   - `scripts/voices/` com `make-dataset.py`, as listas de frases, `README.md` (treino Piper e publicação) e `catalog.schema.json`.
-   - Um catálogo de exemplo com uma voz de teste pequena, para os testes do app.
+   - `scripts/voices/`: `make-sentences.py`, `make-dataset.py`, `prepare-voice.py`, `make-catalog.py`, as listas de frases, o `catalog.schema.json` e o `README.md`.
+   - `example/`: um catálogo com a voz de teste em inglês (LJSpeech) e a prévia dela.
 2. **Domínio:**
    - `Voice`, `VoiceCatalog`, `VoiceInstall` (estado do download).
    - `SpeechScript`, que transforma um `MarkdownDocument` com comentários em trechos com idioma.
    - Testes de roteiro: código pulado, links, listas e idioma por trecho.
 3. **Dados:**
    - `VoiceCatalogClient` (o JSON da VPS) e `VoiceStore` (arquivos, `sha256`, exclusão do backup).
-   - `SpeechEngine` (protocolo), com `SherpaSpeechEngine`. O sherpa-onnx entra pelo Swift Package Manager como XCFramework fixado numa versão, só no `TablyData`.
+   - `SpeechEngine` (protocolo), com `SherpaSpeechEngine`. O sherpa-onnx entra pelo Swift Package Manager como XCFramework fixado na 1.13.8, só no `TablyData`.
+   - A 1.13.8 é a última com o espeak-ng embutido; a 2.0 o removeu por ser GPL.
 4. **Feature `FeatureListen` (novo):**
    - `VoicesModel`/`VoicesScreen` (catálogo, baixar, prévia, apagar).
    - `PlayerModel` (fila de frases, síntese adiantada, Now Playing, comandos remotos), mini player e `PlayerScreen`.
@@ -136,7 +140,7 @@ Este é o processo que o usuário roda uma vez por voz, num PC Windows com placa
 
 ## O que fica com você
 
-- **Produzir as vozes:** gravar a sua (e as de quem autorizar), criar os personagens no VoiceStudio, gerar os conjuntos com o script, treinar no Piper com GPU e conferir as frases de teste.
+- **Produzir as vozes:** gravar a referência (a sua e as de quem autorizar, incluindo os personagens), testar no notebook, gerar e treinar na GPU alugada e conferir as frases de teste.
 - **VPS:** pasta pública `tably/voices/` no CDN com HTTPS e cache longo para os `.onnx`, e o `catalog.json` com cache curto.
-- **Licenças:** confirmar as do OmniVoice e das vozes base do Piper e guardar as autorizações das gravações.
+- **Licenças:** guardar as autorizações das gravações e publicar o código do Tably como GPL antes de lançar o Ouvir.
 - **Aparelho:** ouvir no iPhone com fone, na tela bloqueada e no AirPlay; o simulador não confirma o áudio em segundo plano.

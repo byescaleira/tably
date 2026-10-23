@@ -6,7 +6,8 @@ import Testing
 
 struct DeepLinkTests {
     @Test(arguments: [
-        ("tably://settings", DeepLink.section(.settings)),
+        ("tably://settings", DeepLink.section(.account)),
+        ("tably://feed", DeepLink.section(.feed)),
         ("tably://unknown", DeepLink.route(.person(username: "unknown"), in: .home)),
         ("tably://recentes", DeepLink.section(.home)),
         ("tably://home", DeepLink.section(.home)),
@@ -30,9 +31,9 @@ struct DeepLinkTests {
 
     @Test func opensTheMarkdownPreviewInDevelopment() throws {
         let url = try #require(URL(string: "tably://developer/markdown"))
-        #expect(DeepLink(url: url) == .route(.markdownPreview, in: .settings))
+        #expect(DeepLink(url: url) == .route(.markdownPreview, in: .account))
         let editor = try #require(URL(string: "tably://developer/profile-editor"))
-        #expect(DeepLink(url: editor) == .route(.profileEditorPreview, in: .settings))
+        #expect(DeepLink(url: editor) == .route(.profileEditorPreview, in: .account))
         let other = try #require(URL(string: "tably://developer/other"))
         #expect(DeepLink(url: other) == .section(.home))
     }

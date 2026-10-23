@@ -14,8 +14,12 @@ enum DeepLink: Equatable {
         }
         let path = url.pathComponents.dropFirst().first
         switch url.host() {
+        case "home":
+            self = .section(.home)
+        case "feed":
+            self = .section(.feed)
         case "settings":
-            self = .section(.settings)
+            self = .section(.account)
         case "account":
             switch path {
             case "sign-in": self = .route(.signIn, in: .account)
@@ -25,13 +29,13 @@ enum DeepLink: Equatable {
             }
         #if DEBUG
             case "developer" where path == "markdown":
-                self = .route(.markdownPreview, in: .settings)
+                self = .route(.markdownPreview, in: .account)
             case "developer" where path == "profile-editor":
-                self = .route(.profileEditorPreview, in: .settings)
+                self = .route(.profileEditorPreview, in: .account)
             case "developer" where path == "email-confirmation":
-                self = .route(.emailConfirmationPreview, in: .settings)
+                self = .route(.emailConfirmationPreview, in: .account)
             case "developer" where path == "delete-account":
-                self = .route(.deletionPreview, in: .settings)
+                self = .route(.deletionPreview, in: .account)
             case "developer" where path == "compose-reply":
                 self = .route(.compose(.reply(parentID: "preview", author: "filipe")), in: .home)
             case "developer" where path == "compose-post":
@@ -62,7 +66,9 @@ enum DeepLink: Equatable {
         }
     }
 
-    static let reserved: Set<String> = ["account", "home", "items", "settings", "developer"]
+    static let reserved: Set<String> = [
+        "account", "home", "feed", "items", "settings", "developer",
+    ]
 
     static func handles(_ url: URL) -> Bool {
         url.scheme == "tably"

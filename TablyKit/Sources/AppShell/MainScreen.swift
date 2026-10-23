@@ -18,8 +18,9 @@ public struct MainScreen: View {
         TabView(selection: $navigation.selectedSection) {
             ForEach(AppSection.tabs) { section in
                 Tab(
-                    section.title, systemImage: section.systemImage, value: section,
-                    role: section.role
+                    section.title,
+                    systemImage: section == .account ? session.accountSymbol : section.systemImage,
+                    value: section, role: section.role
                 ) {
                     SectionStack(section: section)
                 }

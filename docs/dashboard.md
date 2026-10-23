@@ -15,10 +15,10 @@ A fase 7b do [roadmap.md](roadmap.md): o Início vira um painel pessoal, o feed 
 | Aba | `AppSection` | Ícone | O que mostra |
 | --- | --- | --- | --- |
 | Início | `.home` | `house` | O painel (abaixo) |
-| Feed | `.feed` | `newspaper` | O feed de hoje, com Relevantes e Recentes (`FeedScreen`, sem mudança) |
+| Feed | `.feed` | `newspaper` | O feed de hoje: lista plain com a linha nova (autor e tempo em cima, título, fonte, ▲ tabcoins e comentários) e Relevantes/Recentes num menu da barra |
 | Publicar | `.publish` | `square.and.pencil` | A mesa de escrita: Novo post, rascunhos do aparelho e rascunhos no TabNews |
 | Biblioteca | `.library` | `books.vertical` | Curtidos, Lidos e Qualificados |
-| Você | `.account` | `person.crop.circle` (com conta, a foto ou a inicial) | Conta, perfil, atividade e Ajustes, com `TabRole.prominent` (iOS 27), que dá à aba o lugar separado na barra |
+| Você | `.account` | `person.crop.circle` (com conta, a inicial do nome em círculo) | Conta, perfil, atividade e Ajustes, com `TabRole.prominent` (iOS 27), que dá à aba o lugar separado na barra |
 
 - **iPad e Mac:** barra lateral adaptável (`.sidebarAdaptable`), na mesma ordem. No Mac, a janela Ajustes (⌘,) continua existindo, além da seção dentro de Você.
 - **Apple TV:** quatro abas, sem Publicar.
@@ -72,10 +72,10 @@ O banco é um SwiftData local próprio, `TablyLibrary`, separado do cache (`Tabl
 
 ### Você (etapa 7b.1)
 
-- **Ícone:** com conta, a foto do TabNews em círculo ou, sem foto, a inicial sobre a cor de destaque. Sem conta, `person.crop.circle`.
+- **Ícone:** o TabNews não tem foto de perfil, então, com conta, o ícone é a inicial do nome no símbolo `<letra>.circle.fill` (letras e números do ASCII). Sem conta, `person.crop.circle`.
 - **Conteúdo, de cima para baixo:**
   1. **Cartão da conta:** foto, nome, tabcoins e tabcash. Tocar abre o perfil próprio (`PersonScreen` com `isOwnProfile`, já com o rodapé do saldo logo abaixo do herói, por decisão do usuário). Sem conta, o convite para entrar ou criar conta.
-  2. **Atividade** (com conta): Suas publicações (perfil, escopo posts), Seus comentários (perfil, escopo comentários) e Rascunhos (abre Publicar).
+  2. **Atividade** (com conta): Novo post e Rascunhos no TabNews, que vêm do menu antigo; os dois passam para a aba Publicar na 7b.3. As publicações e os comentários estão no perfil, que o cartão abre.
   3. **Ajustes:** as mesmas seções de hoje (Geral, Ajuda e, no Debug, Developer), via `SettingsSections`.
   4. **Conta** (com conta): Editar perfil, Sair e Excluir conta, como no menu atual, que deixa de existir.
 - **Mac:** a janela Ajustes mostra só os Ajustes, como hoje.

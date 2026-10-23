@@ -1,15 +1,22 @@
-import FeatureCore
 import SwiftUI
 import TablyDomain
 
-struct PublicationLink: View {
+public struct PublicationLink: View {
     @Environment(\.open) private var open
     @Environment(\.navigationSection) private var section
     let publication: Publication
     let summary: PublicationSummary
     var showsAuthorProfile = true
 
-    var body: some View {
+    public init(
+        publication: Publication, summary: PublicationSummary, showsAuthorProfile: Bool = true
+    ) {
+        self.publication = publication
+        self.summary = summary
+        self.showsAuthorProfile = showsAuthorProfile
+    }
+
+    public var body: some View {
         Button {
             open(.publication(publication.reference), in: section)
         } label: {

@@ -9,22 +9,40 @@ public struct PublicationSummary: Hashable, Sendable {
     public let domain: String?
     public let isSponsored: Bool
     public let author: String
+    public let showsAuthor: Bool
+    public let age: String?
+    public let tabcoins: Int
+    public let comments: Int
 
     public init(_ publication: Publication, now: Date, showsAuthor: Bool = true) {
         title = Self.title(of: publication)
         domain = Self.domain(of: publication.sourceURL)
         isSponsored = publication.kind == .ad
         author = publication.reference.username
+        self.showsAuthor = showsAuthor
+        age = Self.age(of: publication.publishedAt ?? publication.createdAt, now: now)
+        tabcoins = publication.tabcoins.balance
+        comments = publication.commentCount ?? 0
         var parts = [
             String(appLocalized: "\(publication.tabcoins.balance) tabcoins"),
             String(appLocalized: "\(publication.commentCount ?? 0) comments"),
         ]
         if showsAuthor { parts.append(publication.reference.username) }
-        if let age = Self.age(of: publication.publishedAt ?? publication.createdAt, now: now) {
-            parts.append(age)
-        }
+        if let age { parts.append(age) }
         self.parts = parts
         details = parts.joined(separator: " · ")
+    }
+
+    public var tabcoinsText: String { tabcoins.formatted(.number.locale(.app)) }
+
+    public var commentsText: String { comments.formatted(.number.locale(.app)) }
+
+    public var byline: String {
+        [showsAuthor ? author : nil, age].compactMap(\.self).joined(separator: " · ")
+    }
+
+    public var authorSymbol: String {
+        InitialSymbol.of(author, fallback: "person.crop.circle.fill")
     }
 
     public var authorProfileTitle: String {

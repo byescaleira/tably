@@ -11,6 +11,14 @@ extension FeedModel {
         }
     }
 
+    public static func symbol(of order: FeedQuery.Order) -> String {
+        switch order {
+        case .relevant: "flame"
+        case .new: "clock"
+        case .old: "clock.arrow.circlepath"
+        }
+    }
+
     public func summary(of publication: Publication) -> PublicationSummary {
         PublicationSummary(publication, now: currentDate)
     }

@@ -427,3 +427,12 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
 - **Rodapé do saldo logo abaixo do herói** no perfil próprio (decisão do usuário), junto do número que ele explica.
 - **Banco próprio para a Biblioteca:** `TablyLibrary`, separado do `TablyCache`, porque limpar o cache não pode apagar o histórico; desenhado compatível com CloudKit desde o início (atributos opcionais, sem `unique`), para a 7b.5 só ligar a sincronização.
 - **Novo post mora na aba Publicar:** sai da barra do feed e do menu de Você; o menu de Você deixa de existir e vira as seções da aba.
+
+## 22/10/2026: etapa 7b.1, abas e Você
+
+- **Três abas por enquanto:** Início, Feed e Você (`TabRole.prominent`); a aba Ajustes saiu, e as seções de Ajustes vivem dentro de Você (`SettingsScreen(title:top:bottom:)`); no Mac a janela Ajustes continua. Biblioteca e Publicar chegam nas etapas delas.
+- **Ícone de Você é a inicial:** o TabNews não tem foto de perfil; o símbolo `<letra>.circle.fill` mostra a inicial do nome.
+- **Feed em lista plain com linha nova e ordem na barra** (pedido do usuário depois de ver o app no aparelho): autor com a inicial, tempo, título, fonte e métricas com ícone; Relevantes e Recentes num menu da barra.
+- **A linha de publicação foi para o `FeatureCore`** (`PublicationRow`, `PublicationLink`), porque o Início e, na 7b.2, a Biblioteca também a usam; features não se importam.
+- **Rodapé do saldo logo abaixo do herói** no perfil próprio, junto do número.
+- **`tably://settings` abre Você**; `tably://feed` abre o Feed.

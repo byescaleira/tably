@@ -22,7 +22,11 @@ struct RouteScreen: View {
                 ContentScreen()
             }
         case .person(let username):
-            ModelHost(PersonModel(username: username, repositories: session.repositories)) {
+            ModelHost(
+                PersonModel(
+                    username: username, repositories: session.repositories,
+                    isOwnProfile: username == session.account?.person.username)
+            ) {
                 PersonScreen()
             }
         case .signIn:

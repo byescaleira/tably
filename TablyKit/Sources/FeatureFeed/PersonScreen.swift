@@ -38,11 +38,17 @@ private struct PersonHeroSection: View {
             }
         } header: {
             if person.showsHero {
-                PersonHero()
-            }
-        } footer: {
-            if let note = person.balanceFooter {
-                Text(note)
+                VStack(spacing: .spaceS) {
+                    PersonHero()
+                    if let note = person.balanceFooter {
+                        Text(note)
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                            .multilineTextAlignment(.center)
+                            .textCase(nil)
+                            .padding(.bottom, .spaceS)
+                    }
+                }
             }
         }
     }

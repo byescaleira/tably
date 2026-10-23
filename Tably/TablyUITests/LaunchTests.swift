@@ -5,15 +5,21 @@ final class LaunchTests: XCTestCase {
         continueAfterFailure = false
     }
 
-    @MainActor func testLaunchShowsHomeAndOpensSettings() {
+    @MainActor func testLaunchShowsTheTabsAndYouHoldsTheSettings() {
         let app = XCUIApplication.tably()
         app.launch()
         XCTAssertTrue(app.waitForSections())
         XCTAssertTrue(app.buttons["Home"].firstMatch.exists)
         capture(app, "home")
+        XCTAssertTrue(app.openSection("Feed"))
+        capture(app, "feed")
         #if !os(tvOS)
-            XCTAssertTrue(app.openSettings())
-            capture(app, "settings")
+            XCTAssertTrue(app.openSection("You"))
+            let appearance = app.buttons.matching(
+                NSPredicate(format: "label BEGINSWITH 'Appearance'")
+            ).firstMatch
+            XCTAssertTrue(app.reveal(appearance))
+            capture(app, "you")
         #endif
     }
 

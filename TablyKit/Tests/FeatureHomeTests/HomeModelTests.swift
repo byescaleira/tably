@@ -1,0 +1,142 @@
+import FeatureCore
+import Foundation
+import Synchronization
+import TablyData
+import TablyDomain
+import Testing
+
+@testable import FeatureHome
+
+struct StubHighlights: PublicationRepository {
+    let result: Result<[Publication], TablyError>
+    let requests = RequestCount()
+
+    static func post(_ id: String, hoursAgo: Double, now: Date, kind: Publication.Kind = .content)
+        -> Publication
+    {
+        var publication = Publication(
+            id: id, reference: PublicationReference(username: "filipe", slug: "post-\(id)"))
+        publication.title = "Post \(id)"
+        publication.kind = kind
+        publication.publishedAt = now.addingTimeInterval(-hoursAgo * 3_600)
+        return publication
+    }
+
+    func feed(_ query: FeedQuery) async throws -> Page<Publication> {
+        requests.increment()
+        #expect(query.order == .relevant)
+        return Page(items: try result.get(), page: 1, nextPage: 2)
+    }
+
+    func contents(of username: String, _ query: FeedQuery) async throws -> Page<Publication> {
+        throw TablyError.onFetch
+    }
+
+    func publication(_ reference: PublicationReference) async throws -> Publication {
+        throw TablyError.onFetch
+    }
+
+    func comments(of reference: PublicationReference) async throws -> [CommentNode] {
+        throw TablyError.onFetch
+    }
+
+    func parent(of reference: PublicationReference) async throws -> Publication {
+        throw TablyError.onFetch
+    }
+
+    func root(of reference: PublicationReference) async throws -> Publication {
+        throw TablyError.onFetch
+    }
+
+    func thumbnail(of reference: PublicationReference) async throws -> Data {
+        throw TablyError.onFetch
+    }
+
+    func publish(_ draft: PublicationDraft) async throws -> Publication {
+        throw TablyError.onFetch
+    }
+
+    func edit(_ reference: PublicationReference, with draft: PublicationDraft) async throws
+        -> Publication
+    {
+        throw TablyError.onFetch
+    }
+
+    func delete(_ reference: PublicationReference) async throws {
+        throw TablyError.onFetch
+    }
+
+    func vote(_ reference: PublicationReference, _ direction: VoteDirection) async throws
+        -> TabcoinTotals
+    {
+        throw TablyError.onFetch
+    }
+}
+
+final class RequestCount: Sendable {
+    private let storage = Mutex(0)
+
+    var value: Int { storage.withLock { $0 } }
+
+    func increment() {
+        storage.withLock { $0 += 1 }
+    }
+}
+
+@MainActor
+struct HomeModelTests {
+    private let now = Date(timeIntervalSince1970: 1_792_587_605)
+
+    private func model(_ stub: StubHighlights) throws -> HomeModel {
+        var repositories = try TablyDatabase.open(inMemory: true).repositories
+        repositories.publications = stub
+        return HomeModel(repositories: repositories) { [now] in now }
+    }
+
+    @Test func highlightsAreTheTopPostsOfTheLastDay() async throws {
+        let posts = [
+            StubHighlights.post("old", hoursAgo: 30, now: now),
+            StubHighlights.post("ad", hoursAgo: 1, now: now, kind: .ad),
+            StubHighlights.post("a", hoursAgo: 2, now: now),
+            StubHighlights.post("b", hoursAgo: 5, now: now),
+            StubHighlights.post("c", hoursAgo: 23, now: now),
+            StubHighlights.post("d", hoursAgo: 12, now: now),
+        ]
+        let home = try model(StubHighlights(result: .success(posts)))
+        #expect(home.isLoading)
+        #expect(home.highlights.count == HomeModel.highlightCount)
+        await home.load()
+        #expect(home.highlights.map(\.id) == ["a", "b", "c"])
+    }
+
+    @Test func withoutPostsFromTodayTheTopOfRelevantShows() async throws {
+        let posts = ["x", "y", "z", "w"].map { StubHighlights.post($0, hoursAgo: 48, now: now) }
+        let home = try model(StubHighlights(result: .success(posts)))
+        await home.load()
+        #expect(home.highlights.map(\.id) == ["x", "y", "z"])
+    }
+
+    @Test func aFailedLoadOffersAnotherTry() async throws {
+        let home = try model(StubHighlights(result: .failure(.offline)))
+        await home.load()
+        #expect(home.failure == .offline)
+        #expect(home.failureTitle == String(appLocalized: "No connection"))
+        #expect(home.highlights.isEmpty)
+    }
+
+    @Test func comingBackSoonDoesNotReload() async throws {
+        let stub = StubHighlights(
+            result: .success([StubHighlights.post("a", hoursAgo: 1, now: now)]))
+        let home = try model(stub)
+        await home.start()
+        await home.start()
+        #expect(stub.requests.value == 1)
+    }
+
+    @Test func withoutAnAccountTheBalanceIsNotShown() async throws {
+        let home = try model(StubHighlights(result: .success([])))
+        #expect(!home.isSignedIn)
+        #expect(home.person == nil)
+        #expect(home.tabcoinsText == String(appLocalized: "\(0) tabcoins"))
+    }
+}

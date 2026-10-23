@@ -43,12 +43,16 @@ A fase 7c do [roadmap.md](roadmap.md) faz o Tably ler o post e os comentários e
   - O app guarda o catálogo e o relê no máximo a cada 6 horas.
   - Publicar uma voz é criar o registro no CloudKit Console ou no admin (`docs/admin.md`), sem novo build.
 - **Criadas pela pessoa** (no iPhone, iPad, Mac e Vision Pro):
-  1. **Origem:** gravar no app, com um texto curto na tela para ler e um medidor de nível em barras; ou escolher qualquer arquivo de áudio ou vídeo (Arquivos, Fotos, compartilhar para o Tably).
-  2. **Trecho:** o app sugere os melhores 10 a 20 segundos (fala contínua, pouco ruído e sem estouro), e a pessoa ajusta numa forma de onda.
+  1. **Origem:** gravar no app, com um texto curto na tela para ler e um medidor de nível em barras (até 15 s); ou escolher um arquivo de áudio ou vídeo (Arquivos e Fotos). Compartilhar para o Tably fica no backlog.
+  2. **Trecho:** o app sugere os melhores 10 segundos (fala contínua, sem estouro e com pouco silêncio), e a pessoa ajusta numa forma de onda em barras. O mínimo é 5 s.
+     - O limite de 10 s vem do encoder de clonagem do Pocket TTS no FluidAudio (entrada fixa de 240.000 amostras a 24 kHz); a clonagem do teste técnico usou o mesmo caminho.
      - Avisa quando o áudio está baixo, estourado ou com silêncio demais.
   3. **Consentimento:** um guia pede a confirmação de que a voz é da pessoa ou de quem autorizou. Sem marcar, não continua.
-  4. **Nome e prévia:** a pessoa dá um nome e ouve a voz lendo uma frase. A voz entra na lista do idioma escolhido.
-  - Ficam no aparelho (Application Support) e, com o Pro no iCloud privado, sincronizam entre os aparelhos da pessoa.
+  4. **Nome e prévia:** a pessoa dá um nome e ouve a voz lendo uma frase.
+  - **Uma voz, todos os idiomas baixados:** o mesmo trecho gera a voz para cada idioma com modelo no aparelho, porque cada pacote do Pocket TTS tem o próprio encoder (cerca de 28 MB, baixado na primeira criação). Quando a pessoa baixa outro idioma depois, a voz é gerada para ele a partir do trecho guardado.
+  - **No aparelho:** `Application Support/Voices/Own/<id>/`, com o trecho (`reference.caf`, 24 kHz mono), um arquivo de voz por idioma e os metadados (nome, data). Fora do backup, como os modelos.
+  - **Sincronização no Pro:** só o trecho e o nome vão para o iCloud privado; cada aparelho gera os arquivos de voz localmente, o que também sobrevive a uma troca de versão do modelo.
+  - Renomear e apagar pelo deslize e pelo menu; apagar abre um guia.
   - Limite de 10 vozes criadas.
 - **Escolha:** uma voz por idioma, com a marca de escolha e o chip "In Use". A primeira voz de um idioma já fica escolhida.
 
@@ -151,7 +155,9 @@ A fase 7c do [roadmap.md](roadmap.md) faz o Tably ler o post e os comentários e
 | 7c.3 | Teste técnico: Pocket TTS no iPhone pelo FluidAudio, o motor `SpeechEngine` e a voz padrão escolhida |
 | 7c.4a | Voz padrão dentro do app, download do modelo de cada idioma (com progresso, em disco e fora do backup), a tela de vozes adaptada e a prévia gerada no aparelho; saem o catálogo da VPS, o leitor de zip e as ferramentas Piper |
 | 7c.4b | Ouvir o post: roteiro, botão Listen, player cheio e mini player, modelo preparado ao abrir o post; sobe no TestFlight |
-| 7c.5 | Criar a própria voz: gravar ou importar, cortar, consentimento, nome e prévia, com sincronização privada no Pro |
+| 7c.5a | Motor e lista das vozes criadas: clonar no aparelho (`SpeechEngine.cloneVoice`), `OwnVoiceStore` com trecho, arquivos por idioma e metadados, geração para idiomas baixados depois, renomear e apagar, e a seção "Your Voices" na tela de vozes |
+| 7c.5b | Criar a voz: gravar ou importar, trecho na forma de onda com sugestão e avisos, consentimento, nome e prévia; microfone no `Info.plist` (10 idiomas) e no entitlement do Mac |
+| 7c.5c | Sincronização privada no Pro e verificação no iPad, no Mac e no Vision Pro |
 | 7c.6 | Segundo plano, tela bloqueada, AirPlay e Apple TV, comentários e versão traduzida |
 | 7c.7 | Modelos nos Background Assets da Apple e vozes prontas extras no CloudKit |
 

@@ -436,3 +436,11 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
 - **A linha de publicação foi para o `FeatureCore`** (`PublicationRow`, `PublicationLink`), porque o Início e, na 7b.2, a Biblioteca também a usam; features não se importam.
 - **Rodapé do saldo logo abaixo do herói** no perfil próprio, junto do número.
 - **`tably://settings` abre Você**; `tably://feed` abre o Feed.
+
+## 22/10/2026: etapa 7b.2, Biblioteca
+
+- **O registro guarda a publicação inteira:** cada lido, curtido e qualificado leva a `Publication` em JSON, para a linha da Biblioteca abrir igual à do feed, mesmo sem rede.
+- **Estado compartilhado no `FeatureCore`:** o `LibraryState` (criado no `TablyWindow`) sabe o que está curtido e avisa as telas por um contador de revisão; o post, o feed, o Início e a Biblioteca não se conhecem.
+- **Progresso pelo pé da tela, sem âncora:** a fração do corpo que passou pelo pé da tela basta para continuar de onde parou; o progresso só sobe.
+- **Remover uma linha não pede confirmação;** limpar o histórico inteiro pede.
+- **Escopo da Biblioteca num menu da barra**, como a ordem do Feed (pedido do usuário para o Feed, estendido à Biblioteca).

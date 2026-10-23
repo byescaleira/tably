@@ -1,0 +1,106 @@
+import Foundation
+import Observation
+import TablyDomain
+
+@MainActor @Observable
+public final class LibraryState {
+    public static let progressInterval: TimeInterval = 2
+
+    public private(set) var likedKeys: Set<String> = []
+    public private(set) var revision = 0
+    @ObservationIgnored private let store: any LibraryStore
+    @ObservationIgnored private let now: @Sendable () -> Date
+    @ObservationIgnored private var isLoaded = false
+    @ObservationIgnored private var progressSavedAt: [String: Date] = [:]
+
+    public init(store: any LibraryStore, now: @escaping @Sendable () -> Date = { .now }) {
+        self.store = store
+        self.now = now
+    }
+
+    public func load() async {
+        guard !isLoaded else { return }
+        isLoaded = true
+        likedKeys = Set(await store.likes().map(\.reference.key))
+    }
+
+    public func isLiked(_ reference: PublicationReference) -> Bool {
+        likedKeys.contains(reference.key)
+    }
+
+    public func toggleLike(_ publication: Publication) async {
+        let reference = publication.reference
+        if isLiked(reference) {
+            likedKeys.remove(reference.key)
+            await store.removeLike(reference)
+        } else {
+            likedKeys.insert(reference.key)
+            await store.saveLike(LikeRecord(publication: publication, likedAt: now()))
+        }
+        revision += 1
+    }
+
+    public func recordOpen(_ publication: Publication) async -> Double? {
+        guard !publication.isComment else { return nil }
+        let saved = await store.read(publication.reference)
+        let progress = saved?.progress ?? 0
+        await store.saveRead(
+            ReadingRecord(publication: publication, openedAt: now(), progress: progress))
+        revision += 1
+        return ReadingProgress.isInProgress(progress) ? progress : nil
+    }
+
+    public func recordProgress(
+        _ progress: Double, of publication: Publication, force: Bool = false
+    ) async {
+        guard !publication.isComment else { return }
+        let key = publication.reference.key
+        if !force, let last = progressSavedAt[key],
+            now().timeIntervalSince(last) < Self.progressInterval
+        {
+            return
+        }
+        progressSavedAt[key] = now()
+        let saved = await store.read(publication.reference)
+        let best = max(progress, saved?.progress ?? 0)
+        guard best != saved?.progress else { return }
+        await store.saveRead(
+            ReadingRecord(
+                publication: publication, openedAt: saved?.openedAt ?? now(), progress: best))
+        revision += 1
+    }
+
+    public func recordVote(
+        _ direction: VoteDirection, on publication: Publication, owner: String
+    ) async {
+        await store.saveVote(
+            VoteRecord(publication: publication, owner: owner, direction: direction, votedAt: now())
+        )
+        revision += 1
+    }
+
+    public func continuing() async -> [ReadingRecord] {
+        ReadingProgress.continuing(await store.reads(), now: now())
+    }
+
+    public func reads() async -> [ReadingRecord] { await store.reads() }
+
+    public func likes() async -> [LikeRecord] { await store.likes() }
+
+    public func votes(owner: String) async -> [VoteRecord] { await store.votes(owner: owner) }
+
+    public func removeRead(_ reference: PublicationReference) async {
+        await store.removeRead(reference)
+        revision += 1
+    }
+
+    public func clearReads() async {
+        await store.clearReads()
+        revision += 1
+    }
+
+    public func removeVotes(of reference: PublicationReference, owner: String) async {
+        await store.removeVotes(of: reference, owner: owner)
+        revision += 1
+    }
+}

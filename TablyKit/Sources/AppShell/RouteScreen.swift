@@ -7,6 +7,7 @@ import SwiftUI
 
 struct RouteScreen: View {
     @Environment(SessionModel.self) private var session
+    @Environment(LibraryState.self) private var library: LibraryState?
     @Environment(\.featureFlags) private var flags
     let route: Route
 
@@ -17,7 +18,7 @@ struct RouteScreen: View {
                 ContentModel(
                     reference: reference, repositories: session.repositories,
                     isTranslationOn: { [flags] in flags?.isOn(.translation) != false },
-                    session: session, previewOwner: Self.previewOwner)
+                    session: session, library: library, previewOwner: Self.previewOwner)
             ) {
                 ContentScreen()
             }

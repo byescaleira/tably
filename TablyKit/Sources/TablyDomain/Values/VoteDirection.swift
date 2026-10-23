@@ -1,5 +1,5 @@
 import Foundation
 
-public enum VoteDirection: String, CaseIterable, Sendable {
+public enum VoteDirection: String, CaseIterable, Sendable, Codable {
     case up, down
 }

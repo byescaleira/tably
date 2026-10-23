@@ -32,30 +32,30 @@ O banco é um SwiftData local próprio, `TablyLibrary`, separado do cache (`Tabl
 
 | Modelo | Campos | Regra |
 | --- | --- | --- |
-| `ReadEntry` | `key` (`usuario/slug`), `title`, `author`, `openedAt`, `progress` (0 a 1), `anchor` (bloco onde parou) | Um por post: abrir de novo atualiza `openedAt`. Guarda até 500 registros e poda os mais antigos |
-| `LikeEntry` | `key`, `title`, `author`, `likedAt` | Um por post: curtir de novo não duplica, descurtir apaga |
-| `VoteEntry` | `key`, `owner` (id da conta), `direction`, `votedAt`, `title`, `isComment` | Uma linha por qualificação aceita pelo TabNews. Uma qualificação recusada não entra |
-| `BalanceEntry` | `owner`, `day` (início do dia), `tabcoins`, `tabcash` | Uma por conta por dia: a leitura mais recente do dia substitui a anterior. Guarda 90 dias |
+| `ReadEntity` | `key` (`usuario/slug`), `payload` (a `Publication` em JSON), `openedAt`, `progress` (0 a 1) | Um por post: abrir de novo atualiza `openedAt`. Guarda até 500 registros e poda os mais antigos |
+| `LikeEntity` | `key`, `payload`, `likedAt` | Um por post: curtir de novo não duplica, descurtir apaga |
+| `VoteEntity` | `key`, `owner` (id da conta), `direction`, `payload`, `votedAt` | Uma linha por qualificação aceita pelo TabNews. Uma qualificação recusada não entra |
+| `BalanceEntity` (7b.4) | `owner`, `day` (início do dia), `tabcoins`, `tabcash` | Uma por conta por dia: a leitura mais recente do dia substitui a anterior. Guarda 90 dias |
 
-- **Lido:** o post conta como aberto quando a carga dá certo (`ContentModel.start`). O `progress` é a fração do corpo que passou pela tela, gravada no máximo a cada 2 s e ao sair. A partir de 0,9 o post conta como lido até o fim.
-- **Continuar lendo:** posts abertos nos últimos 7 dias com `progress` entre 0,1 e 0,9, do mais recente para o mais antigo. Ao abrir, o post rola até o `anchor`.
+- **Lido:** o post conta como aberto quando a carga dá certo (`ContentModel.start`); comentários abertos sozinhos não entram. O `progress` é a fração do corpo que já passou pelo pé da tela (o que aparece ao abrir já conta), gravada no máximo a cada 2 s e ao sair, e nunca volta para trás. A partir de 0,9 o post conta como lido até o fim.
+- **Continuar lendo:** posts abertos nos últimos 7 dias com `progress` entre 0,1 e 0,9, do mais recente para o mais antigo. Ao abrir de novo, o post rola até o ponto em que o pé da tela estava.
 - **Saldo:** o `SessionModel` grava um `BalanceEntry` toda vez que a conta carrega (ao abrir o app, ao voltar depois de 10 min e depois de qualificar).
 - **Por conta:** `VoteEntry` e `BalanceEntry` levam o id da conta (`person.id`), porque cada conta tem o seu. `ReadEntry` e `LikeEntry` são do aparelho.
-- **Apagar:** a Biblioteca tem **Limpar histórico** (Lidos) e **Remover** em cada linha, ambos com guia de confirmação. Sair da conta não apaga nada.
+- **Apagar:** a Biblioteca tem **Limpar histórico** em Lidos, com guia de confirmação, e **Remover** em cada linha (deslizar, menu de contexto e VoiceOver), sem guia, porque tirar um post da lista é local e se refaz abrindo ou curtindo de novo. Sair da conta não apaga nada.
 
 ### Curtir (etapa 7b.2)
 
 - **Onde:**
   - **no post:** botão de coração na barra (`heart` / `heart.fill`), num grupo próprio antes de Compartilhar;
   - **no feed e na Biblioteca:** no menu de contexto da linha, e na Biblioteca também deslizando.
-- **Resposta:** o coração usa `symbolEffect(.bounce)` (ou nada, com Reduzir movimento) e um háptico leve.
+- **Resposta:** o coração usa `symbolEffect(.bounce)` (o sistema respeita Reduzir movimento) e um háptico leve; na barra o símbolo é sempre `heart` (barra sem `.fill`), e curtido ele fica na cor `.negative`. No menu de contexto, descurtir usa `heart.slash`.
 - **Sem conta:** funciona, porque é local.
 - **Na TV:** só no menu do post.
-- **Acessibilidade:** os rótulos são "Like" e "Unlike"; no VoiceOver o estado vale "Liked".
+- **Acessibilidade:** os rótulos são "Like" e "Unlike"; curtido, o valor é "In Your Library" ("Liked" já é o nome do escopo, e em português seriam palavras diferentes).
 
 ### Biblioteca (etapa 7b.2)
 
-- Picker segmentado com **Curtidos · Lidos · Qualificados**, guardado em `UserDefaults` (`tably.library.scope`). A lista é contínua: `List` + `readableWidth()`, pela exceção da [design-system.md](design-system.md).
+- **Curtidos · Lidos · Qualificados** num menu da barra, como a ordem do Feed (no tvOS, controle segmentado no topo), guardado em `UserDefaults` (`tably.library.scope`); Limpar histórico fica no mesmo menu, em Lidos. A lista é plain, como o Feed.
 - Cada linha é a `PublicationRow` do feed, com a data da ação no lugar da data do post ("Liked 2 days ago"). Em Lidos, uma barra fina mostra o `progress`; em Qualificados, ▲ ou ▼.
 - **Qualificados** só aparece com conta e diz no rodapé: "Only ratings made in Tably appear here."
 - **Offline:** tudo abre pelo cache. Um post que saiu do cache abre pela rede, e sem rede mostra o estado de post indisponível que já existe.

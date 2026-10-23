@@ -34,6 +34,9 @@ public final class ContentModel {
     public internal(set) var deletionError: TablyError?
     public internal(set) var isPostDeleted = false
     @ObservationIgnored let session: SessionModel?
+    @ObservationIgnored let library: LibraryState?
+    @ObservationIgnored var isOpenRecorded = false
+    public internal(set) var restoredProgress: Double?
     @ObservationIgnored let previewOwner: String?
     public internal(set) var translationStates: [TranslationTarget: TranslationState] = [:]
     public internal(set) var translationRequest = 0
@@ -57,7 +60,7 @@ public final class ContentModel {
         supportsTranslation: Bool = ContentModel.platformSupportsTranslation,
         isTranslationOn: @escaping @MainActor () -> Bool = { true },
         appLanguage: @escaping @Sendable () -> Locale.Language = { Locale.app.language },
-        session: SessionModel? = nil, previewOwner: String? = nil
+        session: SessionModel? = nil, library: LibraryState? = nil, previewOwner: String? = nil
     ) {
         self.reference = reference
         self.repositories = repositories
@@ -66,6 +69,7 @@ public final class ContentModel {
         self.isTranslationOn = isTranslationOn
         self.appLanguage = appLanguage
         self.session = session
+        self.library = library
         self.previewOwner = previewOwner
     }
 
@@ -117,6 +121,7 @@ public final class ContentModel {
 
     public func start() async {
         if phase != .loaded { await load() }
+        await recordOpen()
         if commentsPhase != .loaded { await loadComments() }
     }
 

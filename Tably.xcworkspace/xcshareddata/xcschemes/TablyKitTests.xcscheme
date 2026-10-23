@@ -136,6 +136,16 @@
             skipped = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
+               BlueprintIdentifier = "FeatureLibraryTests"
+               BuildableName = "FeatureLibraryTests"
+               BlueprintName = "FeatureLibraryTests"
+               ReferencedContainer = "container:TablyKit">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
                BlueprintIdentifier = "FeatureFeedTests"
                BuildableName = "FeatureFeedTests"
                BlueprintName = "FeatureFeedTests"

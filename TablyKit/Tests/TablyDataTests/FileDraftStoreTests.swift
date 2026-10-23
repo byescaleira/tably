@@ -20,6 +20,27 @@ struct FileDraftStoreTests {
         #expect(await drafts.draft(for: "post") == nil)
     }
 
+    @Test func localDraftsAreListedNewestFirstWithTheirTarget() async {
+        let drafts = store()
+        await drafts.save(
+            LocalDraft(
+                title: "Velho", updatedAt: Date(timeIntervalSince1970: 1), key: "1/post",
+                target: .newPost),
+            for: "1/post")
+        await drafts.save(
+            LocalDraft(
+                body: "Resposta", updatedAt: Date(timeIntervalSince1970: 2), key: "1/reply-a",
+                target: .reply(parentID: "a", author: "ana")),
+            for: "1/reply-a")
+        await drafts.saveSent(
+            SentDraft(
+                reference: PublicationReference(username: "ana", slug: "um"), title: "Um",
+                body: "a", sourceURL: "", savedAt: .now))
+        let listed = await drafts.localDrafts()
+        #expect(listed.map(\.key) == ["1/reply-a", "1/post"])
+        #expect(listed.first?.target == .reply(parentID: "a", author: "ana"))
+    }
+
     @Test func sentDraftsKeepOnePerPostNewestFirst() async {
         let drafts = store()
         let first = PublicationReference(username: "ana", slug: "um")

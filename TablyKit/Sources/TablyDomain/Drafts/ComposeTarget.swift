@@ -1,6 +1,6 @@
 import Foundation
 
-public enum ComposeTarget: Hashable, Sendable {
+public enum ComposeTarget: Hashable, Sendable, Codable {
     case newPost
     case reply(parentID: String, author: String)
     case edit(PublicationReference, isComment: Bool = false)

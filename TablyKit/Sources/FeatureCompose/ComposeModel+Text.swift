@@ -114,7 +114,7 @@ extension ComposeModel {
     public var savedGuideTitle: String { String(appLocalized: "Draft Saved on TabNews") }
 
     public var savedGuideMessage: String {
-        String(appLocalized: "It waits in TabNews Drafts, in the You tab, until you publish it.")
+        String(appLocalized: "It waits in the Publish tab, under On TabNews, until you publish it.")
     }
 
     public var saveToTabNewsTitle: String {

@@ -45,7 +45,7 @@ private struct DraftsList: View {
     }
 }
 
-private struct DraftRow: View {
+struct DraftRow: View {
     @Environment(DraftsModel.self) private var model
     @Environment(TablyNavigation.self) private var navigation
     let draft: SentDraft
@@ -106,7 +106,7 @@ private struct DraftsEmptyState: View {
     }
 }
 
-private struct DeleteDraftGuide: View {
+struct DeleteDraftGuide: View {
     @Environment(DraftsModel.self) private var model
 
     var body: some View {

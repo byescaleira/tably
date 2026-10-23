@@ -3,6 +3,7 @@ import Synchronization
 
 public protocol DraftStore: Sendable {
     func draft(for key: String) async -> LocalDraft?
+    func localDrafts() async -> [LocalDraft]
     func save(_ draft: LocalDraft, for key: String) async
     func remove(_ key: String) async
     func sentDrafts() async -> [SentDraft]
@@ -18,6 +19,10 @@ public final class MemoryDraftStore: DraftStore {
 
     public func draft(for key: String) async -> LocalDraft? {
         drafts.withLock { $0[key] }
+    }
+
+    public func localDrafts() async -> [LocalDraft] {
+        drafts.withLock { $0.values.sorted { $0.updatedAt > $1.updatedAt } }
     }
 
     public func save(_ draft: LocalDraft, for key: String) async {

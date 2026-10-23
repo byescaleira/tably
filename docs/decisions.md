@@ -444,3 +444,10 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
 - **Progresso pelo pé da tela, sem âncora:** a fração do corpo que passou pelo pé da tela basta para continuar de onde parou; o progresso só sobe.
 - **Remover uma linha não pede confirmação;** limpar o histórico inteiro pede.
 - **Escopo da Biblioteca num menu da barra**, como a ordem do Feed (pedido do usuário para o Feed, estendido à Biblioteca).
+
+## 22/10/2026: etapa 7b.3, Publicar
+
+- **Rascunho guarda dono e alvo:** a chave (com o id da conta) e o `ComposeTarget` vão no próprio arquivo do rascunho, para a aba Publicar listar e reabrir cada um no editor certo; rascunhos sem chave (anteriores) não aparecem para não vazar entre contas.
+- **Novo post só em Publicar:** saiu da barra do Feed (o que também resolve a ordem da barra apontada na revisão da 7b.1) e da seção Atividade de Você, que deixou de existir.
+- **Rascunhos no TabNews dentro da aba:** a lista virou a seção "On TabNews"; o guia de rascunho salvo leva à aba Publicar.
+- **Apple TV sem Publicar:** a aba some no tvOS (a TV só lê).

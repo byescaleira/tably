@@ -26,6 +26,72 @@
         }
       },
       "shouldTranslate" : false
+    },
+    "NSMicrophoneUsageDescription" : {
+      "comment" : "Privacy - Microphone Usage Description",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Tably records a few seconds of your voice to create a voice that reads posts to you. The recording stays on your devices."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tably nimmt ein paar Sekunden deiner Stimme auf, um eine Stimme zu erstellen, die dir Beiträge vorliest. Die Aufnahme bleibt auf deinen Geräten."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tably graba unos segundos de tu voz para crear una voz que te lea las publicaciones. La grabación se queda en tus dispositivos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tably enregistre quelques secondes de votre voix pour créer une voix qui vous lit les publications. L’enregistrement reste sur vos appareils."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tably registra qualche secondo della tua voce per creare una voce che ti legge i post. La registrazione resta sui tuoi dispositivi."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tablyはあなたの声を数秒録音し、投稿を読み上げる声を作ります。録音はあなたのデバイスに保存されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tably는 게시물을 읽어 줄 목소리를 만들기 위해 몇 초간 목소리를 녹음해요. 녹음은 내 기기에만 남아요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Tably grava alguns segundos da sua voz para criar uma voz que lê os posts para você. A gravação fica nos seus aparelhos."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tably записывает несколько секунд вашего голоса, чтобы создать голос, который читает вам публикации. Запись остаётся на ваших устройствах."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tably 会录下几秒钟你的声音，用来创建为你朗读文章的声音。录音只保存在你的设备上。"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

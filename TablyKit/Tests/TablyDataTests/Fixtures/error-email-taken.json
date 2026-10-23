@@ -1,0 +1,10 @@
+{
+  "name": "ValidationError",
+  "message": "O email informado já está sendo usado.",
+  "action": "Utilize um email diferente.",
+  "status_code": 400,
+  "error_id": "3d4e5f60-7182-4c93-8db4-c5d6e7f8091a",
+  "request_id": "6d5c4b3a-2918-4071-8a9b-8c7d6e5f4a3b",
+  "error_location_code": "MODEL:USER:VALIDATE_UNIQUE_EMAIL:ALREADY_EXISTS",
+  "key": "email"
+}

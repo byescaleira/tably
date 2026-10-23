@@ -34,14 +34,15 @@ extension SettingsModel {
     var themeSample: ThemeSample {
         ThemeSample(
             title: String(appLocalized: "Home"),
-            caption: String(appLocalized: "Your Items"),
-            headline: 12.formatted(.number.locale(.app)),
+            caption: String(appLocalized: "Tabcoins today"),
+            headline: 128.formatted(.number.locale(.app)),
             rows: [
                 ThemeSample.Row(
-                    symbol: "lightbulb", title: String(appLocalized: "First idea"), color: .mustard,
-                    detail: String(appLocalized: "Today"), fraction: 0.64),
+                    symbol: "newspaper", title: String(appLocalized: "How I learned Swift"),
+                    color: .mustard, detail: String(appLocalized: "Today"), fraction: 0.64),
                 ThemeSample.Row(
-                    symbol: "calendar", title: String(appLocalized: "Weekend plan"), color: .teal,
+                    symbol: "bubble.left.and.bubble.right",
+                    title: String(appLocalized: "A native app for TabNews"), color: .teal,
                     detail: String(appLocalized: "Yesterday"), fraction: 0.3),
             ])
     }

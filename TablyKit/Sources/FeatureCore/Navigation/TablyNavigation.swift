@@ -10,7 +10,38 @@ public final class TablyNavigation {
     public private(set) var opensBeside = false
     public var inspectorPath: [Route] = []
     public var guide: Guide?
+    public var sheet: Sheet?
+    public private(set) var routeAfterSignIn: Route?
     public init() {}
+
+    public struct Sheet: Identifiable, Equatable {
+        public let id = UUID()
+        public let route: Route
+    }
+
+    public func present(_ route: Route) {
+        sheet = Sheet(route: route)
+    }
+
+    public func dismissSheet() {
+        sheet = nil
+    }
+
+    public func present(_ route: Route, isSignedIn: Bool) {
+        guard isSignedIn else {
+            routeAfterSignIn = route
+            present(.signIn)
+            return
+        }
+        routeAfterSignIn = nil
+        present(route)
+    }
+
+    public func sheetClosed(isSignedIn: Bool) {
+        guard let route = routeAfterSignIn else { return }
+        routeAfterSignIn = nil
+        if isSignedIn { present(route) }
+    }
 
     public struct Inspector: Identifiable, Equatable {
         public let id = UUID()

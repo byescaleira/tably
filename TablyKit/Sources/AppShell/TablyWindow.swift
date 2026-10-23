@@ -6,10 +6,17 @@ import TablyDomain
 public struct TablyWindow {
     public let session: SessionModel
     public let navigation: TablyNavigation
+    public let library: LibraryState
+    public let voices: VoiceLibrary
+    public let player: ListenPlayer
 
     public init(provider: any RepositoryProvider) {
-        session = SessionModel(repositories: provider.repositories)
+        let repositories = provider.repositories
+        session = SessionModel(repositories: repositories)
         navigation = TablyNavigation()
+        library = LibraryState(store: repositories.library)
+        voices = VoiceLibrary(store: repositories.voices, engine: repositories.speech)
+        player = ListenPlayer(library: voices)
     }
 }
 
@@ -17,5 +24,9 @@ extension View {
     public func tablyWindow(_ window: TablyWindow) -> some View {
         environment(window.session)
             .environment(window.navigation)
+            .environment(window.library)
+            .environment(window.voices)
+            .environment(window.player)
+            .task { await window.library.load() }
     }
 }

@@ -4,11 +4,15 @@ import TablyDesignSystem
 import TablyResource
 
 public enum TablyAnimation: String, CaseIterable, Sendable {
+    case account
     case backup
+    case conversation
     case done
     case editor
     case launch
+    case posts
     case privacy
+    case voices
     case widgets
 }
 

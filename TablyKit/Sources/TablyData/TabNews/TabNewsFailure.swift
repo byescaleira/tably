@@ -27,8 +27,23 @@ enum TabNewsFailure {
 
     private static func server(status: Int, problem: TabNewsProblem, writing: Bool) -> TablyError {
         let location = problem.errorLocationCode ?? ""
+        let isTaken = location.hasSuffix("ALREADY_EXISTS")
+        switch (status, problem.key) {
+        case (400, "username") where isTaken || problem.type == "any.invalid":
+            return .usernameUnavailable
+        case (400, "email") where isTaken: return .emailUnavailable
+        case (400, "token_id"), (404, "token_id"): return .linkExpired
+        case (400, "slug") where isTaken: return .titleInUse
+        default: break
+        }
         switch status {
         case 401 where location.hasSuffix("DATA_MISMATCH"): return .invalidCredentials
+        case 403 where location.hasSuffix("NEGATIVE_USER_EARNINGS"): return .publishingBlocked
+        case 400 where problem.key == nil && location.isEmpty && problem.message != nil:
+            return .badRequest(problem.message ?? "")
+        case 422 where location.hasSuffix("TABCOINS:OWN_CONTENT"): return .ownContent
+        case 422 where location.hasSuffix("RATE_CONTENT:NOT_ENOUGH"): return .notEnoughTabcoins
+        case 422 where location.hasSuffix("TABCOINS:SERIALIZATION_FAILURE"): return .tooManyRequests
         case 403 where location.hasSuffix("USER_NOT_ACTIVATED"): return .accountNotActivated
         case 401, 403: return .notAllowed
         case 404: return .missingRecord

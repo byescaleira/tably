@@ -12,13 +12,22 @@ let package = Package(
             targets: ["TablyDomain", "TablyData", "FeatureCore", "FeatureSettings", "AppShell"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/airbnb/lottie-spm.git", from: "4.5.0")
+        .package(url: "https://github.com/airbnb/lottie-spm.git", from: "4.5.0"),
+        .package(url: "https://github.com/FluidInference/FluidAudio.git", exact: "0.17.7"),
     ],
     targets: [
         .target(name: "TablyDomain"),
         .target(name: "TablyAPI"),
         .target(name: "TablyMarkdown", resources: [.copy("Resources")]),
-        .target(name: "TablyData", dependencies: ["TablyDomain", "TablyAPI"]),
+        .target(
+            name: "TablyData",
+            dependencies: [
+                "TablyDomain", "TablyAPI",
+                .product(
+                    name: "FluidAudio", package: "FluidAudio",
+                    condition: .when(platforms: [.iOS, .macOS, .visionOS])),
+            ],
+            resources: [.copy("Resources")]),
         .target(name: "TablyDesignSystem"),
         .target(name: "TablyResource", resources: [.process("Assets")]),
         .target(
@@ -31,7 +40,25 @@ let package = Package(
             name: "FeatureGuides",
             dependencies: ["TablyDomain", "TablyDesignSystem", "FeatureCore"]),
         .target(
+            name: "FeatureAccount",
+            dependencies: ["TablyDomain", "TablyDesignSystem", "TablyMarkdown", "FeatureCore"]),
+        .target(
+            name: "FeatureCompose",
+            dependencies: ["TablyDomain", "TablyDesignSystem", "TablyMarkdown", "FeatureCore"]),
+        .target(
+            name: "FeatureContent",
+            dependencies: ["TablyDomain", "TablyDesignSystem", "TablyMarkdown", "FeatureCore"]),
+        .target(
+            name: "FeatureFeed",
+            dependencies: ["TablyDomain", "TablyDesignSystem", "TablyMarkdown", "FeatureCore"]),
+        .target(
             name: "FeatureHome",
+            dependencies: ["TablyDomain", "TablyDesignSystem", "FeatureCore"]),
+        .target(
+            name: "FeatureLibrary",
+            dependencies: ["TablyDomain", "TablyDesignSystem", "FeatureCore"]),
+        .target(
+            name: "FeatureListen",
             dependencies: ["TablyDomain", "TablyDesignSystem", "FeatureCore"]),
         .target(
             name: "FeatureSettings",
@@ -40,7 +67,9 @@ let package = Package(
             name: "AppShell",
             dependencies: [
                 "TablyDomain", "TablyData", "TablyDesignSystem", "FeatureCore",
-                "FeatureGuides", "FeatureHome", "FeatureSettings",
+                "FeatureAccount", "FeatureCompose", "FeatureContent", "FeatureFeed",
+                "FeatureGuides", "FeatureHome", "FeatureLibrary", "FeatureListen",
+                "FeatureSettings",
             ]),
         .testTarget(name: "TablyDomainTests", dependencies: ["TablyDomain"]),
         .testTarget(name: "TablyMarkdownTests", dependencies: ["TablyMarkdown"]),
@@ -61,8 +90,32 @@ let package = Package(
             name: "FeatureGuidesTests",
             dependencies: ["TablyDomain", "TablyData", "FeatureCore", "FeatureGuides"]),
         .testTarget(
+            name: "FeatureAccountTests",
+            dependencies: [
+                "TablyDomain", "TablyData", "TablyMarkdown", "FeatureCore", "FeatureAccount",
+            ]),
+        .testTarget(
+            name: "FeatureComposeTests",
+            dependencies: [
+                "TablyDomain", "TablyData", "TablyMarkdown", "FeatureCore", "FeatureCompose",
+            ]),
+        .testTarget(
+            name: "FeatureContentTests",
+            dependencies: [
+                "TablyDomain", "TablyData", "TablyMarkdown", "FeatureCore", "FeatureContent",
+            ]),
+        .testTarget(
+            name: "FeatureFeedTests",
+            dependencies: ["TablyDomain", "TablyData", "FeatureCore", "FeatureFeed"]),
+        .testTarget(
             name: "FeatureHomeTests",
             dependencies: ["TablyDomain", "TablyData", "FeatureCore", "FeatureHome"]),
+        .testTarget(
+            name: "FeatureLibraryTests",
+            dependencies: ["TablyDomain", "TablyData", "FeatureCore", "FeatureLibrary"]),
+        .testTarget(
+            name: "FeatureListenTests",
+            dependencies: ["TablyDomain", "TablyData", "FeatureCore", "FeatureListen"]),
         .testTarget(
             name: "FeatureSettingsTests",
             dependencies: ["TablyDomain", "TablyData", "FeatureCore", "FeatureSettings"]),

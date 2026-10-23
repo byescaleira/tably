@@ -91,7 +91,7 @@ private struct ThemeCanvasTabBar: View {
     var body: some View {
         HStack(spacing: .spaceS) {
             HStack(spacing: .spaceM) {
-                ForEach(AppSection.allCases) { section in
+                ForEach(AppSection.tabs) { section in
                     Image(systemName: section.systemImage)
                         .foregroundStyle(section == .home ? appTint : Color.secondary)
                 }

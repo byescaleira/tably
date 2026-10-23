@@ -1,16 +1,28 @@
 public struct Repositories: Sendable {
-    public var items: any ItemRepository
     public var publications: any PublicationRepository
     public var people: any PersonRepository
     public var account: any AccountRepository
+    public var transfer: any SessionTransfer
+    public var drafts: any DraftStore
+    public var library: any LibraryStore
+    public var voices: any VoiceStore
+    public var speech: any SpeechEngine
 
     public init(
-        items: any ItemRepository, publications: any PublicationRepository,
-        people: any PersonRepository, account: any AccountRepository
+        publications: any PublicationRepository, people: any PersonRepository,
+        account: any AccountRepository, transfer: any SessionTransfer = NoSessionTransfer(),
+        drafts: any DraftStore = MemoryDraftStore(),
+        library: any LibraryStore = MemoryLibraryStore(),
+        voices: any VoiceStore = MemoryVoiceStore(),
+        speech: any SpeechEngine = MemorySpeechEngine()
     ) {
-        self.items = items
         self.publications = publications
         self.people = people
         self.account = account
+        self.transfer = transfer
+        self.drafts = drafts
+        self.library = library
+        self.voices = voices
+        self.speech = speech
     }
 }

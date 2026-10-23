@@ -6,7 +6,7 @@ actor SessionStore: SessionAccess {
     private let credentials: any CredentialStore
     private let now: @Sendable () -> Date
     private var listeners: [UUID: AsyncStream<SessionState>.Continuation] = [:]
-    private var announced: SessionState
+    private(set) var announced: SessionState
 
     init(credentials: any CredentialStore, now: @escaping @Sendable () -> Date = { .now }) {
         self.credentials = credentials
@@ -17,6 +17,10 @@ actor SessionStore: SessionAccess {
     var state: SessionState { currentToken == nil ? .signedOut : .signedIn }
 
     func token() async -> String? { currentToken }
+
+    func storedSession() -> StoredSession? {
+        currentToken == nil ? nil : credentials.read()
+    }
 
     func apply(_ cookie: SessionCookie) async {
         switch cookie {
@@ -33,7 +37,15 @@ actor SessionStore: SessionAccess {
     }
 
     func store(token: String, expiresAt: Date?) {
+        stage(token: token, expiresAt: expiresAt)
+        announceChange()
+    }
+
+    func stage(token: String, expiresAt: Date?) {
         credentials.write(StoredSession(token: token, expiresAt: expiresAt))
+    }
+
+    func publish() {
         announceChange()
     }
 

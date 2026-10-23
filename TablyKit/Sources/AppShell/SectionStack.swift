@@ -16,5 +16,6 @@ struct SectionStack: View {
                 }
         }
         .environment(\.navigationSection, section)
+        .environment(\.opensRoutes, true)
     }
 }

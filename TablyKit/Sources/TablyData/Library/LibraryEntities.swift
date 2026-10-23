@@ -1,0 +1,62 @@
+import Foundation
+import SwiftData
+
+@Model
+final class ReadEntity {
+    var key: String = ""
+    var payload: Data = Data()
+    var openedAt: Date = Date.distantPast
+    var progress: Double = 0
+
+    init(key: String, payload: Data, openedAt: Date, progress: Double) {
+        self.key = key
+        self.payload = payload
+        self.openedAt = openedAt
+        self.progress = progress
+    }
+}
+
+@Model
+final class LikeEntity {
+    var key: String = ""
+    var payload: Data = Data()
+    var likedAt: Date = Date.distantPast
+
+    init(key: String, payload: Data, likedAt: Date) {
+        self.key = key
+        self.payload = payload
+        self.likedAt = likedAt
+    }
+}
+
+@Model
+final class VoteEntity {
+    var key: String = ""
+    var owner: String = ""
+    var direction: String = ""
+    var payload: Data = Data()
+    var votedAt: Date = Date.distantPast
+
+    init(key: String, owner: String, direction: String, payload: Data, votedAt: Date) {
+        self.key = key
+        self.owner = owner
+        self.direction = direction
+        self.payload = payload
+        self.votedAt = votedAt
+    }
+}
+
+@Model
+final class BalanceEntity {
+    var owner: String = ""
+    var day: Date = Date.distantPast
+    var tabcoins: Int = 0
+    var tabcash: Int = 0
+
+    init(owner: String, day: Date, tabcoins: Int, tabcash: Int) {
+        self.owner = owner
+        self.day = day
+        self.tabcoins = tabcoins
+        self.tabcash = tabcash
+    }
+}

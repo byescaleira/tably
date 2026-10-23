@@ -6,9 +6,12 @@ extension CGFloat {
     public static let badgeL: CGFloat = 44
     public static let badgeXL: CGFloat = 56
     public static let ring: CGFloat = 76
+    public static let playControl: CGFloat = 72
     public static let medallion: CGFloat = 112
     public static let barHeight: CGFloat = 10
+    public static let chartHeight: CGFloat = 180
     public static let rowHeight: CGFloat = 44
+    public static let emptyAnimationWidth: CGFloat = 260
     #if os(tvOS)
         public static let readableColumn: CGFloat = 1100
     #else

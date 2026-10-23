@@ -93,15 +93,23 @@ enum TabNewsConversion {
     static func newContent(_ draft: PublicationDraft) -> NewContentBody {
         NewContentBody(
             parentId: draft.parentID, title: draft.isComment ? nil : draft.trimmedTitle,
-            body: draft.trimmedBody, status: .published,
+            body: draft.trimmedBody, status: status(of: draft),
             sourceUrl: draft.trimmedSourceURL.isEmpty ? nil : draft.trimmedSourceURL)
     }
 
     static func update(_ draft: PublicationDraft) -> ContentUpdateBody {
         ContentUpdateBody(
             title: draft.isComment ? nil : draft.trimmedTitle, body: draft.trimmedBody,
+            status: status(of: draft),
             sourceUrl: draft.trimmedSourceURL.isEmpty ? nil : draft.trimmedSourceURL,
             removesSourceUrl: draft.trimmedSourceURL.isEmpty)
+    }
+
+    private static func status(of draft: PublicationDraft) -> ContentStatus {
+        switch draft.status {
+        case .published: .published
+        case .draft: .draft
+        }
     }
 
     private static func strategy(_ order: FeedQuery.Order) -> ContentStrategy {

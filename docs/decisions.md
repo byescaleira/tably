@@ -170,9 +170,454 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
 - **Coluna de leitura de 1100 pt na Apple TV (560 pt nas outras plataformas).** Com 560 pt, o corpo da TV cabia em umas 35 letras por linha numa tela de 1920 pt (pedido do usuário em 21/10/2026); 1100 pt dá cerca de 70. O token `.readableColumn` muda por plataforma, então valem também as outras telas com `readableWidth()`. Atenção ao build incremental: o valor padrão do argumento de `readableWidth()` é avaliado no módulo que chama, e mudar só o token não recompila quem chama; foi preciso tocar nesses arquivos.
 - **Na Apple TV, o post vai virar duas páginas lado a lado, e não duas colunas roladas.** O usuário sugeriu duas colunas como nas telas do app; o `AdaptiveList` alterna seções independentes entre colunas, o que num post vira leitura em zigue-zague, e colunas de jornal roladas obrigam a descer a primeira e voltar ao topo para ler a segunda. O usuário escolheu páginas lado a lado viradas pelo controle, que mantêm a ordem de leitura; entra na fase 10.
 
+## 21/10/2026: plano da fase 5 (ler o TabNews)
+
+- **Fase 5 em cinco etapas, spec em `docs/feed.md`.** Feed, post, comentários, perfil e a saída do template, cada uma testável sozinha e com parada para o ok do usuário.
+- **Feed e perfil no `FeatureFeed`, post e comentários no `FeatureContent`.** O perfil é uma lista de publicações com a mesma linha do feed; o post e a árvore dividem o mesmo model e a mesma rolagem.
+- **A ordem e os números são os do site, sem filtro próprio.** Relevantes é `strategy=relevant` e Recentes é `strategy=new`; filtros e alertas ficam no Pro (fase 11).
+- **Trabalho num worktree (`.claude/worktrees/feed`).** Outra sessão do usuário estava no `feature/app-icon` com mudanças sem commit no checkout principal; a fase 5 sai da `development` num worktree para não mexer nelas.
+
+## 21/10/2026: feed (etapa 5.1)
+
+- **Crítica da tela anterior:** o Início era o exemplo do template (lista de "itens" com herói de contagem e botão +), sem nenhuma relação com o TabNews; quem abria o app não lia nada.
+- **O feed é uma `List` com `readableWidth()`, não `AdaptiveList` (decisão do usuário, a partir da revisão de design).** O feed é uma lista contínua de uma seção só; nas colunas do `AdaptiveList` (iPad, paisagem) ele ocuparia só a primeira coluna e deixaria a outra vazia. Vira regra: aba de lista contínua usa `List` + `readableWidth()` (registrada no `design-system.md`).
+- **A linha repete o site: "5 tabcoins · 12 comentários · autor · há 3 h".** Quem usa o site reconhece na hora; o domínio da fonte fica numa linha própria com o símbolo de link, como nos leitores de Hacker News (Hack, Octal), porque diz de onde vem o link antes de abrir. O resumo mora no `FeatureCore` (`PublicationSummary`) para o perfil e o post reaproveitarem.
+- **Relevantes e Recentes num seletor segmentado no topo da lista**, guardado entre aberturas; o título continua "Início". O fim de Relevantes (pool finito de 7 dias) oferece "Ver recentes" em vez de parecer vazio.
+- **Plural com variação `zero` em português.** No CLDR, o 0 é singular em português e saía "0 comentário"; a variação `zero` corrige para "0 comentários". Em francês o 0 no singular está certo ("0 commentaire") e fica sem `zero`.
+- **Título sem limite de linhas nos tamanhos de acessibilidade.** Com 3 linhas, o título de um post virava reticências no maior Dynamic Type.
+- **Na etapa 5.1 a linha ainda não abre o post.** A rota do post chega na 5.2; não há tela provisória.
+- **Revisão de design da 5.1.** Trocar a ordem limpa a lista e mostra as linhas de exemplo (antes ficavam os posts da ordem anterior sob o segmento novo); atualizar com a lista na tela e falhar mostra o motivo e "Tentar de novo" no rodapé, sem apagar a lista nem travar a paginação; feed vazio e falha da primeira página usam o `EmptyStateView` com exemplo e o seletor continua acima, para nunca ficar preso numa ordem sem saída ("Ver recentes" quando Relevantes está vazio); o seletor vibra (`sensoryFeedback(.selection)`); o VoiceOver lê a linha em partes separadas por vírgula e "Carregando publicações" durante a carga. O `EmptyStateView` ganhou o init com texto pronto (`StringProtocol`) para os textos que vêm do model.
+- **O exemplo do estado vazio é preenchido** ("Como aprendi Swift em 30 dias", com `github.com`, "12 tabcoins · 4 comentários"), não o esqueleto cinza da carga, que fazia a falha parecer carregamento (segunda revisão de design).
+
+## 21/10/2026: post (etapa 5.2)
+
+- **Sem "abrir no navegador" (decisão do usuário).** O TabNews já é um site e o app existe para não depender dele; o post tem só "Compartilhar" com o endereço do TabNews. A fonte do post (`source_url`), que é de outro site, abre no navegador.
+- **O post é uma página (`ScrollView` + `readableWidth()`), com o título grande no cabeçalho e o título da barra só depois de rolar.** Com o título na barra desde o início, o mesmo texto aparecia duas vezes no topo; a barra passa a mostrá-lo quando o cabeçalho sai da tela, como no Apple News.
+- **Cabeçalho: título, autor, data absoluta e relativa, "12 tabcoins · 4 comentários" e o chip "Editado" quando a edição veio mais de 1 minuto depois da publicação**; a fonte é um link na cor de destaque com o domínio.
+- **Corpo com o `MarkdownView` da fase 4, com o parse fora da main actor.** Enquanto carrega, cabeçalho e linhas de exemplo com `.redacted`; post excluído, não publicado ou 404 mostra "Esta publicação não está disponível", sem "Tentar de novo" (não adianta); erro de rede mostra o motivo e "Tentar de novo".
+- **Deep link `tably://<usuário>/<slug>`, com `items`, `settings` e `developer` reservados** para não confundir com um usuário desses nomes.
+- **As linhas do feed abrem o post com `open(.publication)`**: na pilha no iPhone e na Apple TV, ao lado do feed no iPad e no Mac quando cabe.
+- **Revisão de design da 5.2.** O título do post volta à fonte arredondada (o `.fontDesign(nil)` só faz sentido no corpo, por causa do itálico e do código); a fonte é um elemento próprio para o VoiceOver, com alvo de 44 pt e a seta `arrow.up.right` de link externo (na Apple TV, sem seta e em secundário, porque não abre); "12 tabcoins · 4 comentários" e o chip "Editado" empilham em Dynamic Type grande (`AdaptiveStack`); a carga usa o `.loading` do design system; Compartilhar fica num grupo separado do Fechar do painel lateral (`FixedToolbarSpacer`); post indisponível oferece "Voltar"; e textos, compartilhar e a ação do estado vazio vêm do model. O título da barra só espera a rolagem no iPhone e no iPad; no Mac, no Vision Pro e na Apple TV ele aparece sempre, porque lá é também o título da janela.
+- **Verificação da 5.2 por teste de interface (`ContentTests`).** No iPhone, o VoiceOver lê o cabeçalho num foco só ("título, autor, data, há quanto tempo, tabcoins, comentários") e a fonte no foco seguinte, como link ("Fonte: domínio", com 44 pt de altura); o post fica bom deitado; um post inexistente mostra "Esta publicação não está disponível" e "Voltar" leva de volta ao feed. Durante a carga, o cabeçalho é um único elemento "Carregando publicação" (`children: .ignore`), porque com `.combine` as linhas de exemplo apareciam soltas. Usuários reservados do TabNews (como `tabnews`) respondem 400 em vez de 404 e caem em "Não foi possível carregar".
+
+## 21/10/2026: comentários (etapa 5.3)
+
+- **A árvore vira uma lista achatada no model (`commentRows`), desenhada de forma preguiçosa na mesma rolagem do post.** O post e os comentários dividem um `LazyVStack`; cada comentário tem autor, há quanto tempo, tabcoins e o corpo em markdown (parse de todos os corpos fora da main actor, de uma vez).
+- **Recuo de um nível por resposta até 4 (2 nos tamanhos de acessibilidade); mais fundo, fica no último recuo com "Respondendo a @autor".** É o que o Reddit e o Apollo fazem no iPhone: além de 4 níveis o texto vira uma coluna estreita demais para ler.
+- **Linhas de conversa desenhadas como fundo da linha, não com `fixedSize`.** Com `fixedSize` e listas preguiçosas aninhadas, recolher um comentário apagava o corpo do comentário seguinte (visto no simulador).
+- **Tocar no cabeçalho recolhe o comentário e as respostas**, com a seta girando e "N respostas ocultas"; o VoiceOver diz "Recolhido" ou "Expandido". Comentário removido com respostas vira a linha "Comentário removido" e mantém as respostas.
+- **Os comentários carregam depois do corpo e uma falha não derruba o post**: o motivo e "Tentar de novo" aparecem no lugar da lista. Sem comentários, "Nenhum comentário ainda".
+- **Comentário aberto direto tem o título "Comentário de autor" e o botão "Ver a discussão inteira"**, que abre o post raiz (`root(of:)`); o autor não se repete na linha de baixo.
+- **Revisão de design da 5.3.** O título da seção é "Comentários", sem número (a contagem já está no cabeçalho do post, e a regra é não repetir número na tela), em `sectionTitle()`, com o rodapé "Toque no autor para recolher ou abrir a conversa"; "Nenhum comentário ainda" só aparece depois de carregar e sem comentários; a carga mostra três comentários de exemplo com `.loading` e um único "Carregando comentários" para o VoiceOver; o VoiceOver também lê "Respondendo a @autor" e "N respostas ocultas"; a seta segue a receita (`chevron.forward` girando 90° quando aberto); "Tentar de novo" e "Ver a discussão inteira" têm 44 pt, e esse último mostra progresso e o motivo quando a raiz não carrega. A seção vazia fica sem animação Lottie: é uma linha de texto numa tela de leitura, não um estado vazio que ensina a criar algo (decisão minha, a confirmar com o usuário). O contraste da linha de conversa (`.quaternary`) no escuro não foi conferido; o recuo sozinho já marca a hierarquia.
+
+## 21/10/2026: perfil e links do TabNews (etapa 5.4)
+
+- **O perfil é uma lista contínua (`List` + `readableWidth()`, a exceção do feed)**: cabeçalho com "Membro desde", tabcoins e tabcash, a bio em markdown, e o seletor "Publicações" e "Comentários" com a mesma linha e paginação do feed. As linhas do perfil não repetem o nome da pessoa.
+- **Um comentário na lista do perfil usa o começo do texto como título** (até 140 caracteres, numa linha só), porque comentário não tem título e "Sem título" não dizia nada.
+- **O autor do post é um botão que abre o perfil.** Nos comentários, o toque no cabeçalho já recolhe a conversa, então o perfil fica no menu de contexto ("Ver perfil de autor") e numa ação do VoiceOver; nas linhas do feed também há esse menu.
+- **Links do TabNews dentro do app abrem no app.** `TabNewsLink` reconhece `tabnews.com.br/<usuário>` (perfil, inclusive `/conteudos` e `/comentarios`) e `tabnews.com.br/<usuário>/<slug>` (post), ignora as páginas do site (`recentes`, `publicar`, `login` e outras); um `OpenURLAction` na raiz do app manda esses endereços para a navegação e o resto para o sistema. O deep link `tably://<usuário>` abre o perfil.
+- **Usuário inexistente mostra "Perfil não encontrado" com "Voltar"; falha de rede mostra o motivo e "Tentar de novo"**; falha só na lista mantém o cabeçalho e a bio.
+- **Decisões do usuário na revisão da 5.4.** (1) O perfil tem herói: chip "MEMBRO DESDE 2022" na cor de destaque, "9 tabcoins" em `.amountHero` e "11.388 tabcash" na legenda; o chip mostra só o ano para não cortar nos tamanhos de acessibilidade, e o número inclui a palavra porque o catálogo não aceita plural sem o número. (2) A exceção de lista vale para toda tela de lista contínua, aba ou rota (`design-system.md`). (3) Seções vazias ganham animação: `conversation` (balões, comentários) e `posts` (página, perfil sem publicações), geradas por `scripts/animations.py` e mostradas pelo componente `EmptySectionView` do `FeatureCore` com o token `.emptyAnimationWidth` (260). (4) Japonês e chinês usam プロフィール e 个人资料 para perfil de pessoa.
+- **Revisão de design da 5.4.** O "Tentar de novo" do perfil volta a mostrar a carga; textos e ações (rótulo de carga por escopo, ação do estado vazio, puxar para atualizar, `start()` e `reload()`) ficaram no model; o `RetryButton` subiu para o `FeatureCore` (44 pt) e é usado no feed, no perfil e nos comentários; o menu "Ver perfil" do feed ganhou a mesma ação do VoiceOver; o cabeçalho do post é lido como título, botão do autor e detalhes, sem repetir o título; o começo de um comentário vem do markdown já interpretado (`MarkdownDocument.plainText`), calculado uma vez por página; "Este perfil não existe" segue a terminologia; o rodapé dos comentários explica o toque longo.
+- **Seletores segmentados com `.controlSize(.large)` (pedido do usuário em 21/10/2026).** O controle padrão ficava fino demais no topo do feed e do perfil.
+- **`Chip` quebra em até duas linhas nos tamanhos de acessibilidade (confirmado pelo usuário).** Com uma linha só, "MEMBRO DESDE 2026" virava "MEMBRO DE…" no maior Dynamic Type.
+- **Verificação das animações novas.** `conversation` vista no app (aba Comentários de um perfil sem comentários) no claro, no escuro, com outra cor de destaque (o balão segue a cor) e com Reduzir movimento (abre direto no último quadro, completo); `posts` vista na prévia do gerador e também no app, ligada por um instante à aba Comentários do mesmo perfil (troca desfeita antes do commit, porque não achamos no TabNews um perfil sem publicações): no claro, no escuro com a cor ameixa e com Reduzir movimento, completa. O herói do perfil só mostra o que a API traz (sem data, sem chip; sem números, sem número), com valores de exemplo só durante a carga.
+
+## 21/10/2026: saída do template (etapa 5.5) e fim da fase 5
+
+- **O exemplo `Item` saiu inteiro:** `FeatureHome`, o editor de item, `ItemRepository`, `SwiftDataItemRepository`, a entidade e o schema do SwiftData, o `TablyStore`, o inicializador do schema do CloudKit, o modo vitrine que semeava itens, o atalho "New Item" e as chaves de texto que só eles usavam.
+- **Sem banco SwiftData sincronizado até a fase 11.** Sem o `Item`, o banco do iCloud ficaria vazio; o `TablyDatabase` agora só tem a sessão no Keychain, o cache offline (que continua num SwiftData local próprio) e o acesso ao TabNews. Os salvos do Pro trazem de volta o banco sincronizado, com schema novo, sem migração do `Item`.
+- **"Exportar dados" sai até existir dado da pessoa no aparelho (decisão do usuário).** Posts, comentários e perfil ficam na conta do TabNews; a tela de atualização obrigatória fica só com "Atualizar". É exceção à regra do `force-update.md` do apple-sdd, registrada no backlog para voltar na fase 11.
+- **Textos que prometiam iCloud e exportação foram reescritos (revisão de design da 5.5).** A tela de atualização obrigatória só pede para atualizar; o guia de privacidade diz que o app lê o TabNews direto, sem servidor próprio, anúncios nem rastreamento, e que os posts abertos ficam para ler sem rede (o login no Keychain entra no texto junto com a conta, na fase 6); a linha "Seu iCloud" saiu do Sobre; a nota da primeira versão fala do que o app faz; a prévia de tema dos Ajustes mostra posts no lugar dos itens do template.
+- **Revisão de código da fase 5.** A paginação não fica mais presa quando a lista recarrega ou o escopo muda no meio de uma página; voltar para o feed, o perfil ou o post não recarrega nada (só puxar para atualizar ou 10 minutos parado no feed); uma recarga que falha mantém o que está na tela e mostra o erro no rodapé; todas as cargas têm contador de pedido e conferem o cancelamento depois do parse; `home` e `items` voltaram a ser reservados no deep link; e links do TabNews só viram perfil com nome válido (letras e números, 3 a 30), como o servidor exige.
+- **Ficaram para depois (backlog):** um paginador comum ao feed e ao perfil, o formatador de datas em cache, testes de interface com dados gravados em vez do TabNews real, o site público ainda com o texto do template e o `CloudDocuments` sem uso nos entitlements.
+
 ## 21/10/2026: ícone da banca de jornal
 
 - **A pasta virou uma banca de jornal**, por decisão do usuário. A pasta de vidro com a aba continua representando as abas do TabNews; dentro dela, um toldo de vidro com listras claras, o fundo escuro da banca, duas folhas de jornal e uma prateleira de vidro representam as notícias. Isso substitui o T serifado de 20/10/2026. A imagem foi gerada no ChatGPT a partir de um prompt aberto e redesenhada fielmente em formas lisas, num laranja mais vivo que o `AccentColor` (`DC5E1A`, `E5702A` no escuro), por decisão do usuário, que pediu fidelidade à imagem e aprovou o resultado, para que o vidro, a versão escura e a versão tingida fiquem a cargo do Icon Composer. A pasta tem a mesma margem do cartão do Cashly, por decisão do usuário: 824 pt num canvas de 1024 (100 pt de cada lado), com os cantos tirados do contorno do cartão do Cashly, que é a máscara do ícone recuada. O canto superior direito do corpo é o mesmo canto do cartão, descido junto com a aba, e por isso não é concêntrico com a máscara; é uma exceção aceita, porque a aba é o próprio conceito, como já era na pasta de 20/10/2026.
 - **As camadas saem de um gerador**, o `scripts/app-icon.py <saída.icon> <cor clara> <cor escura>`. Ele grava os SVG e o `icon.json` em quatro grupos (toldo, jornal, banca e pasta). O toldo e a pasta usam a cor da variação, e o fundo da banca e a prateleira usam tons derivados dela; as folhas são creme, com a impressão em bege. Assim, uma variação de cor é só uma chamada. Depois de gerar, rode `scripts/icons.sh`.
 - **Na Apple TV, um plano por grupo.** A pilha do tvOS aceita no máximo cinco camadas, então o `tv-icons.swift` junta as camadas de cada grupo num plano só: fundo, pasta, banca, jornal e toldo.
+
+## 21/10/2026: plano da fase 6 (conta)
+
+- **Fase 6 em cinco etapas, spec em `docs/account.md`.** Entrar e sair, criar conta e ativar, recuperar a senha, perfil próprio e edição, e a Apple TV, cada uma com parada para o ok do usuário.
+- **A conta mora numa aba própria, "Você", entre Início e Ajustes (decisão do usuário).** Sem conta, um convite com Entrar e Criar conta; com conta, o perfil próprio com Editar e Sair. É a casa natural de publicar e das respostas nas fases 7 a 9.
+- **Os links do e-mail terminam no app colando o link (decisão do usuário).** O domínio `tabnews.com.br` não é nosso, então o app não captura os links de ativação, nova senha e troca de e-mail; o `PasteButton` cola sem alerta de permissão e o app conclui pela API. Abrir o link no navegador continua funcionando pelo site.
+- **Na Apple TV, entrar pelo app do iPhone, como os apps de TV fazem (decisão do usuário).** O DeviceDiscoveryUI pareia a TV com o Tably do iPhone por uma conexão local cifrada, sem servidor nosso, e o iPhone manda a sessão. A TV usa a mesma sessão do iPhone, então sair na TV só apaga o token dela. Criar conta e recuperar a senha ficam no iPhone, iPad ou Mac.
+- **Excluir conta é um pedido por e-mail ao TabNews**, como já estava no brief: a API não tem rota para a pessoa excluir a própria conta.
+- **A fase 6 sai da `feature/feed`**, porque a fase 5 ainda não entrou na `development` (o checkout principal está nela e o merge fica com o usuário). Quando a fase 5 entrar, a `feature/account` continua encaixando sem conflito.
+
+## 21/10/2026: entrar e sair (etapa 6.1)
+
+- **O `SessionModel` passa a ser a fonte única da conta.** Ele acompanha `sessionStates()` do `SessionStore`, carrega a conta ao entrar, recarrega o feed só quando o estado muda (não na abertura com sessão guardada) e marca a sessão expirada quando ela some sem a pessoa ter pedido para sair.
+- **Entrar abre numa folha global (`TablyNavigation.present(.signIn)`), não na pilha da aba.** A fase 7 vai pedir para entrar a partir do feed e do post; a folha fica na raiz do app e serve qualquer aba. No iPad e no Mac ela abre centralizada, com a largura de formulário.
+- **Sair e sessão expirada são guias (`GuideSheet`), não alertas**, como pede o apple-sdd para confirmações. "Entrar" no aviso de sessão expirada abre a folha de entrar só depois que o aviso fecha, para não empilhar folhas.
+- **O erro fica embaixo dos campos, em vermelho, e é anunciado ao VoiceOver**; o e-mail e a senha digitados ficam. Durante o envio os campos travam e o botão vira progresso.
+- **A aba Você fica escondida na Apple TV até a etapa 6.5**, quando a TV ganha o entrar pelo iPhone; mostrar um formulário com o controle remoto agora seria descartado depois.
+- **Animação nova `account`** (pessoa, seta de qualificar, balão de comentário e lápis), gerada por `scripts/animations.py`, usada no convite, no cabeçalho de entrar e nos guias de sair e de sessão expirada.
+- **O `scripts/strings.sh` não serve neste worktree.** Ele leu `stringsdata` de builds antigos (com o `FeatureHome`) e marcou chaves em uso como obsoletas; as chaves novas entram pelo script de traduções, como na fase 5.
+- **O convite da aba Você usa a animação, como exceção registrada (decisão do usuário, revisão de design da 6.1).** A receita do apple-sdd pede exemplo preenchido em estado vazio de tela inteira; o usuário manteve a animação do preview que escolheu. Virou o componente `AnimatedEmptyStateView` no `FeatureCore` (exceção em `design-system.md`), para servir também aos pedidos de entrar da fase 7.
+- **Revisão de design da 6.1.** Enquanto a conta carrega, a aba mostra o esqueleto do perfil próprio (o `PersonScreen` com um `PersonModel` de exemplo que não busca nada) em vez de um indicador solto; a falha usa o `EmptyStateView` com o exemplo do herói ("MEMBRO DESDE 2022", "128 tabcoins") e "Tentar de novo"; o botão de entrar troca só o rótulo pelo progresso e é lido como "Entrando" (`ProgressButton`, promovido ao `FeatureCore` para as etapas 6.2 e 6.3); a folha usa `.presentationSizing(.form)`; o formulário fecha o teclado ao rolar e trava o Cancel durante o envio; o título "Entrar" saiu da barra, porque o cabeçalho "Sua conta do TabNews" já faz o papel de título e o botão repetia a palavra; o título do cabeçalho quebra em várias linhas nos tamanhos de acessibilidade (cortava no AX3).
+- **Verificação:** login com senha errada contra o TabNews real no iPhone 17 e no iPad Air 11" (teste de interface `AccountTests`; a senha continua no campo, mesmo que as capturas do XCTest escondam os pontos). No iPad a folha abre centralizada com a largura de formulário. A animação `account` foi vista no claro, no escuro com a cor ameixa (a pessoa segue a cor de destaque), com Reduzir movimento (abre no último quadro, completa) e, com o formulário, no maior tamanho de acessibilidade. Não vistos: o iPhone deitado e o Mac (só build). O caminho com conta (perfil próprio, sair, sessão expirada de verdade) depende de uma conta do TabNews, que fica com o usuário (`account.md`).
+
+## 22/10/2026: criar conta e ativar (etapa 6.2)
+
+- **Criar conta abre na mesma folha global de entrar** (`Route.signUp`), com nome de usuário (contador de 30, letras e números conferidos enquanto digita), e-mail e senha nova (`.newPassword`, que deixa o sistema sugerir uma senha forte) e o aviso com o link dos termos de uso do TabNews. O convite da aba Você e a tela de entrar ganharam "Criar conta".
+- **O passo de colar o link é uma tela empilhada na folha** (`ActivationScreen`), aberta depois de criar a conta, quando entrar responde "conta não ativada" e pelo botão "Tenho um link de ativação". Empilhar deixa voltar para corrigir um e-mail digitado errado. O `PasteButton` cola sem o alerta de permissão e já ativa; o campo também aceita digitar.
+- **`EmailLink` (domínio) reconhece os três links do e-mail do TabNews** (`/cadastro/ativar/`, `/cadastro/recuperar/`, `/perfil/confirmar-email/`, com ou sem `www`) e o código sozinho; a tela de ativação recusa os outros tipos antes de chamar o TabNews. O caminho de troca de e-mail foi conferido no código do TabNews (`models/email-confirmation.js`).
+- **Ativou, entrou.** Com o e-mail e a senha da tela anterior em memória, o app ativa e entra sozinho; sem eles (link colado depois), mostra "Conta ativada. Entre para continuar." e volta para entrar. "Ativei no navegador" só entra, para quem abriu o link no Safari. Link vencido oferece "Enviar outro link", que pede para entrar de novo: o TabNews reenvia a ativação quando a conta ainda não está ativa.
+- **Dois erros novos no domínio, lidos da resposta do TabNews pela chave do campo:** `usernameUnavailable` (400 com `key: username`, que cobre nome em uso e nome reservado) fica embaixo do nome de usuário; `linkExpired` (400 ou 404 com `key: token_id`) fica embaixo do link. As respostas foram conferidas no código do TabNews (`models/user.js`, `models/activation.js`) e viraram fixtures.
+- **`AccountRules.isUsername` passou a ser a regra única do nome**, usada também pelo `TabNewsLink`.
+- **Revisão de design da 6.2.** Link vencido sem e-mail e senha na tela (quem abriu por "Tenho um link de ativação") diz "Entre de novo e enviaremos outro por e-mail" e oferece "Entrar", que volta para a tela de entrar, em vez de pedir outro link sem dar o caminho; o contador do nome de usuário é lido pelo VoiceOver ("Caracteres usados: 5 de 30"); o campo do link ficou numa linha só, para o Return enviar (no maior tamanho de texto ele mostra o começo do código, o que basta para um link colado); a instrução sob o título usa `Color.secondary`, porque o secundário somado ao estilo do cabeçalho da seção saía claro demais.
+- **Verificação:** testes de interface no iPhone contra o TabNews real, no claro e também no escuro com a cor ameixa no maior tamanho de acessibilidade (a cor de destaque entra no teste por `TEST_RUNNER_TABLY_TINT`, e os testes rolam até o campo antes de tocar): criar conta confere o nome e liga o botão, sem enviar, para não criar conta de verdade; o link de ativação recusa texto qualquer, mostra "vencido" para um código inventado e "Entrar" volta para a tela de entrar. No AX3, títulos, instruções e erros quebram em várias linhas e o contador desce para baixo do campo. Não vistos: iPad e Mac (só build). Criar conta e ativar de verdade dependem de um e-mail do usuário.
+
+## 22/10/2026: recuperar a senha (etapa 6.3)
+
+- **Três telas empilhadas na folha de recuperar** (`Route.recovery(email:)`): o e-mail (já preenchido com o que a pessoa digitou em Entrar, por "Esqueceu a senha?"), o link colado (`EmailLink`, só o tipo de nova senha ou o código) e a senha nova (`.newPassword`). "Já tenho um link" pula o pedido.
+- **Ao trocar, entra sozinho.** O TabNews encerra todas as sessões quando a senha muda; o app entra de novo com o e-mail e a senha nova. Sem e-mail (link colado direto) ou se a entrada falhar, mostra "Senha trocada. Entre com a nova senha." e o botão Entrar.
+- **A resposta do pedido é sempre a mesma**, por causa da proteção contra enumeração do TabNews: "Se houver uma conta com esse e-mail, o link chega em instantes e vale por 15 minutos".
+- **Link vencido volta para a tela do link** com o motivo e "Enviar outro link", e o Continuar fica desativado até colar um link diferente, para não levar de novo à senha nova só para falhar.
+- **"Enviar outro link" aparece sempre que o link venceu (revisão de design da 6.3).** Com o e-mail, pede de novo; sem ele ("Já tenho um link", deep link ou e-mail ainda inválido), volta para a tela do e-mail com o foco no campo e o texto "Digite seu e-mail e enviaremos outro", para não terminar num beco sem saída.
+- **O campo de colar link virou componente (`LinkPasteField`)**, usado na ativação e na recuperação, junto com o rodapé de aviso (`NoticeFooter`).
+- **Telas empilhadas recebem o model explicitamente** (`.environment(model)` no `navigationDestination`): o destino herda o ambiente da pilha, não da tela que o declara, e sem isso o app travava ao abrir o passo do link (visto no teste de interface).
+- **Verificação:** teste de interface no iPhone contra o TabNews real, no claro e no escuro com a cor ameixa no maior tamanho de acessibilidade, com um e-mail de exemplo (o TabNews responde igual e não manda nada) e um código inventado (o TabNews recusa como vencido): e-mail, link, senha nova, "vencido" e "Enviar outro link". Nenhuma senha real foi trocada. Trocar a senha de verdade depende de uma conta do usuário. iPad e Mac só por build.
+
+## 22/10/2026: perfil próprio, edição e exclusão (etapa 6.4)
+
+- **Editar perfil abre como rota da aba Você** (`Route.editProfile`), na pilha no iPhone e ao lado no iPad e no Mac, como o post. É um formulário com seções: nome de usuário (contador e o endereço `tabnews.com.br/<nome>` no rodapé), bio em markdown (até 5000 caracteres, contador lido pelo VoiceOver e a prévia com o `MarkdownView` do post, montada fora da main actor 300 ms depois de parar de digitar), e-mail e "Notificações por e-mail".
+- **Salvar envia só o que mudou** (`ProfileChanges`), com o e-mail comparado sem diferença de maiúsculas e a bio sem espaços no fim, como o TabNews guarda. Nome em uso fica embaixo do nome; o resto, no rodapé do e-mail.
+- **Trocar o e-mail pede o link de confirmação** na tela empilhada "Confirme seu novo e-mail" (`PATCH /email-confirmation`), com o mesmo `LinkPasteField`; as outras mudanças já ficam salvas antes. Link vencido oferece "Enviar outro link", que repete o pedido de troca. E-mail em uso na confirmação vira o erro novo `emailUnavailable` (400 com `key: email`).
+- **A senha não muda pelo editor** (o TabNews descarta o campo): "Trocar senha" abre a recuperação com o e-mail da conta.
+- **Sair do editor com mudanças pergunta antes** num guia "Descartar as alterações?", com Descartar e Continuar editando; o voltar fica escondido enquanto há mudanças e o Cancelar aparece no lugar.
+- **O perfil próprio se refaz quando a conta muda** (`.id` pela pessoa da conta), para mostrar a bio e o nome novos sem puxar para atualizar.
+- **Excluir conta é um guia que escreve para o TabNews** (diretriz 5.1.1(v) da loja): explica que o TabNews não deixa apps excluírem contas e abre o Mail para `contato@tabnews.com.br` com assunto e corpo em português (é para a equipe do TabNews) e o nome de usuário; sem Mail configurado, o próprio texto mostra o endereço. O endereço ainda precisa ser confirmado com a equipe do TabNews (`account.md`).
+- **Revisão de design da 6.4.** Na barra do perfil próprio, o menu (`ellipsis`) e "Editar perfil" (`pencil`) ficam em grupos separados por `FixedToolbarSpacer`, com a ação principal sozinha no fim; o Salvar do editor é o `checkmark` proeminente da receita (o `ProgressButton` ganhou a opção de símbolo, e o VoiceOver segue lendo "Salvar"); o rodapé do e-mail e o atraso da prévia saíram da view para o model (`emailSectionFooter`, `previewBio()`); o texto do guia de exclusão encurtou para caber em 3 linhas no iPhone, com o endereço no próprio texto.
+- **Os guias (`GuideSheet`) rolam nos tamanhos de acessibilidade.** Com o maior Dynamic Type, a altura medida passava da tela e o fim do guia (os botões) ficava cortado; agora, nesses tamanhos, o guia abre na altura cheia (`.large`) dentro de um `ScrollView`. Vale para todos os guias do app (sair, sessão expirada, descartar, exclusão, atualização recomendada). A referência do apple-sdd pede dividir em páginas; o usuário escolheu rolar só nesses tamanhos, e a exceção está em `design-system.md`.
+- **Rota de desenvolvimento `tably://developer/profile-editor`** (só em Debug) abre o editor com uma conta de exemplo (`Account.sample`, nome `tablyreader`), para conferir a tela e testar a interface sem conta do TabNews; salvar ali falha, porque não há sessão.
+- **Rotas de desenvolvimento `tably://developer/email-confirmation` e `tably://developer/delete-account`** (só em Debug) mostram a confirmação do e-mail novo e o guia de exclusão com a conta de exemplo, para conferir as duas telas sem conta.
+- **Verificação visual:** editor, confirmação do e-mail e guia de exclusão vistos no claro e no escuro com a cor ameixa no maior tamanho de acessibilidade (o contador desce para baixo do nome, os rodapés quebram em várias linhas, os guias rolam até os botões); no tamanho normal o guia de exclusão ocupa 3 linhas.
+- **Verificação:** testes do editor com o repositório falso (só o que mudou, nome em uso, bio longa, prévia, troca de e-mail com link, link vencido e reenvio, e-mail em uso, descartar, exclusão por e-mail) e teste de interface no iPhone pela rota de desenvolvimento (nome inválido, Salvar só com mudança válida, guia de descartar). Salvar e confirmar e-mail de verdade dependem de uma conta do usuário. iPad e Mac só por build.
+
+## 22/10/2026: Apple TV entra pelo iPhone (etapa 6.5) e fim da fase 6
+
+- **A sessão vai do iPhone para a Apple TV pela conexão local cifrada do DeviceDiscoveryUI, sem servidor nosso** (decisão do usuário). O serviço `tably-session` está no `Info.plist` (`NSApplicationServices`: a TV procura, o iPhone e o iPad anunciam). O contrato fica no domínio (`SessionTransfer`, com o ponto de conexão opaco `SessionTransferEndpoint`, para o domínio não depender do framework Network) e a conexão no `TablyData` (`NetworkSessionTransfer`): a mensagem é um JSON curto (`SessionTransferMessage`, até 4 KB) com o token e a validade, ou a recusa.
+- **No iPhone, o app escuta desde a abertura** (a Apple pede o ouvinte pronto antes de a TV conectar) e pergunta num guia "Entrar na Apple TV?" com o nome da conta; sem sessão, responde sozinho que não há conta, e um segundo pedido enquanto o primeiro está aberto é recusado. Nada sai do iPhone sem a pessoa tocar em Entrar.
+- **Na TV, a aba Você aparece** com o convite próprio: "Entre com o app Tably no seu iPhone ou iPad", sem Criar conta (o texto diz que isso fica no iPhone, iPad ou Mac) e com o botão "Entrar com o iPhone", que abre o seletor de aparelhos do sistema em tela cheia. A TV guarda o token no Keychain e confere com `GET /user`; se não valer, apaga e mostra o motivo. Recusa, iPhone sem conta e falha de rede têm erros próprios (`pairingDeclined`, `pairingSignedOut`, `pairingFailed`).
+- **Antes de abrir o seletor, a TV pergunta ao sistema se faz o pareamento** (`devicePickerSupports`): sem suporte (Apple TV HD, simulador), mostra "Entrar com o iPhone precisa de uma Apple TV 4K" embaixo do botão, em vez de abrir uma tela que cobria o convite.
+- **A TV usa a mesma sessão do iPhone, então sair na TV só apaga o token dela** (`signOut` sem `DELETE /sessions` no tvOS), e o guia de sair diz que o iPhone continua conectado. Na TV ficam só o perfil e Sair; editar e excluir a conta ficam no iPhone, iPad e Mac. Vale como regra para as próximas fases: **na Apple TV o foco é consumir conteúdo, não editar** (diretriz do usuário em 22/10/2026), então qualificar, comentar, publicar e editar (fase 7) não entram na TV; ela lê o feed, os posts, os comentários e os perfis.
+- **A descrição dos estados vazios com animação quebra em várias linhas** (`fixedSize` vertical no `AnimatedEmptyStateView`): na TV ela cortava quando a linha de erro aparecia.
+- **O texto de uso do serviço no `Info.plist` fica em inglês (decisão do usuário, revisão de design da 6.5)**: ele mora dentro de uma lista do `NSApplicationServices`, que o catálogo do `Info.plist` não alcança, então sai num idioma só; entre português (o público do TabNews) e inglês, o usuário escolheu o inglês, e definiu a regra geral: **o inglês é sempre a língua primária, mirando o mercado internacional** (registrada também no apple-sdd, `localization.md`). A exceção está em `design-system.md`.
+- **Rota de desenvolvimento `tably://developer/tv-sign-in`** (só em Debug) mostra o guia do iPhone sem precisar de uma TV.
+- **Verificação:** testes da mensagem, do pedido no iPhone (um por vez, recusa sem conta) e do pareamento na TV com o repositório falso; teste de interface na Apple TV pelo controle remoto (convite, foco em "Entrar com o iPhone", aviso de Apple TV 4K no simulador) e no iPhone pela rota de desenvolvimento (guia e Cancelar). O pareamento de verdade só acontece numa Apple TV 4K com o iPhone por perto, que fica com o usuário. iPad, Mac e Vision Pro conferidos por build; a aba Você no iPad já foi vista na 6.1.
+
+## 22/10/2026: traduzir posts com o framework Translation (plano da etapa 6.6)
+
+- **Os posts e comentários podem ser lidos no idioma do app, grátis** (decisão do usuário): o framework Translation da Apple traduz no aparelho, sem chave nem servidor. Combina com o inglês como língua primária: quem não lê português usa o Tably desde o começo.
+- **Tradução no lugar, no leitor de markdown do app**, com "Ver original"; código, links e nomes ficam intactos. A folha pronta do sistema (`translationPresentation`) foi descartada porque tira o post do layout.
+- **Só iPhone, iPad e Mac**: no Xcode 27 o framework está indisponível na Apple TV e no Vision Pro.
+- **Entra como etapa 6.6**, logo depois da conta, para não renumerar as fases seguintes; spec em `translation.md`.
+- **Correção no roadmap:** a fase 10 dizia "ler e qualificar" na Apple TV; com a diretriz de TV só para consumir, ficou "só leitura".
+
+## 22/10/2026: revisão de código da fase 6
+
+- **Pareamento com prazo de verdade:** a leitura da conexão na TV cancela a `NWConnection` quando a tarefa é cancelada (`withTaskCancellationHandler`), então o tempo limite de 30 s e a falha da conexão encerram a espera; antes, o grupo de tarefas esperava a leitura para sempre.
+- **A TV confere antes de anunciar:** o token recebido é gravado sem aviso (`SessionStore.stage`), conferido com `GET /user` e só então anunciado (`publish`). Se a conferência falha, ele sai sem disparar o guia de sessão expirada; sem rede, o erro é "offline".
+- **No iPhone, o pedido some quando a TV desiste:** `SessionTransfer.events()` passou a mandar `requested` e `withdrawn`; o pedido sai quando a conexão da TV fecha, depois de 30 s ou quando é respondido (o que também fecha o guia nas outras janelas do iPad). O ouvinte que falha é descartado e recriado na próxima escuta.
+- **Sem sessão no iPhone, a TV ouve "entre no iPhone primeiro"** em vez de "cancelado no iPhone": quem decide é o actor, pela sessão guardada.
+- **A TV nunca mostra o formulário de senha:** o guia de sessão expirada e os deep links de entrar, criar conta e recuperar só levam à aba Você.
+- **"Já está em uso" só quando o TabNews diz isso:** e-mail e nome de usuário tomados exigem `ALREADY_EXISTS` (ou, para o nome reservado, `any.invalid`); outras recusas de formato mostram a mensagem do servidor.
+- **O nome do serviço `tably-session` mora em `SessionTransferEndpoint.service`** (o `Info.plist` repete o texto porque não lê código).
+
+## 22/10/2026: etapa 6.6, traduzir posts e comentários
+
+- **Destaques dentro da frase somem na tradução:** negrito, itálico, tachado e marca-texto se juntam ao texto em volta para o tradutor receber a frase inteira; traduzir pedaço por pedaço quebraria a ordem das palavras. Código, links, matemática e quebras de linha continuam separando os trechos. A tradução com `AttributedString` e `skipsTranslation` (iOS 26.4) pode manter os destaques, mas depende de o framework preservar atributos próprios, o que só dá para conferir num aparelho; fica no backlog.
+- **O tradutor mora no `FeatureContent`**, não no `FeatureCore` como a spec previa: só o post e os comentários usam, e o `TranslationSession` só existe no iPhone, iPad e Mac.
+- **Comentário traduz pelo menu (tocar e segurar) e pelas ações do VoiceOver**, para não pôr um botão em cada comentário; o rodapé dos comentários passou a dizer "ver o perfil ou traduzir" onde a tradução existe.
+- **Idioma de origem:** `NLLanguageRecognizer` sobre os primeiros 2.000 caracteres; abaixo de 60% de confiança, português.
+- **Uma sessão por vez (revisão de código):** o model só pede uma sessão quando a fila estava parada; a execução esvazia a fila enquanto o par de idiomas for o mesmo e ignora uma segunda execução simultânea. A tradução guarda o texto de origem e só vale se ele não mudou até a resposta chegar.
+- **Exceção de estilo: `SessionTranslator` é `@unchecked Sendable` sem trava.** O `TranslationSession` do SDK do Xcode 27 é uma classe sem `Sendable` e o método `translations(from:)` sai do ator de quem chama; com o protocolo `@MainActor` ou com `nonisolated(nonsending)` o compilador recusa ("sending self.session risks causing data races"). A sessão nunca é compartilhada: ela vive só dentro da ação do `.translationTask`, que aguarda o model até o fim, e uma execução por vez é garantida pelo model.
+- **Rodapé dos comentários:** fala em traduzir só quando algum comentário pode ser traduzido; no Mac diz "Click" e "Control-click" (revisão de design).
+
+
+## 22/10/2026: tradução ligada atrás de flag e voz sem as vozes do sistema
+
+- **A tradução fica ligada, atrás da flag `translation`** (decisão do usuário; padrão ligado, dá para desligar pela flag remota do CloudKit se a conferência num iPhone de verdade, ainda no backlog como P1, mostrar problema).
+- **A leitura em voz não usa as vozes do sistema** (`AVSpeechSynthesizer`): o usuário achou a qualidade ruim. A fase de voz parte de vozes neurais baixáveis.
+- **Vozes de pessoas reais sem autorização ficam fora**, mesmo com outro nome ou em tom cômico (direito de imagem e voz, App Store 5.2); a flag remota da voz é de operação e fica ligada na versão enviada para revisão (App Store 2.3.1).
+- **Fase Ouvir depois da fase 7, numerada 7b** (decisão do usuário): o número evita renumerar as fases seguintes, já citadas em outras docs. **Todas as vozes no Pro**; as vozes vêm de gravações próprias com autorização por escrito e de personagens cômicos originais (sem imitar pessoas reais), baixadas do CDN na VPS do usuário.
+
+## 22/10/2026: plano da fase 7 (participar)
+
+- **Quatro etapas** (decisão do usuário): 7.1 qualificar; 7.2 comentar e responder; 7.3 publicar; 7.4 editar, excluir e saldo. Spec em `participate.md`.
+- **Qualificar no cabeçalho do post e em cada comentário, sempre visível**, como no site (decisão do usuário); o saldo muda na hora e volta se a API recusar.
+- **Comentar numa folha com editor e prévia** no leitor do app (decisão do usuário), a mesma folha de publicar e editar, num target novo `FeatureCompose`.
+- **Rascunhos nos dois lugares** (decisão do usuário): autossalvos no aparelho e "Salvar como rascunho" no TabNews. Como o TabNews não devolve rascunhos por nenhuma rota de leitura (contrato `11aa57b`), o app guarda a lista dos rascunhos que ele mesmo enviou; rascunhos criados no site não aparecem no app.
+- **Comentário sempre com `status: published`:** o padrão da API para `POST /contents` é rascunho.
+
+## 22/10/2026: etapa 7.1, qualificar
+
+- **Os erros de qualificar vêm dos códigos oficiais** (`OWN_CONTENT`, `RATE_CONTENT:NOT_ENOUGH`, `SERIALIZATION_FAILURE`, lidos no código do TabNews); o limite de 72 h não tem código, e só a rota de qualificar devolve esse 400, então o repositório o traduz em `voteLimit`.
+- **O saldo sai do texto de detalhes quando as setas aparecem**, para não ser lido duas vezes; o controle de voto leva o saldo como valor das setas no VoiceOver.
+- **Cápsula de vidro no post, compacto no comentário (revisão de design):** no post as setas e o saldo ficam numa cápsula com o vidro do sistema (`surface(in: .capsule, interactive: true)`), que alinha o controle à margem; no comentário o controle fica à direita do autor, sem fundo, e o erro aparece na largura toda embaixo do cabeçalho. Termo único por idioma, alinhado a "qualificar" ("Rate Up"/"Rate Down"), e "tabcoins" minúsculo também nos erros.
+- **Sem conta, o voto espera só pelo Entrar que a seta abriu:** se a folha fecha sem conta, o voto pendente é descartado.
+- **Sem conta, a seta pede para entrar e a qualificação acontece ao voltar com conta.**
+
+## 22/10/2026: painel e cinco abas (plano, fase 7b)
+
+- **Cinco abas** (decisão do usuário): Início (painel), Feed, Publicar, Biblioteca e Você; os Ajustes saem da barra e vão para Você. A fase entra logo depois da 7, como 7b; Ouvir passa a 7c.
+- **Você é a aba em destaque** (decisão do usuário). Na `TabView` do iOS 26 só a aba de busca ganha o lugar separado na barra, então o destaque de Você precisa de desenho próprio (por exemplo a foto ou a inicial da conta como ícone); fica para a spec da fase.
+- **Publicar é uma tela, não uma ação**: a HIG desaconselha aba que só dispara uma ação, então a aba mostra a mesa de escrita (post novo e rascunhos) em vez de abrir o editor direto.
+- **Curtir é grátis e local; painel com extras no Pro** (decisão do usuário): curtidos, lidos e o painel básico ficam no aparelho; o perfil de gosto, a sincronização pelo iCloud e os resumos com Foundation Models entram no Pro.
+- **O que a pessoa qualificou vem do próprio app**: a API do TabNews não lista as qualificações de alguém, então o app registra as que ele faz (desde a 7.1); as feitas no site não aparecem.
+- **Sem busca no servidor**: a API não tem rota de busca; se a busca voltar, procura no que o app já tem.
+
+## 22/10/2026: etapa 7.2, comentar e responder
+
+- **Rascunho em arquivo, não no cache:** o `FileDraftStore` grava um JSON protegido por alvo no Application Support; o `TablyCache` pode ser apagado ao limpar o cache e levaria o texto junto.
+- **Cancelar não pergunta:** o rascunho já está salvo; quem quer apagar usa **Descartar rascunho**, que confirma num guia.
+- **Comentar fica embaixo do título Comentários**, na mesma família de botão de texto do Traduzir; responder a um comentário fica no menu e nas ações do VoiceOver, como Traduzir.
+- **O comentário publicado chega à tela pelo `SessionModel.lastPublished`:** a folha e o post não se conhecem (rotas), então o post observa a última publicação da sessão, insere o comentário no pai certo e rola até ele.
+- **Link de desenvolvedor `tably://developer/compose-reply`** abre a folha de resposta sem conta, para testar e conferir o desenho.
+- **Revisão de design da 7.2:** o rodapé com erro e o contador viraram componentes do `FeatureCore` (`FieldFooter`, que avisa o VoiceOver, e `CharacterCounter`, com `numericText`), usados também no editor de perfil; Traduzir e Comentar usam o mesmo `TextActionLabel`; o botão do post é "Add a Comment" (verbo) e o campo é "Comment" (substantivo); "Descartar" usa o mesmo verbo em todas as chaves de cada idioma (em russo deixou de ser igual a Cancelar).
+- **Rolar até o comentário novo usa `.smooth`**, a curva padrão (o caso não está na tabela de curvas do apple-sdd).
+- **Cancelar das folhas usa `.tint(Color.primary)`**, como os botões de barra pedem: corrigido na folha de resposta e nas de entrar, criar conta, recuperar senha e editar perfil.
+
+## 22/10/2026: etapa 7.3, publicar
+
+- **Prévia embaixo também no iPad e no Mac:** a spec previa a prévia ao lado no iPad e no Mac, mas a folha tem tamanho de formulário, estreita para duas colunas; ficou embaixo do texto, como na resposta.
+- **A mesma folha para comentar, publicar e editar rascunho:** o `ComposeModel` ganhou título e fonte quando o alvo não é resposta, e os botões Publicar e Salvar como rascunho no TabNews.
+- **Rascunhos no TabNews ficam no menu da aba Você** até a fase 7b criar a aba Publicar.
+- **Entrar e continuar virou da navegação:** `TablyNavigation.present(_:isSignedIn:)` guarda a rota e a abre quando a folha de Entrar fecha com conta (fechar sem conta descarta); o post e os comentários continuam com o seu pedido pendente próprio.
+- **O post publicado abre sozinho:** o `SessionSheets` observa a última publicação da sessão e abre os posts (não os comentários) na aba atual.
+- **Links de desenvolvedor:** `tably://developer/compose-post` e `tably://developer/drafts`.
+
+## 22/10/2026: etapa 7.4, editar, excluir e saldo
+
+- **Aviso depois de salvar no TabNews é um guia** (decisão do usuário: avisar e dar um atalho): o design system não tem aviso temporário e o apple-sdd diz que confirmações são guias.
+- **Editar busca o texto atual no TabNews** antes de abrir os campos (com carregamento), em vez de confiar no que a tela tem, e avisa a tela pelo `SessionModel.lastEdited`, separado de `lastPublished` para não abrir o post de novo.
+- **Excluir um comentário o troca por "Comentário removido"**, o mesmo nó que o TabNews devolve para comentários apagados, para as respostas continuarem no lugar.
+- **O saldo no perfil próprio é explicado pelo código oficial** (`balance.rateContent`: quem qualifica gasta 2 tabcoins e ganha 1 tabcash; o autor ganha ou perde 1 tabcoin).
+- **Caminhos de Debug** para ver o que precisa de conta: `-tably.developer.previewOwner <usuário>` (trata o conteúdo desse autor como seu), `tably://developer/compose-edit`, `tably://developer/draft-saved` e `tably://developer/own-profile`.
+
+## 22/10/2026: revisões da fase 7
+
+- **Rascunhos separados por conta:** a chave do rascunho local leva o id de quem está conectado (fixado ao abrir a folha, esperando a conta carregar), e a lista de rascunhos no TabNews só mostra os da conta atual; num aparelho compartilhado, uma conta não vê o texto da outra.
+- **Depois de enviar, o rascunho não volta:** uma marca de "enviado" é posta logo depois da resposta do TabNews, antes de qualquer outra espera, e o autossalvamento a respeita.
+- **Responder sem conta usa a navegação**, como o Novo post: a folha de Entrar abre e o editor só aparece quando ela fecha com conta (antes, o editor podia ser fechado junto com a folha de Entrar).
+- **Editar sabe se é comentário antes de carregar** (`ComposeTarget.edit(_:isComment:)`); sem conseguir buscar o original, a folha mostra o erro com Tentar de novo e não deixa salvar.
+- **Descartar numa edição volta ao texto publicado**, e um texto igual ao publicado apaga o rascunho local.
+- **"Limite de 72 horas" só para o 400 sem código e sem campo** (`TablyError.badRequest`), que só a rota de qualificar devolve; outras recusas mostram a mensagem do servidor.
+- **Excluir que falha deixa o guia aberto com o motivo**, no post, nos comentários e na lista de rascunhos.
+- **O guia de rascunho salvo** segue a receita: Concluído é o botão principal, Ver rascunhos é o secundário, e a lista só abre depois que a folha fecha.
+- **Tentar de novo numa edição devolve o rascunho local** por cima do original, como ao abrir a folha; um envio que falha grava o texto no aparelho na hora.
+
+## 22/10/2026: revisão de design para o merge das fases 5 a 7
+
+- **Um merge só da `feature/participate`** (decisão do usuário): ela contém a `feed`, a `account` e a `translation`; o revisor avaliou o diff inteiro contra a `development`.
+- **Termos fixos:** "publicação" em português e 帖子 em chinês para post; "tabcoins" sempre minúsculo, nos 10 idiomas; "qualificar" em português e 评价 em chinês para dar tabcoins.
+- **Excluir post e excluir comentário têm textos próprios**, para a frase concordar com o gênero de cada palavra em português, francês e russo.
+- **O guia "Conheça o Tably" fala das três abas** (Início, Você e Ajustes).
+- **A aba Você substitui o menu do usuário** nas abas (exceção em `design-system.md`).
+
+## 22/10/2026: spec da fase 7b ([dashboard.md](dashboard.md))
+
+- **Você usa `TabRole.prominent`** (decisão do usuário): o iOS 27 acrescentou o papel `prominent` ao `TabRole`, que dá à aba o lugar separado na barra; o app já mira o iOS 27, então não há desenho próprio. Com conta, o ícone é a foto ou a inicial.
+- **Os três extras Pro na última etapa** (decisão do usuário): perfil de gosto, iCloud e resumos com Foundation Models entram na 7b.5, atrás da flag `pro` até a loja da fase 11.
+- **Cinco etapas** (decisão do usuário): cada uma traz a sua aba (Início e Você na 7b.1, Biblioteca na 7b.2, Publicar na 7b.3), para nenhuma aba aparecer vazia.
+- **Rodapé do saldo logo abaixo do herói** no perfil próprio (decisão do usuário), junto do número que ele explica.
+- **Banco próprio para a Biblioteca:** `TablyLibrary`, separado do `TablyCache`, porque limpar o cache não pode apagar o histórico; desenhado compatível com CloudKit desde o início (atributos opcionais, sem `unique`), para a 7b.5 só ligar a sincronização.
+- **Novo post mora na aba Publicar:** sai da barra do feed e do menu de Você; o menu de Você deixa de existir e vira as seções da aba.
+
+## 22/10/2026: etapa 7b.1, abas e Você
+
+- **Três abas por enquanto:** Início, Feed e Você (`TabRole.prominent`); a aba Ajustes saiu, e as seções de Ajustes vivem dentro de Você (`SettingsScreen(title:top:bottom:)`); no Mac a janela Ajustes continua. Biblioteca e Publicar chegam nas etapas delas.
+- **Ícone de Você é a inicial:** o TabNews não tem foto de perfil; o símbolo `<letra>.circle.fill` mostra a inicial do nome.
+- **Feed em lista plain com linha nova e ordem na barra** (pedido do usuário depois de ver o app no aparelho): autor com a inicial, tempo, título, fonte e métricas com ícone; Relevantes e Recentes num menu da barra.
+- **A linha de publicação foi para o `FeatureCore`** (`PublicationRow`, `PublicationLink`), porque o Início e, na 7b.2, a Biblioteca também a usam; features não se importam.
+- **Rodapé do saldo logo abaixo do herói** no perfil próprio, junto do número.
+- **`tably://settings` abre Você**; `tably://feed` abre o Feed.
+
+## 22/10/2026: etapa 7b.2, Biblioteca
+
+- **O registro guarda a publicação inteira:** cada lido, curtido e qualificado leva a `Publication` em JSON, para a linha da Biblioteca abrir igual à do feed, mesmo sem rede.
+- **Estado compartilhado no `FeatureCore`:** o `LibraryState` (criado no `TablyWindow`) sabe o que está curtido e avisa as telas por um contador de revisão; o post, o feed, o Início e a Biblioteca não se conhecem.
+- **Progresso pelo pé da tela, sem âncora:** a fração do corpo que passou pelo pé da tela basta para continuar de onde parou; o progresso só sobe.
+- **Remover uma linha não pede confirmação;** limpar o histórico inteiro pede.
+- **Escopo da Biblioteca num menu da barra**, como a ordem do Feed (pedido do usuário para o Feed, estendido à Biblioteca).
+
+## 22/10/2026: etapa 7b.3, Publicar
+
+- **Rascunho guarda dono e alvo:** a chave (com o id da conta) e o `ComposeTarget` vão no próprio arquivo do rascunho, para a aba Publicar listar e reabrir cada um no editor certo; rascunhos sem chave (anteriores) não aparecem para não vazar entre contas.
+- **Novo post só em Publicar:** saiu da barra do Feed (o que também resolve a ordem da barra apontada na revisão da 7b.1) e da seção Atividade de Você, que deixou de existir.
+- **Rascunhos no TabNews dentro da aba:** a lista virou a seção "On TabNews"; o guia de rascunho salvo leva à aba Publicar.
+- **Apple TV sem Publicar:** a aba some no tvOS (a TV só lê).
+
+## 22/10/2026: etapa 7b.4, painel do Início
+
+- **O saldo de cada dia é gravado ao carregar a conta** (`SessionModel.loadAccount`), um registro por conta por dia, 90 dias; a variação compara com o registro de 7 dias atrás (ou com o primeiro, enquanto não houver uma semana).
+- **Evolução em barras com Swift Charts**, só a partir de 3 dias registrados nos últimos 14; nos tamanhos de acessibilidade o eixo mostra uma data por semana e menos marcas de valor.
+- **"See All" leva ao escopo certo da Biblioteca:** o Início pede o escopo pelo `LibraryState.requestedScope` e muda de aba; o escopo (`LibraryScope`) foi para o `FeatureCore`.
+- **Painel de amostra em Debug** (`tably://developer/home-sample`), para conferir o desenho com conta sem uma conta real.
+- **`tably://publish` na Apple TV abre o Início**, já que a aba não existe lá.
+
+## 22/10/2026: etapa 7b.5, Pro atrás da flag
+
+- **Flag `pro` ("Tably Pro Preview")** desligada por padrão, até a loja da fase 11.
+- **Perfil de gosto calculado na hora a partir da Biblioteca**, sem guardar nada novo; reiniciar grava só a data a partir da qual os sinais contam.
+- **"Para você" só reordena o que o Início já buscou**, sem chamada nova e sem repetir o que a pessoa já curtiu ou leu.
+- **iCloud só no aparelho e decidido ao abrir o app:** no simulador o CloudKit sem a capacidade derruba o app; ligar a flag pede reabrir o Tably.
+- **Resumos pelo Foundation Models com `@Generable`**, até 3 pontos no idioma do app, sem código; o aviso de que pode errar fica no próprio cartão.
+
+## 23/10/2026: revisão de código da fase 7b
+
+- **Retomar a leitura espera o post de verdade:** o corpo só é medido quando o documento real está na tela (o esqueleto de carga tem altura e disparava a medida cedo), e a rolagem até onde a pessoa parou acontece quando há medida e progresso pendente ao mesmo tempo. O progresso também é salvo ao ir para segundo plano.
+- **Progresso gravado de uma vez:** `LibraryStore.recordRead` lê e grava dentro do mesmo ator, mantendo o maior progresso e o `openedAt` da última abertura; a Biblioteca só é avisada quando o post entra ou sai de "continuar lendo".
+- **Saldo do dia em todos os gatilhos:** voltar ao Início depois de 10 min recarrega a conta, e uma qualificação aceita também; o painel acompanha o saldo novo.
+- **Duplicados de outro aparelho:** a leitura do banco fica com o registro mais novo por post (e por dia, no saldo) e apaga as sobras ao gravar; remover um curtido remove de fato, em vez de alternar.
+- **Perfil de gosto:** só substantivos e nomes, com uma lista de palavras vazias em português e inglês ("Como", "Por que"…), calculado fora da thread principal; "Para você" não repete os destaques logo abaixo.
+- **Rascunho sem dono:** com sessão aberta e a conta ainda sem carregar, o rascunho vai para uma chave que nenhuma conta lista, em vez da chave de quem está sem conta.
+
+## 23/10/2026: spec da fase 7c ([listen.md](listen.md))
+
+- **Piper com sherpa-onnx no aparelho** (decisão do usuário): vozes leves treinadas a partir do VoiceStudio/OmniVoice, que servem só para criar a voz e gerar o conjunto de treino; o OmniVoice não roda no iPhone e não produz um arquivo de voz próprio (clona na hora a partir de um áudio de referência).
+- **Português e inglês desde o lançamento** (decisão do usuário), com a voz escolhida por idioma e a versão traduzida lida quando é a que está na tela.
+- **5 vozes ou mais no lançamento** (decisão do usuário), com pelo menos 2 por idioma, entre gravações próprias autorizadas e personagens originais.
+- **Gerar o áudio na VPS foi descartado:** pediria GPU no servidor, síntese de cada post e o texto saindo do aparelho.
+- **Vozes produzidas num PC Windows** (pedido do usuário: o Mac daqui não tem memória): o VoiceStudio roda no Windows com CUDA e o treino do Piper no WSL2; os scripts são Python puro, e sem placa NVIDIA o treino vai para uma GPU alugada na nuvem.
+- **Chatterbox gera o conjunto de treino** (decisão do usuário): o Chatterbox Multilingual é MIT e clona a referência em pt e en. Os pesos do OmniVoice são CC-BY-NC, então ele e o VoiceStudio ficam só para testes. A base do Piper é a `en_US-ljspeech-medium`, em domínio público, porque as bases pt-BR vêm da `lessac`, que tem licença de dados incerta.
+- **espeak-ng no app e Tably como GPL** (decisão do usuário): o sherpa-onnx 2.0 (23/10/2026) removeu o espeak-ng por ser GPL. Sem ele, o Piper precisaria de um dicionário de pronúncia, e palavras fora dele (nomes de usuário, termos novos) sairiam mal.
+  - O app fica fixado no sherpa-onnx 1.13.8 com o espeak embutido, o que obriga o código do Tably a ser publicado como GPL.
+  - Alternativas descartadas:
+    - Piper com dicionário: falha em palavras fora dele.
+    - Supertonic 3: não permite vozes próprias.
+- **O Mac de desenvolvimento não roda modelos de voz** (pedido do usuário: falta espaço): a produção fica no notebook Windows (WSL2) e numa GPU alugada; os scripts são Python puro.
+
+## 23/10/2026: etapa 7c.2 (catálogo, download e tela de vozes)
+
+- **Estado das vozes na janela:** o `VoiceLibrary` (`FeatureCore`) fica na janela, como o `LibraryState`.
+  - Guarda o catálogo, as vozes instaladas, os downloads em andamento e a voz escolhida por idioma, esta em `UserDefaults`.
+  - Assim, o download segue quando a pessoa sai da tela, e o post (7c.3) vai saber se há voz para o idioma.
+- **Download em primeiro plano nesta etapa:** `URLSession` com retomada por `Range` e `sha256`; a sessão em segundo plano, que continua com o app fechado, vai para a 7c.4, junto com a reprodução em segundo plano.
+- **Leitor de zip próprio:** o espeak-ng-data vem em zip, e o iOS não abre zip sem biblioteca. O `ZipArchive` lê o diretório central e descompacta com o Compression, recusando caminhos que saem da pasta, sem acrescentar dependência.
+- **Apple TV em Caches:** o tvOS não mantém arquivos em Application Support; se o sistema apagar, a voz volta a aparecer para baixar.
+- **Linha da voz:** ouvir e a ação ficam sempre nas mesmas colunas, e a voz baixada mostra a marca de escolha no lugar da ação. Nos tamanhos de acessibilidade, a linha empilha e o ícone do tipo sai.
+- **Apagar sem papel destrutivo no deslize:** o botão do deslize não usa `role: .destructive`, porque a `List` então espera que a linha suma, e a voz apagada continua na lista como disponível (o app fechava com "Invalid number of items").
+- **Animação `voices`** (fone, onda e citação) gerada pelo `scripts/animations.py`, para o guia de apagar e, na 7c.3, para o Ouvir.
+
+## 23/10/2026: a fase 7c muda para o Pocket TTS ([listen.md](listen.md))
+
+- **A pessoa cria a própria voz no app** (pedido do usuário): pode gravar ou usar qualquer áudio para pegar a voz, e as vozes prontas saem da VPS.
+- **Pocket TTS no aparelho no lugar do Piper** (decisão do usuário):
+  - Clona a partir de 5 a 20 s, sem treino, em tempo real na CPU, em português e inglês.
+  - O código é MIT e os pesos são CC-BY-4.0.
+  - Some o treino de horas, a GPU, o notebook com Windows e o MCP.
+  - O MCP com treino do Piper foi descartado: pedia GPU, horas e instalação em cada sistema.
+- **Tudo no app, sem MCP** (decisão do usuário): gravar ou importar, cortar o trecho, confirmar o consentimento, nomear e ouvir.
+- **Modelos nos Background Assets da Apple e as 5 vozes no CloudKit público** (decisão do usuário): a Apple hospeda os pacotes por idioma de graça, e as vozes prontas são arquivos pequenos que se publicam sem build novo.
+- **Consentimento obrigatório e vozes criadas privadas:** a licença do Pocket TTS proíbe clonar voz sem consentimento. A confirmação é um passo sem atalho, e as vozes não se compartilham.
+- **Deixam de valer as decisões do mesmo dia sobre:**
+  - o Piper com sherpa-onnx;
+  - o Chatterbox como gerador;
+  - a base LJSpeech;
+  - o espeak embutido com o Tably como GPL (o Pocket TTS não usa espeak);
+  - o catálogo na VPS.
+- **Plano B:** se o teste técnico da 7c.3 reprovar o português (sotaque de Portugal, velocidade ou memória no iPhone), volta o plano Piper. Por isso as ferramentas da 7c.1 ficam até a 7c.4.
+
+## 23/10/2026: etapa 7c.3 (teste técnico do Pocket TTS)
+
+- **FluidAudio 0.17.7 para rodar o Pocket TTS:** é Apache-2.0, roda em Core ML, tem os pacotes de português e inglês com clonagem e aceita uma pasta própria de modelos. Fica fixado na versão e só no `TablyData`.
+- **Português no modelo de 24 camadas, com int8 e sem Neural Engine:** o usuário achou a voz clonada nele boa, e as de 12 camadas pouco naturais.
+  - O Neural Engine não compila esse modelo.
+  - No caminho padrão, o app passava de 2 GB de memória e era encerrado. Com int8 em CPU e GPU fica em 961 MB e a 1,7 a 1,9× o tempo real no iPhone 17 Pro.
+- **A voz padrão é a do Rafael** (decisão do usuário): clonada de 17,5 s gravados por ele. Mandar o próprio áudio vale como consentimento.
+- **Só soluções gratuitas** (decisão do usuário): a voz na nuvem (OpenAI, ElevenLabs) foi descartada.
+- **Descartados por qualidade:**
+  - Supertonic 3: sem naturalidade, mesmo na melhor voz (M3).
+  - Chatterbox Multilingual: 2,2 GB e abaixo do tempo real.
+- **Neste Mac, o caminho pela GPU falha no Core ML** (erro "E5RT" no macOS 26 com M1 Pro). No iPhone, CPU e GPU funcionaram.
+- **O Voice Lab saiu depois das medições:** era uma tela de desenvolvedor fora do padrão de design, e as medições ficaram na spec. A tela de vozes da 7c.4 substitui o uso dela.
+
+## 23/10/2026: etapa 7c.4a (voz padrão e download do modelo)
+
+- **A voz padrão vai dentro do app, e o modelo não:** os dois arquivos da voz somam 1 MB; os modelos, de 433 MB a 1,56 GB por idioma, são baixados quando a pessoa pede (pedido do usuário: o app não pode subir com mais de 2 GB).
+- **Download pelo próprio FluidAudio:** em disco, com retomada e progresso, para `Application Support/Voices`, fora do backup. Depois do download, o app apaga as vozes de exemplo do pacote.
+- **O estado é por idioma:** a linha de cada voz mostra o estado do modelo do idioma dela. "Remove Download" apaga o modelo; a voz continua na lista e baixa de novo quando a pessoa ouvir.
+- **A prévia é gerada no aparelho:** não há arquivo de prévia para hospedar, e a prévia já é a voz que a pessoa vai ouvir.
+- **Saíram o catálogo da VPS, o leitor de zip, o transporte de download e as ferramentas Piper:** ficaram sem uso com o Pocket TTS.
+- **O app apaga a pasta `fluidaudio` do teste técnico:** os modelos baixados nos builds de desenvolvimento ficavam lá, com uns 2,4 GB.
+- **A voz padrão se chama Tabby** (decisão do usuário): um personagem original com a voz do Rafael, sem o nome dele. A ideia de um personagem que lembrasse o Filipe Deschamps ficou de fora porque passaria a impressão de ser a voz dele, ou um endosso.
+
+## 23/10/2026: etapa 7c.4b (ouvir o post)
+
+- **Streaming numa sessão só:** gerar frase a frase repetia o processamento da voz a cada chamada, e frases curtas travavam o áudio (relato do usuário). Agora o post vai numa `PocketTtsSession` e o áudio toca em `AVAudioEngine` conforme chega.
+- **CPU em vez de CPU e GPU:** com a tela bloqueada o iOS nega a GPU e a leitura falhava. A velocidade só na CPU ainda precisa ser medida no aparelho.
+- **Parar encerra tudo** (pedido do usuário): acessório, sessão de áudio e Now Playing somem juntos.
+- **Rodapé do player redesenhado** (crítica do usuário: "tudo mini, mal distribuído"): controles grandes e opções em três colunas, num painel de vidro com a largura toda.
+- **Interrupções pela notificação nova do iOS 27** (`didBecomeInactiveNotification`); a antiga ficou obsoleta.
+
+## 23/10/2026: cabeçalho do post e confete
+
+- **Crítica antes do redesenho** (feita a pedido do usuário):
+  - tudo ficava empilhado à esquerda e a metade direita, vazia;
+  - Traduzir e Resumir gastavam uma linha inteira cada;
+  - os tabcoins eram uma cápsula pequena e cinza;
+  - o autor era só um texto.
+- **O novo cabeçalho** usa a largura em duas linhas de cápsulas, e o autor vira uma linha com avatar.
+- **O total de comentários saiu da linha de metadados e virou ação:** leva até a discussão.
+- **Confete ao dar um tabcoin** (pedido do usuário; depois, também a pedido dele, passou de chuva pela tela a explosão saindo do botão ▲): aparece no toque, junto com o total otimista, e não espera a resposta do servidor. Só no voto para cima. O háptico é leve e não de sucesso, porque o voto ainda pode ser recusado.
+
+## 23/10/2026: plano da etapa 7c.5 (criar a própria voz)
+
+- **Clonagem no aparelho pelo FluidAudio:** `PocketTtsManager.cloneVoice(from:)` roda o encoder Mimi do pacote do idioma (cerca de 28 MB, baixado na primeira vez). Nada sai do aparelho.
+- **Trecho de até 10 s, não 20:** o encoder tem entrada fixa de 10 s; o resto seria cortado. O app sugere os melhores 10 s e aceita a partir de 5 s.
+- **Uma voz serve a todos os idiomas baixados:** o trecho fica guardado e cada idioma gera o próprio arquivo de voz. Assim a pessoa ouve posts em inglês com a própria voz, e um idioma baixado depois ganha a voz sem regravar.
+- **Sincronizar o trecho, não o arquivo de voz:** o arquivo depende do modelo e do idioma; o trecho é a fonte. Cada aparelho gera o seu.
+- **Em três sub-etapas** (motor e lista, criação, sincronização), com parada para o ok entre elas.
+
+## 23/10/2026: etapa 7c.5a (motor e lista das vozes criadas)
+
+- **As vozes criadas ficam dentro de cada idioma, e não numa seção própria:** a escolha é por idioma, então a voz aparece onde é escolhida. Ela tem o ícone de microfone, "Your voice" e só "Ready", sem o tamanho, que é do modelo do idioma.
+- **Renomear com um alerta de campo de texto e apagar com um guia:** apagar tira a voz de todos os idiomas e, se ela estava em uso, o idioma volta para a primeira voz da lista.
+- **A geração para idiomas novos roda em fila, uma de cada vez,** depois de carregar a tela e ao terminar um download. Se uma tentativa falhar, a fila segue com as outras e tenta de novo na próxima abertura.
+- **Criar e falhar não deixa voz pela metade:** se a clonagem de um idioma falha, a voz é apagada e o erro volta para a tela.
+- **Teste de interface com a escolha fixa** (`-tably.voices.chosen <dict/>`), para não depender do que ficou salvo no simulador.
+
+## 23/10/2026: perfil e linha de comentário no layout novo
+
+- **Crítica antes do redesenho:**
+  - o perfil usava lista `insetGrouped`, com a bio e as publicações em cartões;
+  - o herói centralizado (chip "MEMBER SINCE", tabcoins enorme e tabcash pequeno) ocupava uns 400 pt antes de qualquer conteúdo e não tinha avatar;
+  - o seletor de escopo ficava no cabeçalho de seção, fora do padrão do Feed e da Biblioteca;
+  - no comentário, o autor vinha em `rowTitle`, com os votos à direita do cabeçalho, e responder ficava escondido no menu de contexto.
+- **Perfil:**
+  - passa para lista plain, com o cabeçalho à esquerda (avatar, tabcoins, tabcash e "Member since");
+  - o escopo vai para o menu da barra;
+  - as publicações ganham um título de seção com o escopo, para ficar claro o que está na lista.
+- **Comentário:**
+  - a byline segue a da `PublicationRow`;
+  - votos e Reply ficam numa linha abaixo do texto.
+  - O texto de ajuda ("Touch and hold to reply…") ficou como estava, porque responder continua também no menu.
+- **O `VoteControl` não mudou:** a linha usa o modo compacto como antes, só em outro lugar.
+
+## 23/10/2026: etapa 7c.5b (criar a voz)
+
+- **O fluxo é um guia de seis passos** (`GuideSheet`), como as outras confirmações do app:
+  1. origem: gravar, Arquivos ou Fotos;
+  2. ler em voz alta, com o medidor de nível em barras e até 15 s;
+  3. trecho na forma de onda;
+  4. consentimento;
+  5. nome;
+  6. pronto, com a prévia.
+- **A entrada é uma linha "Create Your Voice"** logo abaixo do herói da tela de vozes. Ela fica desligada sem idioma baixado ou com 10 vozes, e o rodapé diz o porquê.
+- **O trecho é escolhido sozinho:** os 10 s com mais fala. A pessoa arrasta o destaque e ouve antes de seguir. Os avisos (baixo, estourado, pausas demais) orientam, mas não bloqueiam.
+- **O consentimento é um interruptor:** sem marcar, não segue (licença do Pocket TTS).
+- **Importar sem APIs obsoletas do SDK 27:** o `AVAudioFile` lê o áudio; um vídeo passa antes pelo `AVAssetExportSession` para M4A. Os dois são convertidos para 24 kHz mono, até 120 s. A gravação usa o `installAudioTap` novo.
+- **Nada disso existe na Apple TV:** a TV é só consumo, sem microfone nem seletor de arquivos.
+- **Nome com até 30 caracteres,** ao criar e ao renomear.
+- **`-tably.developer.sampleRecording`** (só DEBUG): troca o microfone por uma gravação sintética, para o teste de interface percorrer o fluxo no simulador.
+- **Ajustes do cabeçalho do post em AX** (achados do fork do perfil e da verificação em AX3):
+  - o avatar sai;
+  - data e "Edited" empilham;
+  - as cápsulas mostram só o texto;
+  - as setas de voto compactas encostam no texto sem perder o alvo de 44 pt.
 

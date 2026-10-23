@@ -16,10 +16,11 @@ public struct MainScreen: View {
     public var body: some View {
         @Bindable var navigation = navigation
         TabView(selection: $navigation.selectedSection) {
-            ForEach(AppSection.allCases) { section in
+            ForEach(AppSection.tabs) { section in
                 Tab(
-                    section.title, systemImage: section.systemImage, value: section,
-                    role: section.role
+                    section.title,
+                    systemImage: section == .account ? session.accountSymbol : section.systemImage,
+                    value: section, role: section.role
                 ) {
                     SectionStack(section: section)
                 }
@@ -27,6 +28,7 @@ public struct MainScreen: View {
         }
         .id(locale.identifier)
         .tabViewStyle(.sidebarAdaptable)
+        .modifier(ListenAccessory())
         .overlay {
             if !launch.isDismissed {
                 SplashScreen(progress: launch.fraction, status: launch.status)
@@ -52,6 +54,14 @@ public struct MainScreen: View {
                 navigation.open(route, in: section)
             }
         )
+        .environment(
+            \.openURL,
+            OpenURLAction { url in
+                guard let route = TabNewsLink.route(for: url) else { return .systemAction }
+                navigation.open(route, in: navigation.selectedSection)
+                return .handled
+            }
+        )
         .onChange(of: session.generation, initial: true) { launch.finish(.content) }
         .task(id: launch.isComplete) {
             try? await Task.sleep(for: launch.isComplete ? .milliseconds(600) : .seconds(8))
@@ -59,6 +69,7 @@ public struct MainScreen: View {
         }
         .onChange(of: navigation.selectedSection) { navigation.closeInspectorOutsideSelection() }
         .modifier(DeepLinks())
+        .modifier(SessionSheets())
         .modifier(UpdateRecommendation())
     }
 }

@@ -1,0 +1,60 @@
+Today I want to show how I organized my first Swift project.
+After three years of JavaScript, I finally decided to learn Rust properly.
+The server went down at 3 in the morning and nobody got the alert.
+If you are just starting out, the most important thing is to practice every day.
+This post grew longer than I expected, so I split it into two parts.
+The API returns JSON with the title, the author, and the number of tabcoins.
+I picked PostgreSQL because I already knew it well and the project was small.
+The deploy takes less than 2 minutes with GitHub Actions.
+Has anyone here run Kubernetes in production?
+I tested the same code on Linux, macOS, and Windows.
+Node 18 shipped a native fetch, which made things much easier.
+I started coding at 14, building websites in PHP.
+The performance difference was almost 40 percent.
+If you use Docker, learn Compose before anything else.
+TabNews is a great place to share what you have learned.
+I surveyed 250 people who work in tech.
+The database had more than 1 million rows.
+I wrote tests for every function before touching the old code.
+The first interview was easy, but the second one had a live coding challenge.
+Python is great for quick scripts and data analysis.
+I have used VS Code for years, but I am trying Neovim now.
+The app runs on iPhone, iPad, and Mac.
+I lost an entire afternoon because of a missing semicolon.
+Artificial intelligence changed the way I write code.
+My salary doubled in 2 years after I switched careers.
+React is still the most common choice for the front end.
+The bug only showed up in production, never on my machine.
+Here is what I learned after 10 years as a developer.
+HTTP 404 means the page was not found.
+Average latency dropped from 300 to 80 milliseconds.
+Remote work has its perks, but it takes a lot of discipline.
+Git saved the project when I deleted the wrong folder.
+CSS Grid solved the layout I had been fighting for days.
+I launched my SaaS with 3 paying customers in the first month.
+TypeScript catches many mistakes before the code even runs.
+The open source community helped me more than any course.
+The cache stayed in memory and the response became instant.
+I used Next.js with server rendering to improve SEO.
+I set up SSH with a key and turned off password login.
+The message queue handles 5 thousand events per second.
+The course cost 10 dollars a month and was worth every cent.
+I moved from backend to mobile and I do not regret it.
+Linux runs on almost every server on the internet.
+I learned more from reading other people's code than from watching videos.
+Go is simple, fast, and great for command line tools.
+The documentation was out of date, so I opened a pull request.
+The database went down at 6:30 PM, right at peak time.
+We moved from MySQL to PostgreSQL without any downtime.
+The site used to load in 6 seconds and now it loads in 1.
+How long did it take you to land your first job in tech?
+Kotlin became the main language for Android.
+I wrote a small library that now has 2 thousand stars on GitHub.
+The password was stored in plain text in a public repository.
+I turned off notifications and my focus improved a lot.
+WebAssembly lets you run C code in the browser.
+I left the link to the repository in the comments.
+Thanks to everyone who commented and gave tabcoins on my last post.
+When in doubt, write the simplest code that solves the problem.
+The M1 chip compiled the project in half the time.
+Version 2.5 fixed the memory leak we reported in March.

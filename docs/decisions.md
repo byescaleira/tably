@@ -484,3 +484,10 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
 - **5 vozes ou mais no lançamento** (decisão do usuário), com pelo menos 2 por idioma, entre gravações próprias autorizadas e personagens originais.
 - **Gerar o áudio na VPS foi descartado:** pediria GPU no servidor, síntese de cada post e o texto saindo do aparelho.
 - **Vozes produzidas num PC Windows** (pedido do usuário: o Mac daqui não tem memória): o VoiceStudio roda no Windows com CUDA e o treino do Piper no WSL2; os scripts são Python puro, e sem placa NVIDIA o treino vai para uma GPU alugada na nuvem.
+- **Chatterbox gera o conjunto de treino** (decisão do usuário): o Chatterbox Multilingual é MIT e clona a referência em pt e en. Os pesos do OmniVoice são CC-BY-NC, então ele e o VoiceStudio ficam só para testes. A base do Piper é a `en_US-ljspeech-medium`, em domínio público, porque as bases pt-BR vêm da `lessac`, que tem licença de dados incerta.
+- **espeak-ng no app e Tably como GPL** (decisão do usuário): o sherpa-onnx 2.0 (23/10/2026) removeu o espeak-ng por ser GPL. Sem ele, o Piper precisaria de um dicionário de pronúncia, e palavras fora dele (nomes de usuário, termos novos) sairiam mal.
+  - O app fica fixado no sherpa-onnx 1.13.8 com o espeak embutido, o que obriga o código do Tably a ser publicado como GPL.
+  - Alternativas descartadas:
+    - Piper com dicionário: falha em palavras fora dele.
+    - Supertonic 3: não permite vozes próprias.
+- **O Mac de desenvolvimento não roda modelos de voz** (pedido do usuário: falta espaço): a produção fica no notebook Windows (WSL2) e numa GPU alugada; os scripts são Python puro.

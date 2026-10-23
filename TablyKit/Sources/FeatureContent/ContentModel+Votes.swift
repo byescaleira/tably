@@ -54,6 +54,7 @@ extension ContentModel {
         do {
             let totals = try await repositories.publications.vote(content.reference, direction)
             votes[id] = VoteState(totals: totals)
+            await recordVote(direction, on: content)
         } catch is CancellationError {
             votes[id] = VoteState(totals: previous)
         } catch {

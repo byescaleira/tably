@@ -13,8 +13,15 @@ public struct PublicationSummary: Hashable, Sendable {
     public let age: String?
     public let tabcoins: Int
     public let comments: Int
+    public let activity: String?
+    public let progress: Double?
 
-    public init(_ publication: Publication, now: Date, showsAuthor: Bool = true) {
+    public init(
+        _ publication: Publication, now: Date, showsAuthor: Bool = true, activity: String? = nil,
+        progress: Double? = nil
+    ) {
+        self.activity = activity
+        self.progress = progress
         title = Self.title(of: publication)
         domain = Self.domain(of: publication.sourceURL)
         isSponsored = publication.kind == .ad
@@ -28,7 +35,10 @@ public struct PublicationSummary: Hashable, Sendable {
             String(appLocalized: "\(publication.commentCount ?? 0) comments"),
         ]
         if showsAuthor { parts.append(publication.reference.username) }
-        if let age { parts.append(age) }
+        if let shown = activity ?? age { parts.append(shown) }
+        if let progress {
+            parts.append(progress.formatted(.percent.precision(.fractionLength(0)).locale(.app)))
+        }
         self.parts = parts
         details = parts.joined(separator: " · ")
     }
@@ -38,11 +48,15 @@ public struct PublicationSummary: Hashable, Sendable {
     public var commentsText: String { comments.formatted(.number.locale(.app)) }
 
     public var byline: String {
-        [showsAuthor ? author : nil, age].compactMap(\.self).joined(separator: " · ")
+        [showsAuthor ? author : nil, activity ?? age].compactMap(\.self).joined(separator: " · ")
     }
 
     public var authorSymbol: String {
         InitialSymbol.of(author, fallback: "person.crop.circle.fill")
+    }
+
+    public func likeTitle(_ isLiked: Bool) -> String {
+        isLiked ? String(appLocalized: "Unlike") : String(appLocalized: "Like")
     }
 
     public var authorProfileTitle: String {

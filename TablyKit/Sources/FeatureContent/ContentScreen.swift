@@ -1,11 +1,14 @@
 import FeatureCore
 import SwiftUI
 import TablyDesignSystem
+import TablyDomain
 
 public struct ContentScreen: View {
     @Environment(ContentModel.self) private var content
     @State private var headerHeight: CGFloat = 0
     @State private var scrolledPastHeader = false
+    @State private var reading = ReadingLayout()
+    @State private var position = ScrollPosition(edge: .top)
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     public init() {}
@@ -34,16 +37,40 @@ public struct ContentScreen: View {
                                 }
                             ContentDiscussionLink()
                             ContentBody()
+                                .onGeometryChange(for: CGRect.self) {
+                                    $0.frame(in: .scrollView)
+                                } action: {
+                                    reading.bodyTop = Double($0.minY)
+                                    reading.bodyHeight = Double($0.height)
+                                }
                             ContentComments()
                         }
                         .padding(.horizontal, .spaceInset)
                         .padding(.vertical, .spaceL)
                     }
                     .readableWidth()
+                    .scrollPosition($position)
                     .onScrollGeometryChange(for: CGFloat.self) {
                         $0.contentOffset.y + $0.contentInsets.top
                     } action: { _, offset in
                         scrolledPastHeader = headerHeight > 0 && offset > headerHeight
+                        reading.offset = Double(offset)
+                    }
+                    .onScrollGeometryChange(for: CGFloat.self) {
+                        $0.containerSize.height
+                    } action: { _, height in
+                        reading.visibleHeight = Double(height)
+                    }
+                    .onChange(of: reading.progress) { _, progress in
+                        Task { await content.readingProgressChanged(progress) }
+                    }
+                    .onChange(of: reading.isMeasured) {
+                        guard reading.isMeasured, let progress = content.takeRestoredProgress()
+                        else { return }
+                        position.scrollTo(y: CGFloat(reading.restoreOffset(for: progress)))
+                    }
+                    .onDisappear {
+                        Task { await content.readingProgressChanged(reading.progress, force: true) }
                     }
                     .onChange(of: content.focusedCommentID) { _, id in
                         guard let id else { return }
@@ -71,6 +98,18 @@ private struct ContentToolbar: ToolbarContent {
     @Environment(ContentModel.self) private var content
 
     var body: some ToolbarContent {
+        if content.canLike {
+            ToolbarItem(placement: .primaryAction) {
+                Button(content.likeTitle, systemImage: "heart") {
+                    Task { await content.toggleLike() }
+                }
+                .symbolEffect(.bounce, value: content.isLiked)
+                .sensoryFeedback(.impact(weight: .light), trigger: content.isLiked)
+                .tint(content.isLiked ? Color.negative : Color.primary)
+                .accessibilityValue(content.isLiked ? Text("In Your Library") : Text(verbatim: ""))
+            }
+            FixedToolbarSpacer(placement: .primaryAction)
+        }
         #if !os(tvOS)
             if let id = content.ownPostID {
                 ToolbarItem(placement: .primaryAction) {

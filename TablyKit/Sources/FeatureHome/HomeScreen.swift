@@ -16,11 +16,15 @@ public struct HomeScreen: View {
             } else {
                 HomeInvitationSection()
             }
+            if !home.shownContinuing.isEmpty {
+                HomeContinuingSection()
+            }
             HomeHighlightsSection()
         }
         .fontDesign(.rounded)
         .refreshable { await home.refresh() }
         .task { await home.start() }
+        .task(id: home.libraryRevision) { await home.loadContinuing() }
         .onChange(of: scenePhase) { _, phase in
             guard phase == .active else { return }
             Task { await home.start() }
@@ -77,6 +81,20 @@ private struct HomeInvitationSection: View {
                 #endif
             }
             .padding(.vertical, .space2XS)
+        }
+    }
+}
+
+private struct HomeContinuingSection: View {
+    @Environment(HomeModel.self) private var home
+
+    var body: some View {
+        Section {
+            ForEach(home.shownContinuing, id: \.reference) { record in
+                PublicationLink(publication: record.publication, summary: home.summary(of: record))
+            }
+        } header: {
+            Text(home.continuingTitle)
         }
     }
 }

@@ -21,18 +21,21 @@ public final class HomeModel {
 
     public private(set) var publications: [Publication] = []
     public private(set) var phase = Phase.loading
+    public private(set) var continuing: [ReadingRecord] = []
     @ObservationIgnored private let repositories: Repositories
     @ObservationIgnored private let session: SessionModel?
+    @ObservationIgnored private let library: LibraryState?
     @ObservationIgnored private let now: @Sendable () -> Date
     @ObservationIgnored private var loadedAt: Date?
     @ObservationIgnored private var request = 0
 
     public init(
-        repositories: Repositories, session: SessionModel? = nil,
+        repositories: Repositories, session: SessionModel? = nil, library: LibraryState? = nil,
         now: @escaping @Sendable () -> Date = { .now }
     ) {
         self.repositories = repositories
         self.session = session
+        self.library = library
         self.now = now
     }
 
@@ -53,6 +56,16 @@ public final class HomeModel {
             return currentDate.timeIntervalSince(date) < Self.highlightWindow
         }
         return Array((today.isEmpty ? publications : today).prefix(Self.highlightCount))
+    }
+
+    public static let continuingCount = 3
+
+    public var libraryRevision: Int { library?.revision ?? 0 }
+
+    public var shownContinuing: [ReadingRecord] { Array(continuing.prefix(Self.continuingCount)) }
+
+    public func loadContinuing() async {
+        continuing = await library?.continuing() ?? []
     }
 
     public var failure: TablyError? {

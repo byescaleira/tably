@@ -2,18 +2,22 @@ import FeatureAccount
 import FeatureCore
 import FeatureFeed
 import FeatureHome
+import FeatureLibrary
 import FeatureSettings
 import SwiftUI
 import TablyDesignSystem
 
 struct SectionScreen: View {
     @Environment(SessionModel.self) private var session
+    @Environment(LibraryState.self) private var library
     let section: AppSection
 
     @ViewBuilder var body: some View {
         switch section {
         case .home:
-            ModelHost(HomeModel(repositories: session.repositories, session: session)) {
+            ModelHost(
+                HomeModel(repositories: session.repositories, session: session, library: library)
+            ) {
                 HomeScreen()
             }
         case .feed:
@@ -22,6 +26,10 @@ struct SectionScreen: View {
                     #if !os(tvOS)
                         .toolbar { NewPostToolbar() }
                     #endif
+            }
+        case .library:
+            ModelHost(LibraryModel(library: library, session: session)) {
+                LibraryScreen()
             }
         case .account:
             ModelHost(AccountModel(session: session)) {

@@ -9,6 +9,12 @@ extension HomeModel {
 
     public var seeAllTitle: String { String(appLocalized: "See All") }
 
+    public var continuingTitle: String { String(appLocalized: "Continue Reading") }
+
+    public func summary(of record: ReadingRecord) -> PublicationSummary {
+        PublicationSummary(record.publication, now: currentDate, progress: record.progress)
+    }
+
     public var tabcoinsText: String {
         String(appLocalized: "\(isLoadingBalance ? 0 : person?.tabcoins ?? 0) tabcoins")
     }

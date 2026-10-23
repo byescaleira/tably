@@ -39,6 +39,11 @@ public struct PublicationRow: View {
                 RowMetric(summary.commentsText, symbol: "bubble.left")
             }
             .monospacedDigit()
+            if let progress = summary.progress {
+                ProgressView(value: progress)
+                    .tint(appTint)
+                    .accessibilityHidden(true)
+            }
         }
         .padding(.vertical, .spaceXS)
         .frame(maxWidth: .infinity, alignment: .leading)

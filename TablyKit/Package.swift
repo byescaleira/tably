@@ -12,13 +12,21 @@ let package = Package(
             targets: ["TablyDomain", "TablyData", "FeatureCore", "FeatureSettings", "AppShell"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/airbnb/lottie-spm.git", from: "4.5.0")
+        .package(url: "https://github.com/airbnb/lottie-spm.git", from: "4.5.0"),
+        .package(url: "https://github.com/FluidInference/FluidAudio.git", exact: "0.17.7"),
     ],
     targets: [
         .target(name: "TablyDomain"),
         .target(name: "TablyAPI"),
         .target(name: "TablyMarkdown", resources: [.copy("Resources")]),
-        .target(name: "TablyData", dependencies: ["TablyDomain", "TablyAPI"]),
+        .target(
+            name: "TablyData",
+            dependencies: [
+                "TablyDomain", "TablyAPI",
+                .product(
+                    name: "FluidAudio", package: "FluidAudio",
+                    condition: .when(platforms: [.iOS, .macOS, .visionOS])),
+            ]),
         .target(name: "TablyDesignSystem"),
         .target(name: "TablyResource", resources: [.process("Assets")]),
         .target(

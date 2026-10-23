@@ -523,3 +523,16 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
   - o catálogo na VPS.
 - **Plano B:** se o teste técnico da 7c.3 reprovar o português (sotaque de Portugal, velocidade ou memória no iPhone), volta o plano Piper. Por isso as ferramentas da 7c.1 ficam até a 7c.4.
 
+## 23/10/2026: etapa 7c.3 (teste técnico do Pocket TTS)
+
+- **FluidAudio 0.17.7 para rodar o Pocket TTS:** é Apache-2.0, roda em Core ML, tem os pacotes de português e inglês com clonagem e aceita uma pasta própria de modelos. Fica fixado na versão e só no `TablyData`.
+- **Português no modelo de 24 camadas, com int8 e sem Neural Engine:** o usuário achou a voz clonada nele boa, e as de 12 camadas pouco naturais.
+  - O Neural Engine não compila esse modelo.
+  - No caminho padrão, o app passava de 2 GB de memória e era encerrado. Com int8 em CPU e GPU fica em 961 MB e a 1,7 a 1,9× o tempo real no iPhone 17 Pro.
+- **A voz padrão é a do Rafael** (decisão do usuário): clonada de 17,5 s gravados por ele. Mandar o próprio áudio vale como consentimento.
+- **Só soluções gratuitas** (decisão do usuário): a voz na nuvem (OpenAI, ElevenLabs) foi descartada.
+- **Descartados por qualidade:**
+  - Supertonic 3: sem naturalidade, mesmo na melhor voz (M3).
+  - Chatterbox Multilingual: 2,2 GB e abaixo do tempo real.
+- **Neste Mac, o caminho pela GPU falha no Core ML** (erro "E5RT" no macOS 26 com M1 Pro). No iPhone, CPU e GPU funcionaram.
+- **O Voice Lab saiu depois das medições:** era uma tela de desenvolvedor fora do padrão de design, e as medições ficaram na spec. A tela de vozes da 7c.4 substitui o uso dela.

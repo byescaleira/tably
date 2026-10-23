@@ -43,7 +43,7 @@ Pedido do usuário em 23/10/2026 ("não está aproveitando o espaço"):
 
 ## Confete
 
-`ConfettiRain(trigger:)` no design system: chuva rápida (1,6 s) feita com `Canvas` e `TimelineView`, com as cores da paleta retrô, sem toque e oculta do VoiceOver. Com Reduzir movimento não aparece. Usada ao dar um tabcoin (voto para cima, no post e nos comentários), junto com um háptico leve (não de sucesso, porque aparece antes da resposta do servidor).
+Explosão que sai do botão (pedido do usuário em 23/10/2026): o botão marca a origem com `.confettiSource(id)` e a tela desenha por cima com `.confetti(trigger:from:)`, para os papéis passarem sobre as cápsulas de vidro e o texto. Uns 70 papéis (retângulos e bolinhas da paleta retrô) saem em leque para cima, perdem velocidade no ar, caem com gravidade, giram e somem em 1,8 s. `Canvas` com `TimelineView` pausada fora da explosão; sem toque e oculto do VoiceOver; com Reduzir movimento não aparece. Usada ao dar um tabcoin (voto para cima, no post e nos comentários), com um háptico leve (não de sucesso, porque aparece antes da resposta do servidor).
 
 ## Cores
 

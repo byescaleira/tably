@@ -49,7 +49,10 @@ extension ContentModel {
             return
         }
         pendingAction = nil
-        if direction == .up { celebrations += 1 }
+        if direction == .up {
+            celebratedID = id
+            celebrations += 1
+        }
         let previous = votes[id]?.totals ?? content.tabcoins
         votes[id] = VoteState(totals: Self.optimistic(previous, direction), isSending: true)
         do {
@@ -86,6 +89,12 @@ extension ContentModel {
     }
 
     #if DEBUG
+        public func previewCelebration() {
+            guard let postID = votablePostID else { return }
+            celebratedID = postID
+            celebrations += 1
+        }
+
         public func previewVoteErrors() {
             for id in [postID].compactMap(\.self) + Array(commentPublications.keys) {
                 votes[id] = VoteState(

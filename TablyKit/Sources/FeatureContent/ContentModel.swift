@@ -31,6 +31,7 @@ public final class ContentModel {
     public internal(set) var focusedCommentID: String?
     public internal(set) var commentsScrollRequest = 0
     public internal(set) var celebrations = 0
+    public internal(set) var celebratedID: String?
     public internal(set) var pendingDeletionID: String?
     public internal(set) var isDeleting = false
     public internal(set) var deletionError: TablyError?

@@ -1,0 +1,60 @@
+import FeatureCore
+import SwiftUI
+import TablyDesignSystem
+
+struct SummaryControl: View {
+    @Environment(ContentModel.self) private var content
+    @Environment(\.appTint) private var appTint
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        if content.canSummarize {
+            switch content.summaryState {
+            case .idle:
+                Button {
+                    Task { await content.summarize() }
+                } label: {
+                    TextActionLabel(text: content.summarizeTitle, systemImage: "text.append")
+                }
+                .buttonStyle(.plain)
+                .foregroundStyle(appTint)
+            case .working:
+                TextActionLabel(text: content.summarizingLabel, systemImage: "text.append")
+                    .symbolEffect(.pulse, isActive: !reduceMotion)
+                    .foregroundStyle(.secondary)
+            case .done:
+                SummaryCard()
+            case .failed:
+                VStack(alignment: .leading, spacing: .space2XS) {
+                    Text(content.summaryFailure).font(.rowDetail).foregroundStyle(.secondary)
+                    RetryButton { Task { await content.summarize() } }
+                }
+            }
+        }
+    }
+}
+
+private struct SummaryCard: View {
+    @Environment(ContentModel.self) private var content
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: .spaceS) {
+            Label(content.summaryTitle, systemImage: "text.append")
+                .font(.rowTitle)
+            ForEach(content.summaryPoints, id: \.self) { point in
+                HStack(alignment: .firstTextBaseline, spacing: .spaceS) {
+                    Image(systemName: "circle.fill")
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                        .accessibilityHidden(true)
+                    Text(point)
+                }
+            }
+            Text(content.summaryFooter).font(.footnote).foregroundStyle(.secondary)
+        }
+        .padding(.spaceInset)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .surface(in: .rect(cornerRadius: .radiusM))
+        .accessibilityElement(children: .combine)
+    }
+}

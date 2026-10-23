@@ -37,6 +37,8 @@ public final class ContentModel {
     @ObservationIgnored let library: LibraryState?
     @ObservationIgnored var isOpenRecorded = false
     public internal(set) var restoredProgress: Double?
+    public internal(set) var summaryState = SummaryState.idle
+    @ObservationIgnored let summarizer: (any PostSummarizer)?
     @ObservationIgnored let previewOwner: String?
     public internal(set) var translationStates: [TranslationTarget: TranslationState] = [:]
     public internal(set) var translationRequest = 0
@@ -60,7 +62,8 @@ public final class ContentModel {
         supportsTranslation: Bool = ContentModel.platformSupportsTranslation,
         isTranslationOn: @escaping @MainActor () -> Bool = { true },
         appLanguage: @escaping @Sendable () -> Locale.Language = { Locale.app.language },
-        session: SessionModel? = nil, library: LibraryState? = nil, previewOwner: String? = nil
+        session: SessionModel? = nil, library: LibraryState? = nil,
+        summarizer: (any PostSummarizer)? = nil, previewOwner: String? = nil
     ) {
         self.reference = reference
         self.repositories = repositories
@@ -70,6 +73,7 @@ public final class ContentModel {
         self.appLanguage = appLanguage
         self.session = session
         self.library = library
+        self.summarizer = summarizer
         self.previewOwner = previewOwner
     }
 

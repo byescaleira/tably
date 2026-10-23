@@ -46,6 +46,23 @@ extension HomeModel {
 
     public var votesTitle: String { String(appLocalized: "Your Ratings") }
 
+    public var suggestionsTitle: String { String(appLocalized: "For You") }
+
+    public var suggestionsFooter: String {
+        String(
+            appLocalized: "Picked from today's feed by what you like, read and rate on this device."
+        )
+    }
+
+    public func summary(of suggestion: Suggestion) -> PublicationSummary {
+        let reason =
+            switch suggestion.reason {
+            case .author: String(appLocalized: "An author you like")
+            case .topic(let topic): String(appLocalized: "About \(topic.capitalized(with: .app))")
+            }
+        return PublicationSummary(suggestion.publication, now: currentDate, activity: reason)
+    }
+
     public var likesTitle: String { String(appLocalized: "Liked") }
 
     public func summary(of vote: VoteRecord) -> PublicationSummary {

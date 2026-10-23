@@ -10,13 +10,16 @@ import SwiftUI
 struct SectionScreen: View {
     @Environment(SessionModel.self) private var session
     @Environment(LibraryState.self) private var library
+    @Environment(\.featureFlags) private var flags
     let section: AppSection
 
     @ViewBuilder var body: some View {
         switch section {
         case .home:
             ModelHost(
-                HomeModel(repositories: session.repositories, session: session, library: library)
+                HomeModel(
+                    repositories: session.repositories, session: session, library: library,
+                    isProOn: { [flags] in flags?.isOn(.pro) == true })
             ) {
                 HomeScreen()
             }

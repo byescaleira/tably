@@ -90,7 +90,7 @@ struct HomeModelTests {
     private func model(_ stub: StubHighlights) throws -> HomeModel {
         var repositories = try TablyDatabase.open(inMemory: true).repositories
         repositories.publications = stub
-        return HomeModel(repositories: repositories) { [now] in now }
+        return HomeModel(repositories: repositories, now: { [now] in now })
     }
 
     @Test func highlightsAreTheTopPostsOfTheLastDay() async throws {
@@ -159,8 +159,9 @@ struct HomeModelTests {
         repositories.publications = StubHighlights(result: .success([]))
         let library = LibraryState(store: store)
         let home = HomeModel(
-            repositories: repositories, library: library, samplePerson: person
-        ) { [now] in now }
+            repositories: repositories, library: library, samplePerson: person,
+            now: { [now] in now }
+        )
         await home.loadLibrary()
         #expect(home.weekChange == 10)
         #expect(home.weekChangeText == String(appLocalized: "+\("10") this week"))
@@ -170,5 +171,39 @@ struct HomeModelTests {
         #expect(home.shownLikes.count == 1)
         home.showInLibrary(.rated)
         #expect(library.requestedScope == .rated)
+    }
+
+    @Test func forYouRanksTodaysFeedWhenProIsOn() async throws {
+        let store = MemoryLibraryStore()
+        for index in 0..<5 {
+            await store.saveLike(
+                LikeRecord(
+                    publication: StubHighlights.post("l\(index)", hoursAgo: 30, now: now),
+                    likedAt: now))
+        }
+        var repositories = try TablyDatabase.open(inMemory: true).repositories
+        repositories.publications = StubHighlights(
+            result: .success([StubHighlights.post("new", hoursAgo: 1, now: now)]))
+        let defaults = try #require(UserDefaults(suiteName: "home-\(UUID().uuidString)"))
+        let off = HomeModel(
+            repositories: repositories, library: LibraryState(store: store), defaults: defaults,
+            now: { [now] in now }
+        )
+        await off.load()
+        await off.loadLibrary()
+        #expect(off.suggestions.isEmpty)
+        let on = HomeModel(
+            repositories: repositories, library: LibraryState(store: store),
+            isProOn: { true }, defaults: defaults, now: { [now] in now }
+        )
+        await on.load()
+        await on.loadLibrary()
+        #expect(on.suggestions.map(\.publication.id) == ["new"])
+        #expect(
+            on.summary(of: on.suggestions[0]).activity == String(appLocalized: "An author you like")
+        )
+        defaults.set(now, forKey: TasteProfile.resetKey)
+        await on.loadLibrary()
+        #expect(on.suggestions.isEmpty)
     }
 }

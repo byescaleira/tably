@@ -4,8 +4,16 @@ import TablyDomain
 
 @ModelActor
 actor LibraryDatabase: LibraryStore {
-    static func open(inMemory: Bool) throws -> LibraryDatabase {
+    static func open(inMemory: Bool, syncs: Bool = false) throws -> LibraryDatabase {
         let schema = Schema([ReadEntity.self, LikeEntity.self, VoteEntity.self, BalanceEntity.self])
+        if syncs, !inMemory {
+            let cloud = ModelConfiguration(
+                "TablyLibrary", schema: schema,
+                cloudKitDatabase: .private(TablyDatabase.cloudContainer))
+            if let container = try? ModelContainer(for: schema, configurations: cloud) {
+                return LibraryDatabase(modelContainer: container)
+            }
+        }
         let configuration = ModelConfiguration(
             "TablyLibrary", schema: schema, isStoredInMemoryOnly: inMemory,
             cloudKitDatabase: .none)

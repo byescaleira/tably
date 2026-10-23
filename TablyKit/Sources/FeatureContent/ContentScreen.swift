@@ -173,6 +173,7 @@ private struct ContentHeader: View {
             }
             ContentSource()
             TranslationControl(target: .post)
+            SummaryControl()
         }
     }
 }

@@ -100,20 +100,21 @@ O painel é uma aba de várias seções independentes, então usa `AdaptiveList`
 
 ### Pro atrás da flag (etapa 7b.5)
 
-Não há loja até a fase 11, então tudo isto fica atrás da flag local e remota `pro` (`FeatureFlag.pro`, desligada por padrão; liga em Ajustes › Developer). Quando a loja chegar, a flag passa a valer junto com a assinatura.
+Não há loja até a fase 11, então tudo isto fica atrás da flag local e remota `pro` (`FeatureFlag.pro`, "Tably Pro Preview", desligada por padrão; liga em Ajustes › Developer). Quando a loja chegar, a flag passa a valer junto com a assinatura.
 
-- **Perfil de gosto:** pontos por autor e por termo do título.
-  - Os pesos de cada sinal são: curtir +3, ler até o fim +2, abrir +1, qualificar ▲ +2 e ▼ −2.
+- **Perfil de gosto (`TasteProfile`, no domínio):** pontos por autor e por termo do título.
+  - Os pesos de cada sinal são: curtir +3, ler até o fim +2, abrir +1, qualificar ▲ +2 e ▼ −2. O termo recebe metade do peso.
   - Os pontos perdem metade do valor a cada 30 dias.
-  - Os termos são os substantivos e nomes próprios do título, extraídos com `NLTagger` (`.lexicalClass` e `.nameType`).
-  - "Para você" reordena só o que o feed já trouxe, sem chamada nova. O chip diz o motivo: "Because you like @fulano" ou "About Swift".
-  - O perfil fica no aparelho e há **Reiniciar perfil de gosto** em Ajustes.
-- **iCloud:** o `TablyLibrary` passa a usar `cloudKitDatabase: .private("iCloud.tably")` quando a flag está ligada e a conta do iCloud existe. Sem iCloud, continua local, sem erro. Os lidos, curtidos, qualificados e o saldo sincronizam entre os aparelhos da pessoa.
-- **Resumos:** o botão **Summarize** fica no post (texto, junto de Traduzir).
-  - Usa o Foundation Models no aparelho (`LanguageModelSession`) para gerar até 3 tópicos curtos no idioma do app, pulando os blocos de código.
-  - Só aparece quando `SystemLanguageModel.default.availability == .available`. Nos outros casos, nada aparece.
-  - O resumo não sai do aparelho e fica guardado só enquanto o post está aberto.
+  - Os termos são os substantivos do título, extraídos com `NLTagger` (`.lexicalClass`), em minúsculas e com 3 letras ou mais; na tela aparecem com a inicial maiúscula.
+  - Só sugere com 5 sinais ou mais. "Para você" reordena os posts que o Início já trouxe (os destaques de Relevantes), sem chamada nova, tirando os já curtidos e lidos, e mostra até 5. A linha diz o motivo no lugar do tempo: "An author you like" ou "About Swift".
+  - O perfil é calculado na hora a partir da Biblioteca, então fica no aparelho. **Reset Taste Profile** (Ajustes › Tably Pro Preview, com guia) grava a data do reinício, e os sinais anteriores deixam de contar; a Biblioteca não muda.
+- **iCloud:** com a flag ligada **ao abrir o app**, o `TablyLibrary` usa `cloudKitDatabase: .private("iCloud.tably")`; se o container não abrir, continua local. No simulador fica sempre local, porque o build de teste não tem a capacidade de iCloud e o CloudKit derruba o app (o mesmo motivo das flags remotas). Os lidos, curtidos, qualificados e o saldo sincronizam entre os aparelhos da pessoa.
+- **Resumos:** o botão **Summarize** fica no post, embaixo de Traduzir, com o mesmo `TextActionLabel`.
+  - Usa o Foundation Models no aparelho (`LanguageModelSession` com `@Generable`), pedindo até 3 pontos curtos no idioma do app, sem os blocos de código e com no máximo 6.000 caracteres.
+  - Só aparece com a flag ligada e `SystemLanguageModel.default.availability` em `.available`; nos outros casos, nada aparece.
+  - O resumo vira um cartão com os pontos e o aviso "Made on this device by Apple Intelligence. It can make mistakes."; falha mostra Tentar de novo. Não sai do aparelho e vive só enquanto o post está aberto.
   - Na TV não existe.
+- **Debug:** o painel de amostra (`tably://developer/home-sample`) liga "Para você" com um feed de amostra, e `-tably.developer.sampleSummary YES` troca o modelo por um resumo de amostra, para conferir o desenho no simulador.
 
 ## Construção
 

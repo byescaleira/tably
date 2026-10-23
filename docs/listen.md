@@ -38,7 +38,11 @@ O passo a passo completo, com comandos, está em [scripts/voices/README.md](../s
 
 ## Catálogo e downloads
 
-- **Catálogo:** `https://<cdn da VPS>/tably/voices/catalog.json`, lido ao abrir a tela de vozes e no máximo a cada 6 horas.
+- **Catálogo:** `https://tably.byescaleira.com/voices/catalog.json`, lido ao abrir a tela de vozes e no máximo a cada 6 horas (puxar a lista força a leitura). Sem rede, vale o último catálogo guardado.
+- **Em desenvolvimento:**
+  - `-tably.developer.sampleVoices YES` usa quatro vozes de exemplo em memória, sem rede (testes de interface).
+  - `-tably.developer.voiceCatalog <url>` lê outro catálogo; no simulador, pode ser `file://` apontando para `scripts/voices/example/catalog.json`.
+  - `tably://developer/voices` abre a tela.
 
 ```json
 {
@@ -69,8 +73,12 @@ O passo a passo completo, com comandos, está em [scripts/voices/README.md](../s
 - **Downloads:**
   - Vão para `Application Support/Voices/<id>/` (modelo e `tokens.txt`).
   - O phonemizer (`espeak-ng-data`, zip de 9 MB) é compartilhado por todas as vozes e é descompactado em `Application Support/Voices/phonemizer/`.
-  - Usam `URLSession` em segundo plano, com progresso, retomada e conferência do `sha256`. Se o arquivo não confere, ele é apagado e a tela mostra o erro com Tentar de novo.
-  - Os arquivos são marcados como excluídos do backup do iCloud, porque são grandes e baixáveis de novo.
+  - Usam `URLSession` com progresso e conferência do `sha256`. Uma tentativa interrompida continua de onde parou (cabeçalho `Range`). Se o arquivo não confere, ele é apagado e a linha mostra o erro, com Tentar de novo.
+  - O download continua se a pessoa sai da tela, porque o estado fica no `VoiceLibrary` da janela. Continuar com o app fechado (sessão em segundo plano) fica para a 7c.4.
+  - O zip do phonemizer é aberto por um leitor próprio (`ZipArchive`, com o framework Compression), sem dependência nova.
+  - Antes de baixar, confere o espaço livre e mostra "There isn't enough space" se faltar.
+  - A pasta `Voices` é marcada como excluída do backup do iCloud, porque é grande e baixável de novo.
+  - Na Apple TV, a pasta fica em Caches, porque o tvOS não guarda arquivos em Application Support. O sistema pode apagá-la, e a voz volta a aparecer para baixar.
 - **Apagar:** cada voz tem Apagar, que mostra o tamanho que libera. Apagar a última voz apaga também o phonemizer.
 - **Atualizar:** uma voz com `revision` maior no catálogo mostra "Update", e a antiga continua tocando até a nova terminar de baixar.
 
@@ -103,7 +111,11 @@ O passo a passo completo, com comandos, está em [scripts/voices/README.md](../s
   - **Post:** botão **Listen** (`headphones`) na barra, num grupo próprio antes do coração.
   - **Mini player:** acima da barra de abas (`tabViewBottomAccessory`), com título, play/pause e próximo. Tocar abre o player cheio.
   - **Player cheio:** uma folha com título, autor, frase atual em destaque, barra de progresso (nunca anel), velocidade, avançar e voltar, AirPlay e voz.
-  - **Vozes:** em Você › Ajustes › Voices, e pelo atalho do player.
+  - **Vozes:** na aba Você, na seção Tably Pro Preview, com as flags `pro` e `voices`, e pelo atalho do player (7c.3).
+    - Cada idioma tem a sua seção, e cada voz mostra o tipo, o tamanho e o estado.
+    - Os botões da linha: ouvir a prévia, baixar, atualizar, parar e tentar de novo.
+    - Tocar numa voz baixada a escolhe para o idioma (chip "In Use"). A primeira voz baixada de um idioma já fica escolhida.
+    - Apagar fica no deslize e no menu, com um guia que mostra o espaço liberado.
 - **Acessibilidade:**
   - Com o VoiceOver ligado, Ouvir avisa que vai tocar por cima e pausa quando o VoiceOver fala.
   - Os controles têm rótulos e valores.

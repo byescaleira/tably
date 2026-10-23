@@ -4,11 +4,13 @@ import FeatureContent
 import FeatureCore
 import FeatureFeed
 import FeatureHome
+import FeatureListen
 import SwiftUI
 
 struct RouteScreen: View {
     @Environment(SessionModel.self) private var session
     @Environment(LibraryState.self) private var library: LibraryState?
+    @Environment(VoiceLibrary.self) private var voices
     @Environment(\.featureFlags) private var flags
     let route: Route
 
@@ -63,6 +65,8 @@ struct RouteScreen: View {
             ) {
                 DraftsScreen()
             }
+        case .voices:
+            ModelHost(VoicesModel(library: voices)) { VoicesScreen() }
         case .editProfile:
             ModelHost(ProfileEditorModel(session: session)) { ProfileEditorScreen() }
         case .recovery(let email):

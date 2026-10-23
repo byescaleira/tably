@@ -325,6 +325,18 @@ def account():
     return [person, vote, reply, pencil]
 
 
+def voices():
+    phones = icon("headphones", "tint", 84, float_y(136, 90, 4, start=40, step=60), delay=0)
+    phones["ks"]["s"] = appear(0, 32, overshoot=106, start=50)
+    wave = icon("waveform", "olive", 44, (238, 60), delay=26, scale=breathe(60, 6, step=30))
+    wave["ks"]["s"] = appear(26, overshoot=114, start=40)
+    quote = icon("quote.bubble.fill", "denim", 38, (242, 126), delay=40)
+    quote["ks"]["s"] = appear(40, overshoot=112, start=40)
+    spark = icon("sparkles", "ink", 28, (60, 128), delay=54, alpha=55)
+    spark["ks"]["s"] = appear(54, overshoot=118, start=40)
+    return [phones, wave, quote, spark]
+
+
 ANIMATIONS = {
     "account": account,
     "conversation": conversation,
@@ -334,6 +346,7 @@ ANIMATIONS = {
     "editor": editor,
     "launch": launch,
     "privacy": privacy,
+    "voices": voices,
     "widgets": widgets,
 }
 

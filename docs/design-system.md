@@ -24,6 +24,15 @@ O `TablyDesignSystem` é o único lugar com valores visuais. As features usam s�
 - **A aba Você substitui o menu do usuário** (decisão do usuário na fase 6, confirmada em 22/10/2026): a receita 2 pede o `UserMenu` à esquerda nas abas; no Tably a conta mora na aba Você (perfil, publicações e saída), então as abas não levam esse menu.
 - **Termos próprios em japonês e chinês para "perfil" de pessoa** (decisão do usuário em 21/10/2026): プロフィール e 个人资料, como nas redes sociais; a tabela do apple-sdd (プロファイル, 档案) vem de perfis de finanças.
 
+## Linhas com download
+
+Usadas na tela de vozes (fase 7c) e em qualquer lista de itens que se baixam:
+- **Colunas fixas à direita:** a prévia (play/stop) e a ação ficam sempre nas mesmas colunas. A ação é baixar, atualizar, parar ou tentar de novo; quando o item já está no aparelho, a `SelectionMark` ocupa o lugar dela.
+- **Escolhido:** o chip de estado ("In Use") fica ao lado do nome.
+- **Status na terceira linha:** o tamanho; durante o download, a barra e o percentual com `numericText`; o erro em `.negative`; a atualização na cor de destaque.
+- **Apagar:** pelo deslize, sem papel destrutivo porque a linha continua na lista, e pelo menu de contexto. Os dois abrem um guia que mostra o espaço liberado.
+- **Tamanhos de acessibilidade:** a linha empilha (`AdaptiveRow`) e o ícone do tipo sai.
+
 ## Cores
 
 - Paleta retrô do sistema visual (`Color.retroMustard`, `.retroOrange`, `.retroRust`, `.retroOlive`, `.retroTeal`, `.retroDenim`, `.retroPlum`, `.retroBrown`, `.retroCream`), com variante escura.
@@ -32,4 +41,4 @@ O `TablyDesignSystem` é o único lugar com valores visuais. As features usam s�
 
 ## Animações
 
-Lottie gerada por `scripts/animations.py` (sem fundo, camadas nomeadas pela paleta), embutida em `TablyResourceAnimation.swift` e tocada por `TablyAnimationView(_:loops:isStill:)`. Prévia em `scripts/animations-preview.html`.
+Lottie gerada por `scripts/animations.py` (sem fundo, camadas nomeadas pela paleta), embutida em `TablyResourceAnimation.swift` e tocada por `TablyAnimationView(_:loops:isStill:)`. `voices` (fone, onda e citação) é a do Ouvir. Prévia em `scripts/animations-preview.html`.

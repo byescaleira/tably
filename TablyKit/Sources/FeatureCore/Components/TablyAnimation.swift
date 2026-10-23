@@ -12,6 +12,7 @@ public enum TablyAnimation: String, CaseIterable, Sendable {
     case launch
     case posts
     case privacy
+    case voices
     case widgets
 }
 

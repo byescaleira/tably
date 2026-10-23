@@ -5,6 +5,8 @@ import TablyDomain
 @MainActor @Observable
 public final class VoiceLibrary {
     public private(set) var voices: [Voice] = []
+    public private(set) var ownVoices: [OwnVoice] = []
+    public private(set) var generating: Set<String> = []
     public private(set) var models: [VoiceLanguage: VoiceModelState] = [:]
     public private(set) var chosen: [VoiceLanguage: String]
     public private(set) var isLoaded = false
@@ -12,6 +14,8 @@ public final class VoiceLibrary {
     @ObservationIgnored private let engine: any SpeechEngine
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private var tasks: [VoiceLanguage: Task<Void, Never>] = [:]
+    @ObservationIgnored private var completion: Task<Void, Never>?
+    @ObservationIgnored private var standard: [Voice] = []
 
     public init(store: any VoiceStore, engine: any SpeechEngine, defaults: UserDefaults = .standard)
     {
@@ -52,12 +56,92 @@ public final class VoiceLibrary {
         return list.first { $0.id == chosen[language] } ?? list.first
     }
 
+    public var canCreateVoice: Bool { ownVoices.count < OwnVoice.limit }
+
+    public func ownVoice(_ id: String?) -> OwnVoice? {
+        ownVoices.first { $0.id == id }
+    }
+
     public func load() async {
-        voices = await store.voices()
+        standard = await store.voices()
         for language in VoiceLanguage.allCases where tasks[language] == nil {
             models[language] = await engine.modelState(of: language)
         }
+        await reloadOwnVoices()
         isLoaded = true
+        completeOwnVoices()
+    }
+
+    @discardableResult
+    public func completeOwnVoices() -> Task<Void, Never>? {
+        if let completion { return completion }
+        guard nextMissing(skipping: []) != nil else { return nil }
+        let task = Task {
+            var attempted: Set<String> = []
+            while let (voice, language) = nextMissing(skipping: attempted) {
+                attempted.insert("\(voice.id)-\(language.rawValue)")
+                generating.insert(voice.id)
+                try? await engine.cloneVoice(
+                    from: voice.reference, language: language,
+                    to: store.voiceFile(of: voice.id, language: language))
+                await reloadOwnVoices()
+                generating.remove(voice.id)
+            }
+            completion = nil
+        }
+        completion = task
+        return task
+    }
+
+    public func createVoice(named name: String, reference: [Float]) async throws -> OwnVoice {
+        guard canCreateVoice else { throw TablyError.notAllowed }
+        let voice = try await store.createVoice(named: name, reference: reference)
+        generating.insert(voice.id)
+        defer { generating.remove(voice.id) }
+        do {
+            for language in readyLanguages {
+                try await engine.cloneVoice(
+                    from: voice.reference, language: language,
+                    to: store.voiceFile(of: voice.id, language: language))
+            }
+        } catch {
+            try? await store.deleteVoice(voice.id)
+            await reloadOwnVoices()
+            throw error
+        }
+        await reloadOwnVoices()
+        return ownVoice(voice.id) ?? voice
+    }
+
+    public func renameVoice(_ id: String, to name: String) async throws {
+        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { throw TablyError.invalidInput("name") }
+        try await store.renameVoice(id, to: trimmed)
+        await reloadOwnVoices()
+    }
+
+    public func deleteVoice(_ id: String) async {
+        try? await store.deleteVoice(id)
+        await reloadOwnVoices()
+        for (language, chosenID) in chosen where !voices.contains(where: { $0.id == chosenID }) {
+            chosen[language] = nil
+        }
+        saveChosen()
+    }
+
+    private func nextMissing(skipping attempted: Set<String>) -> (OwnVoice, VoiceLanguage)? {
+        for voice in ownVoices {
+            for language in voice.missingLanguages(among: readyLanguages)
+            where !attempted.contains("\(voice.id)-\(language.rawValue)") {
+                return (voice, language)
+            }
+        }
+        return nil
+    }
+
+    private func reloadOwnVoices() async {
+        ownVoices = await store.ownVoices()
+        voices = standard + ownVoices.flatMap(\.voices)
     }
 
     @discardableResult
@@ -70,6 +154,9 @@ public final class VoiceLibrary {
                     Task { @MainActor in self.report(value, for: language) }
                 }
                 models[language] = await engine.modelState(of: language)
+                tasks[language] = nil
+                completeOwnVoices()
+                return
             } catch is CancellationError {
                 models[language] = .missing
             } catch {
@@ -93,6 +180,10 @@ public final class VoiceLibrary {
 
     public func choose(_ voice: Voice) {
         chosen[voice.language] = voice.id
+        saveChosen()
+    }
+
+    private func saveChosen() {
         defaults.set(
             Dictionary(uniqueKeysWithValues: chosen.map { ($0.key.rawValue, $0.value) }),
             forKey: Key.chosen)

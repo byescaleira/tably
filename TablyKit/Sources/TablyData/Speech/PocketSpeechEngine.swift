@@ -66,6 +66,14 @@ import TablyDomain
             _ = try? await manager(for: language)
         }
 
+        func cloneVoice(from reference: URL, language: VoiceLanguage, to file: URL) async throws {
+            let manager = try await manager(for: language)
+            let data = try await manager.cloneVoice(from: reference)
+            try FileManager.default.createDirectory(
+                at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
+            try manager.saveClonedVoice(data, to: file)
+        }
+
         nonisolated func stream(_ requests: [SpeechRequest])
             -> AsyncThrowingStream<SpeechFrame, any Error>
         {

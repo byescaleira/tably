@@ -35,10 +35,6 @@ public struct SpeechFrame: Sendable {
     }
 }
 
-public protocol VoiceStore: Sendable {
-    func voices() async -> [Voice]
-}
-
 public protocol SpeechEngine: Sendable {
     func downloadSize(of language: VoiceLanguage) -> Int
     func modelState(of language: VoiceLanguage) async -> VoiceModelState
@@ -49,16 +45,7 @@ public protocol SpeechEngine: Sendable {
     func speak(_ text: String, voice: Voice) async throws -> SpeechClip
     func warmUp(_ language: VoiceLanguage) async
     func stream(_ requests: [SpeechRequest]) -> AsyncThrowingStream<SpeechFrame, any Error>
-}
-
-public struct MemoryVoiceStore: VoiceStore {
-    private let list: [Voice]
-
-    public init(_ voices: [Voice] = []) {
-        list = voices
-    }
-
-    public func voices() async -> [Voice] { list }
+    func cloneVoice(from reference: URL, language: VoiceLanguage, to file: URL) async throws
 }
 
 public final class MemorySpeechEngine: SpeechEngine {
@@ -66,6 +53,7 @@ public final class MemorySpeechEngine: SpeechEngine {
         var ready: [VoiceLanguage: Int] = [:]
         var failure: TablyError?
         var spoken: [String] = []
+        var cloned: [VoiceLanguage] = []
     }
 
     private let state: Mutex<State>
@@ -113,6 +101,18 @@ public final class MemorySpeechEngine: SpeechEngine {
     }
 
     public func warmUp(_ language: VoiceLanguage) async {}
+
+    public var cloned: [VoiceLanguage] { state.withLock { $0.cloned } }
+
+    public func cloneVoice(from reference: URL, language: VoiceLanguage, to file: URL) async throws
+    {
+        if let failure = state.withLock({ $0.failure }) { throw failure }
+        guard state.withLock({ $0.ready[language] != nil }) else { throw TablyError.missingRecord }
+        try FileManager.default.createDirectory(
+            at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try Data([0]).write(to: file)
+        state.withLock { $0.cloned.append(language) }
+    }
 
     public func stream(_ requests: [SpeechRequest]) -> AsyncThrowingStream<SpeechFrame, any Error> {
         let failure = state.withLock { $0.failure }

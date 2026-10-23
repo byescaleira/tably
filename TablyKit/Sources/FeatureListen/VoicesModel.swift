@@ -22,6 +22,9 @@ public final class VoicesModel {
 
     public let library: VoiceLibrary
     public var deletion: VoiceLanguage?
+    public var renaming: String?
+    public var newName = ""
+    public var voiceDeletion: String?
     public var previewFailed = false
     public private(set) var playing: String?
     public private(set) var preparing: String?
@@ -52,6 +55,45 @@ public final class VoicesModel {
     public var isConfirmingDeletion: Bool {
         get { deletion != nil }
         set { if !newValue { deletion = nil } }
+    }
+
+    public var isRenaming: Bool {
+        get { renaming != nil }
+        set { if !newValue { renaming = nil } }
+    }
+
+    public var isConfirmingVoiceDeletion: Bool {
+        get { voiceDeletion != nil }
+        set { if !newValue { voiceDeletion = nil } }
+    }
+
+    public var canSaveName: Bool {
+        !newName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
+    public func isOwn(_ row: Row) -> Bool { row.voice.ownID != nil }
+
+    public func startRenaming(_ row: Row) {
+        guard let id = row.voice.ownID else { return }
+        newName = row.voice.name
+        renaming = id
+    }
+
+    public func saveName() async {
+        guard let id = renaming, canSaveName else { return }
+        renaming = nil
+        try? await library.renameVoice(id, to: newName)
+    }
+
+    public func confirmVoiceDeletion(of row: Row) {
+        voiceDeletion = row.voice.ownID
+    }
+
+    public func deleteVoiceConfirmed() async {
+        guard let id = voiceDeletion else { return }
+        voiceDeletion = nil
+        if let current = playing ?? preparing, current.hasPrefix(id) { stopPreview() }
+        await library.deleteVoice(id)
     }
 
     public func load() async {

@@ -44,7 +44,7 @@ public struct TablyDatabase: RepositoryProvider {
             credentials: credentials, cache: try CacheStore.open(inMemory: inMemory),
             drafts: inMemory ? MemoryDraftStore() : FileDraftStore.standard(),
             library: try LibraryDatabase.open(inMemory: inMemory, syncs: syncsLibrary),
-            voices: BundledVoiceStore(),
+            voices: inMemory ? MemoryVoiceStore() : voiceStore(),
             speech: inMemory ? MemorySpeechEngine() : speechEngine())
     }
 
@@ -60,6 +60,15 @@ public struct TablyDatabase: RepositoryProvider {
 }
 
 extension TablyDatabase {
+    fileprivate static func voiceStore() -> any VoiceStore {
+        #if DEBUG
+            if UserDefaults.standard.bool(forKey: "tably.developer.sampleVoices") {
+                return SampleVoiceStore.make()
+            }
+        #endif
+        return DeviceVoiceStore.standard()
+    }
+
     fileprivate static func speechEngine() -> any SpeechEngine {
         #if DEBUG
             if UserDefaults.standard.bool(forKey: "tably.developer.sampleVoices") {

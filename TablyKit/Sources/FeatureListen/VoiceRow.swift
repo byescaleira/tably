@@ -25,7 +25,15 @@ struct VoiceRow: View {
         .contextMenu { VoiceMenu(row: row) }
         #if !os(tvOS)
             .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-                if row.state.isReady {
+                if voices.isOwn(row) {
+                    Button(voices.deleteVoiceTitle, systemImage: "trash") {
+                        voices.confirmVoiceDeletion(of: row)
+                    }
+                    .tint(.negative)
+                    Button(voices.renameTitle, systemImage: "pencil") {
+                        voices.startRenaming(row)
+                    }
+                } else if row.state.isReady {
                     Button(voices.deleteTitle, systemImage: "trash") {
                         voices.confirmDeletion(of: row)
                     }
@@ -174,7 +182,13 @@ private struct VoiceMenu: View {
                 voices.activate(row)
             }
         }
-        if row.state.isReady {
+        if voices.isOwn(row) {
+            Button(voices.renameTitle, systemImage: "pencil") { voices.startRenaming(row) }
+            Divider()
+            Button(voices.deleteVoiceTitle, systemImage: "trash", role: .destructive) {
+                voices.confirmVoiceDeletion(of: row)
+            }
+        } else if row.state.isReady {
             Divider()
             Button(voices.deleteTitle, systemImage: "trash", role: .destructive) {
                 voices.confirmDeletion(of: row)

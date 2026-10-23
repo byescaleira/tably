@@ -574,3 +574,11 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
 - **Sincronizar o trecho, não o arquivo de voz:** o arquivo depende do modelo e do idioma; o trecho é a fonte. Cada aparelho gera o seu.
 - **Em três sub-etapas** (motor e lista, criação, sincronização), com parada para o ok entre elas.
 
+## 23/10/2026: etapa 7c.5a (motor e lista das vozes criadas)
+
+- **As vozes criadas ficam dentro de cada idioma, e não numa seção própria:** a escolha é por idioma, então a voz aparece onde é escolhida. Ela tem o ícone de microfone, "Your voice" e só "Ready", sem o tamanho, que é do modelo do idioma.
+- **Renomear com um alerta de campo de texto e apagar com um guia:** apagar tira a voz de todos os idiomas e, se ela estava em uso, o idioma volta para a primeira voz da lista.
+- **A geração para idiomas novos roda em fila, uma de cada vez,** depois de carregar a tela e ao terminar um download. Se uma tentativa falhar, a fila segue com as outras e tenta de novo na próxima abertura.
+- **Criar e falhar não deixa voz pela metade:** se a clonagem de um idioma falha, a voz é apagada e o erro volta para a tela.
+- **Teste de interface com a escolha fixa** (`-tably.voices.chosen <dict/>`), para não depender do que ficou salvo no simulador.
+

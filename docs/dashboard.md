@@ -35,11 +35,11 @@ O banco é um SwiftData local próprio, `TablyLibrary`, separado do cache (`Tabl
 | `ReadEntity` | `key` (`usuario/slug`), `payload` (a `Publication` em JSON), `openedAt`, `progress` (0 a 1) | Um por post: abrir de novo atualiza `openedAt`. Guarda até 500 registros e poda os mais antigos |
 | `LikeEntity` | `key`, `payload`, `likedAt` | Um por post: curtir de novo não duplica, descurtir apaga |
 | `VoteEntity` | `key`, `owner` (id da conta), `direction`, `payload`, `votedAt` | Uma linha por qualificação aceita pelo TabNews. Uma qualificação recusada não entra |
-| `BalanceEntity` (7b.4) | `owner`, `day` (início do dia), `tabcoins`, `tabcash` | Uma por conta por dia: a leitura mais recente do dia substitui a anterior. Guarda 90 dias |
+| `BalanceEntity` (7b.4) | `owner`, `day` (início do dia), `tabcoins`, `tabcash` | Uma por conta por dia: a leitura mais recente do dia substitui a anterior. Guarda os 90 registros mais recentes (90 dias em que o app abriu) |
 
 - **Lido:** o post conta como aberto quando a carga dá certo (`ContentModel.start`); comentários abertos sozinhos não entram. O `progress` é a fração do corpo que já passou pelo pé da tela (o que aparece ao abrir já conta), gravada no máximo a cada 2 s e ao sair, e nunca volta para trás. A partir de 0,9 o post conta como lido até o fim.
 - **Continuar lendo:** posts abertos nos últimos 7 dias com `progress` entre 0,1 e 0,9, do mais recente para o mais antigo. Ao abrir de novo, o post rola até o ponto em que o pé da tela estava.
-- **Saldo:** o `SessionModel` grava um `BalanceEntry` toda vez que a conta carrega (ao abrir o app, ao voltar depois de 10 min e depois de qualificar).
+- **Saldo:** o `SessionModel` grava o saldo do dia toda vez que a conta carrega: ao abrir o app, quando o Início volta depois de 10 min (que recarrega a conta junto com o feed) e depois de uma qualificação aceita.
 - **Por conta:** `VoteEntry` e `BalanceEntry` levam o id da conta (`person.id`), porque cada conta tem o seu. `ReadEntry` e `LikeEntry` são do aparelho.
 - **Apagar:** a Biblioteca tem **Limpar histórico** em Lidos, com guia de confirmação, e **Remover** em cada linha (deslizar, menu de contexto e VoiceOver), sem guia, porque tirar um post da lista é local e se refaz abrindo ou curtindo de novo. Sair da conta não apaga nada.
 
@@ -128,10 +128,10 @@ Não há loja até a fase 11, então tudo isto fica atrás da flag local e remot
 2. **Dados** (`TablyData`): o `LibraryDatabase` com SwiftData (`TablyLibrary`) e os quatro modelos. Testes com banco em memória: poda, um registro por post e por dia, e por conta.
 3. **Navegação** (`FeatureCore`):
    - `AppSection` com cinco casos e `role` (`.prominent` em Você);
-   - `Route.library(LibraryScope)` para "See All";
-   - `TablyNavigation.open(section:)`.
+   - `LibraryScope` e `LibraryState.requestedScope` para o "See All" abrir a Biblioteca no escopo certo;
+   - `navigation.selectedSection` para trocar de aba.
 
-   Teste: `NavigationTests`.
+   Testes: `AppSectionTests`, `DeepLinkTests`.
 4. **Features:**
    - `FeatureHome` (novo): `HomeModel`/`HomeScreen`, com o painel;
    - `FeatureLibrary` (novo): `LibraryModel`/`LibraryScreen`;

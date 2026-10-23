@@ -82,7 +82,7 @@ public final class ComposeModel {
         guard !isRestored else { return }
         isRestored = true
         if let session, session.isLoadingAccount { await session.loadAccount() }
-        ownerID = session?.account?.person.id ?? ""
+        ownerID = session?.account?.person.id ?? (session?.isSignedIn == true ? "?" : "")
         #if DEBUG
             if target == .edit(Self.savedGuidePreview) {
                 isShowingSavedGuide = true

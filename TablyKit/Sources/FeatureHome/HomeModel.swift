@@ -76,8 +76,12 @@ public final class HomeModel {
     }
 
     public func start() async {
-        if let loadedAt, currentDate.timeIntervalSince(loadedAt) < Self.staleInterval { return }
-        await load()
+        guard let loadedAt else {
+            await load()
+            return
+        }
+        guard currentDate.timeIntervalSince(loadedAt) >= Self.staleInterval else { return }
+        await refresh()
     }
 
     public func refresh() async {
@@ -99,7 +103,7 @@ public final class HomeModel {
             }
             loadedAt = currentDate
             phase = .loaded
-            refreshSuggestions()
+            await refreshSuggestions()
         } catch is CancellationError {
         } catch {
             guard current == request else { return }

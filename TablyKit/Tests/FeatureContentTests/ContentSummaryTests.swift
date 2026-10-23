@@ -59,4 +59,10 @@ struct ContentSummaryTests {
         #expect(text.contains("Texto depois"))
         #expect(!text.contains("let x"))
     }
+
+    @Test func theTextStopsAtTheLimit() {
+        let long = String(repeating: "palavra ", count: 2_000)
+        let text = SystemSummarizer.text(of: MarkdownParser.parse(long))
+        #expect(text.count == SystemSummarizer.maximumCharacters)
+    }
 }

@@ -38,28 +38,35 @@ extension HomeModel {
         public var id: String { publication.id }
     }
 
-    func refreshSuggestions() {
+    func refreshSuggestions() async {
         guard isProOn(), let profile, profile.isReady else {
             suggestions = []
             return
         }
-        suggestions = profile.ranked(publications, excluding: knownKeys).map {
-            Suggestion(publication: $0.0, reason: $0.1)
-        }
+        let candidates = publications
+        let excluded = knownKeys.union(highlights.map(\.reference.key))
+        let ranked = await Task.detached(priority: .utility) {
+            profile.ranked(candidates, excluding: excluded)
+        }.value
+        suggestions = ranked.map { Suggestion(publication: $0.0, reason: $0.1) }
     }
 
     private func loadProfile() async {
         guard isProOn(), let library else {
             profile = nil
-            refreshSuggestions()
+            await refreshSuggestions()
             return
         }
         let reads = await library.reads()
-        profile = TasteProfile(
-            likes: likes, reads: reads, votes: votes, now: currentDate,
-            since: defaults.object(forKey: TasteProfile.resetKey) as? Date)
+        let likes = likes
+        let votes = votes
+        let now = currentDate
+        let since = defaults.object(forKey: TasteProfile.resetKey) as? Date
+        profile = await Task.detached(priority: .utility) {
+            TasteProfile(likes: likes, reads: reads, votes: votes, now: now, since: since)
+        }.value
         knownKeys = Set(likes.map(\.reference.key) + reads.map(\.reference.key))
-        refreshSuggestions()
+        await refreshSuggestions()
     }
 
     public func showInLibrary(_ scope: LibraryScope) {

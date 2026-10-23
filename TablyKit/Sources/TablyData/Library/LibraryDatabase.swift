@@ -24,7 +24,19 @@ actor LibraryDatabase: LibraryStore {
     func reads() async -> [ReadingRecord] {
         let descriptor = FetchDescriptor<ReadEntity>(
             sortBy: [SortDescriptor(\.openedAt, order: .reverse)])
-        return ((try? modelContext.fetch(descriptor)) ?? []).compactMap(Self.record)
+        let entities = Self.newestPerKey((try? modelContext.fetch(descriptor)) ?? [], key: \.key)
+        return entities.compactMap(Self.record)
+    }
+
+    func recordRead(_ publication: Publication, openedAt: Date?, progress: Double) async
+        -> ReadingRecord
+    {
+        let existing = await read(publication.reference)
+        let record = ReadingRecord(
+            publication: publication, openedAt: openedAt ?? existing?.openedAt ?? .now,
+            progress: max(progress, existing?.progress ?? 0))
+        await saveRead(record)
+        return record
     }
 
     func read(_ reference: PublicationReference) async -> ReadingRecord? {
@@ -66,7 +78,8 @@ actor LibraryDatabase: LibraryStore {
     func likes() async -> [LikeRecord] {
         let descriptor = FetchDescriptor<LikeEntity>(
             sortBy: [SortDescriptor(\.likedAt, order: .reverse)])
-        return ((try? modelContext.fetch(descriptor)) ?? []).compactMap { entity in
+        let entities = Self.newestPerKey((try? modelContext.fetch(descriptor)) ?? [], key: \.key)
+        return entities.compactMap { entity in
             Self.decode(entity.payload).map { LikeRecord(publication: $0, likedAt: entity.likedAt) }
         }
     }
@@ -75,7 +88,9 @@ actor LibraryDatabase: LibraryStore {
         guard let payload = Self.encode(record.publication) else { return }
         let key = record.reference.key
         let descriptor = FetchDescriptor<LikeEntity>(predicate: #Predicate { $0.key == key })
-        if let entity = try? modelContext.fetch(descriptor).first {
+        let found = (try? modelContext.fetch(descriptor)) ?? []
+        for extra in found.dropFirst() { modelContext.delete(extra) }
+        if let entity = found.first {
             entity.payload = payload
             entity.likedAt = record.likedAt
         } else {
@@ -123,9 +138,13 @@ actor LibraryDatabase: LibraryStore {
     func balances(owner: String) async -> [BalanceRecord] {
         let descriptor = FetchDescriptor<BalanceEntity>(
             predicate: #Predicate { $0.owner == owner }, sortBy: [SortDescriptor(\.day)])
-        return ((try? modelContext.fetch(descriptor)) ?? []).map {
-            BalanceRecord(owner: $0.owner, day: $0.day, tabcoins: $0.tabcoins, tabcash: $0.tabcash)
+        var seen: [Date: BalanceRecord] = [:]
+        for entity in (try? modelContext.fetch(descriptor)) ?? [] {
+            seen[entity.day] = BalanceRecord(
+                owner: entity.owner, day: entity.day, tabcoins: entity.tabcoins,
+                tabcash: entity.tabcash)
         }
+        return seen.values.sorted { $0.day < $1.day }
     }
 
     func saveBalance(_ record: BalanceRecord) async {
@@ -133,7 +152,9 @@ actor LibraryDatabase: LibraryStore {
         let day = record.day
         let descriptor = FetchDescriptor<BalanceEntity>(
             predicate: #Predicate { $0.owner == owner && $0.day == day })
-        if let entity = try? modelContext.fetch(descriptor).first {
+        let found = (try? modelContext.fetch(descriptor)) ?? []
+        for extra in found.dropFirst() { modelContext.delete(extra) }
+        if let entity = found.first {
             entity.tabcoins = record.tabcoins
             entity.tabcash = record.tabcash
         } else {
@@ -153,8 +174,19 @@ actor LibraryDatabase: LibraryStore {
     }
 
     private func readEntity(_ key: String) -> ReadEntity? {
-        let descriptor = FetchDescriptor<ReadEntity>(predicate: #Predicate { $0.key == key })
-        return try? modelContext.fetch(descriptor).first
+        let descriptor = FetchDescriptor<ReadEntity>(
+            predicate: #Predicate { $0.key == key },
+            sortBy: [SortDescriptor(\.openedAt, order: .reverse)])
+        let found = (try? modelContext.fetch(descriptor)) ?? []
+        for extra in found.dropFirst() { modelContext.delete(extra) }
+        return found.first
+    }
+
+    private static func newestPerKey<Entity>(
+        _ entities: [Entity], key: KeyPath<Entity, String>
+    ) -> [Entity] {
+        var seen: Set<String> = []
+        return entities.filter { seen.insert($0[keyPath: key]).inserted }
     }
 
     private static func record(_ entity: ReadEntity) -> ReadingRecord? {

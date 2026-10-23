@@ -24,6 +24,13 @@ import XCTest
             ]
             app.launch()
             let summarize = app.buttons["Summarize"].firstMatch
+            XCTAssertTrue(
+                app.navigationBars.buttons["Share"].firstMatch.waitForExistence(timeout: 30))
+            var swipes = 0
+            while !(summarize.exists && summarize.isHittable) && swipes < 12 {
+                app.swipeDown()
+                swipes += 1
+            }
             XCTAssertTrue(app.reveal(summarize))
             capture("post-summarize")
             summarize.tap()

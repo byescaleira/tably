@@ -467,3 +467,12 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
 - **"Para você" só reordena o que o Início já buscou**, sem chamada nova e sem repetir o que a pessoa já curtiu ou leu.
 - **iCloud só no aparelho e decidido ao abrir o app:** no simulador o CloudKit sem a capacidade derruba o app; ligar a flag pede reabrir o Tably.
 - **Resumos pelo Foundation Models com `@Generable`**, até 3 pontos no idioma do app, sem código; o aviso de que pode errar fica no próprio cartão.
+
+## 23/10/2026: revisão de código da fase 7b
+
+- **Retomar a leitura espera o post de verdade:** o corpo só é medido quando o documento real está na tela (o esqueleto de carga tem altura e disparava a medida cedo), e a rolagem até onde a pessoa parou acontece quando há medida e progresso pendente ao mesmo tempo. O progresso também é salvo ao ir para segundo plano.
+- **Progresso gravado de uma vez:** `LibraryStore.recordRead` lê e grava dentro do mesmo ator, mantendo o maior progresso e o `openedAt` da última abertura; a Biblioteca só é avisada quando o post entra ou sai de "continuar lendo".
+- **Saldo do dia em todos os gatilhos:** voltar ao Início depois de 10 min recarrega a conta, e uma qualificação aceita também; o painel acompanha o saldo novo.
+- **Duplicados de outro aparelho:** a leitura do banco fica com o registro mais novo por post (e por dia, no saldo) e apaga as sobras ao gravar; remover um curtido remove de fato, em vez de alternar.
+- **Perfil de gosto:** só substantivos e nomes, com uma lista de palavras vazias em português e inglês ("Como", "Por que"…), calculado fora da thread principal; "Para você" não repete os destaques logo abaixo.
+- **Rascunho sem dono:** com sessão aberta e a conta ainda sem carregar, o rascunho vai para uma chave que nenhuma conta lista, em vez da chave de quem está sem conta.

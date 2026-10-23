@@ -19,6 +19,7 @@ public final class LibraryState {
     @ObservationIgnored private let now: @Sendable () -> Date
     @ObservationIgnored private var isLoaded = false
     @ObservationIgnored private var progressSavedAt: [String: Date] = [:]
+    @ObservationIgnored private var knownProgress: [String: Double] = [:]
 
     public init(store: any LibraryStore, now: @escaping @Sendable () -> Date = { .now }) {
         self.store = store
@@ -28,7 +29,7 @@ public final class LibraryState {
     public func load() async {
         guard !isLoaded else { return }
         isLoaded = true
-        likedKeys = Set(await store.likes().map(\.reference.key))
+        likedKeys.formUnion(await store.likes().map(\.reference.key))
     }
 
     public func isLiked(_ reference: PublicationReference) -> Bool {
@@ -49,12 +50,10 @@ public final class LibraryState {
 
     public func recordOpen(_ publication: Publication) async -> Double? {
         guard !publication.isComment else { return nil }
-        let saved = await store.read(publication.reference)
-        let progress = saved?.progress ?? 0
-        await store.saveRead(
-            ReadingRecord(publication: publication, openedAt: now(), progress: progress))
+        let record = await store.recordRead(publication, openedAt: now(), progress: 0)
+        knownProgress[publication.reference.key] = record.progress
         revision += 1
-        return ReadingProgress.isInProgress(progress) ? progress : nil
+        return ReadingProgress.isInProgress(record.progress) ? record.progress : nil
     }
 
     public func recordProgress(
@@ -68,13 +67,15 @@ public final class LibraryState {
             return
         }
         progressSavedAt[key] = now()
-        let saved = await store.read(publication.reference)
-        let best = max(progress, saved?.progress ?? 0)
-        guard best != saved?.progress else { return }
-        await store.saveRead(
-            ReadingRecord(
-                publication: publication, openedAt: saved?.openedAt ?? now(), progress: best))
-        revision += 1
+        let before = knownProgress[key] ?? 0
+        guard progress > before else { return }
+        let record = await store.recordRead(publication, openedAt: nil, progress: progress)
+        knownProgress[key] = record.progress
+        if ReadingProgress.isInProgress(before) != ReadingProgress.isInProgress(record.progress)
+            || before < ReadingProgress.started
+        {
+            revision += 1
+        }
     }
 
     public func recordVote(
@@ -100,12 +101,20 @@ public final class LibraryState {
 
     public func votes(owner: String) async -> [VoteRecord] { await store.votes(owner: owner) }
 
+    public func removeLike(_ reference: PublicationReference) async {
+        likedKeys.remove(reference.key)
+        await store.removeLike(reference)
+        revision += 1
+    }
+
     public func removeRead(_ reference: PublicationReference) async {
+        knownProgress[reference.key] = nil
         await store.removeRead(reference)
         revision += 1
     }
 
     public func clearReads() async {
+        knownProgress = [:]
         await store.clearReads()
         revision += 1
     }

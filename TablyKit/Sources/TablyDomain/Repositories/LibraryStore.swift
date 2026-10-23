@@ -5,6 +5,8 @@ public protocol LibraryStore: Sendable {
     func reads() async -> [ReadingRecord]
     func read(_ reference: PublicationReference) async -> ReadingRecord?
     func saveRead(_ record: ReadingRecord) async
+    func recordRead(_ publication: Publication, openedAt: Date?, progress: Double) async
+        -> ReadingRecord
     func removeRead(_ reference: PublicationReference) async
     func clearReads() async
     func likes() async -> [LikeRecord]
@@ -45,6 +47,20 @@ public final class MemoryLibraryStore: LibraryStore {
             let oldest = state.reads.values.sorted { $0.openedAt < $1.openedAt }.prefix(overflow)
             for record in oldest { state.reads[record.reference.key] = nil }
         }
+    }
+
+    public func recordRead(_ publication: Publication, openedAt: Date?, progress: Double) async
+        -> ReadingRecord
+    {
+        let key = publication.reference.key
+        let saved = state.withLock { state in
+            let existing = state.reads[key]
+            return ReadingRecord(
+                publication: publication, openedAt: openedAt ?? existing?.openedAt ?? .now,
+                progress: max(progress, existing?.progress ?? 0))
+        }
+        await saveRead(saved)
+        return saved
     }
 
     public func removeRead(_ reference: PublicationReference) async {

@@ -26,6 +26,8 @@ extension ContentModel {
         await library?.recordProgress(progress, of: publication, force: force)
     }
 
+    public var isReadyForReading: Bool { phase == .loaded && !isUnavailable && hasBody }
+
     public func takeRestoredProgress() -> Double? {
         defer { restoredProgress = nil }
         return restoredProgress
@@ -40,5 +42,6 @@ extension ContentModel {
     func recordVote(_ direction: VoteDirection, on content: Publication) async {
         guard let owner = session?.account?.person.id else { return }
         await library?.recordVote(direction, on: content, owner: owner)
+        await session?.loadAccount()
     }
 }

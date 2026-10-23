@@ -87,7 +87,7 @@ public final class LibraryModel {
 
     public func remove(_ item: Item) async {
         switch shownScope {
-        case .liked: await library.toggleLike(item.publication)
+        case .liked: await library.removeLike(item.publication.reference)
         case .read: await library.removeRead(item.publication.reference)
         case .rated:
             await library.removeVotes(of: item.publication.reference, owner: owner ?? "")

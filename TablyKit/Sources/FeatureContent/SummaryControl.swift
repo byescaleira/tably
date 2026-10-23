@@ -41,10 +41,10 @@ private struct SummaryCard: View {
         VStack(alignment: .leading, spacing: .spaceS) {
             Label(content.summaryTitle, systemImage: "text.append")
                 .font(.rowTitle)
-            ForEach(content.summaryPoints, id: \.self) { point in
+            ForEach(Array(content.summaryPoints.enumerated()), id: \.offset) { _, point in
                 HStack(alignment: .firstTextBaseline, spacing: .spaceS) {
                     Image(systemName: "circle.fill")
-                        .font(.caption2)
+                        .font(.icon(.xs))
                         .foregroundStyle(.secondary)
                         .accessibilityHidden(true)
                     Text(point)

@@ -10,6 +10,7 @@ public struct ContentScreen: View {
     @State private var reading = ReadingLayout()
     @State private var position = ScrollPosition(edge: .top)
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.scenePhase) private var scenePhase
 
     public init() {}
 
@@ -41,7 +42,8 @@ public struct ContentScreen: View {
                                     $0.frame(in: .scrollView)
                                 } action: {
                                     reading.bodyTop = Double($0.minY)
-                                    reading.bodyHeight = Double($0.height)
+                                    reading.bodyHeight =
+                                        content.isReadyForReading ? Double($0.height) : 0
                                 }
                             ContentComments()
                         }
@@ -64,10 +66,19 @@ public struct ContentScreen: View {
                     .onChange(of: reading.progress) { _, progress in
                         Task { await content.readingProgressChanged(progress) }
                     }
-                    .onChange(of: reading.isMeasured) {
+                    .onChange(
+                        of: RestoreKey(
+                            isMeasured: reading.isMeasured,
+                            isPending: content.restoredProgress != nil),
+                        initial: true
+                    ) {
                         guard reading.isMeasured, let progress = content.takeRestoredProgress()
                         else { return }
                         position.scrollTo(y: CGFloat(reading.restoreOffset(for: progress)))
+                    }
+                    .onChange(of: scenePhase) { _, phase in
+                        guard phase == .background else { return }
+                        Task { await content.readingProgressChanged(reading.progress, force: true) }
                     }
                     .onDisappear {
                         Task { await content.readingProgressChanged(reading.progress, force: true) }
@@ -92,6 +103,11 @@ public struct ContentScreen: View {
             .navigationBarTitleDisplayMode(.inline)
         #endif
     }
+}
+
+private struct RestoreKey: Equatable {
+    let isMeasured: Bool
+    let isPending: Bool
 }
 
 private struct ContentToolbar: ToolbarContent {

@@ -183,7 +183,8 @@ struct HomeModelTests {
         }
         var repositories = try TablyDatabase.open(inMemory: true).repositories
         repositories.publications = StubHighlights(
-            result: .success([StubHighlights.post("new", hoursAgo: 1, now: now)]))
+            result: .success(
+                ["a", "b", "c", "new"].map { StubHighlights.post($0, hoursAgo: 1, now: now) }))
         let defaults = try #require(UserDefaults(suiteName: "home-\(UUID().uuidString)"))
         let off = HomeModel(
             repositories: repositories, library: LibraryState(store: store), defaults: defaults,
@@ -205,5 +206,74 @@ struct HomeModelTests {
         defaults.set(now, forKey: TasteProfile.resetKey)
         await on.loadLibrary()
         #expect(on.suggestions.isEmpty)
+    }
+
+    @Test func comingBackAfterTenMinutesReloadsTheAccount() async throws {
+        let clock = Clock(now)
+        let account = CountingAccount()
+        var repositories = try TablyDatabase.open(inMemory: true).repositories
+        repositories.publications = StubHighlights(result: .success([]))
+        repositories.account = account
+        let session = SessionModel(repositories: repositories)
+        await session.apply(.signedIn)
+        let home = HomeModel(
+            repositories: repositories, session: session, now: { clock.now })
+        await home.start()
+        let opened = account.loads
+        clock.advance(by: HomeModel.staleInterval - 1)
+        await home.start()
+        #expect(account.loads == opened)
+        clock.advance(by: 2)
+        await home.start()
+        #expect(account.loads == opened + 1)
+    }
+}
+
+final class Clock: Sendable {
+    private let storage: Mutex<Date>
+
+    init(_ date: Date) {
+        storage = Mutex(date)
+    }
+
+    var now: Date { storage.withLock { $0 } }
+
+    func advance(by seconds: TimeInterval) {
+        storage.withLock { $0 = $0.addingTimeInterval(seconds) }
+    }
+}
+
+final class CountingAccount: AccountRepository {
+    private let count = Mutex(0)
+
+    var loads: Int { count.withLock { $0 } }
+
+    func sessionStates() async -> AsyncStream<SessionState> {
+        AsyncStream { $0.yield(.signedIn) }
+    }
+
+    func currentAccount() async throws -> Account? {
+        count.withLock { $0 += 1 }
+        return Account(person: Person(id: "1", username: "leitora"))
+    }
+
+    func signIn(email: String, password: String) async throws -> Account {
+        throw TablyError.onSave
+    }
+
+    func signOut() async throws {}
+
+    func signUp(username: String, email: String, password: String) async throws {}
+
+    func activate(token: String) async throws {}
+
+    func confirmEmail(token: String) async throws {}
+
+    func requestPasswordReset(email: String) async throws {}
+
+    func resetPassword(token: String, password: String) async throws {}
+
+    func updateProfile(_ changes: ProfileChanges) async throws -> Account {
+        throw TablyError.onSave
     }
 }

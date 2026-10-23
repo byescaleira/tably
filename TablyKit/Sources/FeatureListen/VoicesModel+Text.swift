@@ -15,10 +15,10 @@ extension VoicesModel {
     }
 
     public var storageText: String {
-        let count = library.installed.count
+        let count = library.readyLanguages.count
         guard count > 0 else { return String(appLocalized: "No voices downloaded yet") }
-        let size = Self.size(library.installedSize)
-        return "\(String(appLocalized: "\(count) voices downloaded")) · \(size)"
+        let size = Self.size(library.readySize)
+        return "\(String(appLocalized: "\(count) languages ready")) · \(size)"
     }
 
     public var footer: String {
@@ -28,35 +28,47 @@ extension VoicesModel {
         )
     }
 
-    public var failureTitle: String { String(appLocalized: "Couldn't Load the Voices") }
-
     public var previewFailureTitle: String { String(appLocalized: "Couldn't Play the Preview") }
 
     public var previewFailureMessage: String {
-        String(appLocalized: "Check your connection and try again.")
+        String(appLocalized: "Try again, or remove the download and get the voice again.")
     }
-
-    public var retryTitle: String { String(appLocalized: "Try Again") }
 
     public var okTitle: String { String(appLocalized: "OK") }
 
-    public var failurePlaceholder: VoiceItem {
-        VoiceItem(
-            id: "placeholder-1", name: "Luna", style: "Calm", kind: .character,
-            language: .portuguese, size: 63_000_000)
-    }
-
     public var inUseTitle: String { String(appLocalized: "In Use") }
 
-    public var deleteTitle: String { String(appLocalized: "Delete") }
+    public var deleteTitle: String { String(appLocalized: "Remove Download") }
 
     public var deletionTitle: String {
-        String(appLocalized: "Delete \(deletion?.name ?? "")?")
+        let language = deletion.map(languageTitle) ?? ""
+        return String(appLocalized: "Remove the \(language) Download?")
     }
 
     public var deletionMessage: String {
-        let size = Self.size(deletion?.size ?? 0)
-        return String(appLocalized: "This frees \(size). You can download it again anytime.")
+        let size: Int =
+            if let deletion, case .ready(let size) = library.model(for: deletion) { size } else {
+                0
+            }
+        return String(
+            appLocalized:
+                "This frees \(Self.size(size)). The voices stay and download again when you listen."
+        )
+    }
+
+    public var placeholders: [Row] {
+        [
+            Row(
+                voice: Voice(
+                    id: "placeholder-pt", name: "Tabby", language: .portuguese, kind: .standard,
+                    file: URL(filePath: "/")),
+                state: .missing, isChosen: false),
+            Row(
+                voice: Voice(
+                    id: "placeholder-en", name: "Tabby", language: .english, kind: .standard,
+                    file: URL(filePath: "/")),
+                state: .missing, isChosen: false),
+        ]
     }
 
     public func languageTitle(_ language: VoiceLanguage) -> String {
@@ -64,79 +76,73 @@ extension VoicesModel {
             ?? language.rawValue
     }
 
-    public func detail(of item: VoiceItem) -> String {
-        "\(item.style) · \(kindTitle(item.kind))"
-    }
-
-    public func kindTitle(_ kind: Voice.Kind) -> String {
-        switch kind {
-        case .recording: String(appLocalized: "Recorded voice")
-        case .character: String(appLocalized: "Original character")
+    public func detail(of row: Row) -> String {
+        switch row.voice.kind {
+        case .standard: String(appLocalized: "Standard voice")
+        case .own: String(appLocalized: "Your voice")
         }
     }
 
-    public func status(of item: VoiceItem) -> String {
-        let size = Self.size(item.size)
-        switch item.state {
-        case .available: return size
+    public func status(of row: Row) -> String {
+        switch row.state {
+        case .missing:
+            let size = Self.size(library.downloadSize(of: row.voice.language))
+            return String(appLocalized: "\(size) to download")
         case .downloading(let progress):
             let percent = progress.formatted(.percent.precision(.fractionLength(0)).locale(.app))
             return String(appLocalized: "Downloading · \(percent)")
-        case .installed: return size
-        case .update: return String(appLocalized: "Update available · \(size)")
-        case .failed(let message): return message
+        case .ready(let size):
+            if preparing == row.id { return String(appLocalized: "Preparing the voice…") }
+            return String(appLocalized: "Ready · \(Self.size(size))")
+        case .failed(let message):
+            return message
         }
     }
 
-    public func actionTitle(of item: VoiceItem) -> String {
-        switch item.state {
-        case .available: String(appLocalized: "Download")
+    public func actionTitle(of row: Row) -> String {
+        switch row.state {
+        case .missing: String(appLocalized: "Download")
         case .downloading: String(appLocalized: "Stop Download")
-        case .installed: String(appLocalized: "Use This Voice")
-        case .update: String(appLocalized: "Update")
+        case .ready: String(appLocalized: "Use This Voice")
         case .failed: String(appLocalized: "Try Again")
         }
     }
 
-    public func actionSymbol(of item: VoiceItem) -> String {
-        switch item.state {
-        case .available, .update: "arrow.down.circle"
+    public func actionSymbol(of row: Row) -> String {
+        switch row.state {
+        case .missing: "arrow.down.circle"
         case .downloading: "stop.circle"
-        case .installed: "checkmark.circle"
+        case .ready: "checkmark.circle"
         case .failed: "arrow.clockwise.circle"
         }
     }
 
-    public func previewTitle(of item: VoiceItem) -> String {
-        playing == item.id
+    public func previewTitle(of row: Row) -> String {
+        playing == row.id || preparing == row.id
             ? String(appLocalized: "Stop Preview") : String(appLocalized: "Play Preview")
     }
 
-    public func previewSymbol(of item: VoiceItem) -> String {
-        playing == item.id ? "stop.circle" : "play.circle"
+    public func previewSymbol(of row: Row) -> String {
+        playing == row.id || preparing == row.id ? "stop.circle" : "play.circle"
     }
 
     public func kindSymbol(_ kind: Voice.Kind) -> String {
         switch kind {
-        case .recording: "person.wave.2"
-        case .character: "theatermasks"
+        case .standard: "person.wave.2"
+        case .own: "mic"
         }
     }
 
-    public func accessibilityLabel(of item: VoiceItem) -> String {
-        [item.name, detail(of: item), status(of: item), item.isChosen ? inUseTitle : nil]
+    public func accessibilityLabel(of row: Row) -> String {
+        [row.voice.name, detail(of: row), status(of: row), row.isChosen ? inUseTitle : nil]
             .compactMap { $0 }.joined(separator: ", ")
     }
 
-    public var placeholders: [VoiceItem] {
-        [
-            VoiceItem(
-                id: "placeholder-1", name: "Luna", style: "Calm", kind: .character,
-                language: .portuguese, size: 63_000_000),
-            VoiceItem(
-                id: "placeholder-2", name: "Ada", style: "Clear", kind: .recording,
-                language: .english, size: 62_000_000),
-        ]
+    func previewText(for language: VoiceLanguage) -> String {
+        switch language {
+        case .portuguese: "Olá! Eu vou ler os posts e os comentários do TabNews para você."
+        case .english: "Hi! I'll read TabNews posts and comments out loud for you."
+        }
     }
 
     static func size(_ bytes: Int) -> String {

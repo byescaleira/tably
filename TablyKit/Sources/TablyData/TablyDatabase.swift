@@ -19,7 +19,7 @@ public struct TablyDatabase: RepositoryProvider {
         drafts: any DraftStore = MemoryDraftStore(),
         library: any LibraryStore = MemoryLibraryStore(),
         voices: any VoiceStore = MemoryVoiceStore(),
-        speech: any SpeechEngine = SilentSpeechEngine()
+        speech: any SpeechEngine = MemorySpeechEngine()
     ) {
         session = SessionStore(credentials: credentials)
         let gateway = TabNewsGateway(client: client, session: session)
@@ -44,8 +44,8 @@ public struct TablyDatabase: RepositoryProvider {
             credentials: credentials, cache: try CacheStore.open(inMemory: inMemory),
             drafts: inMemory ? MemoryDraftStore() : FileDraftStore.standard(),
             library: try LibraryDatabase.open(inMemory: inMemory, syncs: syncsLibrary),
-            voices: inMemory ? MemoryVoiceStore() : voiceStore(),
-            speech: inMemory ? SilentSpeechEngine() : speechEngine())
+            voices: BundledVoiceStore(),
+            speech: inMemory ? MemorySpeechEngine() : speechEngine())
     }
 
     public var repositories: Repositories {
@@ -60,28 +60,16 @@ public struct TablyDatabase: RepositoryProvider {
 }
 
 extension TablyDatabase {
-    fileprivate static func voiceStore() -> any VoiceStore {
+    fileprivate static func speechEngine() -> any SpeechEngine {
         #if DEBUG
-            let defaults = UserDefaults.standard
-            if defaults.bool(forKey: "tably.developer.sampleVoices") {
-                return MemoryVoiceStore(catalog: .sample, installed: VoiceCatalog.sampleInstalled)
-            }
-            if let address = defaults.string(forKey: "tably.developer.voiceCatalog"),
-                let url = URL(string: address)
-            {
-                return FileVoiceStore.standard(catalogURL: url)
+            if UserDefaults.standard.bool(forKey: "tably.developer.sampleVoices") {
+                return MemorySpeechEngine(ready: [.english: 275_000_000])
             }
         #endif
-        return FileVoiceStore.standard()
-    }
-}
-
-extension TablyDatabase {
-    fileprivate static func speechEngine() -> any SpeechEngine {
         #if canImport(FluidAudio)
-            PocketSpeechEngine()
+            return PocketSpeechEngine.standard()
         #else
-            SilentSpeechEngine()
+            return MemorySpeechEngine()
         #endif
     }
 }

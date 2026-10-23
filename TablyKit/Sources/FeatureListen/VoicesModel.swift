@@ -5,18 +5,28 @@ import TablyDomain
 
 @MainActor @Observable
 public final class VoicesModel {
+    public struct Row: Identifiable, Hashable {
+        public let voice: Voice
+        public let state: VoiceModelState
+        public let isChosen: Bool
+
+        public var id: String { voice.id }
+    }
+
     public struct Shelf: Identifiable, Hashable {
         public let language: VoiceLanguage
-        public let items: [VoiceItem]
+        public let rows: [Row]
 
         public var id: VoiceLanguage { language }
     }
 
     public let library: VoiceLibrary
-    public var deletion: VoiceItem?
+    public var deletion: VoiceLanguage?
     public var previewFailed = false
     public private(set) var playing: String?
+    public private(set) var preparing: String?
     @ObservationIgnored private let player: any PreviewPlaying
+    @ObservationIgnored private var previewTask: Task<Void, Never>?
 
     public init(library: VoiceLibrary, player: (any PreviewPlaying)? = nil) {
         self.library = library
@@ -24,20 +34,20 @@ public final class VoicesModel {
     }
 
     public var shelves: [Shelf] {
-        let items = library.items
-        return VoiceLanguage.allCases.compactMap { language in
-            let voices = items.filter { $0.language == language }
-            return voices.isEmpty ? nil : Shelf(language: language, items: voices)
+        VoiceLanguage.allCases.compactMap { language in
+            let voices = library.voices(for: language)
+            guard !voices.isEmpty else { return nil }
+            let state = library.model(for: language)
+            let chosen = library.chosenVoice(for: language)?.id
+            return Shelf(
+                language: language,
+                rows: voices.map {
+                    Row(voice: $0, state: state, isChosen: state.isReady && $0.id == chosen)
+                })
         }
     }
 
-    public var isLoading: Bool {
-        library.phase == .loading || (library.phase == .idle && library.catalog == nil)
-    }
-
-    public var failure: String? {
-        if case .failed(let message) = library.phase { message } else { nil }
-    }
+    public var isLoading: Bool { !library.isLoaded }
 
     public var isConfirmingDeletion: Bool {
         get { deletion != nil }
@@ -48,51 +58,66 @@ public final class VoicesModel {
         await library.load()
     }
 
-    public func refresh() async {
-        await library.load(refresh: true)
-    }
-
     @discardableResult
-    public func activate(_ item: VoiceItem) -> Task<Void, Never>? {
-        switch item.state {
-        case .available, .update, .failed:
-            return item.voice.flatMap { library.install($0) }
-        case .installed:
-            library.choose(item.id)
+    public func activate(_ row: Row) -> Task<Void, Never>? {
+        switch row.state {
+        case .missing, .failed:
+            return library.download(row.voice.language)
         case .downloading:
-            library.cancel(item.id)
+            library.cancel(row.voice.language)
+        case .ready:
+            library.choose(row.voice)
         }
         return nil
     }
 
-    public func togglePreview(_ item: VoiceItem) {
-        if playing == item.id {
-            player.stop()
-            playing = nil
+    public func togglePreview(_ row: Row) {
+        if playing == row.id || preparing == row.id {
+            stopPreview()
             return
         }
-        guard let url = item.voice?.preview.url else { return }
-        playing = item.id
-        player.play(url) { [weak self] succeeded in
-            guard let self, playing == item.id else { return }
-            playing = nil
-            if !succeeded { previewFailed = true }
+        stopPreview()
+        preparing = row.id
+        let text = previewText(for: row.voice.language)
+        previewTask = Task {
+            do {
+                let clip = try await library.speak(text, with: row.voice)
+                guard !Task.isCancelled else { return }
+                preparing = nil
+                playing = row.id
+                player.play(clip.audio) { succeeded in
+                    guard self.playing == row.id else { return }
+                    self.playing = nil
+                    if !succeeded { self.previewFailed = true }
+                }
+            } catch {
+                guard !Task.isCancelled else { return }
+                preparing = nil
+                previewFailed = true
+            }
         }
     }
 
     public func stopPreview() {
+        previewTask?.cancel()
+        previewTask = nil
         player.stop()
         playing = nil
+        preparing = nil
     }
 
-    public func confirmDeletion(of item: VoiceItem) {
-        deletion = item
+    public func confirmDeletion(of row: Row) {
+        deletion = row.voice.language
     }
 
     public func deleteConfirmed() async {
-        guard let item = deletion else { return }
+        guard let language = deletion else { return }
         deletion = nil
-        if playing == item.id { stopPreview() }
-        await library.delete(item.id)
+        if shelves.first(where: { $0.language == language })?.rows.contains(where: {
+            $0.id == playing || $0.id == preparing
+        }) == true {
+            stopPreview()
+        }
+        await library.deleteModel(language)
     }
 }

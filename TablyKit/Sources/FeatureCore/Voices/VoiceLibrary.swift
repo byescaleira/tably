@@ -4,29 +4,20 @@ import TablyDomain
 
 @MainActor @Observable
 public final class VoiceLibrary {
-    public enum Phase: Equatable, Sendable {
-        case idle, loading, loaded
-        case failed(String)
-    }
-
-    public private(set) var phase: Phase = .idle
-    public private(set) var catalog: VoiceCatalog?
-    public private(set) var installed: [String: InstalledVoice] = [:]
-    public private(set) var downloads: [String: Double] = [:]
-    public private(set) var failures: [String: String] = [:]
+    public private(set) var voices: [Voice] = []
+    public private(set) var models: [VoiceLanguage: VoiceModelState] = [:]
     public private(set) var chosen: [VoiceLanguage: String]
+    public private(set) var isLoaded = false
     @ObservationIgnored private let store: any VoiceStore
+    @ObservationIgnored private let engine: any SpeechEngine
     @ObservationIgnored private let defaults: UserDefaults
-    @ObservationIgnored private let appVersion: AppVersion?
-    @ObservationIgnored private var tasks: [String: Task<Void, Never>] = [:]
+    @ObservationIgnored private var tasks: [VoiceLanguage: Task<Void, Never>] = [:]
 
-    public init(
-        store: any VoiceStore, defaults: UserDefaults = .standard,
-        appVersion: AppVersion? = VoiceLibrary.bundleVersion
-    ) {
+    public init(store: any VoiceStore, engine: any SpeechEngine, defaults: UserDefaults = .standard)
+    {
         self.store = store
+        self.engine = engine
         self.defaults = defaults
-        self.appVersion = appVersion
         let saved = defaults.dictionary(forKey: Key.chosen) as? [String: String] ?? [:]
         chosen = Dictionary(
             uniqueKeysWithValues: saved.compactMap { language, id in
@@ -34,98 +25,88 @@ public final class VoiceLibrary {
             })
     }
 
-    public nonisolated static var bundleVersion: AppVersion? {
-        (Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String).flatMap(
-            AppVersion.init)
-    }
-
-    public var items: [VoiceItem] {
-        VoiceItem.shelf(
-            catalog: catalog?.available(on: appVersion) ?? [], installed: installed,
-            downloads: downloads, failures: failures, chosen: chosen)
-    }
-
-    public var installedSize: Int { installed.values.reduce(0) { $0 + $1.size } }
-
-    public func chosenVoice(for language: VoiceLanguage) -> InstalledVoice? {
-        chosen[language].flatMap { installed[$0] }
-    }
-
-    public func load(refresh: Bool = false) async {
-        if catalog == nil { phase = .loading }
-        installed = Dictionary(
-            uniqueKeysWithValues: await store.installed().map { ($0.id, $0) })
-        for voice in installed.values.sorted(by: { $0.installedAt < $1.installedAt })
-        where chosenVoice(for: voice.language) == nil {
-            choose(voice.id, for: voice.language)
+    public var readySize: Int {
+        models.values.reduce(0) { total, state in
+            if case .ready(let size) = state { total + size } else { total }
         }
-        do {
-            catalog = try await store.catalog(refresh: refresh)
-            phase = .loaded
-        } catch {
-            if catalog == nil { phase = .failed(Self.message(for: error)) }
+    }
+
+    public var readyLanguages: [VoiceLanguage] {
+        VoiceLanguage.allCases.filter { models[$0]?.isReady == true }
+    }
+
+    public func voices(for language: VoiceLanguage) -> [Voice] {
+        voices.filter { $0.language == language }
+    }
+
+    public func model(for language: VoiceLanguage) -> VoiceModelState {
+        models[language] ?? .missing
+    }
+
+    public func downloadSize(of language: VoiceLanguage) -> Int {
+        engine.downloadSize(of: language)
+    }
+
+    public func chosenVoice(for language: VoiceLanguage) -> Voice? {
+        let list = voices(for: language)
+        return list.first { $0.id == chosen[language] } ?? list.first
+    }
+
+    public func load() async {
+        voices = await store.voices()
+        for language in VoiceLanguage.allCases where tasks[language] == nil {
+            models[language] = await engine.modelState(of: language)
         }
+        isLoaded = true
     }
 
     @discardableResult
-    public func install(_ voice: Voice) -> Task<Void, Never>? {
-        guard let phonemizer = catalog?.phonemizer, tasks[voice.id] == nil else { return nil }
-        failures[voice.id] = nil
-        downloads[voice.id] = 0
-        let task = Task { [store] in
+    public func download(_ language: VoiceLanguage) -> Task<Void, Never>? {
+        guard tasks[language] == nil else { return nil }
+        models[language] = .downloading(0)
+        let task = Task { [engine] in
             do {
-                let installed = try await store.install(voice, phonemizer: phonemizer) { value in
-                    Task { @MainActor in self.report(value, for: voice.id) }
+                try await engine.downloadModel(for: language) { value in
+                    Task { @MainActor in self.report(value, for: language) }
                 }
-                finish(installed)
+                models[language] = await engine.modelState(of: language)
             } catch is CancellationError {
-                downloads[voice.id] = nil
+                models[language] = .missing
             } catch {
-                downloads[voice.id] = nil
-                failures[voice.id] = Self.message(for: error)
+                models[language] = .failed(Self.message(for: error))
             }
-            tasks[voice.id] = nil
+            tasks[language] = nil
         }
-        tasks[voice.id] = task
+        tasks[language] = task
         return task
     }
 
-    public func cancel(_ id: String) {
-        tasks[id]?.cancel()
+    public func cancel(_ language: VoiceLanguage) {
+        tasks[language]?.cancel()
     }
 
-    public func delete(_ id: String) async {
-        cancel(id)
-        try? await store.delete(id)
-        guard let removed = installed.removeValue(forKey: id) else { return }
-        if chosen[removed.language] == id {
-            choose(
-                installed.values.first { $0.language == removed.language }?.id,
-                for: removed.language)
-        }
+    public func deleteModel(_ language: VoiceLanguage) async {
+        cancel(language)
+        try? await engine.deleteModel(for: language)
+        models[language] = await engine.modelState(of: language)
     }
 
-    public func choose(_ id: String) {
-        guard let voice = installed[id] else { return }
-        choose(id, for: voice.language)
-    }
-
-    private func choose(_ id: String?, for language: VoiceLanguage) {
-        chosen[language] = id
+    public func choose(_ voice: Voice) {
+        chosen[voice.language] = voice.id
         defaults.set(
             Dictionary(uniqueKeysWithValues: chosen.map { ($0.key.rawValue, $0.value) }),
             forKey: Key.chosen)
     }
 
-    private func report(_ value: Double, for id: String) {
-        guard let current = downloads[id], value >= current + 0.01 || value >= 1 else { return }
-        downloads[id] = min(value, 1)
+    public func speak(_ text: String, with voice: Voice) async throws -> SpeechClip {
+        try await engine.speak(text, voice: voice)
     }
 
-    private func finish(_ voice: InstalledVoice) {
-        downloads[voice.id] = nil
-        installed[voice.id] = voice
-        if chosenVoice(for: voice.language) == nil { choose(voice.id, for: voice.language) }
+    private func report(_ value: Double, for language: VoiceLanguage) {
+        guard case .downloading(let current) = models[language],
+            value >= current + 0.01 || value >= 1
+        else { return }
+        models[language] = .downloading(min(value, 1))
     }
 
     private static func message(for error: any Error) -> String {

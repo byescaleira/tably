@@ -5,47 +5,118 @@ import TablyDomain
     import FluidAudio
 
     actor PocketSpeechEngine: SpeechEngine {
-        private let directory: URL?
-        private let precision: PocketTtsPrecision
+        private let directory: URL
+        private let precision: PocketTtsPrecision = .int8
         private var managers: [VoiceLanguage: PocketTtsManager] = [:]
 
-        init(directory: URL? = nil, precision: PocketTtsPrecision = .int8) {
+        init(directory: URL) {
             self.directory = directory
-            self.precision = precision
         }
 
-        func prepare(_ language: VoiceLanguage) async throws {
-            _ = try await manager(for: language)
+        static func standard() -> PocketSpeechEngine {
+            let base =
+                FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)
+                .first ?? FileManager.default.temporaryDirectory
+            try? FileManager.default.removeItem(at: base.appending(path: "fluidaudio"))
+            return PocketSpeechEngine(
+                directory: base.appending(path: "Voices", directoryHint: .isDirectory))
         }
 
-        func clone(_ audio: URL, language: VoiceLanguage, into file: URL) async throws {
-            let manager = try await manager(for: language)
-            try await manager.cloneVoiceToFile(from: audio, to: file)
-        }
-
-        func speak(_ text: String, language: VoiceLanguage, voice: SpeechVoice) async throws
-            -> SpeechClip
-        {
-            let manager = try await manager(for: language)
-            let audio: Data
-            switch voice {
-            case .bundled(let name):
-                audio = try await manager.synthesize(text: text, voice: name)
-            case .cloned(let file):
-                let data = try manager.loadClonedVoice(from: file)
-                audio = try await manager.synthesize(text: text, voiceData: data)
+        nonisolated func downloadSize(of language: VoiceLanguage) -> Int {
+            switch language {
+            case .portuguese: 1_560_000_000
+            case .english: 433_000_000
             }
+        }
+
+        func modelState(of language: VoiceLanguage) async -> VoiceModelState {
+            guard isComplete(language) else { return .missing }
+            return .ready(size: Self.size(of: languageRoot(language)))
+        }
+
+        func downloadModel(
+            for language: VoiceLanguage, progress: @escaping @Sendable (Double) -> Void
+        ) async throws {
+            try FileManager.default.createDirectory(
+                at: directory, withIntermediateDirectories: true)
+            excludeFromBackup()
+            _ = try await PocketTtsResourceDownloader.ensureModels(
+                language: language.pocketLanguage, directory: directory, precision: precision
+            ) { update in
+                progress(min(max(update.fractionCompleted, 0), 0.99))
+            }
+            try Task.checkCancellation()
+            removeExampleVoices(language)
+            progress(1)
+        }
+
+        func deleteModel(for language: VoiceLanguage) async throws {
+            managers[language] = nil
+            try? FileManager.default.removeItem(at: languageRoot(language))
+        }
+
+        func speak(_ text: String, voice: Voice) async throws -> SpeechClip {
+            let manager = try await manager(for: voice.language)
+            let data = try manager.loadClonedVoice(from: voice.file)
+            let audio = try await manager.synthesize(text: text, voiceData: data)
             return SpeechClip(audio: audio, duration: WaveInfo(audio)?.duration ?? 0)
         }
 
         private func manager(for language: VoiceLanguage) async throws -> PocketTtsManager {
             if let manager = managers[language] { return manager }
+            guard isComplete(language) else { throw TablyError.missingRecord }
             let manager = PocketTtsManager(
                 language: language.pocketLanguage, directory: directory, precision: precision,
                 computeUnits: .avoidNeuralEngine)
             try await manager.initialize()
             managers[language] = manager
             return manager
+        }
+
+        private func isComplete(_ language: VoiceLanguage) -> Bool {
+            let root = languageRoot(language)
+            return ModelNames.PocketTTS.requiredModels(precision: precision).allSatisfy {
+                FileManager.default.fileExists(
+                    atPath: root.appending(path: $0).path(percentEncoded: false))
+            }
+        }
+
+        private func languageRoot(_ language: VoiceLanguage) -> URL {
+            directory
+                .appending(path: PocketTtsConstants.defaultModelsSubdirectory)
+                .appending(path: Repo.pocketTts.folderName)
+                .appending(path: language.pocketLanguage.repoSubdirectory)
+        }
+
+        private func removeExampleVoices(_ language: VoiceLanguage) {
+            let constants = languageRoot(language).appending(path: "constants_bin")
+            let files =
+                (try? FileManager.default.contentsOfDirectory(
+                    at: constants, includingPropertiesForKeys: nil)) ?? []
+            for file in files where file.pathExtension == "safetensors" {
+                try? FileManager.default.removeItem(at: file)
+            }
+        }
+
+        private func excludeFromBackup() {
+            var values = URLResourceValues()
+            values.isExcludedFromBackup = true
+            var folder = directory
+            try? folder.setResourceValues(values)
+        }
+
+        private static func size(of folder: URL) -> Int {
+            let keys: Set<URLResourceKey> = [.totalFileAllocatedSizeKey, .isRegularFileKey]
+            guard
+                let items = FileManager.default.enumerator(
+                    at: folder, includingPropertiesForKeys: Array(keys))
+            else { return 0 }
+            var total = 0
+            for case let item as URL in items {
+                let values = try? item.resourceValues(forKeys: keys)
+                if values?.isRegularFile == true { total += values?.totalFileAllocatedSize ?? 0 }
+            }
+            return total
         }
     }
 

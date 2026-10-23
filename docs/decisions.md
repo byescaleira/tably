@@ -536,3 +536,13 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
   - Chatterbox Multilingual: 2,2 GB e abaixo do tempo real.
 - **Neste Mac, o caminho pela GPU falha no Core ML** (erro "E5RT" no macOS 26 com M1 Pro). No iPhone, CPU e GPU funcionaram.
 - **O Voice Lab saiu depois das medições:** era uma tela de desenvolvedor fora do padrão de design, e as medições ficaram na spec. A tela de vozes da 7c.4 substitui o uso dela.
+
+## 23/10/2026: etapa 7c.4a (voz padrão e download do modelo)
+
+- **A voz padrão vai dentro do app, e o modelo não:** os dois arquivos da voz somam 1 MB; os modelos, de 433 MB a 1,56 GB por idioma, são baixados quando a pessoa pede (pedido do usuário: o app não pode subir com mais de 2 GB).
+- **Download pelo próprio FluidAudio:** em disco, com retomada e progresso, para `Application Support/Voices`, fora do backup. Depois do download, o app apaga as vozes de exemplo do pacote.
+- **O estado é por idioma:** a linha de cada voz mostra o estado do modelo do idioma dela. "Remove Download" apaga o modelo; a voz continua na lista e baixa de novo quando a pessoa ouvir.
+- **A prévia é gerada no aparelho:** não há arquivo de prévia para hospedar, e a prévia já é a voz que a pessoa vai ouvir.
+- **Saíram o catálogo da VPS, o leitor de zip, o transporte de download e as ferramentas Piper:** ficaram sem uso com o Pocket TTS.
+- **O app apaga a pasta `fluidaudio` do teste técnico:** os modelos baixados nos builds de desenvolvimento ficavam lá, com uns 2,4 GB.
+- **A voz padrão se chama Tabby** (decisão do usuário): um personagem original com a voz do Rafael, sem o nome dele. A ideia de um personagem que lembrasse o Filipe Deschamps ficou de fora porque passaria a impressão de ser a voz dele, ou um endosso.

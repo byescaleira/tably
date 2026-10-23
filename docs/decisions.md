@@ -564,5 +564,5 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
   - o autor era só um texto.
 - **O novo cabeçalho** usa a largura em duas linhas de cápsulas, e o autor vira uma linha com avatar.
 - **O total de comentários saiu da linha de metadados e virou ação:** leva até a discussão.
-- **Confete ao dar um tabcoin** (pedido do usuário): aparece no toque, junto com o total otimista, e não espera a resposta do servidor. Só no voto para cima. O háptico é leve e não de sucesso, porque o voto ainda pode ser recusado.
+- **Confete ao dar um tabcoin** (pedido do usuário; depois, também a pedido dele, passou de chuva pela tela a explosão saindo do botão ▲): aparece no toque, junto com o total otimista, e não espera a resposta do servidor. Só no voto para cima. O háptico é leve e não de sucesso, porque o voto ainda pode ser recusado.
 

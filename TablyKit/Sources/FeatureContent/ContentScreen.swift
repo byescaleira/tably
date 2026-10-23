@@ -97,9 +97,7 @@ public struct ContentScreen: View {
                 }
             }
         }
-        .overlay {
-            ConfettiRain(trigger: content.celebrations).ignoresSafeArea()
-        }
+        .confetti(trigger: content.celebrations, from: content.celebratedID)
         .sensoryFeedback(.impact(weight: .light), trigger: content.celebrations)
         .background(.groupedBackground)
         .fontDesign(.rounded)
@@ -245,6 +243,12 @@ private struct ContentParticipation: ViewModifier {
                     guard UserDefaults.standard.bool(forKey: "tably.developer.sampleVoteError")
                     else { return }
                     content.previewVoteErrors()
+                }
+                .task(id: content.votablePostID) {
+                    guard UserDefaults.standard.bool(forKey: "tably.developer.sampleCelebration")
+                    else { return }
+                    try? await Task.sleep(for: .seconds(2))
+                    content.previewCelebration()
                 }
             #endif
     }

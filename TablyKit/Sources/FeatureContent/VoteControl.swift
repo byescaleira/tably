@@ -95,8 +95,22 @@ private struct VoteButton: View {
         }
         .buttonStyle(.plain)
         .foregroundStyle(appTint)
+        .modifier(VoteConfettiSource(id: id, isOn: direction == .up))
         .disabled(content.isSendingVote(on: id))
         .accessibilityLabel(direction.title)
         .accessibilityValue(content.tabcoinsText(on: id))
+    }
+}
+
+private struct VoteConfettiSource: ViewModifier {
+    let id: String
+    let isOn: Bool
+
+    func body(content: Content) -> some View {
+        if isOn {
+            content.confettiSource(id)
+        } else {
+            content
+        }
     }
 }

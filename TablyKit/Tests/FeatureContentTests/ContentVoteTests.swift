@@ -65,6 +65,7 @@ struct ContentVoteTests {
         #expect(content.voteErrorText(on: "1") == nil)
         #expect(!content.isSendingVote(on: "1"))
         #expect(content.celebrations == 1)
+        #expect(content.celebratedID == "1")
     }
 
     @Test func aRefusedVoteGoesBackAndSaysWhy() async throws {

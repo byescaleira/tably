@@ -33,6 +33,7 @@ public struct LibraryScreen: View {
             await library.load()
         }
         .sheet(isPresented: $library.isConfirmingClear) { ClearHistoryGuide() }
+        .onChange(of: library.requestedScope, initial: true) { library.applyRequestedScope() }
     }
 }
 

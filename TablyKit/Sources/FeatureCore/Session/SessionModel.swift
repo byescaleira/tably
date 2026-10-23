@@ -1,3 +1,4 @@
+import Foundation
 import Observation
 import TablyDomain
 
@@ -17,9 +18,11 @@ public final class SessionModel {
     @ObservationIgnored private var isSigningOut = false
     @ObservationIgnored private var accountRequest = 0
     @ObservationIgnored private var wantsSignIn = false
+    @ObservationIgnored private let now: @Sendable () -> Date
 
-    public init(repositories: Repositories) {
+    public init(repositories: Repositories, now: @escaping @Sendable () -> Date = { .now }) {
         self.repositories = repositories
+        self.now = now
     }
 
     public var isSignedIn: Bool { state == .signedIn }
@@ -66,6 +69,12 @@ public final class SessionModel {
             let loaded = try await repositories.account.currentAccount()
             guard current == accountRequest else { return }
             account = loaded
+            if let person = loaded?.person {
+                await repositories.library.saveBalance(
+                    BalanceRecord(
+                        owner: person.id, day: BalanceTrend.day(of: now()),
+                        tabcoins: person.tabcoins ?? 0, tabcash: person.tabcash ?? 0))
+            }
         } catch is CancellationError {
         } catch {
             guard current == accountRequest, state == .signedIn else { return }

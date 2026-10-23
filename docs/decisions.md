@@ -451,3 +451,11 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
 - **Novo post só em Publicar:** saiu da barra do Feed (o que também resolve a ordem da barra apontada na revisão da 7b.1) e da seção Atividade de Você, que deixou de existir.
 - **Rascunhos no TabNews dentro da aba:** a lista virou a seção "On TabNews"; o guia de rascunho salvo leva à aba Publicar.
 - **Apple TV sem Publicar:** a aba some no tvOS (a TV só lê).
+
+## 22/10/2026: etapa 7b.4, painel do Início
+
+- **O saldo de cada dia é gravado ao carregar a conta** (`SessionModel.loadAccount`), um registro por conta por dia, 90 dias; a variação compara com o registro de 7 dias atrás (ou com o primeiro, enquanto não houver uma semana).
+- **Evolução em barras com Swift Charts**, só a partir de 3 dias registrados nos últimos 14; nos tamanhos de acessibilidade o eixo mostra uma data por semana e menos marcas de valor.
+- **"See All" leva ao escopo certo da Biblioteca:** o Início pede o escopo pelo `LibraryState.requestedScope` e muda de aba; o escopo (`LibraryScope`) foi para o `FeatureCore`.
+- **Painel de amostra em Debug** (`tably://developer/home-sample`), para conferir o desenho com conta sem uma conta real.
+- **`tably://publish` na Apple TV abre o Início**, já que a aba não existe lá.

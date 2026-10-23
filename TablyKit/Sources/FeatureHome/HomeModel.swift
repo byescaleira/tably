@@ -21,21 +21,26 @@ public final class HomeModel {
 
     public private(set) var publications: [Publication] = []
     public private(set) var phase = Phase.loading
-    public private(set) var continuing: [ReadingRecord] = []
+    public internal(set) var continuing: [ReadingRecord] = []
+    public internal(set) var trend = BalanceTrend(records: [])
+    public internal(set) var votes: [VoteRecord] = []
+    public internal(set) var likes: [LikeRecord] = []
     @ObservationIgnored private let repositories: Repositories
     @ObservationIgnored private let session: SessionModel?
-    @ObservationIgnored private let library: LibraryState?
+    @ObservationIgnored let library: LibraryState?
+    @ObservationIgnored let samplePerson: Person?
     @ObservationIgnored private let now: @Sendable () -> Date
     @ObservationIgnored private var loadedAt: Date?
     @ObservationIgnored private var request = 0
 
     public init(
         repositories: Repositories, session: SessionModel? = nil, library: LibraryState? = nil,
-        now: @escaping @Sendable () -> Date = { .now }
+        samplePerson: Person? = nil, now: @escaping @Sendable () -> Date = { .now }
     ) {
         self.repositories = repositories
         self.session = session
         self.library = library
+        self.samplePerson = samplePerson
         self.now = now
     }
 
@@ -43,11 +48,11 @@ public final class HomeModel {
 
     public var isLoading: Bool { phase == .loading }
 
-    public var isSignedIn: Bool { session?.isSignedIn ?? false }
+    public var isSignedIn: Bool { samplePerson != nil || session?.isSignedIn == true }
 
-    public var person: Person? { session?.account?.person }
+    public var person: Person? { samplePerson ?? session?.account?.person }
 
-    public var isLoadingBalance: Bool { session?.isLoadingAccount ?? false }
+    public var isLoadingBalance: Bool { samplePerson == nil && session?.isLoadingAccount == true }
 
     public var highlights: [Publication] {
         if isLoading { return Self.placeholders }
@@ -56,16 +61,6 @@ public final class HomeModel {
             return currentDate.timeIntervalSince(date) < Self.highlightWindow
         }
         return Array((today.isEmpty ? publications : today).prefix(Self.highlightCount))
-    }
-
-    public static let continuingCount = 3
-
-    public var libraryRevision: Int { library?.revision ?? 0 }
-
-    public var shownContinuing: [ReadingRecord] { Array(continuing.prefix(Self.continuingCount)) }
-
-    public func loadContinuing() async {
-        continuing = await library?.continuing() ?? []
     }
 
     public var failure: TablyError? {

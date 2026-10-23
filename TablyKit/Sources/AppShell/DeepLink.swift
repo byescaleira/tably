@@ -21,7 +21,7 @@ enum DeepLink: Equatable {
         case "library":
             self = .section(.library)
         case "publish":
-            self = .section(.publish)
+            self = AppSection.tabs.contains(.publish) ? .section(.publish) : .section(.home)
         case "settings":
             self = .section(.account)
         case "account":
@@ -54,6 +54,8 @@ enum DeepLink: Equatable {
                 self = .route(.compose(.edit(ComposeModel.savedGuidePreview)), in: .home)
             case "developer" where path == "own-profile":
                 self = .route(.ownProfilePreview, in: .account)
+            case "developer" where path == "home-sample":
+                self = .route(.homePreview, in: .home)
             case "developer" where path == "compose-long":
                 self = .route(
                     .compose(.reply(parentID: ComposeModel.longPreviewParent, author: "filipe")),

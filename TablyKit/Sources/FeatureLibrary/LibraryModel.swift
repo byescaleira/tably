@@ -5,11 +5,7 @@ import TablyDomain
 
 @MainActor @Observable
 public final class LibraryModel {
-    public enum Scope: String, CaseIterable, Identifiable, Sendable {
-        case liked, read, rated
-
-        public var id: String { rawValue }
-    }
+    public typealias Scope = LibraryScope
 
     public struct Item: Identifiable, Hashable, Sendable {
         public let publication: Publication
@@ -97,6 +93,14 @@ public final class LibraryModel {
             await library.removeVotes(of: item.publication.reference, owner: owner ?? "")
         }
         await load()
+    }
+
+    public var requestedScope: LibraryScope? { library.requestedScope }
+
+    public func applyRequestedScope() {
+        guard let requested = library.requestedScope else { return }
+        library.requestedScope = nil
+        scope = requested
     }
 
     public func confirmClear() {

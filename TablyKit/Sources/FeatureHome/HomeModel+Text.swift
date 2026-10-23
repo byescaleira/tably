@@ -11,6 +11,58 @@ extension HomeModel {
 
     public var continuingTitle: String { String(appLocalized: "Continue Reading") }
 
+    public var weekChangeText: String? {
+        guard let change = weekChange else { return nil }
+        if change == 0 { return String(appLocalized: "No change this week") }
+        let amount = abs(change).formatted(.number.locale(.app))
+        return change > 0
+            ? String(appLocalized: "+\(amount) this week")
+            : String(appLocalized: "−\(amount) this week")
+    }
+
+    public var isWeekChangeNegative: Bool { (weekChange ?? 0) < 0 }
+
+    public var isWeekChangeFlat: Bool { weekChange == 0 }
+
+    public func axisDayStride(isAccessibilitySize: Bool) -> Int { isAccessibilitySize ? 7 : 3 }
+
+    public func axisValueCount(isAccessibilitySize: Bool) -> Int { isAccessibilitySize ? 2 : 4 }
+
+    public func dayLabel(_ day: Date) -> String {
+        day.formatted(.dateTime.day().month(.abbreviated).locale(.app))
+    }
+
+    public var evolutionTitle: String { String(appLocalized: "Tabcoins, Last 14 Days") }
+
+    public var evolutionFooter: String {
+        String(appLocalized: "Tably records your balance each day you open the app.")
+    }
+
+    public func barLabel(_ bar: BalanceTrend.Bar) -> String { dayLabel(bar.day) }
+
+    public func barValue(_ bar: BalanceTrend.Bar) -> String {
+        String(appLocalized: "\(bar.tabcoins) tabcoins")
+    }
+
+    public var votesTitle: String { String(appLocalized: "Your Ratings") }
+
+    public var likesTitle: String { String(appLocalized: "Liked") }
+
+    public func summary(of vote: VoteRecord) -> PublicationSummary {
+        let age = PublicationSummary.age(of: vote.votedAt, now: currentDate) ?? ""
+        return PublicationSummary(
+            vote.publication, now: currentDate,
+            activity: vote.direction == .down
+                ? String(appLocalized: "Rated down \(age)")
+                : String(appLocalized: "Rated up \(age)"))
+    }
+
+    public func summary(of like: LikeRecord) -> PublicationSummary {
+        let age = PublicationSummary.age(of: like.likedAt, now: currentDate) ?? ""
+        return PublicationSummary(
+            like.publication, now: currentDate, activity: String(appLocalized: "Liked \(age)"))
+    }
+
     public func summary(of record: ReadingRecord) -> PublicationSummary {
         PublicationSummary(record.publication, now: currentDate, progress: record.progress)
     }
@@ -28,7 +80,8 @@ extension HomeModel {
     public var balanceChip: String { String(appLocalized: "Your Balance").uppercased(with: .app) }
 
     public var balanceAccessibilityLabel: String {
-        [String(appLocalized: "Your Balance"), tabcoinsText, tabcashText].joined(separator: ", ")
+        [String(appLocalized: "Your Balance"), tabcoinsText, tabcashText, weekChangeText]
+            .compactMap(\.self).joined(separator: ", ")
     }
 
     public var invitationTitle: String { String(appLocalized: "Your tabcoins live here") }

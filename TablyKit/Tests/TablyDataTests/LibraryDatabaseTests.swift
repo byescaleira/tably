@@ -73,4 +73,16 @@ struct LibraryDatabaseTests {
         #expect(await library.votes(owner: "1").map(\.reference.slug) == ["b"])
         #expect(await library.votes(owner: "2").count == 1)
     }
+
+    @Test func balancesKeepOnePerDayForEachAccount() async throws {
+        let library = try LibraryDatabase.open(inMemory: true)
+        await library.saveBalance(BalanceRecord(owner: "1", day: date, tabcoins: 10, tabcash: 1))
+        await library.saveBalance(BalanceRecord(owner: "1", day: date, tabcoins: 12, tabcash: 1))
+        await library.saveBalance(
+            BalanceRecord(
+                owner: "1", day: date.addingTimeInterval(86_400), tabcoins: 15, tabcash: 2))
+        await library.saveBalance(BalanceRecord(owner: "2", day: date, tabcoins: 99, tabcash: 0))
+        #expect(await library.balances(owner: "1").map(\.tabcoins) == [12, 15])
+        #expect(await library.balances(owner: "2").count == 1)
+    }
 }

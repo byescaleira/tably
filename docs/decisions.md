@@ -418,3 +418,12 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
 - **Excluir post e excluir comentário têm textos próprios**, para a frase concordar com o gênero de cada palavra em português, francês e russo.
 - **O guia "Conheça o Tably" fala das três abas** (Início, Você e Ajustes).
 - **A aba Você substitui o menu do usuário** nas abas (exceção em `design-system.md`).
+
+## 22/10/2026: spec da fase 7b ([dashboard.md](dashboard.md))
+
+- **Você usa `TabRole.prominent`** (decisão do usuário): o iOS 27 acrescentou o papel `prominent` ao `TabRole`, que dá à aba o lugar separado na barra; o app já mira o iOS 27, então não há desenho próprio. Com conta, o ícone é a foto ou a inicial.
+- **Os três extras Pro na última etapa** (decisão do usuário): perfil de gosto, iCloud e resumos com Foundation Models entram na 7b.5, atrás da flag `pro` até a loja da fase 11.
+- **Cinco etapas** (decisão do usuário): cada uma traz a sua aba (Início e Você na 7b.1, Biblioteca na 7b.2, Publicar na 7b.3), para nenhuma aba aparecer vazia.
+- **Rodapé do saldo logo abaixo do herói** no perfil próprio (decisão do usuário), junto do número que ele explica.
+- **Banco próprio para a Biblioteca:** `TablyLibrary`, separado do `TablyCache`, porque limpar o cache não pode apagar o histórico; desenhado compatível com CloudKit desde o início (atributos opcionais, sem `unique`), para a 7b.5 só ligar a sincronização.
+- **Novo post mora na aba Publicar:** sai da barra do feed e do menu de Você; o menu de Você deixa de existir e vira as seções da aba.

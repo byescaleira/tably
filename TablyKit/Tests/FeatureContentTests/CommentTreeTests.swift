@@ -155,4 +155,20 @@ struct CommentTreeTests {
         #expect(!content.hasNoComments)
         #expect(content.commentsFooter == nil)
     }
+
+    @Test func listeningReadsTheVisibleCommentsInOrder() async throws {
+        let content = try await model(comments: [
+            StubContent.comment(
+                "a", by: "ana", replies: [StubContent.comment("b", by: "bia")]),
+            StubContent.comment("c", by: "caio", replies: [StubContent.comment("d", by: "davi")]),
+        ])
+        content.toggle("c")
+        #expect(content.speechComments.map(\.author) == ["ana", "bia", "caio"])
+        #expect(content.speechComments.map(\.isReply) == [false, true, false])
+        let script = try #require(content.makeSpeechScript())
+        let first = try #require(script.firstComment)
+        #expect(script.lines[first].text == "3 comentários.")
+        #expect(script.lines.contains { $0.text == "bia respondeu." && $0.isComment })
+        #expect(!script.lines[..<first].contains { $0.isComment })
+    }
 }

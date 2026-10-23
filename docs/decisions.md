@@ -639,3 +639,11 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
 - **Chaves por plataforma no catálogo ficam como `manual`:** a extração só lê o build do iOS e marcava como antigas as frases do tvOS e do macOS, que continuam em uso.
 - **Na Apple TV, o menu da voz criada não oferece Renomear nem Apagar,** porque a TV é só consumo.
 
+## 23/10/2026: etapa 7c.6 (comentários e tradução no Ouvir)
+
+- **Os comentários entram no roteiro depois do post:** "N comentários." e, para cada um, "fulano comentou." ou "fulano respondeu." antes do texto, na ordem da árvore. Os recolhidos e os removidos ficam de fora, até 50 comentários; o idioma de cada um é detectado no próprio texto.
+- **A pessoa escolhe:** o botão "Read Comments" no rodapé do player, ligado por padrão e lembrado. Mudar no meio da leitura vale na hora; desligar dentro dos comentários termina a leitura no fim do post.
+- **A versão traduzida já era lida:** o roteiro usa o título e o texto exibidos, e os comentários traduzidos também.
+- **Apple TV:** continua pelo AirPlay a partir do iPhone; o motor no tvOS segue no backlog.
+- **Os controles do player vão ser redesenhados pelo usuário** (pedido em 23/10/2026); o botão de comentários entrou no rodapé atual e acompanha o redesenho.
+

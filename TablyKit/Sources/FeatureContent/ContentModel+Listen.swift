@@ -15,6 +15,15 @@ extension ContentModel {
         guard canListen else { return nil }
         return SpeechScript(
             reference: reference, title: displayedTitle, author: author,
-            document: displayedDocument)
+            document: displayedDocument, comments: speechComments)
+    }
+
+    var speechComments: [SpeechComment] {
+        commentRows(maximumIndent: .max).compactMap { row in
+            row.author.map {
+                SpeechComment(
+                    author: $0, isReply: row.depth > 0, document: displayedDocument(of: row))
+            }
+        }
     }
 }

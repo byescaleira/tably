@@ -483,3 +483,4 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
 - **Português e inglês desde o lançamento** (decisão do usuário), com a voz escolhida por idioma e a versão traduzida lida quando é a que está na tela.
 - **5 vozes ou mais no lançamento** (decisão do usuário), com pelo menos 2 por idioma, entre gravações próprias autorizadas e personagens originais.
 - **Gerar o áudio na VPS foi descartado:** pediria GPU no servidor, síntese de cada post e o texto saindo do aparelho.
+- **Vozes produzidas num PC Windows** (pedido do usuário: o Mac daqui não tem memória): o VoiceStudio roda no Windows com CUDA e o treino do Piper no WSL2; os scripts são Python puro, e sem placa NVIDIA o treino vai para uma GPU alugada na nuvem.

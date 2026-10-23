@@ -12,7 +12,12 @@ A fase 7c do [roadmap.md](roadmap.md) faz o Tably ler o post e os comentários e
 
 ## Como as vozes são feitas (fora do app)
 
-Este é o processo que o usuário roda no Mac dele, uma vez por voz. O app só consome o resultado.
+Este é o processo que o usuário roda uma vez por voz, num PC Windows com placa NVIDIA (o Mac daqui não tem memória para isso). O app só consome o resultado.
+
+- **Máquina:** Windows com placa NVIDIA de 8 GB de memória de vídeo ou mais (12 GB deixa o treino mais rápido), 16 a 32 GB de RAM e 50 GB livres.
+- **Onde roda cada parte:** o VoiceStudio roda direto no Windows, com CUDA. O script de conjunto de treino e o treino do Piper rodam no WSL2 (Ubuntu), que enxerga a GPU NVIDIA. O envio para a VPS sai do WSL2 com `rsync` ou `scp`.
+- **Sem placa NVIDIA:** o VoiceStudio roda na CPU, mais devagar. O treino do Piper vai para uma GPU alugada por hora na nuvem, com os mesmos scripts.
+- **Os scripts** (`scripts/voices/`) são Python puro, sem nada exclusivo do Mac, e o README tem o passo a passo para Windows e WSL2.
 
 1. **Criar a voz no VoiceStudio** ([debpalash/VoiceStudio](https://github.com/debpalash/VoiceStudio), que usa o [OmniVoice](https://huggingface.co/k2-fsa/OmniVoice) do k2-fsa):
    - **Gravação própria:** 10 a 30 segundos de fala limpa e a transcrição exata.

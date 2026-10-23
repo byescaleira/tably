@@ -38,6 +38,28 @@ extension VoicesModel {
 
     public var inUseTitle: String { String(appLocalized: "In Use") }
 
+    public var renameTitle: String { String(appLocalized: "Rename") }
+
+    public var nameTitle: String { String(appLocalized: "Name") }
+
+    public var saveTitle: String { String(appLocalized: "Save") }
+
+    public var cancelTitle: String { String(appLocalized: "Cancel") }
+
+    public var deleteVoiceTitle: String { String(appLocalized: "Delete Voice") }
+
+    public var voiceDeletionTitle: String {
+        let name = library.ownVoice(voiceDeletion)?.name ?? ""
+        return String(appLocalized: "Delete \(name)?")
+    }
+
+    public var voiceDeletionMessage: String {
+        String(
+            appLocalized:
+                "This voice leaves every language on this device. You can create it again anytime."
+        )
+    }
+
     public var deleteTitle: String { String(appLocalized: "Remove Download") }
 
     public var deletionTitle: String {
@@ -93,6 +115,7 @@ extension VoicesModel {
             return String(appLocalized: "Downloading · \(percent)")
         case .ready(let size):
             if preparing == row.id { return String(appLocalized: "Preparing the voice…") }
+            if isOwn(row) { return String(appLocalized: "Ready") }
             return String(appLocalized: "Ready · \(Self.size(size))")
         case .failed(let message):
             return message

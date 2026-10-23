@@ -1,8 +1,10 @@
 import Foundation
 import TablyDomain
 
-struct BundledVoiceStore: VoiceStore {
-    func voices() async -> [Voice] {
+struct BundledVoiceStore {
+    func voices() async -> [Voice] { Self.list() }
+
+    static func list() -> [Voice] {
         VoiceLanguage.allCases.compactMap { language in
             Bundle.module.url(
                 forResource: "tabby-\(language.rawValue)", withExtension: "bin",

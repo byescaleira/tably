@@ -14,7 +14,7 @@ import XCTest
                 : "<dict><key>pro</key><true/></dict>"
             app.launchArguments += [
                 "-tably.flags.overrides", flags, "-tably.developer.sampleVoices", "YES",
-                "-tably.developer.openURL", url,
+                "-tably.developer.openURL", url, "-tably.voices.chosen", "<dict/>",
             ]
             app.launch()
             return app

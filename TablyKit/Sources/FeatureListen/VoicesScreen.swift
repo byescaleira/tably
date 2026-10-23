@@ -26,6 +26,13 @@ public struct VoicesScreen: View {
         .task { await voices.load() }
         .onDisappear { voices.stopPreview() }
         .sheet(isPresented: $voices.isConfirmingDeletion) { VoiceDeletionGuide() }
+        .sheet(isPresented: $voices.isConfirmingVoiceDeletion) { OwnVoiceDeletionGuide() }
+        .alert(voices.renameTitle, isPresented: $voices.isRenaming) {
+            TextField(voices.nameTitle, text: $voices.newName)
+            Button(voices.cancelTitle, role: .cancel) {}
+            Button(voices.saveTitle) { Task { await voices.saveName() } }
+                .disabled(!voices.canSaveName)
+        }
         .alert(voices.previewFailureTitle, isPresented: $voices.previewFailed) {
             Button(voices.okTitle, role: .cancel) {}
         } message: {
@@ -96,6 +103,22 @@ private struct VoiceDeletionGuide: View {
             secondary: GuideAction("Cancel") { voices.deletion = nil }
         ) {
             GuidePage(verbatim: voices.deletionTitle, message: voices.deletionMessage) {
+                TablyAnimationView(.voices)
+            }
+        }
+    }
+}
+
+private struct OwnVoiceDeletionGuide: View {
+    @Environment(VoicesModel.self) private var voices
+
+    var body: some View {
+        GuideSheet(
+            index: 0, count: 1,
+            primary: GuideAction("Delete Voice") { Task { await voices.deleteVoiceConfirmed() } },
+            secondary: GuideAction("Cancel") { voices.voiceDeletion = nil }
+        ) {
+            GuidePage(verbatim: voices.voiceDeletionTitle, message: voices.voiceDeletionMessage) {
                 TablyAnimationView(.voices)
             }
         }

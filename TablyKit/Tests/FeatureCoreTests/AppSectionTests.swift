@@ -40,7 +40,7 @@ struct NamedAccount: AccountRepository {
 @MainActor
 struct AppSectionTests {
     @Test func youIsTheProminentTab() {
-        #expect(AppSection.tabs == [.home, .feed, .library, .account])
+        #expect(AppSection.tabs == [.home, .feed, .publish, .library, .account])
         #expect(AppSection.account.role == .prominent)
         #expect(AppSection.home.role == nil)
     }

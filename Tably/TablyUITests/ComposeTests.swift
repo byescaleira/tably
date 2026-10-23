@@ -95,7 +95,7 @@ import XCTest
             XCTAssertTrue(app.reveal(body))
             body.tap()
             body.typeText("Comecei pelo **Swift Playgrounds**.")
-            XCTAssertFalse(app.buttons["Publish"].isEnabled)
+            XCTAssertFalse(app.navigationBars.buttons["Publish"].isEnabled)
             XCTAssertTrue(app.reveal(app.buttons["Save as TabNews Draft"]))
             capture("post-filled")
             app.navigationBars.buttons["Cancel"].tap()
@@ -122,13 +122,49 @@ import XCTest
             XCTAssertTrue(app.staticTexts["Your TabNews Account"].waitForExistence(timeout: 10))
         }
 
+        @MainActor func testALocalDraftWaitsInPublish() {
+            let app = XCUIApplication.tably()
+            app.launchArguments += ["-tably.developer.openURL", "tably://developer/compose-post"]
+            app.launch()
+            XCTAssertTrue(app.navigationBars["New Post"].waitForExistence(timeout: 30))
+            let leftover = app.buttons["Discard Draft"]
+            if app.reveal(leftover, timeout: 5) {
+                leftover.tap()
+                app.buttons["Discard"].tap()
+                XCTAssertTrue(leftover.waitForNonExistence(timeout: 10))
+            }
+            let title = app.textFields.firstMatch
+            var swipes = 0
+            while !(title.exists && title.isHittable) && swipes < 8 {
+                app.swipeDown()
+                swipes += 1
+            }
+            XCTAssertTrue(title.isHittable)
+            title.tap()
+            title.typeText("Rascunho do teste")
+            app.navigationBars.buttons["Cancel"].tap()
+            XCTAssertTrue(app.openSection("Publish"))
+            let row = app.buttons.matching(
+                NSPredicate(format: "label BEGINSWITH 'Rascunho do teste'")
+            ).firstMatch
+            XCTAssertTrue(app.reveal(row))
+            XCTAssertTrue(app.staticTexts["On This Device"].exists)
+            capture("publish-drafts")
+            row.press(forDuration: 1)
+            app.buttons["Discard Draft"].firstMatch.tap()
+            XCTAssertTrue(app.staticTexts["Discard This Draft?"].waitForExistence(timeout: 10))
+            capture("publish-discard-guide")
+            app.buttons["Discard"].firstMatch.tap()
+            XCTAssertTrue(row.waitForNonExistence(timeout: 10))
+        }
+
         @MainActor func testNewPostWithoutAnAccountAsksToSignIn() {
             let app = XCUIApplication.tably()
-            app.launchArguments += ["-tably.developer.openURL", "tably://feed"]
+            app.launchArguments += ["-tably.developer.openURL", "tably://publish"]
             app.launch()
-            let newPost = app.navigationBars.buttons["New Post"].firstMatch
+            let newPost = app.buttons["New Post"].firstMatch
             XCTAssertTrue(newPost.waitForExistence(timeout: 30))
-            capture("home-new-post")
+            capture("publish")
             newPost.tap()
             XCTAssertTrue(app.staticTexts["Your TabNews Account"].waitForExistence(timeout: 10))
         }
@@ -168,7 +204,7 @@ import XCTest
             XCTAssertTrue(app.staticTexts["Draft Saved on TabNews"].waitForExistence(timeout: 30))
             capture("draft-saved-guide")
             app.buttons["See Drafts"].tap()
-            XCTAssertTrue(app.navigationBars["TabNews Drafts"].waitForExistence(timeout: 10))
+            XCTAssertTrue(app.navigationBars["Publish"].waitForExistence(timeout: 10))
         }
 
         @MainActor func testYourOwnPostOffersEditAndDelete() {

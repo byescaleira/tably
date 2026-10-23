@@ -46,7 +46,7 @@ O banco é um SwiftData local próprio, `TablyLibrary`, separado do cache (`Tabl
 ### Curtir (etapa 7b.2)
 
 - **Onde:**
-  - **no post:** botão de coração na barra (`heart` / `heart.fill`), num grupo próprio antes de Compartilhar;
+  - **no post:** botão de coração na barra (`heart`), num grupo próprio antes de Compartilhar;
   - **no feed e na Biblioteca:** no menu de contexto da linha, e na Biblioteca também deslizando.
 - **Resposta:** o coração usa `symbolEffect(.bounce)` (o sistema respeita Reduzir movimento) e um háptico leve; na barra o símbolo é sempre `heart` (barra sem `.fill`), e curtido ele fica na cor `.negative`. No menu de contexto, descurtir usa `heart.slash`.
 - **Sem conta:** funciona, porque é local.
@@ -63,12 +63,12 @@ O banco é um SwiftData local próprio, `TablyLibrary`, separado do cache (`Tabl
 
 ### Publicar (etapa 7b.3)
 
-- **Herói:** o botão **Novo post** (principal), que abre o editor (`Route.compose(.newPost)`) depois de pedir a conta, como hoje. Ele sai da barra do Feed e do menu de Você e passa a morar aqui.
+- **Herói:** um cartão "Write for TabNews" com o botão **Novo post** (principal), que abre o editor (`Route.compose(.newPost)`) depois de pedir a conta. Ele sai da barra do Feed e da seção Atividade de Você (que deixa de existir) e passa a morar aqui.
 - **No aparelho:** os rascunhos locais da conta (posts novos, respostas e edições), do mais recente para o mais antigo. Cada linha mostra o título ou o começo do texto, o tipo ("Post", "Reply to @fulano", "Edit") e "Saved 5 min ago". Tocar reabre o editor no mesmo alvo; deslizar descarta, com guia.
-  - Para listar, o `LocalDraft` passa a guardar a chave e o alvo (`target: ComposeTarget?`). Os rascunhos gravados antes da 7b não têm alvo e aparecem como "Draft" com o começo do texto.
-- **No TabNews:** a lista que hoje é a `DraftsScreen` vira uma seção desta tela. A rota `tabNewsDrafts` continua existindo para o guia "Ver rascunhos".
-- **Sem conta:** convite para entrar (`AnimatedEmptyStateView`), com os rascunhos do aparelho ainda visíveis, se houver.
-- **Dicas:** um rodapé curto com o link para Markdown no TabNews e o limite do título.
+  - Para listar, o `LocalDraft` passa a guardar a chave e o alvo (`key`, `target: ComposeTarget?`), e o `DraftStore` ganha `localDrafts()`. Só aparecem os rascunhos com chave da conta atual (ou, sem conta, os escritos sem conta); os gravados antes da 7b.3 não têm chave nem dono e ficam de fora até serem abertos pelo próprio post e salvos de novo.
+- **No TabNews:** a lista que era a `DraftsScreen` vira a seção "On TabNews" desta tela, com a mesma exclusão por guia. O guia de rascunho salvo leva a esta aba ("See Drafts"); a rota `tabNewsDrafts` continua para o link de desenvolvedor.
+- **Sem conta:** o cartão diz que publicar pede conta (o botão abre Entrar e continua para o editor), e os rascunhos escritos sem conta continuam visíveis.
+- **Dicas:** o rodapé do cartão lembra que o TabNews usa Markdown e o limite do título (255).
 
 ### Você (etapa 7b.1)
 

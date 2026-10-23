@@ -20,6 +20,8 @@ enum DeepLink: Equatable {
             self = .section(.feed)
         case "library":
             self = .section(.library)
+        case "publish":
+            self = .section(.publish)
         case "settings":
             self = .section(.account)
         case "account":
@@ -69,7 +71,7 @@ enum DeepLink: Equatable {
     }
 
     static let reserved: Set<String> = [
-        "account", "home", "feed", "library", "items", "settings", "developer",
+        "account", "home", "feed", "publish", "library", "items", "settings", "developer",
     ]
 
     static func handles(_ url: URL) -> Bool {

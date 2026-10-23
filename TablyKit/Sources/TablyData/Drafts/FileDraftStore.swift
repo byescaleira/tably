@@ -21,6 +21,21 @@ actor FileDraftStore: DraftStore {
         return try? JSONDecoder().decode(LocalDraft.self, from: data)
     }
 
+    func localDrafts() -> [LocalDraft] {
+        let files =
+            (try? FileManager.default.contentsOfDirectory(
+                at: folder, includingPropertiesForKeys: nil)) ?? []
+        return
+            files
+            .filter { $0.pathExtension == "json" && $0 != sentURL }
+            .compactMap { url in
+                (try? Data(contentsOf: url)).flatMap {
+                    try? JSONDecoder().decode(LocalDraft.self, from: $0)
+                }
+            }
+            .sorted { $0.updatedAt > $1.updatedAt }
+    }
+
     func save(_ draft: LocalDraft, for key: String) {
         guard !draft.isEmpty else {
             remove(key)

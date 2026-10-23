@@ -35,9 +35,6 @@ public struct AccountTopSections: View {
             Section {
                 AccountCard()
             }
-            #if !os(tvOS)
-                AccountActivitySection()
-            #endif
         }
     }
 }
@@ -125,29 +122,6 @@ private struct AccountCard: View {
         .accessibilityAddTraits(.isButton)
     }
 }
-
-#if !os(tvOS)
-    private struct AccountActivitySection: View {
-        @Environment(AccountModel.self) private var account
-        @Environment(TablyNavigation.self) private var navigation
-        @Environment(\.open) private var open
-
-        var body: some View {
-            Section {
-                AccountLinkRow(
-                    account.newPostTitle, symbol: "square.and.pencil", color: .retroOrange
-                ) {
-                    navigation.present(.compose(.newPost))
-                }
-                AccountLinkRow(account.draftsTitle, symbol: "tray", color: .retroTeal) {
-                    open(.tabNewsDrafts, in: .account)
-                }
-            } header: {
-                Text(account.activityTitle)
-            }
-        }
-    }
-#endif
 
 private struct AccountActionRow: View {
     let title: String

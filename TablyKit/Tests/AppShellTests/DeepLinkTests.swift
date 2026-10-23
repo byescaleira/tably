@@ -9,6 +9,7 @@ struct DeepLinkTests {
         ("tably://settings", DeepLink.section(.account)),
         ("tably://feed", DeepLink.section(.feed)),
         ("tably://library", DeepLink.section(.library)),
+        ("tably://publish", DeepLink.section(.publish)),
         ("tably://unknown", DeepLink.route(.person(username: "unknown"), in: .home)),
         ("tably://recentes", DeepLink.section(.home)),
         ("tably://home", DeepLink.section(.home)),

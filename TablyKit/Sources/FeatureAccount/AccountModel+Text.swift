@@ -44,8 +44,6 @@ extension AccountModel {
 
     public var accountSectionTitle: String { String(appLocalized: "Account") }
 
-    public var activityTitle: String { String(appLocalized: "Activity") }
-
     public var profileTitle: String { String(appLocalized: "Your Profile") }
 
     public var balanceText: String? {
@@ -62,10 +60,6 @@ extension AccountModel {
     public var signOutTitle: String { String(appLocalized: "Sign Out") }
 
     public var editTitle: String { String(appLocalized: "Edit Profile") }
-
-    public var newPostTitle: String { String(appLocalized: "New Post") }
-
-    public var draftsTitle: String { String(appLocalized: "TabNews Drafts") }
 
     public var deleteTitle: String { String(appLocalized: "Delete Account") }
 

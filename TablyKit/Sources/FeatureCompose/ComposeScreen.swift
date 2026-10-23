@@ -56,7 +56,7 @@ public struct ComposeScreen: View {
         .onChange(of: model.isSent) {
             guard model.isSent else { return }
             close()
-            if model.wantsDrafts { navigation.openIfNeeded(.tabNewsDrafts, in: .account) }
+            if model.wantsDrafts { navigation.selectedSection = .publish }
         }
         .sensoryFeedback(.success, trigger: model.isShowingSavedGuide) { _, isShowing in isShowing }
         .sheet(isPresented: $model.isConfirmingDiscard) { DiscardDraftGuide().environment(model) }

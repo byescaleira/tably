@@ -131,7 +131,7 @@ public final class ComposeModel {
         guard isRestored, !isSent, !isFinished, submission == nil else { return }
         let local = LocalDraft(
             title: isPost ? title : "", body: body, sourceURL: isPost ? sourceURL : "",
-            updatedAt: now())
+            updatedAt: now(), key: localKey, target: target)
         guard !matchesStoredCopy(local) else {
             guard hasSavedDraft else { return }
             hasSavedDraft = false

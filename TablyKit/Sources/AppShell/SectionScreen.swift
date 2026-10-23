@@ -1,11 +1,11 @@
 import FeatureAccount
+import FeatureCompose
 import FeatureCore
 import FeatureFeed
 import FeatureHome
 import FeatureLibrary
 import FeatureSettings
 import SwiftUI
-import TablyDesignSystem
 
 struct SectionScreen: View {
     @Environment(SessionModel.self) private var session
@@ -23,10 +23,12 @@ struct SectionScreen: View {
         case .feed:
             ModelHost(FeedModel(repositories: session.repositories)) {
                 FeedScreen()
-                    #if !os(tvOS)
-                        .toolbar { NewPostToolbar() }
-                    #endif
             }
+        case .publish:
+            ModelHost(PublishModel(repositories: session.repositories, session: session)) {
+                PublishScreen()
+            }
+            .id(session.account?.person.id)
         case .library:
             ModelHost(LibraryModel(library: library, session: session)) {
                 LibraryScreen()
@@ -43,20 +45,3 @@ struct SectionScreen: View {
         }
     }
 }
-
-#if !os(tvOS)
-    private struct NewPostToolbar: ToolbarContent {
-        @Environment(SessionModel.self) private var session
-        @Environment(TablyNavigation.self) private var navigation
-
-        var body: some ToolbarContent {
-            ToolbarItem(placement: .primaryAction) {
-                Button(session.newPostTitle, systemImage: "square.and.pencil") {
-                    navigation.present(.compose(.newPost), isSignedIn: session.isSignedIn)
-                }
-                .tint(Color.primary)
-            }
-            FixedToolbarSpacer(placement: .primaryAction)
-        }
-    }
-#endif

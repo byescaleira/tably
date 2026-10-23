@@ -12,6 +12,9 @@ public struct VoicesScreen: View {
         @Bindable var voices = voices
         AdaptiveList {
             VoicesHero()
+            #if !os(tvOS)
+                if !voices.isLoading { CreateVoiceSection() }
+            #endif
             if voices.isLoading {
                 VoicesPlaceholder()
             } else {
@@ -27,6 +30,13 @@ public struct VoicesScreen: View {
         .onDisappear { voices.stopPreview() }
         .sheet(isPresented: $voices.isConfirmingDeletion) { VoiceDeletionGuide() }
         .sheet(isPresented: $voices.isConfirmingVoiceDeletion) { OwnVoiceDeletionGuide() }
+        #if !os(tvOS)
+            .sheet(isPresented: $voices.isCreatingVoice) {
+                if let creation = voices.creation {
+                    VoiceCreationScreen().environment(creation)
+                }
+            }
+        #endif
         .alert(voices.renameTitle, isPresented: $voices.isRenaming) {
             TextField(voices.nameTitle, text: $voices.newName)
             Button(voices.cancelTitle, role: .cancel) {}
@@ -124,3 +134,27 @@ private struct OwnVoiceDeletionGuide: View {
         }
     }
 }
+
+#if !os(tvOS)
+    private struct CreateVoiceSection: View {
+        @Environment(VoicesModel.self) private var voices
+        @Environment(\.appTint) private var appTint
+
+        var body: some View {
+            Section {
+                Button {
+                    voices.startCreation()
+                } label: {
+                    IconRow(
+                        verbatim: voices.createVoiceTitle, detail: voices.createVoiceDetail,
+                        symbol: "mic", color: appTint)
+                }
+                .buttonStyle(.plain)
+                .disabled(!voices.canCreateVoice)
+                .accessibilityIdentifier("voices.create")
+            } footer: {
+                Text(voices.creationFooter)
+            }
+        }
+    }
+#endif

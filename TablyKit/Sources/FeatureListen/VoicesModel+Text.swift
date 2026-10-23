@@ -40,6 +40,27 @@ extension VoicesModel {
 
     public var renameTitle: String { String(appLocalized: "Rename") }
 
+    public var createVoiceTitle: String { String(appLocalized: "Create Your Voice") }
+
+    public var createVoiceDetail: String {
+        String(appLocalized: "Record or pick a few seconds of audio")
+    }
+
+    public var creationFooter: String {
+        if library.readyLanguages.isEmpty {
+            return String(appLocalized: "Download a language first to create your voice.")
+        }
+        if !library.canCreateVoice {
+            return String(
+                appLocalized:
+                    "You can keep up to \(OwnVoice.limit) voices. Delete one to create another.")
+        }
+        return String(
+            appLocalized:
+                "Your voice is made on this device for every downloaded language and stays private."
+        )
+    }
+
     public var nameTitle: String { String(appLocalized: "Name") }
 
     public var saveTitle: String { String(appLocalized: "Save") }
@@ -161,7 +182,7 @@ extension VoicesModel {
             .compactMap { $0 }.joined(separator: ", ")
     }
 
-    func previewText(for language: VoiceLanguage) -> String {
+    static func previewText(for language: VoiceLanguage) -> String {
         switch language {
         case .portuguese: "Olá! Eu vou ler os posts e os comentários do TabNews para você."
         case .english: "Hi! I'll read TabNews posts and comments out loud for you."

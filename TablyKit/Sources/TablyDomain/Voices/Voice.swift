@@ -34,6 +34,7 @@ public struct Voice: Identifiable, Hashable, Sendable {
 
 public struct OwnVoice: Identifiable, Hashable, Sendable {
     public static let limit = 10
+    public static let nameLimit = 30
     public static let minimumDuration: TimeInterval = 5
     public static let maximumDuration: TimeInterval = 10
 

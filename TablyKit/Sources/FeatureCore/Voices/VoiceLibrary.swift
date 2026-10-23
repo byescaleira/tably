@@ -115,7 +115,9 @@ public final class VoiceLibrary {
 
     public func renameVoice(_ id: String, to name: String) async throws {
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty else { throw TablyError.invalidInput("name") }
+        guard !trimmed.isEmpty, trimmed.count <= OwnVoice.nameLimit else {
+            throw TablyError.invalidInput("name")
+        }
         try await store.renameVoice(id, to: trimmed)
         await reloadOwnVoices()
     }

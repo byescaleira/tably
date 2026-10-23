@@ -94,6 +94,7 @@ private struct VoteButton: View {
                 .contentShape(.rect)
         }
         .buttonStyle(.plain)
+        .padding(.horizontal, isCompact ? -.spaceM : 0)
         .foregroundStyle(appTint)
         .modifier(VoteConfettiSource(id: id, isOn: direction == .up))
         .disabled(content.isSendingVote(on: id))

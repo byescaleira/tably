@@ -32,6 +32,7 @@ private struct ContentByline: View {
     @Environment(\.appTint) private var appTint
     @Environment(\.open) private var open
     @Environment(\.navigationSection) private var section
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         if let author = content.bylineAuthor {
@@ -39,11 +40,13 @@ private struct ContentByline: View {
                 open(.person(username: author), in: section)
             } label: {
                 HStack(spacing: .spaceM) {
-                    Image(systemName: content.authorSymbol)
-                        .font(.icon(.l))
-                        .symbolRenderingMode(.hierarchical)
-                        .foregroundStyle(appTint)
-                        .accessibilityHidden(true)
+                    if !dynamicTypeSize.isAccessibilitySize {
+                        Image(systemName: content.authorSymbol)
+                            .font(.icon(.l))
+                            .symbolRenderingMode(.hierarchical)
+                            .foregroundStyle(appTint)
+                            .accessibilityHidden(true)
+                    }
                     VStack(alignment: .leading, spacing: .spaceHairline) {
                         Text(author).font(.rowTitle).foregroundStyle(.primary)
                         BylineDate()
@@ -70,15 +73,22 @@ private struct ContentByline: View {
 
 private struct BylineDate: View {
     @Environment(ContentModel.self) private var content
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
-        AdaptiveStack(spacing: .spaceS) {
-            if let date = content.dateText {
-                Text(date).font(.rowDetail).foregroundStyle(.secondary)
-            }
-            if let edited = content.editedText {
-                Chip(edited, color: .secondary)
-            }
+        if dynamicTypeSize.isAccessibilitySize {
+            VStack(alignment: .leading, spacing: .space2XS) { parts }
+        } else {
+            HStack(spacing: .spaceS) { parts }
+        }
+    }
+
+    @ViewBuilder private var parts: some View {
+        if let date = content.dateText {
+            Text(date).font(.rowDetail).foregroundStyle(.secondary)
+        }
+        if let edited = content.editedText {
+            Chip(edited, color: .secondary)
         }
     }
 }
@@ -187,8 +197,10 @@ private struct HeaderAction: View {
     var body: some View {
         Button(action: action) {
             Label(title, systemImage: symbol)
+                .labelStyle(HeaderActionLabelStyle(isCompact: dynamicTypeSize.isAccessibilitySize))
                 .font(.subheadline.weight(.semibold))
                 .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
+                .fixedSize(horizontal: false, vertical: true)
                 .symbolEffect(.pulse, isActive: isWorking && !reduceMotion)
                 .padding(.horizontal, .spaceL)
                 .frame(maxWidth: .infinity, minHeight: .rowHeight)
@@ -249,5 +261,17 @@ private struct SourceLabel: View {
         .font(.rowDetail.weight(.semibold))
         .frame(minHeight: .rowHeight, alignment: .leading)
         .contentShape(.rect)
+    }
+}
+
+private struct HeaderActionLabelStyle: LabelStyle {
+    let isCompact: Bool
+
+    func makeBody(configuration: Configuration) -> some View {
+        if isCompact {
+            configuration.title
+        } else {
+            Label(configuration)
+        }
     }
 }

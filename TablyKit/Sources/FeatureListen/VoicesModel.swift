@@ -25,6 +25,9 @@ public final class VoicesModel {
     public var renaming: String?
     public var newName = ""
     public var voiceDeletion: String?
+    #if !os(tvOS)
+        public var creation: VoiceCreationModel?
+    #endif
     public var previewFailed = false
     public private(set) var playing: String?
     public private(set) var preparing: String?
@@ -57,6 +60,22 @@ public final class VoicesModel {
         set { if !newValue { deletion = nil } }
     }
 
+    #if !os(tvOS)
+        public var isCreatingVoice: Bool {
+            get { creation != nil }
+            set { if !newValue { creation = nil } }
+        }
+
+        public func startCreation() {
+            stopPreview()
+            creation = VoiceCreationModel(library: library)
+        }
+    #endif
+
+    public var canCreateVoice: Bool {
+        library.canCreateVoice && !library.readyLanguages.isEmpty
+    }
+
     public var isRenaming: Bool {
         get { renaming != nil }
         set { if !newValue { renaming = nil } }
@@ -68,7 +87,8 @@ public final class VoicesModel {
     }
 
     public var canSaveName: Bool {
-        !newName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        let trimmed = newName.trimmingCharacters(in: .whitespacesAndNewlines)
+        return !trimmed.isEmpty && trimmed.count <= OwnVoice.nameLimit
     }
 
     public func isOwn(_ row: Row) -> Bool { row.voice.ownID != nil }
@@ -120,7 +140,7 @@ public final class VoicesModel {
         }
         stopPreview()
         preparing = row.id
-        let text = previewText(for: row.voice.language)
+        let text = Self.previewText(for: row.voice.language)
         previewTask = Task {
             do {
                 let clip = try await library.speak(text, with: row.voice)

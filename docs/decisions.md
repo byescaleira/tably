@@ -599,3 +599,25 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
   - O texto de ajuda ("Touch and hold to reply…") ficou como estava, porque responder continua também no menu.
 - **O `VoteControl` não mudou:** a linha usa o modo compacto como antes, só em outro lugar.
 
+## 23/10/2026: etapa 7c.5b (criar a voz)
+
+- **O fluxo é um guia de seis passos** (`GuideSheet`), como as outras confirmações do app:
+  1. origem: gravar, Arquivos ou Fotos;
+  2. ler em voz alta, com o medidor de nível em barras e até 15 s;
+  3. trecho na forma de onda;
+  4. consentimento;
+  5. nome;
+  6. pronto, com a prévia.
+- **A entrada é uma linha "Create Your Voice"** logo abaixo do herói da tela de vozes. Ela fica desligada sem idioma baixado ou com 10 vozes, e o rodapé diz o porquê.
+- **O trecho é escolhido sozinho:** os 10 s com mais fala. A pessoa arrasta o destaque e ouve antes de seguir. Os avisos (baixo, estourado, pausas demais) orientam, mas não bloqueiam.
+- **O consentimento é um interruptor:** sem marcar, não segue (licença do Pocket TTS).
+- **Importar sem APIs obsoletas do SDK 27:** o `AVAudioFile` lê o áudio; um vídeo passa antes pelo `AVAssetExportSession` para M4A. Os dois são convertidos para 24 kHz mono, até 120 s. A gravação usa o `installAudioTap` novo.
+- **Nada disso existe na Apple TV:** a TV é só consumo, sem microfone nem seletor de arquivos.
+- **Nome com até 30 caracteres,** ao criar e ao renomear.
+- **`-tably.developer.sampleRecording`** (só DEBUG): troca o microfone por uma gravação sintética, para o teste de interface percorrer o fluxo no simulador.
+- **Ajustes do cabeçalho do post em AX** (achados do fork do perfil e da verificação em AX3):
+  - o avatar sai;
+  - data e "Edited" empilham;
+  - as cápsulas mostram só o texto;
+  - as setas de voto compactas encostam no texto sem perder o alvo de 44 pt.
+

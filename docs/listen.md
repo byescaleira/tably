@@ -53,6 +53,7 @@ A fase 7c do [roadmap.md](roadmap.md) faz o Tably ler o post e os comentários e
   - **No aparelho:** `Application Support/Voices/Own/<id>/`, com o trecho (`reference.caf`, 24 kHz mono), um arquivo de voz por idioma e os metadados (nome, data). Fora do backup, como os modelos.
   - **Sincronização no Pro:** só o trecho e o nome vão para o iCloud privado; cada aparelho gera os arquivos de voz localmente, o que também sobrevive a uma troca de versão do modelo.
   - Renomear e apagar pelo deslize e pelo menu; apagar abre um guia.
+  - **Entrada:** a linha "Create Your Voice" abaixo do herói da tela de vozes abre o guia de criação (6 passos). Fica desligada sem idioma baixado ou no limite, com o motivo no rodapé. Não existe na Apple TV.
   - Limite de 10 vozes criadas.
 - **Escolha:** uma voz por idioma, com a marca de escolha e o chip "In Use". A primeira voz de um idioma já fica escolhida.
 

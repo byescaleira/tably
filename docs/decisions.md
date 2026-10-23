@@ -504,3 +504,22 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
 - **Apagar sem papel destrutivo no deslize:** o botão do deslize não usa `role: .destructive`, porque a `List` então espera que a linha suma, e a voz apagada continua na lista como disponível (o app fechava com "Invalid number of items").
 - **Animação `voices`** (fone, onda e citação) gerada pelo `scripts/animations.py`, para o guia de apagar e, na 7c.3, para o Ouvir.
 
+## 23/10/2026: a fase 7c muda para o Pocket TTS ([listen.md](listen.md))
+
+- **A pessoa cria a própria voz no app** (pedido do usuário): pode gravar ou usar qualquer áudio para pegar a voz, e as vozes prontas saem da VPS.
+- **Pocket TTS no aparelho no lugar do Piper** (decisão do usuário):
+  - Clona a partir de 5 a 20 s, sem treino, em tempo real na CPU, em português e inglês.
+  - O código é MIT e os pesos são CC-BY-4.0.
+  - Some o treino de horas, a GPU, o notebook com Windows e o MCP.
+  - O MCP com treino do Piper foi descartado: pedia GPU, horas e instalação em cada sistema.
+- **Tudo no app, sem MCP** (decisão do usuário): gravar ou importar, cortar o trecho, confirmar o consentimento, nomear e ouvir.
+- **Modelos nos Background Assets da Apple e as 5 vozes no CloudKit público** (decisão do usuário): a Apple hospeda os pacotes por idioma de graça, e as vozes prontas são arquivos pequenos que se publicam sem build novo.
+- **Consentimento obrigatório e vozes criadas privadas:** a licença do Pocket TTS proíbe clonar voz sem consentimento. A confirmação é um passo sem atalho, e as vozes não se compartilham.
+- **Deixam de valer as decisões do mesmo dia sobre:**
+  - o Piper com sherpa-onnx;
+  - o Chatterbox como gerador;
+  - a base LJSpeech;
+  - o espeak embutido com o Tably como GPL (o Pocket TTS não usa espeak);
+  - o catálogo na VPS.
+- **Plano B:** se o teste técnico da 7c.3 reprovar o português (sotaque de Portugal, velocidade ou memória no iPhone), volta o plano Piper. Por isso as ferramentas da 7c.1 ficam até a 7c.4.
+

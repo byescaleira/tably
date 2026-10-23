@@ -476,3 +476,10 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
 - **Duplicados de outro aparelho:** a leitura do banco fica com o registro mais novo por post (e por dia, no saldo) e apaga as sobras ao gravar; remover um curtido remove de fato, em vez de alternar.
 - **Perfil de gosto:** só substantivos e nomes, com uma lista de palavras vazias em português e inglês ("Como", "Por que"…), calculado fora da thread principal; "Para você" não repete os destaques logo abaixo.
 - **Rascunho sem dono:** com sessão aberta e a conta ainda sem carregar, o rascunho vai para uma chave que nenhuma conta lista, em vez da chave de quem está sem conta.
+
+## 23/10/2026: spec da fase 7c ([listen.md](listen.md))
+
+- **Piper com sherpa-onnx no aparelho** (decisão do usuário): vozes leves treinadas a partir do VoiceStudio/OmniVoice, que servem só para criar a voz e gerar o conjunto de treino; o OmniVoice não roda no iPhone e não produz um arquivo de voz próprio (clona na hora a partir de um áudio de referência).
+- **Português e inglês desde o lançamento** (decisão do usuário), com a voz escolhida por idioma e a versão traduzida lida quando é a que está na tela.
+- **5 vozes ou mais no lançamento** (decisão do usuário), com pelo menos 2 por idioma, entre gravações próprias autorizadas e personagens originais.
+- **Gerar o áudio na VPS foi descartado:** pediria GPU no servidor, síntese de cada post e o texto saindo do aparelho.

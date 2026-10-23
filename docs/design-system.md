@@ -41,6 +41,20 @@ Pedido do usuário em 23/10/2026 ("não está aproveitando o espaço"):
 - **Estados depois da ação** (traduzido, resumo, falhas) aparecem abaixo da barra, como antes.
 - **Fonte** fica numa linha leve abaixo do autor.
 
+## Perfil e linha de comentário
+
+Pedido do usuário em 23/10/2026 (o perfil e os comentários no layout novo do Feed e da Biblioteca):
+- **Perfil em lista plain:** a primeira seção traz o cabeçalho, a bio sem cartão e, no próprio perfil, a nota sobre tabcoins.
+  - O cabeçalho tem o avatar da inicial (`InitialSymbol`, hierárquico na cor de destaque), tabcoins em `amountRow`, tabcash e "Member since" em secundário. Em AX, empilha (`AdaptiveRow`).
+  - As publicações usam `PublicationLink`/`PublicationRow`, sob o título da seção com o escopo ("Posts" ou "Comments").
+- **Escopo no menu da barra:** como a ordem do Feed e o escopo da Biblioteca, com símbolos (`doc.text`, `bubble.left`). Na Apple TV, segmentado no topo da lista.
+- **Linha de comentário como a de notícia:**
+  - byline pequena com avatar da inicial, autor em semibold e "· idade"; o chevron de recolher fica à direita;
+  - o texto vem abaixo;
+  - embaixo, os votos compactos e um **Reply** visível (antes, só no menu de contexto).
+  - Em AX, autor e idade empilham sem o ponto (`ViewThatFits`).
+  - O tap na byline continua recolhendo, e o menu de contexto mantém perfil, traduzir, responder, editar e apagar.
+
 ## Confete
 
 Explosão que sai do botão (pedido do usuário em 23/10/2026): o botão marca a origem com `.confettiSource(id)` e a tela desenha por cima com `.confetti(trigger:from:)`, para os papéis passarem sobre as cápsulas de vidro e o texto. Uns 70 papéis (retângulos e bolinhas da paleta retrô) saem em leque para cima, perdem velocidade no ar, caem com gravidade, giram e somem em 1,8 s. `Canvas` com `TimelineView` pausada fora da explosão; sem toque e oculto do VoiceOver; com Reduzir movimento não aparece. Usada ao dar um tabcoin (voto para cima, no post e nos comentários), com um háptico leve (não de sucesso, porque aparece antes da resposta do servidor).

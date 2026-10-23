@@ -11,10 +11,24 @@ extension PersonModel {
         }
     }
 
-    public var heroChip: String? {
+    public static func symbol(of scope: FeedQuery.Scope) -> String {
+        switch scope {
+        case .posts: "doc.text"
+        case .comments: "bubble.left"
+        case .everything: "square.stack"
+        }
+    }
+
+    public var scopeTitle: String { String(appLocalized: "Show") }
+
+    public var authorSymbol: String {
+        InitialSymbol.of(username, fallback: "person.crop.circle.fill")
+    }
+
+    public var memberSinceText: String? {
         guard let since = isLoading ? currentDate : person?.createdAt else { return nil }
         let year = since.formatted(Date.FormatStyle(locale: .app).year())
-        return String(appLocalized: "Member since \(year)").uppercased(with: .app)
+        return String(appLocalized: "Member since \(year)")
     }
 
     public var tabcoins: Int? { isLoading ? 0 : person?.tabcoins }
@@ -23,7 +37,7 @@ extension PersonModel {
         tabcoins.map { String(appLocalized: "\($0) tabcoins") }
     }
 
-    public var heroCaption: String? {
+    public var tabcashText: String? {
         (isLoading ? 0 : person?.tabcash).map { String(appLocalized: "\($0) tabcash") }
     }
 
@@ -35,14 +49,16 @@ extension PersonModel {
         )
     }
 
-    public var showsHero: Bool { heroChip != nil || tabcoinsText != nil || heroCaption != nil }
+    public var showsHero: Bool {
+        memberSinceText != nil || tabcoinsText != nil || tabcashText != nil
+    }
 
     public var hasBio: Bool { !(bio?.blocks.isEmpty ?? true) }
 
     public var accessibilityHeader: String {
         isLoading
             ? String(appLocalized: "Loading profile")
-            : [heroChip?.capitalized(with: .app), tabcoinsText, heroCaption]
+            : [tabcoinsText, tabcashText, memberSinceText]
                 .compactMap(\.self)
                 .joined(separator: ", ")
     }

@@ -35,6 +35,23 @@ struct SessionStoreTests {
         #expect(credentials.read() == nil)
     }
 
+    @Test func sharesOnlyASessionStillValid() async {
+        let valid = StoredSession(token: "abc", expiresAt: now.addingTimeInterval(60))
+        #expect(await store(valid).0.storedSession() == valid)
+        let (expired, _) = store(StoredSession(token: "old", expiresAt: now.addingTimeInterval(-1)))
+        #expect(await expired.storedSession() == nil)
+        #expect(await store().0.storedSession() == nil)
+    }
+
+    @Test func aStagedTokenWaitsToBeAnnounced() async {
+        let (session, _) = store()
+        await session.stage(token: "abc", expiresAt: nil)
+        #expect(await session.token() == "abc")
+        #expect(await session.announced == .signedOut)
+        await session.publish()
+        #expect(await session.announced == .signedIn)
+    }
+
     @Test func aTokenWithoutExpiryStays() async {
         let (session, _) = store(StoredSession(token: "abc", expiresAt: nil))
         #expect(await session.token() == "abc")

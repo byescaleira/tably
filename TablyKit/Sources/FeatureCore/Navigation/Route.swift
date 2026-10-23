@@ -1,8 +1,29 @@
 import Foundation
+import TablyDomain
 
 public enum Route: Hashable, Sendable {
-    case item(id: String?)
+    case publication(PublicationReference)
+    case person(username: String)
+    case signIn
+    case signUp
+    case recovery(email: String?)
+    case editProfile
+    case compose(ComposeTarget)
+    case tabNewsDrafts
+    case voices
     #if DEBUG
         case markdownPreview
+        case profileEditorPreview
+        case emailConfirmationPreview
+        case deletionPreview
+        case ownProfilePreview
+        case homePreview
     #endif
+
+    public var isSheet: Bool {
+        switch self {
+        case .signIn, .signUp, .recovery, .compose: true
+        default: false
+        }
+    }
 }

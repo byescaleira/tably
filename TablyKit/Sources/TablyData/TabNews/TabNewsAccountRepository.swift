@@ -34,15 +34,19 @@ struct TabNewsAccountRepository: AccountRepository {
     }
 
     func signOut() async throws {
-        if await session.token() != nil {
-            do {
-                _ = try await gateway.write(TabNewsRoutes.deleteSession())
-            } catch is CancellationError {
-                await session.clear()
-                throw CancellationError()
-            } catch {}
-        }
-        await session.clear()
+        #if os(tvOS)
+            await session.clear()
+        #else
+            if await session.token() != nil {
+                do {
+                    _ = try await gateway.write(TabNewsRoutes.deleteSession())
+                } catch is CancellationError {
+                    await session.clear()
+                    throw CancellationError()
+                } catch {}
+            }
+            await session.clear()
+        #endif
     }
 
     func signUp(username: String, email: String, password: String) async throws {

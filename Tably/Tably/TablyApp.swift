@@ -1,4 +1,3 @@
-import AppIntents
 import AppShell
 import FeatureCore
 import FeatureSettings
@@ -12,15 +11,9 @@ struct TablyApp: App {
     @State private var bootstrap: TablyBootstrap
 
     init() {
-        #if DEBUG && !targetEnvironment(simulator)
-            if CommandLine.arguments.contains("-TablyInitializeCloudSchema") {
-                TablyDatabase.initializeCloudSchema()
-            }
-        #endif
         let settings = SettingsModel()
         _settings = State(initialValue: settings)
         _bootstrap = State(initialValue: TablyBootstrap())
-        NewItemIntent.open = { TablyServices.shared.pendingURL = $0 }
     }
 
     var body: some Scene {
@@ -35,7 +28,6 @@ struct TablyApp: App {
             Settings {
                 TablySettingsWindow()
                     .environment(bootstrap.update)
-                    .environment(bootstrap.export)
                     .featureFlags(bootstrap.flags)
                     .tablySettings(settings)
             }
@@ -46,7 +38,6 @@ struct TablyApp: App {
 @MainActor @Observable
 private final class TablyBootstrap {
     private(set) var database: TablyDatabase?
-    private(set) var export: DataExportModel?
     private(set) var error: String?
     let flags: FeatureFlags
     let update: AppUpdateModel
@@ -63,6 +54,14 @@ private final class TablyBootstrap {
         hold = UpdateHoldModel(update: update)
     }
 
+    private var syncsLibrary: Bool {
+        #if targetEnvironment(simulator)
+            false
+        #else
+            flags.isOn(.pro)
+        #endif
+    }
+
     func prepare() async {
         guard database == nil else { return }
         error = nil
@@ -72,17 +71,9 @@ private final class TablyBootstrap {
             Task { await update.refresh() }
         }
         do {
-            let database = try await TablyServices.shared.database(
-                cloudSync: TablyServices.launchCloudSync && !update.isRequired)
-            self.database = database
-            export = DataExportModel(repositories: database.repositories)
+            database = try await TablyServices.shared.database(syncsLibrary: syncsLibrary)
             Task { await flags.refresh() }
             await hold.attach([])
-            #if DEBUG
-                if UserDefaults.standard.bool(forKey: "tably.developer.showcase") {
-                    try? await ShowcaseData.seed(database.repositories)
-                }
-            #endif
         } catch {
             self.error = error.localizedDescription
         }
@@ -115,7 +106,6 @@ private struct TablyRootView: View {
         Group {
             if update.isRequired {
                 UpdateRequiredScreen()
-                    .environment(bootstrap.export)
                     .transition(.opacity)
             } else if let window {
                 MainScreen().tablyWindow(window).environment(launch)
@@ -149,17 +139,5 @@ private struct TablyRootView: View {
                 launch.finish(.database)
             }
         }
-    }
-}
-
-struct TablyShortcuts: AppShortcutsProvider {
-    static var appShortcuts: [AppShortcut] {
-        AppShortcut(
-            intent: NewItemIntent(),
-            phrases: [
-                "Add an item in \(.applicationName)",
-                "Create an item in \(.applicationName)",
-            ],
-            shortTitle: "New Item", systemImageName: "plus.circle")
     }
 }

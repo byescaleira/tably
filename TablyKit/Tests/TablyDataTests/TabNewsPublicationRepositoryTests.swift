@@ -75,6 +75,50 @@ struct TabNewsPublicationRepositoryTests {
         #expect(body == #"{"transaction_type":"debit"}"#)
     }
 
+    @Test(arguments: [
+        ("error-vote-limit", 400, TablyError.voteLimit),
+        ("error-vote-balance", 422, .notEnoughTabcoins),
+        ("error-vote-own", 422, .ownContent),
+    ])
+    func aRefusedVoteSaysWhy(fixture: String, status: Int, expected: TablyError) async throws {
+        let transport = ScriptedTransport([
+            "POST /api/v1/contents/rafaelescaleira/post/tabcoins": try .fixture(
+                fixture, status: status)
+        ])
+        await #expect(throws: expected) {
+            try await repository(transport, session: FakeSession(token: "token"))
+                .vote(reference, .up)
+        }
+    }
+
+    @Test func aTabNewsDraftIsSentAsDraftAndPublishedLater() async throws {
+        let transport = ScriptedTransport([
+            "POST /api/v1/contents": try .fixture("content", status: 201),
+            "PATCH /api/v1/contents/rafaelescaleira/post": try .fixture("content"),
+        ])
+        let repository = repository(transport, session: FakeSession(token: "token"))
+        _ = try await repository.publish(
+            PublicationDraft(title: "Título", body: "Texto", status: .draft))
+        _ = try await repository.edit(
+            reference, with: PublicationDraft(title: "Título", body: "Texto"))
+        let bodies = await transport.requests.map {
+            String(decoding: $0.httpBody ?? Data(), as: UTF8.self)
+        }
+        #expect(bodies.first?.contains(#""status":"draft""#) == true)
+        #expect(bodies.last?.contains(#""status":"published""#) == true)
+    }
+
+    @Test func aVoteRefusedForAnotherReasonKeepsTheServerMessage() async throws {
+        let transport = ScriptedTransport([
+            "POST /api/v1/contents/rafaelescaleira/post/tabcoins": try .fixture(
+                "error-validation", status: 400)
+        ])
+        await #expect(throws: TablyError.rejected("\"slug\" deve conter no mínimo 1 caractere.")) {
+            try await repository(transport, session: FakeSession(token: "token"))
+                .vote(reference, .up)
+        }
+    }
+
     @Test func anInvalidDraftNeverLeavesTheDevice() async throws {
         let transport = ScriptedTransport()
         await #expect(throws: TablyError.onSave) {

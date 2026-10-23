@@ -1,0 +1,30 @@
+Welcome to Tably, the most comfortable way to read TabNews.
+Posted by filipedeschamps, with 42 tabcoins and 17 comments.
+Version 3.2.1 fixed the login bug in Safari.
+The post was published on October 23, 2026, at 2:05 PM.
+Run npm install and then npm run dev to start the project.
+The GET slash api slash v1 endpoint returns the list of contents.
+The company hired 1,500 people and made 3.7 billion dollars.
+Use ChatGPT, Claude, or Gemini, but always review the answer.
+The iPhone 17 Pro has 12 gigabytes of RAM.
+Code block skipped.
+Table skipped.
+The comment by maria_dev replied to joao123.
+The CPU hit 98 percent and memory reached 7.5 GB.
+I installed Ubuntu 24.04 LTS on my old laptop.
+Pull request number 1024 was approved after 3 reviews.
+Do you prefer tabs or spaces? I prefer spaces.
+HTML, CSS, and JavaScript are the foundation of the web.
+SwiftUI made my screens much simpler.
+She works with DevOps, CI/CD, and infrastructure as code.
+Quote: the best code is the code you never have to write.
+Item 1: install Docker. Item 2: start the database.
+The euro closed at 1.08 and bitcoin passed 100 thousand dollars.
+The project URL is on the profile, just tap the link.
+The README has instructions in English and Portuguese.
+Is it worth learning COBOL in 2026?
+The test took 0.3 seconds and passed on the first try.
+Most banking apps now use two-factor authentication.
+Linus Torvalds created both Linux and Git.
+Replying to Felipe: yes, you can use SQLite in production.
+Thanks for reading, and see you in the next post!

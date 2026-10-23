@@ -2,9 +2,9 @@ import SwiftUI
 import TablyDesignSystem
 
 public struct EmptyStateView<Example: View>: View {
-    private let title: LocalizedStringKey
-    private let description: LocalizedStringKey
-    private let actionTitle: LocalizedStringKey?
+    private let title: Text
+    private let description: Text
+    private let actionTitle: Text?
     private let action: (() -> Void)?
     private let example: Example
 
@@ -13,9 +13,21 @@ public struct EmptyStateView<Example: View>: View {
         actionTitle: LocalizedStringKey? = nil, action: (() -> Void)? = nil,
         @ViewBuilder example: () -> Example
     ) {
-        self.title = title
-        self.description = description
-        self.actionTitle = actionTitle
+        self.title = Text(title)
+        self.description = Text(description)
+        self.actionTitle = actionTitle.map { Text($0) }
+        self.action = action
+        self.example = example()
+    }
+
+    @_disfavoredOverload
+    public init<S: StringProtocol>(
+        title: S, description: S, actionTitle: S? = nil, action: (() -> Void)? = nil,
+        @ViewBuilder example: () -> Example
+    ) {
+        self.title = Text(title)
+        self.description = Text(description)
+        self.actionTitle = actionTitle.map { Text($0) }
         self.action = action
         self.example = example()
     }
@@ -25,13 +37,13 @@ public struct EmptyStateView<Example: View>: View {
             VStack(spacing: .spaceInset) {
                 GuideExample(background: Color.secondary.opacity(.opacityFill)) { example }
                     .accessibilityHidden(true)
-                Text(title).font(.titleMedium)
+                title.font(.titleMedium)
             }
         } description: {
-            Text(description)
+            description
         } actions: {
             if let actionTitle, let action {
-                Button(actionTitle, action: action).primaryButton()
+                Button(action: action) { actionTitle }.primaryButton()
             }
         }
     }

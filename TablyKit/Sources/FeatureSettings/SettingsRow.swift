@@ -51,3 +51,33 @@ public struct SettingsPage<Content: View>: View {
         #endif
     }
 }
+
+public struct SettingsRouteRow: View {
+    private let title: LocalizedStringKey
+    private let symbol: String
+    private let color: Color
+    private let action: () -> Void
+
+    public init(
+        _ title: LocalizedStringKey, symbol: String, color: Color, action: @escaping () -> Void
+    ) {
+        self.title = title
+        self.symbol = symbol
+        self.color = color
+        self.action = action
+    }
+
+    public var body: some View {
+        Button(action: action) {
+            HStack(spacing: .spaceM) {
+                IconRow(title, symbol: symbol, color: color)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                Image(systemName: "chevron.forward")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.tertiary)
+            }
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+    }
+}

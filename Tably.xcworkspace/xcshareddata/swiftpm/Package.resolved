@@ -1,6 +1,15 @@
 {
-  "originHash" : "78ac9adb1fb1ab2101867452e0bcaca3334c43e670d1967c26375ee739311cb9",
+  "originHash" : "0a612135a01ec6abee245c497acfd7f89a327458110443ae697de2070df54dbc",
   "pins" : [
+    {
+      "identity" : "fluidaudio",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/FluidInference/FluidAudio.git",
+      "state" : {
+        "revision" : "503b4bd1bbf7220882de39fe8ae6716aae4132da",
+        "version" : "0.17.7"
+      }
+    },
     {
       "identity" : "lottie-spm",
       "kind" : "remoteSourceControl",

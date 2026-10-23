@@ -251,7 +251,7 @@ ${field(platform.name, 'recommendedBuild', 'Build recomendada', value?.recommend
 <nav class="segmented" aria-label="Ambiente">${tabs}</nav>
 ${notice(message?.text, message?.kind)}
 ${status}
-<p class="footnote">Abaixo da versão mínima <strong>ou</strong> da build mínima, o app bloqueia e só deixa atualizar e exportar os dados. Abaixo só da recomendada, mostra um aviso que a pessoa pode dispensar (uma vez por versão recomendada). A recomendada nunca fica abaixo da mínima.</p>
+<p class="footnote">Abaixo da versão mínima <strong>ou</strong> da build mínima, o app bloqueia e só deixa atualizar (exportar os dados volta com os salvos da fase 11). Abaixo só da recomendada, mostra um aviso que a pessoa pode dispensar (uma vez por versão recomendada). A recomendada nunca fica abaixo da mínima.</p>
 ${sections}
 <p class="footnote">${readAt ? `Lido do CloudKit às ${dateTime(readAt)}. ` : ''}O app lê a política ao abrir e ao voltar para o primeiro plano (no máximo a cada 15 minutos; a cada minuto quando está bloqueado) e guarda a última no aparelho.${environment === 'production' ? ' Em Produção, o tipo AppRelease só existe depois do Deploy Schema Changes no CloudKit Console.' : ''}</p>`;
   return layout({ title: 'Versões', active: 'versions', signedIn: true, body });

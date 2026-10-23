@@ -1,0 +1,11 @@
+{
+  "name": "ValidationError",
+  "action": "Ajuste os dados enviados e tente novamente.",
+  "status_code": 400,
+  "error_id": "4e5f6071-8293-4da4-9ec5-d6e7f8091a2b",
+  "request_id": "5c4b3a29-1807-4f6e-9d8c-7b6a5f4e3d2c",
+  "error_location_code": "MODEL:VALIDATOR:FINAL_SCHEMA",
+  "message": "Este nome de usuário não está disponível para uso.",
+  "key": "username",
+  "type": "any.invalid"
+}

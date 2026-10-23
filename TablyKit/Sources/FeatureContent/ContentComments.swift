@@ -82,44 +82,40 @@ private struct CommentRowView: View {
     let row: CommentRow
 
     var body: some View {
-        VStack(alignment: .leading, spacing: .spaceS) {
-            AdaptiveRow(spacing: .spaceL) {
-                Button {
-                    withAnimation(reduceMotion ? nil : .snappy) { content.toggle(row.id) }
-                } label: {
-                    CommentHeader(row: row)
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel(row.accessibilityLabel)
-                .accessibilityValue(row.isCollapsed ? Text("Collapsed") : Text("Expanded"))
-                .contextMenu {
-                    if let author = row.author, let title = row.profileTitle {
-                        Button(title, systemImage: "person") {
-                            open(.person(username: author), in: section)
-                        }
-                    }
-                    CommentTranslationAction(row: row)
-                    CommentReplyAction(row: row)
-                    OwnCommentActions(row: row)
-                }
-                .accessibilityActions {
-                    if let author = row.author, let title = row.profileTitle {
-                        Button(title) { open(.person(username: author), in: section) }
-                    }
-                    CommentTranslationAction(row: row)
-                    CommentReplyAction(row: row)
-                    CommentVoteActions(row: row)
-                    OwnCommentActions(row: row)
-                }
-                if content.showsVotes(on: row) {
-                    VoteControl(id: row.id, isCompact: true)
-                }
+        VStack(alignment: .leading, spacing: .spaceXS) {
+            Button {
+                withAnimation(reduceMotion ? nil : .snappy) { content.toggle(row.id) }
+            } label: {
+                CommentHeader(row: row)
             }
-            VoteError(id: row.id)
+            .buttonStyle(.plain)
+            .accessibilityLabel(row.accessibilityLabel)
+            .accessibilityValue(row.isCollapsed ? Text("Collapsed") : Text("Expanded"))
+            .contextMenu {
+                if let author = row.author, let title = row.profileTitle {
+                    Button(title, systemImage: "person") {
+                        open(.person(username: author), in: section)
+                    }
+                }
+                CommentTranslationAction(row: row)
+                CommentReplyAction(row: row)
+                OwnCommentActions(row: row)
+            }
+            .accessibilityActions {
+                if let author = row.author, let title = row.profileTitle {
+                    Button(title) { open(.person(username: author), in: section) }
+                }
+                CommentTranslationAction(row: row)
+                CommentReplyAction(row: row)
+                CommentVoteActions(row: row)
+                OwnCommentActions(row: row)
+            }
             if !row.isCollapsed {
                 CommentBody(row: row)
                 TranslationControl(target: .comment(row.id), showsTranslateButton: false)
+                CommentFooter(row: row)
             }
+            VoteError(id: row.id)
         }
         .id(row.id)
         .padding(.leading, CGFloat(row.depth) * (.spaceHairline + .spaceM))
@@ -137,31 +133,15 @@ private struct CommentHeader: View {
     let row: CommentRow
 
     var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: .spaceS) {
-            CommentHeaderText(row: row)
-            Image(systemName: "chevron.forward")
-                .font(.footnote.weight(.semibold))
-                .foregroundStyle(.tertiary)
-                .rotationEffect(.degrees(row.isCollapsed ? 0 : 90))
-                .accessibilityHidden(true)
-        }
-        .frame(maxWidth: .infinity, minHeight: .rowHeight, alignment: .leading)
-        .contentShape(.rect)
-    }
-}
-
-private struct CommentHeaderText: View {
-    let row: CommentRow
-
-    var body: some View {
         VStack(alignment: .leading, spacing: .space2XS) {
-            AdaptiveStack(spacing: .spaceS) {
-                Text(row.authorText)
-                    .font(.rowTitle)
-                    .foregroundStyle(row.authorStyle)
-                if let details = row.details {
-                    Text(details).font(.rowDetail).foregroundStyle(.secondary)
-                }
+            HStack(spacing: .spaceXS) {
+                CommentByline(row: row)
+                Spacer(minLength: .spaceXS)
+                Image(systemName: "chevron.forward")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.tertiary)
+                    .rotationEffect(.degrees(row.isCollapsed ? 0 : 90))
+                    .accessibilityHidden(true)
             }
             if let replying = row.replyingText {
                 Text(replying).font(.rowDetail).foregroundStyle(.secondary)
@@ -170,7 +150,72 @@ private struct CommentHeaderText: View {
                 Text(hidden).font(.rowDetail).foregroundStyle(.secondary)
             }
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .frame(maxWidth: .infinity, minHeight: .rowHeight, alignment: .leading)
+        .contentShape(.rect)
+    }
+}
+
+private struct CommentByline: View {
+    @Environment(\.appTint) private var appTint
+    let row: CommentRow
+
+    var body: some View {
+        HStack(spacing: .spaceXS) {
+            Image(systemName: row.authorSymbol)
+                .font(.rowDetail)
+                .imageScale(.large)
+                .foregroundStyle(row.isRemoved ? AnyShapeStyle(.secondary) : AnyShapeStyle(appTint))
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: .spaceXS) {
+                    author
+                    if let details = row.bylineDetails {
+                        Text(details).font(.rowDetail).foregroundStyle(.secondary)
+                    }
+                }
+                VStack(alignment: .leading, spacing: .spaceHairline) {
+                    author
+                    if let details = row.details {
+                        Text(details).font(.rowDetail).foregroundStyle(.secondary)
+                    }
+                }
+            }
+        }
+    }
+
+    private var author: some View {
+        Text(row.authorText)
+            .font(.rowDetail.weight(.semibold))
+            .foregroundStyle(row.authorStyle)
+    }
+}
+
+private struct CommentFooter: View {
+    @Environment(ContentModel.self) private var content
+    @Environment(\.appTint) private var appTint
+    let row: CommentRow
+
+    var body: some View {
+        let showsVotes = content.showsVotes(on: row)
+        let canReply = content.canReply(to: row.id)
+        if showsVotes || canReply {
+            HStack(spacing: .spaceL) {
+                if showsVotes {
+                    VoteControl(id: row.id, isCompact: true)
+                }
+                if canReply {
+                    Button {
+                        content.reply(to: row.id)
+                    } label: {
+                        Label(content.replyTitle, systemImage: "arrowshape.turn.up.left")
+                            .font(.rowDetail.weight(.semibold))
+                            .frame(minHeight: .rowHeight)
+                            .contentShape(.rect)
+                    }
+                    .buttonStyle(.plain)
+                    .foregroundStyle(appTint)
+                }
+            }
+        }
     }
 }
 

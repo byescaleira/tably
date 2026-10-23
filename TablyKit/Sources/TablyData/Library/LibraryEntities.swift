@@ -60,3 +60,19 @@ final class BalanceEntity {
         self.tabcash = tabcash
     }
 }
+
+@Model
+final class VoiceEntity {
+    var id: String = ""
+    var name: String = ""
+    var created: Date = Date.distantPast
+    @Attribute(.externalStorage) var reference: Data = Data()
+    var removed: Bool = false
+
+    init(id: String, name: String, created: Date, reference: Data) {
+        self.id = id
+        self.name = name
+        self.created = created
+        self.reference = reference
+    }
+}

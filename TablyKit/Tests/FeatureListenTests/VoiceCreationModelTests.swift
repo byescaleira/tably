@@ -145,4 +145,14 @@ struct VoiceCreationModelTests {
         creation.back()
         #expect(creation.step == .consent)
     }
+
+    @Test func theMeterAndTheDragFollowTheModel() async {
+        let creation = await model(imported: speech(seconds: 20))
+        #expect(creation.meterLevels.count == VoiceCreationModel.meterLength)
+        await creation.importFile(URL(filePath: "/audio.m4a"))
+        creation.dragWindow(at: 0, width: 200)
+        #expect(creation.window.lowerBound == 0)
+        creation.dragWindow(at: 200, width: 200)
+        #expect(creation.window.upperBound == creation.sample?.samples.count)
+    }
 }

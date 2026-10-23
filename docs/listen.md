@@ -158,7 +158,7 @@ A fase 7c do [roadmap.md](roadmap.md) faz o Tably ler o post e os comentários e
 | 7c.4b | Ouvir o post: roteiro, botão Listen, player cheio e mini player, modelo preparado ao abrir o post; sobe no TestFlight |
 | 7c.5a | Motor e lista das vozes criadas: clonar no aparelho (`SpeechEngine.cloneVoice`), `OwnVoiceStore` com trecho, arquivos por idioma e metadados, geração para idiomas baixados depois, renomear e apagar, e as vozes criadas dentro de cada idioma na tela de vozes (ícone de microfone, "Your voice", Renomear e Apagar no deslize e no menu) |
 | 7c.5b | Criar a voz: gravar ou importar, trecho na forma de onda com sugestão e avisos, consentimento, nome e prévia; microfone no `Info.plist` (10 idiomas) e no entitlement do Mac |
-| 7c.5c | Sincronização privada no Pro e verificação no iPad, no Mac e no Vision Pro |
+| 7c.5c | Sincronização privada no Pro (trecho e nome no banco da Biblioteca, com reconciliação ao carregar as vozes) e os ajustes da revisão de integração |
 | 7c.6 | Segundo plano, tela bloqueada, AirPlay e Apple TV, comentários e versão traduzida |
 | 7c.7 | Modelos nos Background Assets da Apple e vozes prontas extras no CloudKit |
 

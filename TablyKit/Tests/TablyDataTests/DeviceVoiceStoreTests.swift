@@ -40,4 +40,12 @@ struct DeviceVoiceStoreTests {
             try await store.renameVoice(voice.id, to: "Ghost")
         }
     }
+
+    @Test func foldersWithoutDetailsAreCleanedUp() async throws {
+        let orphan = store.directory.appending(path: "orphan", directoryHint: .isDirectory)
+        try FileManager.default.createDirectory(at: orphan, withIntermediateDirectories: true)
+        try Data([1]).write(to: orphan.appending(path: "en.bin"))
+        #expect(await store.ownVoices().isEmpty)
+        #expect(!FileManager.default.fileExists(atPath: orphan.path(percentEncoded: false)))
+    }
 }

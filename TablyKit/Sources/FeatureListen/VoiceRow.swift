@@ -183,11 +183,13 @@ private struct VoiceMenu: View {
             }
         }
         if voices.isOwn(row) {
-            Button(voices.renameTitle, systemImage: "pencil") { voices.startRenaming(row) }
-            Divider()
-            Button(voices.deleteVoiceTitle, systemImage: "trash", role: .destructive) {
-                voices.confirmVoiceDeletion(of: row)
-            }
+            #if !os(tvOS)
+                Button(voices.renameTitle, systemImage: "pencil") { voices.startRenaming(row) }
+                Divider()
+                Button(voices.deleteVoiceTitle, systemImage: "trash", role: .destructive) {
+                    voices.confirmVoiceDeletion(of: row)
+                }
+            #endif
         } else if row.state.isReady {
             Divider()
             Button(voices.deleteTitle, systemImage: "trash", role: .destructive) {

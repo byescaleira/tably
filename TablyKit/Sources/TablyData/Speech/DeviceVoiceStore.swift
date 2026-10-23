@@ -13,19 +13,35 @@ struct DeviceVoiceStore: VoiceStore {
             directory: base.appending(path: "Voices/Own", directoryHint: .isDirectory))
     }
 
-    func voices() async -> [Voice] {
-        await BundledVoiceStore().voices()
+    func voices() async -> [Voice] { BundledVoiceStore.list() }
+
+    func ownVoices() async -> [OwnVoice] { list() }
+
+    func createVoice(named name: String, reference: [Float]) async throws -> OwnVoice {
+        try create(named: name, reference: reference)
     }
 
-    func ownVoices() async -> [OwnVoice] {
+    func installVoiceFile(_ file: URL, of id: String, language: VoiceLanguage) async throws {
+        try install(file, of: id, language: language)
+    }
+
+    func renameVoice(_ id: String, to name: String) async throws {
+        try rename(id, to: name)
+    }
+
+    func deleteVoice(_ id: String) async throws {
+        delete(id)
+    }
+
+    func list() -> [OwnVoice] {
         let folders =
             (try? FileManager.default.contentsOfDirectory(
                 at: directory, includingPropertiesForKeys: nil)) ?? []
         return folders.compactMap(read).sorted { $0.created < $1.created }
     }
 
-    func createVoice(named name: String, reference: [Float]) async throws -> OwnVoice {
-        guard await ownVoices().count < OwnVoice.limit else { throw TablyError.notAllowed }
+    func create(named name: String, reference: [Float]) throws -> OwnVoice {
+        guard list().count < OwnVoice.limit else { throw TablyError.notAllowed }
         let id = UUID().uuidString.lowercased()
         let folder = folder(of: id)
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
@@ -34,7 +50,8 @@ struct DeviceVoiceStore: VoiceStore {
         do {
             try Self.write(reference, to: file)
             let details = Details(name: name, created: .now)
-            try JSONEncoder().encode(details).write(to: folder.appending(path: Self.detailsName))
+            try JSONEncoder().encode(details).write(
+                to: folder.appending(path: Self.detailsName), options: .atomic)
             return OwnVoice(id: id, name: name, created: details.created, reference: file)
         } catch {
             try? FileManager.default.removeItem(at: folder)
@@ -42,28 +59,61 @@ struct DeviceVoiceStore: VoiceStore {
         }
     }
 
+    func install(_ file: URL, of id: String, language: VoiceLanguage) throws {
+        defer { try? FileManager.default.removeItem(at: file) }
+        guard details(of: id) != nil else { throw TablyError.missingRecord }
+        let target = voiceFile(of: id, language: language)
+        try? FileManager.default.removeItem(at: target)
+        try FileManager.default.moveItem(at: file, to: target)
+    }
+
+    func rename(_ id: String, to name: String) throws {
+        guard var details = details(of: id) else { throw TablyError.missingRecord }
+        details.name = name
+        try JSONEncoder().encode(details).write(
+            to: folder(of: id).appending(path: Self.detailsName), options: .atomic)
+    }
+
+    func delete(_ id: String) {
+        try? FileManager.default.removeItem(at: folder(of: id))
+    }
+
+    func referenceData(of id: String) -> Data? {
+        try? Data(contentsOf: folder(of: id).appending(path: Self.referenceName))
+    }
+
+    func restore(_ record: VoiceBackupRecord) throws {
+        let folder = folder(of: record.id)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        excludeFromBackup()
+        do {
+            try record.reference.write(
+                to: folder.appending(path: Self.referenceName), options: .atomic)
+            let details = Details(name: record.name, created: record.created)
+            try JSONEncoder().encode(details).write(
+                to: folder.appending(path: Self.detailsName), options: .atomic)
+        } catch {
+            try? FileManager.default.removeItem(at: folder)
+            throw error
+        }
+    }
+
     func voiceFile(of id: String, language: VoiceLanguage) -> URL {
         folder(of: id).appending(path: "\(language.rawValue).bin")
     }
 
-    func renameVoice(_ id: String, to name: String) async throws {
-        let file = folder(of: id).appending(path: Self.detailsName)
-        guard let data = try? Data(contentsOf: file),
-            var details = try? JSONDecoder().decode(Details.self, from: data)
-        else { throw TablyError.missingRecord }
-        details.name = name
-        try JSONEncoder().encode(details).write(to: file)
-    }
-
-    func deleteVoice(_ id: String) async throws {
-        try? FileManager.default.removeItem(at: folder(of: id))
+    private func details(of id: String) -> Details? {
+        guard let data = try? Data(contentsOf: folder(of: id).appending(path: Self.detailsName))
+        else { return nil }
+        return try? JSONDecoder().decode(Details.self, from: data)
     }
 
     private func read(_ folder: URL) -> OwnVoice? {
-        guard let data = try? Data(contentsOf: folder.appending(path: Self.detailsName)),
-            let details = try? JSONDecoder().decode(Details.self, from: data)
-        else { return nil }
         let id = folder.lastPathComponent
+        guard let details = details(of: id) else {
+            try? FileManager.default.removeItem(at: folder)
+            return nil
+        }
         var files: [VoiceLanguage: URL] = [:]
         for language in VoiceLanguage.allCases {
             let file = voiceFile(of: id, language: language)

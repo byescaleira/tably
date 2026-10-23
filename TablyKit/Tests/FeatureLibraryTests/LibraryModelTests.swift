@@ -76,4 +76,12 @@ struct LibraryModelTests {
         await library.load()
         #expect(library.emptyTitle == String(appLocalized: "Posts you like stay here"))
     }
+
+    @Test func aScopeAskedFromHomeOpensIt() async throws {
+        let (library, state) = model(MemoryLibraryStore(), defaults: try defaults())
+        state.requestedScope = .read
+        library.applyRequestedScope()
+        #expect(library.scope == .read)
+        #expect(state.requestedScope == nil)
+    }
 }

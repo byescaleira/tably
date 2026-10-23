@@ -2,12 +2,19 @@ import Foundation
 import Observation
 import TablyDomain
 
+public enum LibraryScope: String, CaseIterable, Identifiable, Sendable {
+    case liked, read, rated
+
+    public var id: String { rawValue }
+}
+
 @MainActor @Observable
 public final class LibraryState {
     public static let progressInterval: TimeInterval = 2
 
     public private(set) var likedKeys: Set<String> = []
     public private(set) var revision = 0
+    public var requestedScope: LibraryScope?
     @ObservationIgnored private let store: any LibraryStore
     @ObservationIgnored private let now: @Sendable () -> Date
     @ObservationIgnored private var isLoaded = false
@@ -84,6 +91,10 @@ public final class LibraryState {
     }
 
     public func reads() async -> [ReadingRecord] { await store.reads() }
+
+    public func balances(owner: String) async -> [BalanceRecord] {
+        await store.balances(owner: owner)
+    }
 
     public func likes() async -> [LikeRecord] { await store.likes() }
 

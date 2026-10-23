@@ -3,6 +3,7 @@ import FeatureCompose
 import FeatureContent
 import FeatureCore
 import FeatureFeed
+import FeatureHome
 import SwiftUI
 
 struct RouteScreen: View {
@@ -67,6 +68,8 @@ struct RouteScreen: View {
                 }
             case .deletionPreview:
                 DeletionGuidePreview()
+            case .homePreview:
+                HomePreviewScreen()
             case .ownProfilePreview:
                 ModelHost(
                     PersonModel(

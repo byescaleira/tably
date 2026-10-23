@@ -16,6 +16,7 @@ public enum Route: Hashable, Sendable {
         case emailConfirmationPreview
         case deletionPreview
         case ownProfilePreview
+        case homePreview
     #endif
 
     public var isSheet: Bool {

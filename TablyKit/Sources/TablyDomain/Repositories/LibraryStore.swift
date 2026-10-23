@@ -13,6 +13,8 @@ public protocol LibraryStore: Sendable {
     func votes(owner: String) async -> [VoteRecord]
     func saveVote(_ record: VoteRecord) async
     func removeVotes(of reference: PublicationReference, owner: String) async
+    func balances(owner: String) async -> [BalanceRecord]
+    func saveBalance(_ record: BalanceRecord) async
 }
 
 public final class MemoryLibraryStore: LibraryStore {
@@ -20,6 +22,7 @@ public final class MemoryLibraryStore: LibraryStore {
         var reads: [String: ReadingRecord] = [:]
         var likes: [String: LikeRecord] = [:]
         var votes: [VoteRecord] = []
+        var balances: [BalanceRecord] = []
     }
 
     private let state = Mutex(State())
@@ -76,5 +79,23 @@ public final class MemoryLibraryStore: LibraryStore {
 
     public func removeVotes(of reference: PublicationReference, owner: String) async {
         state.withLock { $0.votes.removeAll { $0.reference == reference && $0.owner == owner } }
+    }
+
+    public func balances(owner: String) async -> [BalanceRecord] {
+        state.withLock { state in
+            state.balances.filter { $0.owner == owner }.sorted { $0.day < $1.day }
+        }
+    }
+
+    public func saveBalance(_ record: BalanceRecord) async {
+        state.withLock { state in
+            state.balances.removeAll { $0.owner == record.owner && $0.day == record.day }
+            state.balances.append(record)
+            let mine = state.balances.filter { $0.owner == record.owner }.sorted { $0.day < $1.day }
+            let overflow = mine.count - BalanceTrend.keptDays
+            guard overflow > 0 else { return }
+            let dropped = Set(mine.prefix(overflow).map(\.day))
+            state.balances.removeAll { $0.owner == record.owner && dropped.contains($0.day) }
+        }
     }
 }

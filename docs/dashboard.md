@@ -18,7 +18,7 @@ A fase 7b do [roadmap.md](roadmap.md): o Início vira um painel pessoal, o feed 
 | Feed | `.feed` | `newspaper` | O feed de hoje: lista plain com a linha nova (autor e tempo em cima, título, fonte, ▲ tabcoins e comentários) e Relevantes/Recentes num menu da barra |
 | Publicar | `.publish` | `square.and.pencil` | A mesa de escrita: Novo post, rascunhos do aparelho e rascunhos no TabNews |
 | Biblioteca | `.library` | `books.vertical` | Curtidos, Lidos e Qualificados |
-| Você | `.account` | `person.crop.circle` (com conta, a inicial do nome em círculo) | Conta, perfil, atividade e Ajustes, com `TabRole.prominent` (iOS 27), que dá à aba o lugar separado na barra |
+| Você | `.account` | `person.crop.circle` (com conta, a inicial do nome em círculo) | Conta, perfil e Ajustes, com `TabRole.prominent` (iOS 27), que dá à aba o lugar separado na barra |
 
 - **iPad e Mac:** barra lateral adaptável (`.sidebarAdaptable`), na mesma ordem. No Mac, a janela Ajustes (⌘,) continua existindo, além da seção dentro de Você.
 - **Apple TV:** quatro abas, sem Publicar.
@@ -75,7 +75,7 @@ O banco é um SwiftData local próprio, `TablyLibrary`, separado do cache (`Tabl
 - **Ícone:** o TabNews não tem foto de perfil, então, com conta, o ícone é a inicial do nome no símbolo `<letra>.circle.fill` (letras e números do ASCII). Sem conta, `person.crop.circle`.
 - **Conteúdo, de cima para baixo:**
   1. **Cartão da conta:** foto, nome, tabcoins e tabcash. Tocar abre o perfil próprio (`PersonScreen` com `isOwnProfile`, já com o rodapé do saldo logo abaixo do herói, por decisão do usuário). Sem conta, o convite para entrar ou criar conta.
-  2. **Atividade** (com conta): Novo post e Rascunhos no TabNews, que vêm do menu antigo; os dois passam para a aba Publicar na 7b.3. As publicações e os comentários estão no perfil, que o cartão abre.
+  2. ~~Atividade~~: existiu na 7b.1 (Novo post e Rascunhos no TabNews) e saiu na 7b.3, quando os dois foram para a aba Publicar. As publicações e os comentários estão no perfil, que o cartão abre.
   3. **Ajustes:** as mesmas seções de hoje (Geral, Ajuda e, no Debug, Developer), via `SettingsSections`.
   4. **Conta** (com conta): Editar perfil, Sair e Excluir conta, como no menu atual, que deixa de existir.
 - **Mac:** a janela Ajustes mostra só os Ajustes, como hoje.
@@ -86,11 +86,11 @@ O painel é uma aba de várias seções independentes, então usa `AdaptiveList`
 
 | Seção | Aparece quando | Conteúdo | Etapa |
 | --- | --- | --- | --- |
-| Herói do saldo | Com conta | Tabcoins em `.amountHero`, tabcash ao lado, chip "+12 this week" com a variação de 7 dias (só com 2 ou mais `BalanceEntry`) | 7b.1 (valor) e 7b.4 (variação) |
+| Herói do saldo | Com conta | Tabcoins em `.amountHero`, tabcash embaixo, chip "+12 this week" (verde; vermelho quando cai) com a variação contra o registro de 7 dias atrás, ou contra o primeiro dia quando ainda não há uma semana (só com 2 ou mais registros) | 7b.1 (valor) e 7b.4 (variação) |
 | Continuar lendo | Há posts em andamento | Até 3 posts, com a barra de progresso | 7b.2 |
 | Destaques do dia | Sempre que o feed carrega | Os 3 primeiros de Relevantes publicados nas últimas 24 h; sem nenhum, os 3 primeiros de Relevantes. "See All" abre a aba Feed | 7b.1 |
-| Evolução do saldo | Com conta e 3 ou mais dias registrados | Barras de tabcoins por dia nos últimos 14 dias (Swift Charts `BarMark`; nada de anel), com o rodapé "Tably records your balance each day you open the app." | 7b.4 |
-| Suas qualificações | Com conta e ao menos 1 `VoteEntry` | As 3 últimas, com ▲ ou ▼, e "See All" para Biblioteca › Qualificados | 7b.4 |
+| Evolução do saldo | Com conta e 3 ou mais dias registrados nos últimos 14 | Barras de tabcoins por dia nos últimos 14 dias (Swift Charts `BarMark`; nada de anel; nos tamanhos de acessibilidade, uma data por semana no eixo), com o rodapé "Tably records your balance each day you open the app." | 7b.4 |
+| Suas qualificações | Com conta e ao menos 1 qualificação registrada | As 3 últimas, com "Rated up/down …" no lugar do tempo, e "See All" para Biblioteca › Qualificados | 7b.4 |
 | Curtidos | Ao menos 1 curtido | Os 3 últimos, com "See All" para Biblioteca › Curtidos | 7b.4 |
 | Para você (Pro) | Flag `pro` ligada e ao menos 5 sinais de gosto | Até 5 posts do feed atual ordenados pelo perfil de gosto, com chip do motivo | 7b.5 |
 
@@ -149,7 +149,7 @@ Não há loja até a fase 11, então tudo isto fica atrás da flag local e remot
    - a mesa de escrita;
    - o painel com e sem conta.
 
-   Para ter histórico e saldo sem conta real, há links de desenvolvedor: `tably://developer/home-sample` e `tably://developer/library-sample`.
+   Para ter histórico e saldo sem conta real, há o link de desenvolvedor `tably://developer/home-sample` (painel com conta, saldo de 11 dias, qualificações e curtidos de amostra). A Biblioteca é testada pelo fluxo de verdade (abrir, curtir, ler).
 
 ## Etapas
 

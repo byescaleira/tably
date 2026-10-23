@@ -1,3 +1,4 @@
+import Charts
 import FeatureCore
 import SwiftUI
 import TablyDesignSystem
@@ -20,17 +21,33 @@ public struct HomeScreen: View {
                 HomeContinuingSection()
             }
             HomeHighlightsSection()
+            if !home.bars.isEmpty {
+                HomeEvolutionSection()
+            }
+            if !home.shownVotes.isEmpty {
+                HomeVotesSection()
+            }
+            if !home.shownLikes.isEmpty {
+                HomeLikesSection()
+            }
         }
         .fontDesign(.rounded)
         .refreshable { await home.refresh() }
         .task { await home.start() }
-        .task(id: home.libraryRevision) { await home.loadContinuing() }
+        .task(id: HomeLibraryKey(revision: home.libraryRevision, owner: home.person?.id)) {
+            await home.loadLibrary()
+        }
         .onChange(of: scenePhase) { _, phase in
             guard phase == .active else { return }
             Task { await home.start() }
         }
         .navigationTitle(home.title)
     }
+}
+
+private struct HomeLibraryKey: Hashable {
+    let revision: Int
+    let owner: String?
 }
 
 private struct HomeBalanceSection: View {
@@ -48,6 +65,12 @@ private struct HomeBalanceSection: View {
                     .contentTransition(.numericText(value: home.tabcoinsValue))
                     .amountLine()
                 Text(home.tabcashText).font(.subheadline).foregroundStyle(.secondary)
+                if let change = home.weekChangeText {
+                    Chip(
+                        change,
+                        color: home.isWeekChangeFlat
+                            ? .secondary : home.isWeekChangeNegative ? .negative : .positive)
+                }
             }
             .textCase(nil)
             .multilineTextAlignment(.center)
@@ -132,6 +155,101 @@ private struct HomeHighlightsSection: View {
                     .font(.subheadline.weight(.semibold))
                     .textCase(nil)
             }
+        }
+    }
+}
+
+private struct HomeEvolutionSection: View {
+    @Environment(HomeModel.self) private var home
+    @Environment(\.appTint) private var appTint
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    var body: some View {
+        Section {
+            Chart(home.bars) { bar in
+                BarMark(
+                    x: .value(home.evolutionTitle, bar.day, unit: .day),
+                    y: .value(home.evolutionTitle, bar.tabcoins)
+                )
+                .foregroundStyle(appTint)
+                .accessibilityLabel(home.barLabel(bar))
+                .accessibilityValue(home.barValue(bar))
+            }
+            .chartXAxis {
+                AxisMarks(
+                    values: .stride(
+                        by: .day,
+                        count: home.axisDayStride(
+                            isAccessibilitySize: dynamicTypeSize.isAccessibilitySize))
+                ) { value in
+                    if let day = value.as(Date.self) {
+                        AxisValueLabel(home.dayLabel(day))
+                    }
+                }
+            }
+            .chartYAxis {
+                AxisMarks(
+                    values: .automatic(
+                        desiredCount: home.axisValueCount(
+                            isAccessibilitySize: dynamicTypeSize.isAccessibilitySize)))
+            }
+            .frame(minHeight: .chartHeight)
+            .padding(.vertical, .spaceS)
+        } header: {
+            Text(home.evolutionTitle)
+        } footer: {
+            Text(home.evolutionFooter)
+        }
+    }
+}
+
+private struct HomeVotesSection: View {
+    @Environment(HomeModel.self) private var home
+    @Environment(TablyNavigation.self) private var navigation
+
+    var body: some View {
+        Section {
+            ForEach(home.shownVotes, id: \.self) { vote in
+                PublicationLink(publication: vote.publication, summary: home.summary(of: vote))
+            }
+        } header: {
+            HomeSectionHeader(title: home.votesTitle) {
+                home.showInLibrary(.rated)
+                navigation.selectedSection = .library
+            }
+        }
+    }
+}
+
+private struct HomeLikesSection: View {
+    @Environment(HomeModel.self) private var home
+    @Environment(TablyNavigation.self) private var navigation
+
+    var body: some View {
+        Section {
+            ForEach(home.shownLikes, id: \.self) { like in
+                PublicationLink(publication: like.publication, summary: home.summary(of: like))
+            }
+        } header: {
+            HomeSectionHeader(title: home.likesTitle) {
+                home.showInLibrary(.liked)
+                navigation.selectedSection = .library
+            }
+        }
+    }
+}
+
+private struct HomeSectionHeader: View {
+    @Environment(HomeModel.self) private var home
+    let title: String
+    let seeAll: () -> Void
+
+    var body: some View {
+        AdaptiveStack(spacing: .spaceS) {
+            Text(title).frame(maxWidth: .infinity, alignment: .leading)
+            Button(home.seeAllTitle, action: seeAll)
+                .font(.subheadline.weight(.semibold))
+                .textCase(nil)
         }
     }
 }

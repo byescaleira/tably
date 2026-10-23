@@ -5,7 +5,7 @@ import TablyDomain
 @ModelActor
 actor LibraryDatabase: LibraryStore {
     static func open(inMemory: Bool) throws -> LibraryDatabase {
-        let schema = Schema([ReadEntity.self, LikeEntity.self, VoteEntity.self])
+        let schema = Schema([ReadEntity.self, LikeEntity.self, VoteEntity.self, BalanceEntity.self])
         let configuration = ModelConfiguration(
             "TablyLibrary", schema: schema, isStoredInMemoryOnly: inMemory,
             cloudKitDatabase: .none)
@@ -109,6 +109,38 @@ actor LibraryDatabase: LibraryStore {
         let key = reference.key
         try? modelContext.delete(
             model: VoteEntity.self, where: #Predicate { $0.key == key && $0.owner == owner })
+        try? modelContext.save()
+    }
+
+    func balances(owner: String) async -> [BalanceRecord] {
+        let descriptor = FetchDescriptor<BalanceEntity>(
+            predicate: #Predicate { $0.owner == owner }, sortBy: [SortDescriptor(\.day)])
+        return ((try? modelContext.fetch(descriptor)) ?? []).map {
+            BalanceRecord(owner: $0.owner, day: $0.day, tabcoins: $0.tabcoins, tabcash: $0.tabcash)
+        }
+    }
+
+    func saveBalance(_ record: BalanceRecord) async {
+        let owner = record.owner
+        let day = record.day
+        let descriptor = FetchDescriptor<BalanceEntity>(
+            predicate: #Predicate { $0.owner == owner && $0.day == day })
+        if let entity = try? modelContext.fetch(descriptor).first {
+            entity.tabcoins = record.tabcoins
+            entity.tabcash = record.tabcash
+        } else {
+            modelContext.insert(
+                BalanceEntity(
+                    owner: owner, day: day, tabcoins: record.tabcoins, tabcash: record.tabcash))
+        }
+        try? modelContext.save()
+        let mine = FetchDescriptor<BalanceEntity>(predicate: #Predicate { $0.owner == owner })
+        let total = (try? modelContext.fetchCount(mine)) ?? 0
+        guard total > BalanceTrend.keptDays else { return }
+        var oldest = FetchDescriptor<BalanceEntity>(
+            predicate: #Predicate { $0.owner == owner }, sortBy: [SortDescriptor(\.day)])
+        oldest.fetchLimit = total - BalanceTrend.keptDays
+        for entity in (try? modelContext.fetch(oldest)) ?? [] { modelContext.delete(entity) }
         try? modelContext.save()
     }
 

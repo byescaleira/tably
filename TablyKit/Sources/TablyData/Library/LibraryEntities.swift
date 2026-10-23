@@ -45,3 +45,18 @@ final class VoteEntity {
         self.votedAt = votedAt
     }
 }
+
+@Model
+final class BalanceEntity {
+    var owner: String = ""
+    var day: Date = Date.distantPast
+    var tabcoins: Int = 0
+    var tabcash: Int = 0
+
+    init(owner: String, day: Date, tabcoins: Int, tabcash: Int) {
+        self.owner = owner
+        self.day = day
+        self.tabcoins = tabcoins
+        self.tabcash = tabcash
+    }
+}

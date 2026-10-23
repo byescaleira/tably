@@ -139,4 +139,36 @@ struct HomeModelTests {
         #expect(home.person == nil)
         #expect(home.tabcoinsText == String(appLocalized: "\(0) tabcoins"))
     }
+
+    @Test func theDashboardShowsTheWeekRatingsAndLikes() async throws {
+        let store = MemoryLibraryStore()
+        var person = Person(id: "1", username: "leitora")
+        person.tabcoins = 20
+        let today = BalanceTrend.day(of: now)
+        for (index, value) in [10, 14, 20].enumerated() {
+            await store.saveBalance(
+                BalanceRecord(
+                    owner: "1", day: today.addingTimeInterval(Double(index - 2) * 86_400),
+                    tabcoins: value, tabcash: 0))
+        }
+        let post = StubHighlights.post("a", hoursAgo: 1, now: now)
+        await store.saveVote(
+            VoteRecord(publication: post, owner: "1", direction: .down, votedAt: now))
+        await store.saveLike(LikeRecord(publication: post, likedAt: now))
+        var repositories = try TablyDatabase.open(inMemory: true).repositories
+        repositories.publications = StubHighlights(result: .success([]))
+        let library = LibraryState(store: store)
+        let home = HomeModel(
+            repositories: repositories, library: library, samplePerson: person
+        ) { [now] in now }
+        await home.loadLibrary()
+        #expect(home.weekChange == 10)
+        #expect(home.weekChangeText == String(appLocalized: "+\("10") this week"))
+        #expect(home.bars.map(\.tabcoins) == [10, 14, 20])
+        #expect(home.shownVotes.count == 1)
+        #expect(home.summary(of: home.shownVotes[0]).activity?.isEmpty == false)
+        #expect(home.shownLikes.count == 1)
+        home.showInLibrary(.rated)
+        #expect(library.requestedScope == .rated)
+    }
 }

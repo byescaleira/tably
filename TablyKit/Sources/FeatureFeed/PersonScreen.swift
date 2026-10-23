@@ -15,9 +15,13 @@ public struct PersonScreen: View {
             } else {
                 List {
                     PersonHeroSection()
+                    #if os(tvOS)
+                        PersonScopeSection()
+                    #endif
                     PersonPublicationsSection()
                     PersonFooterSection()
                 }
+                .listStyle(.plain)
                 .readableWidth()
             }
         }
@@ -25,6 +29,9 @@ public struct PersonScreen: View {
         .refreshable { await person.reload() }
         .task(id: person.scope) { await person.start() }
         .navigationTitle(person.username)
+        #if !os(tvOS)
+            .toolbar { PersonToolbar() }
+        #endif
     }
 }
 
@@ -33,24 +40,34 @@ private struct PersonHeroSection: View {
 
     var body: some View {
         Section {
+            if person.showsHero {
+                PersonHero()
+                    .modifier(HiddenSeparator(edges: .all))
+            }
             if person.hasBio, let bio = person.bio {
                 MarkdownView(bio)
+                    .padding(.vertical, .spaceXS)
+                    .modifier(HiddenSeparator(edges: .top))
             }
-        } header: {
-            if person.showsHero {
-                VStack(spacing: .spaceS) {
-                    PersonHero()
-                    if let note = person.balanceFooter {
-                        Text(note)
-                            .font(.footnote)
-                            .foregroundStyle(.secondary)
-                            .multilineTextAlignment(.center)
-                            .textCase(nil)
-                            .padding(.bottom, .spaceS)
-                    }
-                }
+            if let note = person.balanceFooter {
+                Text(note)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .modifier(HiddenSeparator(edges: .top))
             }
         }
+    }
+}
+
+private struct HiddenSeparator: ViewModifier {
+    let edges: VerticalEdge.Set
+
+    func body(content: Content) -> some View {
+        #if os(tvOS)
+            content
+        #else
+            content.listRowSeparator(.hidden, edges: edges)
+        #endif
     }
 }
 
@@ -59,47 +76,86 @@ private struct PersonHero: View {
     @Environment(\.appTint) private var appTint
 
     var body: some View {
-        VStack(spacing: .spaceS) {
-            if let chip = person.heroChip {
-                Chip(chip, color: appTint, shape: .capsule)
+        AdaptiveRow(spacing: .spaceL) {
+            Image(systemName: person.authorSymbol)
+                .font(.icon(.xl))
+                .symbolRenderingMode(.hierarchical)
+                .foregroundStyle(appTint)
+            VStack(alignment: .leading, spacing: .space2XS) {
+                if let tabcoins = person.tabcoinsText {
+                    Text(tabcoins)
+                        .font(.amountRow)
+                        .contentTransition(.numericText(value: Double(person.tabcoins ?? 0)))
+                }
+                if let tabcash = person.tabcashText {
+                    Text(tabcash).font(.rowDetail.weight(.semibold)).foregroundStyle(.secondary)
+                }
+                if let since = person.memberSinceText {
+                    Text(since).font(.rowDetail).foregroundStyle(.secondary)
+                }
             }
-            if let tabcoins = person.tabcoinsText {
-                Text(tabcoins)
-                    .font(.amountHero)
-                    .foregroundStyle(Color.primary)
-                    .contentTransition(.numericText(value: Double(person.tabcoins ?? 0)))
-                    .amountLine()
-            }
-            if let caption = person.heroCaption {
-                Text(caption).font(.subheadline).foregroundStyle(Color.secondary)
-            }
+            .monospacedDigit()
         }
-        .textCase(nil)
-        .multilineTextAlignment(.center)
-        .frame(maxWidth: .infinity)
-        .padding(.vertical, .spaceL)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.vertical, .spaceS)
         .loading(person.isLoading)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(person.accessibilityHeader)
     }
 }
 
-private struct PersonScopePicker: View {
-    @Environment(PersonModel.self) private var person
+#if !os(tvOS)
+    private struct PersonToolbar: ToolbarContent {
+        @Environment(PersonModel.self) private var person
 
-    var body: some View {
-        @Bindable var person = person
-        Picker("Show", selection: $person.scope) {
-            ForEach(PersonModel.scopes, id: \.self) { scope in
-                Text(PersonModel.title(of: scope)).tag(scope)
+        var body: some ToolbarContent {
+            @Bindable var person = person
+            ToolbarItem(placement: .primaryAction) {
+                Menu {
+                    Picker(selection: $person.scope) {
+                        ForEach(PersonModel.scopes, id: \.self) { scope in
+                            Label(
+                                PersonModel.title(of: scope),
+                                systemImage: PersonModel.symbol(of: scope)
+                            )
+                            .tag(scope)
+                        }
+                    } label: {
+                        Text(person.scopeTitle)
+                    }
+                } label: {
+                    Label(
+                        PersonModel.title(of: person.scope),
+                        systemImage: PersonModel.symbol(of: person.scope))
+                }
+                .tint(Color.primary)
+                .sensoryFeedback(.selection, trigger: person.scope)
             }
         }
-        .pickerStyle(.segmented)
-        .controlSize(.large)
-        .labelsHidden()
-        .sensoryFeedback(.selection, trigger: person.scope)
     }
-}
+#endif
+
+#if os(tvOS)
+    private struct PersonScopeSection: View {
+        @Environment(PersonModel.self) private var person
+
+        var body: some View {
+            @Bindable var person = person
+            Section {
+            } header: {
+                Picker(person.scopeTitle, selection: $person.scope) {
+                    ForEach(PersonModel.scopes, id: \.self) { scope in
+                        Text(PersonModel.title(of: scope)).tag(scope)
+                    }
+                }
+                .pickerStyle(.segmented)
+                .controlSize(.large)
+                .labelsHidden()
+                .textCase(nil)
+            }
+        }
+    }
+#endif
 
 private struct PersonPublicationsSection: View {
     @Environment(PersonModel.self) private var person
@@ -128,7 +184,10 @@ private struct PersonPublicationsSection: View {
                 }
             }
         } header: {
-            PersonScopePicker().textCase(nil)
+            Text(PersonModel.title(of: person.scope))
+                .sectionTitle()
+                .textCase(nil)
+                .accessibilityAddTraits(.isHeader)
         }
     }
 }

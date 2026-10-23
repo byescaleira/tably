@@ -1,3 +1,4 @@
+import FeatureCore
 import Foundation
 import SwiftUI
 import TablyDomain
@@ -18,6 +19,14 @@ public struct CommentRow: Identifiable, Hashable, Sendable {
     }
 
     public var authorText: String { author ?? String(appLocalized: "Comment removed") }
+
+    public var authorSymbol: String {
+        isRemoved
+            ? "person.crop.circle.badge.xmark"
+            : InitialSymbol.of(author, fallback: "person.crop.circle.fill")
+    }
+
+    public var bylineDetails: String? { details.map { "· \($0)" } }
 
     public var replyingText: String? {
         replyingTo.map { String(appLocalized: "Replying to @\($0)") }

@@ -27,10 +27,10 @@ O `TablyDesignSystem` é o único lugar com valores visuais. As features usam s�
 ## Linhas com download
 
 Usadas na tela de vozes (fase 7c) e em qualquer lista de itens que se baixam:
-- **Colunas fixas à direita:** a prévia (play/stop) e a ação ficam sempre nas mesmas colunas. A ação é baixar, atualizar, parar ou tentar de novo; quando o item já está no aparelho, a `SelectionMark` ocupa o lugar dela.
+- **Colunas fixas à direita:** enquanto o item não está no aparelho, a coluna mostra a ação: baixar, parar ou tentar de novo. Quando ele fica pronto, aparecem a prévia (play/stop, ou o indicador de progresso enquanto a prévia é gerada) e a `SelectionMark`.
 - **Escolhido:** o chip de estado ("In Use") fica ao lado do nome.
-- **Status na terceira linha:** o tamanho; durante o download, a barra e o percentual com `numericText`; o erro em `.negative`; a atualização na cor de destaque.
-- **Apagar:** pelo deslize, sem papel destrutivo porque a linha continua na lista, e pelo menu de contexto. Os dois abrem um guia que mostra o espaço liberado.
+- **Status na terceira linha:** quanto falta baixar, ou "Ready" com o tamanho no aparelho; durante o download, a barra e o percentual com `numericText`; o erro em `.negative`.
+- **Remover o download:** pelo deslize, sem papel destrutivo porque a linha continua na lista, e pelo menu de contexto. Os dois abrem um guia que mostra o espaço liberado.
 - **Tamanhos de acessibilidade:** a linha empilha (`AdaptiveRow`) e o ícone do tipo sai.
 
 ## Cores

@@ -26,7 +26,8 @@ let package = Package(
                 .product(
                     name: "FluidAudio", package: "FluidAudio",
                     condition: .when(platforms: [.iOS, .macOS, .visionOS])),
-            ]),
+            ],
+            resources: [.copy("Resources")]),
         .target(name: "TablyDesignSystem"),
         .target(name: "TablyResource", resources: [.process("Assets")]),
         .target(

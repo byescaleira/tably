@@ -34,27 +34,28 @@ import XCTest
             XCTAssertTrue(hero(in: app).waitForExistence(timeout: 10))
         }
 
-        @MainActor func testAVoiceIsDownloadedChosenAndDeleted() {
+        @MainActor func testTheStandardVoiceIsDownloadedChosenAndRemoved() {
             let app = launch(voices: true, url: "tably://developer/voices")
             XCTAssertTrue(hero(in: app).waitForExistence(timeout: 10))
             capture("voices")
-            let downloads = app.buttons.matching(identifier: "Download")
-            let lunaInUse = app.descendants(matching: .any).matching(
-                NSPredicate(format: "label BEGINSWITH 'Luna' AND label ENDSWITH 'In Use'"))
-            XCTAssertTrue(app.reveal(downloads.firstMatch))
-            downloads.firstMatch.tap()
-            XCTAssertTrue(lunaInUse.firstMatch.waitForExistence(timeout: 10))
+            let download = app.buttons["Download"].firstMatch
+            let inUse = app.descendants(matching: .any).matching(
+                NSPredicate(format: "label BEGINSWITH 'Tabby' AND label ENDSWITH 'In Use'"))
+            XCTAssertTrue(app.reveal(download))
+            download.tap()
+            XCTAssertTrue(inUse.element(boundBy: 1).waitForExistence(timeout: 10))
             capture("voices-downloaded")
-            lunaInUse.firstMatch.swipeLeft()
-            let delete = app.buttons["Delete"].firstMatch
-            XCTAssertTrue(delete.waitForExistence(timeout: 5))
-            delete.tap()
-            XCTAssertTrue(app.staticTexts["Delete Luna?"].waitForExistence(timeout: 5))
-            capture("voices-delete-guide")
-            app.buttons["Delete"].firstMatch.tap()
-            XCTAssertTrue(lunaInUse.firstMatch.waitForNonExistence(timeout: 10))
-            capture("voices-deleted")
-            XCTAssertTrue(downloads.firstMatch.waitForExistence(timeout: 5))
+            inUse.firstMatch.swipeLeft()
+            let remove = app.buttons["Remove Download"].firstMatch
+            XCTAssertTrue(remove.waitForExistence(timeout: 5))
+            remove.tap()
+            XCTAssertTrue(
+                app.staticTexts["Remove the Portuguese (Brazil) Download?"].waitForExistence(
+                    timeout: 5))
+            capture("voices-remove-guide")
+            app.buttons["Remove Download"].firstMatch.tap()
+            XCTAssertTrue(download.waitForExistence(timeout: 10))
+            capture("voices-removed")
         }
 
         @MainActor private func hero(in app: XCUIApplication) -> XCUIElement {

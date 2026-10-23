@@ -14,7 +14,7 @@ public struct TablyWindow {
         session = SessionModel(repositories: repositories)
         navigation = TablyNavigation()
         library = LibraryState(store: repositories.library)
-        voices = VoiceLibrary(store: repositories.voices)
+        voices = VoiceLibrary(store: repositories.voices, engine: repositories.speech)
     }
 }
 

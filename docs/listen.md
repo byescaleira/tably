@@ -1,6 +1,6 @@
 # Ouvir (fase 7c)
 
-A fase 7c do [roadmap.md](roadmap.md) faz o Tably ler o post e os comentários em voz alta, como um podcast. A voz é gerada no próprio aparelho pelo Pocket TTS, da Kyutai, que clona uma voz a partir de 5 a 20 segundos de áudio, sem treino. O Tably vem com uma voz padrão, a do Rafael, clonada com autorização do próprio dono, e quem usa pode criar a própria voz dentro do app, gravando ou escolhendo um arquivo de áudio. Tudo é de graça: nenhum serviço pago na nuvem. Tudo é Pro e fica atrás da flag remota `voices`. As decisões estão em [decisions.md](decisions.md); o que falta, em [backlog.md](backlog.md).
+A fase 7c do [roadmap.md](roadmap.md) faz o Tably ler o post e os comentários em voz alta, como um podcast. A voz é gerada no próprio aparelho pelo Pocket TTS, da Kyutai, que clona uma voz a partir de 5 a 20 segundos de áudio, sem treino. O Tably vem com uma voz padrão, a Tabby, um personagem original com a voz do Rafael (clonada com autorização dele), e quem usa pode criar a própria voz dentro do app, gravando ou escolhendo um arquivo de áudio. Tudo é de graça: nenhum serviço pago na nuvem. Tudo é Pro e fica atrás da flag remota `voices`. As decisões estão em [decisions.md](decisions.md); o que falta, em [backlog.md](backlog.md).
 
 ## Princípios
 
@@ -37,7 +37,7 @@ A fase 7c do [roadmap.md](roadmap.md) faz o Tably ler o post e os comentários e
 
 ## Vozes
 
-- **Padrão:** a voz do Rafael, clonada de 17,5 s de gravação dele. Os arquivos da voz (512 KB por idioma) vão dentro do app; os modelos não.
+- **Padrão:** a Tabby, personagem original com a voz do Rafael, clonada de 17,5 s de gravação dele. O nome lembra o TabNews e não uma pessoa: nenhuma voz se passa por alguém real. Os arquivos da voz (512 KB por idioma) vão dentro do app; os modelos não.
 - **Prontas (até 5, depois):**
   - Os registros `Voice` ficam no banco público do CloudKit (`iCloud.tably`), lidos sem conta do iCloud: `id`, `name`, `language`, `style`, `kind` (`recording` ou `character`), `revision`, `minimumApp`, a referência de áudio como `CKAsset` (10 a 20 s), a prévia (`CKAsset`, cerca de 10 s) e a ordem.
   - O app guarda o catálogo e o relê no máximo a cada 6 horas.
@@ -54,13 +54,23 @@ A fase 7c do [roadmap.md](roadmap.md) faz o Tably ler o post e os comentários e
 
 ## Modelos e downloads
 
-- **Um pacote por idioma:** os modelos do Pocket TTS (cerca de 200 MB por idioma em int8; o tamanho final sai do teste técnico) vão em Background Assets hospedados pela Apple, com um pacote por idioma (`voice-pt`, `voice-en`).
-  - São baixados sob demanda na primeira vez que a pessoa escolhe uma voz daquele idioma, com progresso na tela.
-  - A Apple hospeda até 200 GB e 100 pacotes por app ([limites](https://developer.apple.com/help/app-store-connect/reference/apple-hosted-asset-pack-size-limits)).
-  - Em desenvolvimento, os pacotes são servidos pelo mock local das ferramentas de Background Assets do Xcode.
-- **Vozes prontas:** a referência e a prévia vêm do CloudKit e ficam em cache, junto com o embedding já calculado.
-- **Apagar:** cada idioma baixado mostra quanto ocupa e tem Apagar. Apagar o modelo de um idioma não apaga as vozes criadas, só pede o download de novo para ouvir.
-- **Backup:** o cache e os modelos ficam fora do backup do iCloud. As referências das vozes criadas entram no backup e na sincronização, porque não dá para recriá-las.
+- **Um modelo por idioma, baixado no app:** a linha da voz mostra quanto vai baixar e baixa só quando a pessoa pede.
+  - Hoje o download vem do repositório público do FluidAudio no Hugging Face, pelo próprio FluidAudio: em disco, com retomada e progresso.
+  - Vai para `Application Support/Voices`, fora do backup do iCloud.
+  - Depois do download, o app apaga as 27 vozes de exemplo que vêm no pacote.
+  - Tamanhos medidos no iPhone 17 Pro:
+
+    | Idioma | Download | No aparelho |
+    | --- | --- | --- |
+    | Português | 1,56 GB | cerca de 780 MB |
+    | Inglês | 433 MB | cerca de 275 MB |
+
+  - O download segue quando a pessoa sai da tela, porque fica no `VoiceLibrary` da janela.
+  - Os Background Assets da Apple entram na 7c.7.
+- **Voz padrão:** os arquivos da voz (512 KB por idioma) vão dentro do app.
+- **Apagar:** "Remove Download" no deslize e no menu de uma voz pronta apaga o modelo daquele idioma, mostrando o espaço que libera. As vozes ficam e baixam de novo quando a pessoa ouvir.
+- **Prévia:** gerada no aparelho com a voz, numa frase curta escrita no idioma da voz (fica no código, fora do catálogo de textos, porque é fala e não interface), e tocada em seguida. Tocar no indicador de "preparando" cancela. Na primeira vez leva alguns segundos, porque o modelo aquece; a linha mostra "Preparing the voice…".
+- **Apple TV:** a linha Voices não aparece até o FluidAudio compilar para o tvOS (backlog).
 
 ## Leitura
 
@@ -90,8 +100,16 @@ A fase 7c do [roadmap.md](roadmap.md) faz o Tably ler o post e os comentários e
 - **AirPlay e Apple TV:** `AVRoutePickerView` no player. Na Apple TV, o post ganha Ouvir e o player ocupa a tela, controlado pelo controle remoto.
 - **Onde aparece:**
   - **Post:** botão **Listen** (`headphones`) na barra, num grupo próprio antes do coração.
-  - **Mini player:** acima da barra de abas (`tabViewBottomAccessory`), com título, play/pause e próximo. Tocar abre o player cheio.
-  - **Player cheio:** uma folha com título, autor, frase atual em destaque, barra de progresso (nunca anel), velocidade, avançar e voltar, AirPlay e voz.
+  - **Por plataforma, como o app Música** (pedido do usuário em 23/10/2026):
+    - **iPhone:** mini player acima da barra de abas (`tabViewBottomAccessory`), com o título do post, play/pause e próximo. Tocar nele abre o player cheio numa folha que sobe a partir do mini player.
+    - **iPad:** o mesmo acessório da barra de abas. Com a barra lateral aberta, ele fica no rodapé do conteúdo, como no Música do iPadOS. O player cheio abre em folha.
+    - **Mac:** os controles e o visor do que está tocando (título, autor, barra de progresso) ficam na barra de ferramentas da janela, como no Música do macOS. O player cheio abre numa janela própria e pequena, como o MiniPlayer do Música.
+    - **Apple TV:** o player ocupa a tela inteira com o texto do post rolando como a letra no Música da TV, e responde ao controle remoto (pausar, avançar e voltar frase a frase). Depende do motor no tvOS (backlog).
+    - **Vision Pro:** os controles ficam num ornamento embaixo da janela, como no Música do visionOS.
+  - **Player cheio:** título, autor, barra de progresso (nunca anel), velocidade, voltar e avançar, AirPlay e a voz.
+    - **O texto acompanha a leitura, como a letra no Música** (pedido do usuário em 23/10/2026): o post aparece frase a frase, a que está sendo lida fica em destaque e o texto rola sozinho para mantê-la à vista. As já lidas ficam mais apagadas, e tocar numa frase pula para ela.
+    - Com Reduzir movimento, o texto pula para a frase atual em vez de rolar animado.
+    - O VoiceOver lê a frase atual como valor do texto, sem anunciar cada rolagem.
   - **Vozes:** na aba Você, na seção própria dentro da Pro, e pelo atalho do player.
 - **Acessibilidade:**
   - Com o VoiceOver ligado, Ouvir avisa que vai tocar por cima e pausa quando o VoiceOver fala.
@@ -124,10 +142,11 @@ A fase 7c do [roadmap.md](roadmap.md) faz o Tably ler o post e os comentários e
 
 | Etapa | Entrega |
 | --- | --- |
-| 7c.1 | Ferramentas Piper em `scripts/voices/` (saem na 7c.4) e as frases de teste |
-| 7c.2 | Tela de vozes, estado compartilhado e download verificado (sobre o catálogo da VPS; muda na 7c.4) |
+| 7c.1 | Ferramentas Piper em `scripts/voices/` (saíram na 7c.4a) e as frases de teste |
+| 7c.2 | Tela de vozes, estado compartilhado e download verificado (sobre o catálogo da VPS, trocado na 7c.4a) |
 | 7c.3 | Teste técnico: Pocket TTS no iPhone pelo FluidAudio, o motor `SpeechEngine` e a voz padrão escolhida |
-| 7c.4 | Voz padrão e Ouvir o post, atrás da flag: download do modelo no app (com progresso e em disco), a tela de vozes adaptada, o botão Listen, o player cheio e o mini player; sobe no TestFlight |
+| 7c.4a | Voz padrão dentro do app, download do modelo de cada idioma (com progresso, em disco e fora do backup), a tela de vozes adaptada e a prévia gerada no aparelho; saem o catálogo da VPS, o leitor de zip e as ferramentas Piper |
+| 7c.4b | Ouvir o post: roteiro, botão Listen, player cheio e mini player, modelo preparado ao abrir o post; sobe no TestFlight |
 | 7c.5 | Criar a própria voz: gravar ou importar, cortar, consentimento, nome e prévia, com sincronização privada no Pro |
 | 7c.6 | Segundo plano, tela bloqueada, AirPlay e Apple TV, comentários e versão traduzida |
 | 7c.7 | Modelos nos Background Assets da Apple e vozes prontas extras no CloudKit |

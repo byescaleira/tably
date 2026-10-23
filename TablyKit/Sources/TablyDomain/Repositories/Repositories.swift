@@ -14,7 +14,7 @@ public struct Repositories: Sendable {
         drafts: any DraftStore = MemoryDraftStore(),
         library: any LibraryStore = MemoryLibraryStore(),
         voices: any VoiceStore = MemoryVoiceStore(),
-        speech: any SpeechEngine = SilentSpeechEngine()
+        speech: any SpeechEngine = MemorySpeechEngine()
     ) {
         self.publications = publications
         self.people = people

@@ -5,29 +5,29 @@ import TablyDomain
 
 struct VoiceRow: View {
     @Environment(VoicesModel.self) private var voices
-    let item: VoiceItem
+    let row: VoicesModel.Row
 
     var body: some View {
         AdaptiveRow(spacing: .spaceS) {
-            if item.state == .installed {
+            if row.state.isReady {
                 Button {
-                    voices.activate(item)
+                    voices.activate(row)
                 } label: {
-                    VoiceLabel(item: item)
+                    VoiceLabel(row: row)
                 }
                 .buttonStyle(.plain)
-                .sensoryFeedback(.selection, trigger: item.isChosen)
+                .sensoryFeedback(.selection, trigger: row.isChosen)
             } else {
-                VoiceLabel(item: item)
+                VoiceLabel(row: row)
             }
-            VoiceControls(item: item)
+            VoiceControls(row: row)
         }
-        .contextMenu { VoiceMenu(item: item) }
+        .contextMenu { VoiceMenu(row: row) }
         #if !os(tvOS)
             .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-                if item.isInstalled {
+                if row.state.isReady {
                     Button(voices.deleteTitle, systemImage: "trash") {
-                        voices.confirmDeletion(of: item)
+                        voices.confirmDeletion(of: row)
                     }
                     .tint(.negative)
                 }
@@ -38,33 +38,43 @@ struct VoiceRow: View {
 
 private struct VoiceControls: View {
     @Environment(VoicesModel.self) private var voices
-    let item: VoiceItem
+    let row: VoicesModel.Row
 
     var body: some View {
         HStack(spacing: .spaceS) {
-            if item.voice != nil {
-                VoiceIconButton(
-                    title: voices.previewTitle(of: item), symbol: voices.previewSymbol(of: item)
-                ) {
-                    voices.togglePreview(item)
+            if row.state.isReady {
+                if voices.preparing == row.id {
+                    Button {
+                        voices.togglePreview(row)
+                    } label: {
+                        ProgressView()
+                            .frame(minWidth: .rowHeight, minHeight: .rowHeight)
+                            .contentShape(.rect)
+                    }
+                    .buttonStyle(.borderless)
+                    .accessibilityLabel(voices.previewTitle(of: row))
+                } else {
+                    VoiceIconButton(
+                        title: voices.previewTitle(of: row), symbol: voices.previewSymbol(of: row)
+                    ) {
+                        voices.togglePreview(row)
+                    }
                 }
-            }
-            if item.state == .installed {
                 Button {
-                    voices.activate(item)
+                    voices.activate(row)
                 } label: {
-                    SelectionMark(isSelected: item.isChosen)
+                    SelectionMark(isSelected: row.isChosen)
                         .frame(minWidth: .rowHeight, minHeight: .rowHeight)
                         .contentShape(.rect)
                 }
                 .buttonStyle(.borderless)
-                .accessibilityLabel(voices.actionTitle(of: item))
-                .accessibilityAddTraits(item.isChosen ? .isSelected : [])
+                .accessibilityLabel(voices.actionTitle(of: row))
+                .accessibilityAddTraits(row.isChosen ? .isSelected : [])
             } else {
                 VoiceIconButton(
-                    title: voices.actionTitle(of: item), symbol: voices.actionSymbol(of: item)
+                    title: voices.actionTitle(of: row), symbol: voices.actionSymbol(of: row)
                 ) {
-                    voices.activate(item)
+                    voices.activate(row)
                 }
             }
         }
@@ -76,32 +86,32 @@ private struct VoiceLabel: View {
     @Environment(\.appTint) private var appTint
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    let item: VoiceItem
+    let row: VoicesModel.Row
 
     var body: some View {
         HStack(spacing: .spaceM) {
             if !dynamicTypeSize.isAccessibilitySize {
-                SymbolBadge(voices.kindSymbol(item.kind), color: appTint, size: .badgeM)
+                SymbolBadge(voices.kindSymbol(row.voice.kind), color: appTint, size: .badgeM)
             }
             VStack(alignment: .leading, spacing: .spaceHairline) {
                 AdaptiveRow(spacing: .spaceS) {
-                    Text(item.name).font(.rowTitle)
-                    if item.isChosen {
+                    Text(row.voice.name).font(.rowTitle)
+                    if row.isChosen {
                         Chip(voices.inUseTitle, color: appTint)
                             .transition(
                                 reduceMotion ? .opacity : .scale.combined(with: .opacity))
                     }
                 }
-                Text(voices.detail(of: item)).font(.rowDetail).foregroundStyle(.secondary)
-                VoiceStatus(item: item)
+                Text(voices.detail(of: row)).font(.rowDetail).foregroundStyle(.secondary)
+                VoiceStatus(row: row)
             }
             Spacer(minLength: .spaceS)
         }
-        .animation(reduceMotion ? nil : .snappy, value: item.isChosen)
+        .animation(reduceMotion ? nil : .snappy, value: row.isChosen)
         .contentShape(.rect)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(voices.accessibilityLabel(of: item))
-        .accessibilityAddTraits(item.isChosen ? .isSelected : [])
+        .accessibilityLabel(voices.accessibilityLabel(of: row))
+        .accessibilityAddTraits(row.isChosen ? .isSelected : [])
     }
 }
 
@@ -109,24 +119,22 @@ private struct VoiceStatus: View {
     @Environment(VoicesModel.self) private var voices
     @Environment(\.appTint) private var appTint
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    let item: VoiceItem
+    let row: VoicesModel.Row
 
     var body: some View {
-        switch item.state {
+        switch row.state {
         case .downloading(let progress):
             VStack(alignment: .leading, spacing: .space2XS) {
                 ProgressView(value: progress).tint(appTint)
-                Text(voices.status(of: item)).font(.rowDetail).foregroundStyle(.secondary)
+                Text(voices.status(of: row)).font(.rowDetail).foregroundStyle(.secondary)
                     .monospacedDigit()
                     .contentTransition(.numericText(value: progress))
                     .animation(reduceMotion ? nil : .snappy, value: progress)
             }
         case .failed:
-            Text(voices.status(of: item)).font(.rowDetail).foregroundStyle(.negative)
-        case .update:
-            Text(voices.status(of: item)).font(.rowDetail).foregroundStyle(appTint)
-        case .available, .installed:
-            Text(voices.status(of: item)).font(.rowDetail).foregroundStyle(.secondary)
+            Text(voices.status(of: row)).font(.rowDetail).foregroundStyle(.negative)
+        case .missing, .ready:
+            Text(voices.status(of: row)).font(.rowDetail).foregroundStyle(.secondary)
         }
     }
 }
@@ -153,23 +161,23 @@ private struct VoiceIconButton: View {
 
 private struct VoiceMenu: View {
     @Environment(VoicesModel.self) private var voices
-    let item: VoiceItem
+    let row: VoicesModel.Row
 
     var body: some View {
-        if item.voice != nil {
-            Button(voices.previewTitle(of: item), systemImage: voices.previewSymbol(of: item)) {
-                voices.togglePreview(item)
+        if row.state.isReady {
+            Button(voices.previewTitle(of: row), systemImage: voices.previewSymbol(of: row)) {
+                voices.togglePreview(row)
             }
         }
-        if !item.isChosen || item.state != .installed {
-            Button(voices.actionTitle(of: item), systemImage: voices.actionSymbol(of: item)) {
-                voices.activate(item)
+        if !row.isChosen {
+            Button(voices.actionTitle(of: row), systemImage: voices.actionSymbol(of: row)) {
+                voices.activate(row)
             }
         }
-        if item.isInstalled {
+        if row.state.isReady {
             Divider()
             Button(voices.deleteTitle, systemImage: "trash", role: .destructive) {
-                voices.confirmDeletion(of: item)
+                voices.confirmDeletion(of: row)
             }
         }
     }

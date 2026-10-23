@@ -114,15 +114,17 @@ private struct VoicesSection: View {
     @Environment(\.navigationSection) private var section
 
     var body: some View {
-        if opensRoutes, flags?.isOn(.voices) == true {
-            Section {
-                SettingsRouteRow("Voices", symbol: "waveform", color: RetroColor.teal.color) {
-                    open(.voices, in: section)
+        #if !os(tvOS)
+            if opensRoutes, flags?.isOn(.voices) == true {
+                Section {
+                    SettingsRouteRow("Voices", symbol: "waveform", color: RetroColor.teal.color) {
+                        open(.voices, in: section)
+                    }
+                } footer: {
+                    Text("Download a voice to hear posts and comments read out loud.")
                 }
-            } footer: {
-                Text("Download a voice to hear posts and comments read out loud.")
             }
-        }
+        #endif
     }
 }
 

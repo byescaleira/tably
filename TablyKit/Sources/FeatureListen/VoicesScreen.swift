@@ -10,19 +10,12 @@ public struct VoicesScreen: View {
 
     public var body: some View {
         @Bindable var voices = voices
-        Group {
-            if voices.failure != nil {
-                VoicesFailure()
+        AdaptiveList {
+            VoicesHero()
+            if voices.isLoading {
+                VoicesPlaceholder()
             } else {
-                AdaptiveList {
-                    VoicesHero()
-                    if voices.isLoading {
-                        VoicesPlaceholder()
-                    } else {
-                        ForEach(voices.shelves) { VoicesShelf(shelf: $0) }
-                    }
-                }
-                .refreshable { await voices.refresh() }
+                ForEach(voices.shelves) { VoicesShelf(shelf: $0) }
             }
         }
         .fontDesign(.rounded)
@@ -72,8 +65,8 @@ private struct VoicesShelf: View {
 
     var body: some View {
         Section {
-            ForEach(shelf.items) { item in
-                VoiceRow(item: item)
+            ForEach(shelf.rows) { row in
+                VoiceRow(row: row)
             }
         } header: {
             Text(voices.languageTitle(shelf.language))
@@ -86,25 +79,10 @@ private struct VoicesPlaceholder: View {
 
     var body: some View {
         Section {
-            ForEach(voices.placeholders) { VoiceRow(item: $0) }
+            ForEach(voices.placeholders) { VoiceRow(row: $0) }
         }
         .loading(true)
         .disabled(true)
-    }
-}
-
-private struct VoicesFailure: View {
-    @Environment(VoicesModel.self) private var voices
-
-    var body: some View {
-        EmptyStateView(
-            title: voices.failureTitle, description: voices.failure ?? "",
-            actionTitle: voices.retryTitle,
-            action: { Task { await voices.refresh() } }
-        ) {
-            VoiceRow(item: voices.failurePlaceholder).disabled(true)
-        }
-        .background(.groupedBackground)
     }
 }
 
@@ -114,7 +92,7 @@ private struct VoiceDeletionGuide: View {
     var body: some View {
         GuideSheet(
             index: 0, count: 1,
-            primary: GuideAction("Delete") { Task { await voices.deleteConfirmed() } },
+            primary: GuideAction("Remove Download") { Task { await voices.deleteConfirmed() } },
             secondary: GuideAction("Cancel") { voices.deletion = nil }
         ) {
             GuidePage(verbatim: voices.deletionTitle, message: voices.deletionMessage) {

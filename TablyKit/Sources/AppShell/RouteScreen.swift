@@ -5,6 +5,7 @@ import FeatureCore
 import FeatureFeed
 import FeatureHome
 import FeatureListen
+import FeatureSources
 import SwiftUI
 
 struct RouteScreen: View {
@@ -12,6 +13,7 @@ struct RouteScreen: View {
     @Environment(TablyNavigation.self) private var navigation
     @Environment(LibraryState.self) private var library: LibraryState?
     @Environment(VoiceLibrary.self) private var voices
+    @Environment(SourceLibrary.self) private var sources
     @Environment(\.featureFlags) private var flags
     let route: Route
 
@@ -73,6 +75,15 @@ struct RouteScreen: View {
             }
         case .voices:
             ModelHost(VoicesModel(library: voices)) { VoicesScreen() }
+        case .sources:
+            ModelHost(
+                ManageSourcesModel(
+                    library: sources, isPro: { [flags] in flags?.isOn(.pro) == true })
+            ) {
+                ManageSourcesScreen()
+            }
+        case .article(let article):
+            ModelHost(ArticleModel(article: article)) { ArticleScreen() }
         case .editProfile:
             ModelHost(ProfileEditorModel(session: session)) { ProfileEditorScreen() }
         case .recovery(let email):

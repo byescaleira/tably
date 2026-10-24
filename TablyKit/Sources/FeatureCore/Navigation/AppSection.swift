@@ -43,7 +43,7 @@ public enum AppSection: String, CaseIterable, Identifiable, Sendable {
     public var role: TabRole? {
         switch self {
         case .home, .feed, .library, .settings: nil
-        case .search: .search
+        case .search: .prominent
         }
     }
 

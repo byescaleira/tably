@@ -11,6 +11,7 @@ public struct TablyWindow {
     public let player: ListenPlayer
     public let onboarding: OnboardingModel
     public let guides: GuideProgress
+    public let sources: SourceLibrary
 
     public init(provider: any RepositoryProvider) {
         let repositories = provider.repositories
@@ -21,6 +22,7 @@ public struct TablyWindow {
         player = ListenPlayer(library: voices)
         onboarding = OnboardingModel()
         guides = GuideProgress()
+        sources = SourceLibrary(store: repositories.sources, reader: repositories.sourceReader)
     }
 }
 
@@ -33,6 +35,7 @@ extension View {
             .environment(window.player)
             .environment(window.onboarding)
             .environment(window.guides)
+            .environment(window.sources)
             .task { await window.library.load() }
     }
 }

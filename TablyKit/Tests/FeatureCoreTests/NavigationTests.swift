@@ -129,6 +129,27 @@ struct NavigationTests {
         #expect(navigation.paths[.feed] == [Self.post, .person(username: "a")])
     }
 
+    @Test func anArticleFromASourceReadsBesideTheList() {
+        let navigation = TablyNavigation(terms: Self.acceptedTerms())
+        navigation.fit(width: 1200)
+        guard Self.readsBesideHere else { return }
+        let article = SourceArticle(
+            id: "1", sourceID: "blog.example.com/feed", sourceTitle: "Blog", title: "Hello")
+        navigation.open(.article(article), in: .feed)
+        #expect(navigation.reading[.feed]?.route == .article(article))
+        #expect(navigation.paths[.feed, default: []].isEmpty)
+    }
+
+    @Test func theFeedRemembersTabNewsOrSourcesAndHomeOpensSources() throws {
+        let defaults = try #require(UserDefaults(suiteName: UUID().uuidString))
+        let navigation = TablyNavigation(terms: Self.acceptedTerms(), defaults: defaults)
+        #expect(navigation.feedKind == .tabNews)
+        navigation.showSources()
+        #expect(navigation.selectedSection == .feed)
+        #expect(
+            TablyNavigation(terms: Self.acceptedTerms(), defaults: defaults).feedKind == .sources)
+    }
+
     @Test func refreshGoesOnlyToTabsThatLoadFromTabNews() {
         let navigation = TablyNavigation(terms: Self.acceptedTerms())
         navigation.selectedSection = .library

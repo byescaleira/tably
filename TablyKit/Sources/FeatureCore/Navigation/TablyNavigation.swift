@@ -12,13 +12,29 @@ public final class TablyNavigation {
     @ObservationIgnored private var width: CGFloat = 0
     @ObservationIgnored private var isAccessibilitySize = false
     public private(set) var refreshes: [AppSection: Int] = [:]
+    public var feedKind: FeedKind {
+        didSet { defaults.set(feedKind.rawValue, forKey: Self.feedKindKey) }
+    }
+    @ObservationIgnored private let defaults: UserDefaults
     public var guide: Guide?
     public var sheet: Sheet?
     public private(set) var routeAfterSignIn: Route?
     public let terms: ParticipationTerms
 
-    public init(terms: ParticipationTerms = ParticipationTerms()) {
+    public init(
+        terms: ParticipationTerms = ParticipationTerms(), defaults: UserDefaults = .standard
+    ) {
         self.terms = terms
+        self.defaults = defaults
+        feedKind =
+            defaults.string(forKey: Self.feedKindKey).flatMap(FeedKind.init(rawValue:)) ?? .tabNews
+    }
+
+    static let feedKindKey = "tably.feed.kind"
+
+    public func showSources() {
+        feedKind = .sources
+        selectedSection = .feed
     }
 
     public struct Sheet: Identifiable, Equatable {

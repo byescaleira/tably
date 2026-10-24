@@ -8,6 +8,7 @@ extension Font {
     public static let chipLabel = Font.caption.weight(.bold)
     public static let rowTitle = Font.body.weight(.semibold)
     public static let buttonLabel = Font.body.weight(.semibold)
+    public static let sectionAction = Font.subheadline.weight(.semibold)
     public static let titleLarge = Font.title.weight(.bold)
     public static let titleMedium = Font.title2.weight(.bold)
     public static let rowDetail = Font.footnote

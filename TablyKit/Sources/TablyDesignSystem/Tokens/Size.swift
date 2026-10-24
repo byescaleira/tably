@@ -10,6 +10,8 @@ extension CGFloat {
     public static let medallion: CGFloat = 112
     public static let barHeight: CGFloat = 10
     public static let chartHeight: CGFloat = 180
+    public static let editorHeight: CGFloat = 220
+    public static let editorMaxHeight: CGFloat = 480
     public static let rowHeight: CGFloat = 44
     public static let emptyAnimationWidth: CGFloat = 260
     #if os(tvOS)

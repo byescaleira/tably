@@ -38,7 +38,11 @@ public struct FeedScreen: View {
         }
         .navigationTitle("Feed")
         #if !os(tvOS)
-            .toolbar { FeedOrderMenu() }
+            .toolbar {
+                FeedOrderMenu()
+                FixedToolbarSpacer(placement: .primaryAction)
+                WriteMenu()
+            }
         #endif
     }
 }

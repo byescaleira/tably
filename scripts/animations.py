@@ -374,6 +374,19 @@ def block():
     return [hand, person, hidden]
 
 
+def search():
+    glass = icon("magnifyingglass", "tint", 84, float_y(132, 90, 4, start=40, step=60), delay=0,
+                 rotation=settle(10, [-8, 4]))
+    glass["ks"]["s"] = appear(0, 32, overshoot=106, start=50)
+    paper = icon("newspaper.fill", "denim", 42, (236, 64), delay=26)
+    paper["ks"]["s"] = appear(26, overshoot=112, start=40)
+    person = icon("person.fill", "olive", 36, (240, 126), delay=40)
+    person["ks"]["s"] = appear(40, overshoot=114, start=40)
+    spark = icon("sparkles", "mustard", 28, (62, 52), delay=54)
+    spark["ks"]["s"] = appear(54, overshoot=120, start=40)
+    return [glass, paper, person, spark]
+
+
 ANIMATIONS = {
     "account": account,
     "block": block,
@@ -384,6 +397,7 @@ ANIMATIONS = {
     "launch": launch,
     "offline": offline,
     "privacy": privacy,
+    "search": search,
     "tabcash": tabcash,
     "tabcoins": tabcoins,
     "trouble": trouble,

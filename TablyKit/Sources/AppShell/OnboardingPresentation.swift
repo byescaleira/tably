@@ -20,7 +20,7 @@ struct OnboardingPresentation: ViewModifier {
 
     private func closed() {
         guard onboarding.takeSignInRequest() else { return }
-        navigation.selectedSection = .account
+        navigation.selectedSection = .settings
         #if !os(tvOS)
             navigation.present(.signIn)
         #endif

@@ -114,6 +114,15 @@ public final class TablyNavigation {
         }
     }
 
+    public func openDrafts() {
+        let section = selectedSection
+        let top =
+            reading[section].map { readingPaths[section]?.last ?? $0.route }
+            ?? paths[section]?.last
+        guard top != .drafts else { return }
+        open(.drafts, in: section)
+    }
+
     public func close(in section: AppSection, reading isReading: Bool) {
         if isReading {
             if readingPaths[section]?.isEmpty == false {

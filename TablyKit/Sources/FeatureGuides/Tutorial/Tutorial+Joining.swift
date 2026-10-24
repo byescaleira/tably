@@ -32,15 +32,17 @@ extension Guide {
             TutorialPage(
                 animation: .editor, title: "Write a Post",
                 message:
-                    "In Publish, tap New Post. Drafts stay on this device until you publish, so you can write offline."
+                    "Tap the pencil at the top of Home or Feed. Drafts stay on this device until you publish, so you can write offline."
             ),
             TutorialPage(
                 animation: .posts, title: "Send It to TabNews",
                 message: "Check everything before it goes out.",
                 steps: [
                     GuideStep(
-                        "eye", color: .retroTeal, title: "Preview",
-                        detail: "See the markdown the way readers will."),
+                        "textformat", color: .retroTeal, title: "Markdown",
+                        detail:
+                            "The text takes shape as you type, and the shortcuts at the end add the syntax."
+                    ),
                     GuideStep(
                         "link", color: .retroDenim, title: "Source",
                         detail: "Add a link when you share someone else's work."),

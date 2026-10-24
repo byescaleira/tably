@@ -16,7 +16,10 @@ struct CachedPublicationRepository: PublicationRepository {
     }
 
     func feed(_ query: FeedQuery) async throws -> Page<Publication> {
-        try await page(key: CacheKey.feed(query), query: query) { try await network.feed(query) }
+        guard query.isCached else { return try await network.feed(query) }
+        return try await page(key: CacheKey.feed(query), query: query) {
+            try await network.feed(query)
+        }
     }
 
     func contents(of username: String, _ query: FeedQuery) async throws -> Page<Publication> {

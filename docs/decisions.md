@@ -789,3 +789,22 @@ Pedido do usuário: Publicar vira um botão da barra no Início e no Feed; as ab
 - **A identidade da fonte** só põe o host em minúsculas; caminho e query mantêm as maiúsculas.
 - **Acessibilidade:** "Loading articles" durante a carga; o botão Add da sugestão é grande e neutro (contraste), o progresso diz "Adding <fonte>" e o VoiceOver anuncia quando a fonte entra; "See All" do Início diz de qual seção é e tem 44 pt de alvo; o + desabilitado no limite explica o motivo; na TV o vazio diz para adicionar no iPhone, iPad ou Mac.
 - **Gerenciar some enquanto não há fontes**, porque o vazio já oferece Add Source. A barra de linha selecionada é a mesma dos posts (`SelectedRow`).
+
+## 24/10/2026: Em alta (nuvem de temas)
+
+- **A Busca vira "Trending"** (decisões do usuário em [topics.md](topics.md)): uma nuvem dos temas mais relevantes, com o tamanho proporcional à relevância, sobre os posts do TabNews e os artigos das Fontes, em 24 horas, 7 dias (padrão) ou 30 dias. Tocar num tema lista os posts e artigos dele. A busca por texto continua no backlog.
+- **Os temas saem no aparelho**, porque o TabNews não tem tags nem busca: NaturalLanguage separa substantivos, nomes e siglas dos títulos (e dos resumos dos artigos), e a relevância soma o peso de cada post (`1 + ln(1 + tabcoins) + 0,5 · ln(1 + comentários)`). Um termo precisa de 2 itens, e ficam até 40.
+- **A coleta não passa pelo cache de páginas do Feed** (`FeedQuery.isCached = false`): 30 dias chegam a 20 páginas de 100 posts e expulsariam o cache que a pessoa usa sem rede. Cada período guarda os seus posts numa entrada própria (`topics`).
+- **Nuvem com os maiores no centro:** em ordem de relevância a nuvem parecia uma lista em faixas. Agora os termos alternam antes e depois do maior, e o VoiceOver continua lendo pela relevância. A escala usa a relevância elevada a 0,75, porque a raiz deixava os tamanhos parecidos.
+- **O `FlowLayout` ganhou alinhamento ao centro** e encolhe um item mais largo que a linha.
+- **A aba continua "Search", com a lupa** (o usuário pediu a nuvem "na aba Busca"). A tela se chama Trending, e a busca por texto, quando vier do backlog, entra nessa mesma aba. As revisões de design e acessibilidade apontaram a diferença entre o nome e o conteúdo; ela fica registrada como provisória.
+- **Revisões da nuvem:**
+  - as palavras de menor relevância usam a cor primária, não a secundária, por contraste;
+  - cada palavra tem pelo menos 44 × 44 pt;
+  - nos tamanhos de acessibilidade a nuvem fica em ordem de relevância, porque, a partir do centro, as mais relevantes caíam fora da primeira tela;
+  - o menu de período é lido como "Period, 7 Days".
+  - O nível de cor e o peso da fonte ficam no model.
+  - As Fontes atualizam junto com a coleta do TabNews, não antes.
+  - Um único `NLTagger` atende o ranking inteiro.
+  - As expressões só casam em palavra inteira.
+  - O intervalo de atualização é de 15 minutos em 24 horas, 30 minutos em 7 dias e 1 hora em 30 dias.

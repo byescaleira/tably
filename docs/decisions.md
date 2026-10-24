@@ -647,3 +647,27 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
 - **Apple TV:** continua pelo AirPlay a partir do iPhone; o motor no tvOS segue no backlog.
 - **Os controles do player vão ser redesenhados pelo usuário** (pedido em 23/10/2026); o botão de comentários entrou no rodapé atual e acompanha o redesenho.
 
+## 23/10/2026: 7c.7 adiada e plano da fase 8
+
+- **A etapa 7c.7 fica para o lançamento (fase 14)** (decisão do usuário): os pacotes do Background Assets precisam ser gerados numa máquina com disco (o Mac de trabalho não baixa modelos) e enviados ao App Store Connect, e as vozes prontas dependem de gravações autorizadas. O download pelo Hugging Face continua.
+- **Sem denúncia** (decisão do usuário): a API do TabNews não tem rota de denúncia para quem não modera, e o Tably não cria canal próprio. A diretriz 1.2 pede denúncia; o risco de a revisão cobrar fica registrado, e a resposta seria acrescentar o canal depois.
+- **Termos aceitos uma vez antes de participar** (decisão do usuário): um guia na primeira qualificação, comentário, resposta ou publicação.
+- **Ocultar e bloquear moram no banco da Biblioteca:** são grátis, ficam no aparelho e sincronizam no Pro como o resto da Biblioteca.
+
+## 23/10/2026: fase 8 (segurança da comunidade), feita de uma vez
+
+- **Feita inteira de uma vez** (pedido do usuário), com a verificação e a revisão no fim.
+- **Ocultar e bloquear têm um protocolo próprio (`SafetyStore`),** implementado pelo banco da Biblioteca (`HiddenEntity`, `BlockEntity`) e sincronizado no Pro. O `LibraryState` guarda as chaves e os nomes em memória para filtrar sem consultar o banco; nomes comparados sem diferenciar maiúsculas.
+- **Os filtros moram nos models** (`FeedModel.shownPublications`, `PersonModel`, `HomeModel`, `LibraryModel`, `ContentModel.commentRows`), e a contagem bruta continua para paginação.
+- **Os menus de ocultar e bloquear vivem no `PublicationLink`,** a linha usada por todas as listas, e nos menus do post e de cada comentário. A própria conta e a Apple TV não oferecem essas ações.
+- **O guia de bloqueio e o dos termos ficam na janela** (`blockGuides()`, `termsGuides()`), porque a ação nasce dentro de uma linha de lista. A ação pendente dos termos só roda quando o guia termina de fechar, para não disputar a apresentação com a folha seguinte.
+- **Os termos são verificados no `TablyNavigation.present`** para qualquer `.compose` (comentar, responder, editar, publicar e rascunhos) e no voto do `ContentModel`. Os testes de interface aceitam os termos pelo argumento `-tably.terms.accepted`.
+- **O Sobre perdeu os textos do template** ("Private by design", "No servers…", "No ads, no tracking"): o TabNews mostra posts patrocinados e há conta e servidor de terceiros. Entraram valores verdadeiros, o aviso de cliente não oficial e os créditos do TabNews, da Kyutai (CC BY 4.0) e do FluidAudio.
+- **Correções da revisão de código da fase 8:**
+  - a rolagem infinita do Feed e do perfil mede a distância na lista visível; se uma página nova não traz nada visível, busca até mais 3; se a primeira vier toda filtrada, já busca a próxima; e o estado vazio decide pela lista visível (antes, bloquear quem tinha vários posts no fim da página travava a rolagem);
+  - os termos são pedidos antes do login, para não haver duas folhas disputando a tela;
+  - "Para você" no Início filtra na hora o que foi ocultado ou bloqueado;
+  - um `finish()` atrasado não descarta mais um pedido novo dos termos;
+  - a comparação com a própria conta não diferencia maiúsculas;
+  - o bloqueio em várias janelas do iPad e do Mac segue o padrão das curtidas: vale na outra janela ao reabrir o app (fica no backlog junto da notificação de mudança remota).
+

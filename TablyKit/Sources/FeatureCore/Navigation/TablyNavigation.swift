@@ -12,7 +12,11 @@ public final class TablyNavigation {
     public var guide: Guide?
     public var sheet: Sheet?
     public private(set) var routeAfterSignIn: Route?
-    public init() {}
+    public let terms: ParticipationTerms
+
+    public init(terms: ParticipationTerms = ParticipationTerms()) {
+        self.terms = terms
+    }
 
     public struct Sheet: Identifiable, Equatable {
         public let id = UUID()
@@ -20,6 +24,10 @@ public final class TablyNavigation {
     }
 
     public func present(_ route: Route) {
+        if case .compose = route, !terms.isAccepted {
+            terms.perform { [weak self] in self?.sheet = Sheet(route: route) }
+            return
+        }
         sheet = Sheet(route: route)
     }
 
@@ -28,6 +36,10 @@ public final class TablyNavigation {
     }
 
     public func present(_ route: Route, isSignedIn: Bool) {
+        if case .compose = route, !terms.isAccepted {
+            terms.perform { [weak self] in self?.present(route, isSignedIn: isSignedIn) }
+            return
+        }
         guard isSignedIn else {
             routeAfterSignIn = route
             present(.signIn)
@@ -40,7 +52,7 @@ public final class TablyNavigation {
     public func sheetClosed(isSignedIn: Bool) {
         guard let route = routeAfterSignIn else { return }
         routeAfterSignIn = nil
-        if isSignedIn { present(route) }
+        if isSignedIn { present(route, isSignedIn: true) }
     }
 
     public struct Inspector: Identifiable, Equatable {

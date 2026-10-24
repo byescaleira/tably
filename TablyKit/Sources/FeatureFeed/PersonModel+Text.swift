@@ -72,7 +72,9 @@ extension PersonModel {
             ? String(appLocalized: "Loading comments") : String(appLocalized: "Loading posts")
     }
 
-    public var showsEmptyList: Bool { listPhase == .loaded && publications.isEmpty }
+    public var showsEmptyList: Bool {
+        listPhase == .loaded && shownPublications.isEmpty && nextPage == nil
+    }
 
     public var emptyListText: String {
         scope == .comments

@@ -11,6 +11,7 @@ public struct CommentRow: Identifiable, Hashable, Sendable {
     public let replyingTo: String?
     public let isCollapsed: Bool
     public let hiddenReplies: Int
+    public var isBlocked = false
 
     public var isRemoved: Bool { author == nil }
 
@@ -18,7 +19,10 @@ public struct CommentRow: Identifiable, Hashable, Sendable {
         author.map { String(appLocalized: "View Profile of \($0)") }
     }
 
-    public var authorText: String { author ?? String(appLocalized: "Comment removed") }
+    public var authorText: String {
+        if isBlocked { return String(appLocalized: "Comment from a blocked person") }
+        return author ?? String(appLocalized: "Comment removed")
+    }
 
     public var authorSymbol: String {
         isRemoved

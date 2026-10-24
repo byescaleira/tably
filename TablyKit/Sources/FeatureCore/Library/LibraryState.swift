@@ -13,16 +13,24 @@ public final class LibraryState {
     public static let progressInterval: TimeInterval = 2
 
     public private(set) var likedKeys: Set<String> = []
-    public private(set) var revision = 0
+    public internal(set) var hiddenKeys: Set<String> = []
+    public internal(set) var blockedUsernames: Set<String> = []
+    public internal(set) var revision = 0
     public var requestedScope: LibraryScope?
+    public var pendingBlock: String?
     @ObservationIgnored private let store: any LibraryStore
+    @ObservationIgnored let safety: any SafetyStore
     @ObservationIgnored private let now: @Sendable () -> Date
     @ObservationIgnored private var isLoaded = false
     @ObservationIgnored private var progressSavedAt: [String: Date] = [:]
     @ObservationIgnored private var knownProgress: [String: Double] = [:]
 
-    public init(store: any LibraryStore, now: @escaping @Sendable () -> Date = { .now }) {
+    public init(
+        store: any LibraryStore, safety: any SafetyStore = MemorySafetyStore(),
+        now: @escaping @Sendable () -> Date = { .now }
+    ) {
         self.store = store
+        self.safety = safety
         self.now = now
     }
 
@@ -30,7 +38,10 @@ public final class LibraryState {
         guard !isLoaded else { return }
         isLoaded = true
         likedKeys.formUnion(await store.likes().map(\.reference.key))
+        await loadSafety()
     }
+
+    var currentDate: Date { now() }
 
     public func isLiked(_ reference: PublicationReference) -> Bool {
         likedKeys.contains(reference.key)

@@ -213,4 +213,21 @@ struct PersonModelTests {
         #expect(!person.showsHero)
         #expect(person.accessibilityHeader.isEmpty)
     }
+
+    @Test func aBlockedPersonCanBeUnblockedFromTheProfile() async throws {
+        let library = LibraryState(store: MemoryLibraryStore())
+        let person = PersonModel(
+            username: "filipe", repositories: try StubFeed().repositories(), library: library)
+        #expect(person.canBlock)
+        person.block()
+        await library.blockConfirmed()
+        #expect(person.isBlocked)
+        #expect(person.blockedListText.contains("@filipe"))
+        await person.unblock()
+        #expect(!person.isBlocked)
+        let own = PersonModel(
+            username: "filipe", repositories: try StubFeed().repositories(), library: library,
+            isOwnProfile: true)
+        #expect(!own.canBlock)
+    }
 }

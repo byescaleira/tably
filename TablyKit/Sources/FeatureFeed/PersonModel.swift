@@ -50,12 +50,16 @@ public final class PersonModel {
 
     public let isOwnProfile: Bool
 
+    @ObservationIgnored let library: LibraryState?
+
     public init(
-        username: String, repositories: Repositories, isPlaceholder: Bool = false,
-        isOwnProfile: Bool = false, now: @escaping @Sendable () -> Date = { .now }
+        username: String, repositories: Repositories, library: LibraryState? = nil,
+        isPlaceholder: Bool = false, isOwnProfile: Bool = false,
+        now: @escaping @Sendable () -> Date = { .now }
     ) {
         self.username = username
         self.repositories = repositories
+        self.library = library
         self.isPlaceholder = isPlaceholder
         self.isOwnProfile = isOwnProfile
         self.now = now
@@ -64,6 +68,32 @@ public final class PersonModel {
     var currentDate: Date { now() }
 
     public var isLoading: Bool { phase == .loading }
+
+    public var shownPublications: [Publication] {
+        library?.visible(publications) ?? publications
+    }
+
+    public var isBlocked: Bool { library?.isBlocked(username) ?? false }
+
+    public var canBlock: Bool { library != nil && !isOwnProfile && !isPlaceholder }
+
+    public func block() {
+        library?.askToBlock(username)
+    }
+
+    public func unblock() async {
+        await library?.unblock(username)
+    }
+
+    public var blockTitle: String { String(appLocalized: "Block @\(username)") }
+
+    public var unblockTitle: String { String(appLocalized: "Unblock") }
+
+    public var moreTitle: String { String(appLocalized: "More") }
+
+    public var blockedListText: String {
+        String(appLocalized: "You blocked @\(username). Their posts stay hidden in Tably.")
+    }
 
     public var isUnavailable: Bool { phase == .failed(.missingRecord) }
 
@@ -123,6 +153,13 @@ public final class PersonModel {
     }
 
     public func loadPublications() async {
+        await loadFirstPage()
+        if listPhase == .loaded, !isBlocked, shownPublications.isEmpty, nextPage != nil {
+            await loadMore()
+        }
+    }
+
+    private func loadFirstPage() async {
         guard phase == .loaded else { return }
         request += 1
         let current = request
@@ -147,9 +184,10 @@ public final class PersonModel {
     }
 
     public func loadMoreIfNeeded(after publication: Publication) async {
+        let shown = shownPublications
         guard footerError == nil,
-            let index = publications.firstIndex(where: { $0.id == publication.id }),
-            index >= publications.count - FeedModel.prefetchDistance
+            let index = shown.firstIndex(where: { $0.id == publication.id }),
+            index >= shown.count - FeedModel.prefetchDistance
         else { return }
         await loadMore()
     }
@@ -162,12 +200,20 @@ public final class PersonModel {
         isLoadingMore = true
         defer { if current == request { isLoadingMore = false } }
         do {
-            let next = try await repositories.publications.contents(of: username, query.next(page))
-            guard current == request else { return }
-            let known = Set(publications.map(\.id))
-            publications += Self.unique(next.items.filter { !known.contains($0.id) })
-            nextPage = next.nextPage
-            moreError = nil
+            var page = page
+            for _ in 0..<FeedModel.skippedPagesLimit {
+                let next = try await repositories.publications.contents(
+                    of: username, query.next(page))
+                guard current == request else { return }
+                let shown = shownPublications.count
+                let known = Set(publications.map(\.id))
+                publications += Self.unique(next.items.filter { !known.contains($0.id) })
+                nextPage = next.nextPage
+                moreError = nil
+                guard !isBlocked, shownPublications.count == shown, let following = nextPage
+                else { break }
+                page = following
+            }
         } catch is CancellationError {
         } catch {
             guard current == request else { return }

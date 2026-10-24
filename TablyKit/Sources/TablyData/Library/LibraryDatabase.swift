@@ -7,6 +7,7 @@ actor LibraryDatabase: LibraryStore {
     static func open(inMemory: Bool, syncs: Bool = false) throws -> LibraryDatabase {
         let schema = Schema([
             ReadEntity.self, LikeEntity.self, VoteEntity.self, BalanceEntity.self, VoiceEntity.self,
+            HiddenEntity.self, BlockEntity.self,
         ])
         if syncs, !inMemory {
             let cloud = ModelConfiguration(

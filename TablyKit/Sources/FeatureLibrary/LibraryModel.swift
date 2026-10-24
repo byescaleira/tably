@@ -81,7 +81,7 @@ public final class LibraryModel {
             }
         }
         guard shown == shownScope else { return }
-        items = loaded
+        items = loaded.filter { library.isVisible($0.publication.reference) }
         isLoaded = true
     }
 

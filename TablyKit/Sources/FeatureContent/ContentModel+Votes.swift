@@ -43,6 +43,12 @@ extension ContentModel {
 
     public func vote(on id: String, _ direction: VoteDirection) async {
         guard canVote(on: id), !isSendingVote(on: id), let content = votable(id) else { return }
+        if let terms, !terms.isAccepted {
+            terms.perform { [weak self] in
+                Task { await self?.vote(on: id, direction) }
+            }
+            return
+        }
         guard session?.isSignedIn == true else {
             pendingAction = .vote(id: id, direction: direction)
             accountRequest += 1

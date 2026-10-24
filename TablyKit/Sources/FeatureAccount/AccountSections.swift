@@ -262,12 +262,9 @@ private struct AccountFailure: View {
     @Environment(AccountModel.self) private var account
 
     var body: some View {
-        VStack(alignment: .leading, spacing: .spaceS) {
-            Text(account.failureTitle).font(.rowTitle)
-            Text(account.failureMessage).font(.rowDetail).foregroundStyle(.secondary)
-            RetryButton { Task { await account.retry() } }
+        FailureRow(title: account.failureTitle, message: account.failureMessage) {
+            await account.retry()
         }
-        .padding(.vertical, .space2XS)
     }
 }
 

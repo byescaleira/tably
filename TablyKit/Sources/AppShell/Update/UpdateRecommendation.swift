@@ -6,6 +6,7 @@ struct UpdateRecommendation: ViewModifier {
     @Environment(AppUpdateModel.self) private var update: AppUpdateModel?
     @Environment(TablyNavigation.self) private var navigation
     @Environment(LaunchProgress.self) private var launch
+    @Environment(OnboardingModel.self) private var onboarding
 
     func body(content: Content) -> some View {
         if let update {
@@ -26,7 +27,8 @@ struct UpdateRecommendation: ViewModifier {
     }
 
     private var isFree: Bool {
-        launch.isDismissed && navigation.guide == nil
+        launch.isDismissed && navigation.guide == nil && navigation.sheet == nil
+            && !onboarding.isPresented
     }
 
     private func dismissed() {

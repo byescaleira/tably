@@ -154,7 +154,8 @@ struct ContentVoteTests {
         #expect(terms.isAsking)
         terms.accept()
         terms.finish()
-        while stub.calls.votes == 0 { await Task.yield() }
+        for _ in 0..<1_000 where content.tabcoins(of: "1") != 20 { await Task.yield() }
+        #expect(stub.calls.votes == 1)
         #expect(content.tabcoins(of: "1") == 20)
     }
 

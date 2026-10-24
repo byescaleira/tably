@@ -101,6 +101,7 @@ private struct DevelopmentRow: View {
                     SettingsRow("Developer", symbol: "hammer", color: RetroColor.coffee.color) {
                         SettingsPage("Developer") {
                             FlagsSection()
+                            WelcomeDebugSection()
                             MarkdownPreviewRow()
                         }
                     }

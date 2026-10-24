@@ -2,6 +2,7 @@ import FeatureCore
 import SwiftUI
 import TablyDesignSystem
 import TablyDomain
+import TipKit
 
 struct ContentListenItem: ToolbarContent {
     @Environment(ContentModel.self) private var content
@@ -22,6 +23,7 @@ struct ContentListenItem: ToolbarContent {
                         playsThisPost ? content.pauseTitle : content.listenTitle,
                         systemImage: playsThisPost ? "pause" : "headphones"
                     ) {
+                        ListenTip().invalidate(reason: .actionPerformed)
                         guard let script = content.makeSpeechScript() else { return }
                         Task {
                             if await !player.start(script) { open(.voices, in: section) }
@@ -29,6 +31,7 @@ struct ContentListenItem: ToolbarContent {
                     }
                     .contentTransition(.symbolEffect(.replace))
                     .tint(Color.primary)
+                    .popoverTip(ListenTip())
                 }
                 FixedToolbarSpacer(placement: .primaryAction)
             }

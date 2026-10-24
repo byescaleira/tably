@@ -2,6 +2,7 @@ import FeatureCore
 import SwiftUI
 import TablyDesignSystem
 import TablyDomain
+import TipKit
 
 public struct ContentScreen: View {
     @Environment(ContentModel.self) private var content
@@ -115,6 +116,22 @@ public struct ContentScreen: View {
     }
 }
 
+private struct LikeTipAnchor: ViewModifier {
+    let isLiked: Bool
+
+    func body(content: Content) -> some View {
+        #if os(tvOS)
+            content
+        #else
+            content
+                .popoverTip(LikeTip())
+                .onChange(of: isLiked) { _, isLiked in
+                    if isLiked { LikeTip().invalidate(reason: .actionPerformed) }
+                }
+        #endif
+    }
+}
+
 private struct RestoreKey: Equatable {
     let isMeasured: Bool
     let isPending: Bool
@@ -130,6 +147,7 @@ private struct ContentToolbar: ToolbarContent {
                 Button(content.likeTitle, systemImage: "heart") {
                     Task { await content.toggleLike() }
                 }
+                .modifier(LikeTipAnchor(isLiked: content.isLiked))
                 .symbolEffect(.bounce, value: content.isLiked)
                 .sensoryFeedback(.impact(weight: .light), trigger: content.isLiked)
                 .tint(content.isLiked ? Color.negative : Color.primary)
@@ -212,15 +230,26 @@ private struct ContentEmptyState: View {
     @Environment(\.close) private var close
 
     var body: some View {
-        EmptyStateView(
-            title: content.emptyStateTitle, description: content.emptyStateDescription,
-            actionTitle: content.emptyStateActionTitle, action: perform
-        ) {
-            VStack(alignment: .leading, spacing: .space2XS) {
-                Text(content.exampleTitle).font(.rowTitle)
-                Text(content.exampleDetails).font(.rowDetail).foregroundStyle(.secondary)
+        Group {
+            if let failure = content.failure, !content.isUnavailable,
+                let actionTitle = content.emptyStateActionTitle
+            {
+                FailureStateView(
+                    failure, title: content.emptyStateTitle,
+                    message: content.emptyStateDescription, actionTitle: actionTitle,
+                    action: perform)
+            } else {
+                EmptyStateView(
+                    title: content.emptyStateTitle, description: content.emptyStateDescription,
+                    actionTitle: content.emptyStateActionTitle, action: perform
+                ) {
+                    VStack(alignment: .leading, spacing: .space2XS) {
+                        Text(content.exampleTitle).font(.rowTitle)
+                        Text(content.exampleDetails).font(.rowDetail).foregroundStyle(.secondary)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                }
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
         }
         .frame(maxWidth: .readableColumn)
         .frame(maxWidth: .infinity, maxHeight: .infinity)

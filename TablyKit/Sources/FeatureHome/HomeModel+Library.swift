@@ -7,11 +7,25 @@ extension HomeModel {
 
     public var libraryRevision: Int { library?.revision ?? 0 }
 
-    public var shownContinuing: [ReadingRecord] { Array(continuing.prefix(Self.sectionCount)) }
+    public var shownContinuing: [ReadingRecord] {
+        Array(continuing.filter { isVisible($0.reference) }.prefix(Self.sectionCount))
+    }
 
-    public var shownVotes: [VoteRecord] { Array(votes.prefix(Self.sectionCount)) }
+    public var shownVotes: [VoteRecord] {
+        Array(votes.filter { isVisible($0.publication.reference) }.prefix(Self.sectionCount))
+    }
 
-    public var shownLikes: [LikeRecord] { Array(likes.prefix(Self.sectionCount)) }
+    public var shownLikes: [LikeRecord] {
+        Array(likes.filter { isVisible($0.reference) }.prefix(Self.sectionCount))
+    }
+
+    public var shownSuggestions: [Suggestion] {
+        suggestions.filter { isVisible($0.publication.reference) }
+    }
+
+    func isVisible(_ reference: PublicationReference) -> Bool {
+        library?.isVisible(reference) ?? true
+    }
 
     public var weekChange: Int? { isSignedIn ? trend.weekChange(now: currentDate) : nil }
 
@@ -43,7 +57,7 @@ extension HomeModel {
             suggestions = []
             return
         }
-        let candidates = publications
+        let candidates = publications.filter { isVisible($0.reference) }
         let excluded = knownKeys.union(highlights.map(\.reference.key))
         let ranked = await Task.detached(priority: .utility) {
             profile.ranked(candidates, excluding: excluded)

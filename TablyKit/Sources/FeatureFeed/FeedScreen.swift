@@ -120,7 +120,7 @@ private struct FeedPublicationsSection: View {
                         .accessibilityLabel(Text("Loading posts"))
                 }
             } else {
-                ForEach(feed.publications) { publication in
+                ForEach(feed.shownPublications) { publication in
                     PublicationLink(
                         publication: publication, summary: feed.summary(of: publication)
                     )

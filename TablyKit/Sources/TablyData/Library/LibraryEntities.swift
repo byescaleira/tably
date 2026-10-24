@@ -76,3 +76,27 @@ final class VoiceEntity {
         self.reference = reference
     }
 }
+
+@Model
+final class HiddenEntity {
+    var key: String = ""
+    var payload: Data = Data()
+    var hiddenAt: Date = Date.distantPast
+
+    init(key: String, payload: Data, hiddenAt: Date) {
+        self.key = key
+        self.payload = payload
+        self.hiddenAt = hiddenAt
+    }
+}
+
+@Model
+final class BlockEntity {
+    var username: String = ""
+    var blockedAt: Date = Date.distantPast
+
+    init(username: String, blockedAt: Date) {
+        self.username = username
+        self.blockedAt = blockedAt
+    }
+}

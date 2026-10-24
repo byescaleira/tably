@@ -100,6 +100,7 @@ private struct CommentRowView: View {
                 CommentTranslationAction(row: row)
                 CommentReplyAction(row: row)
                 OwnCommentActions(row: row)
+                CommentBlockAction(row: row)
             }
             .accessibilityActions {
                 if let author = row.author, let title = row.profileTitle {
@@ -109,6 +110,7 @@ private struct CommentRowView: View {
                 CommentReplyAction(row: row)
                 CommentVoteActions(row: row)
                 OwnCommentActions(row: row)
+                CommentBlockAction(row: row)
             }
             if !row.isCollapsed {
                 CommentBody(row: row)
@@ -341,6 +343,19 @@ private struct OwnCommentActions: View {
             Divider()
             Button(content.deleteTitle, systemImage: "trash", role: .destructive) {
                 content.confirmDeletion(of: row.id)
+            }
+        }
+    }
+}
+
+private struct CommentBlockAction: View {
+    @Environment(ContentModel.self) private var content
+    let row: CommentRow
+
+    var body: some View {
+        if let author = row.author, !content.isOwn(row.id), content.canBlock(author) {
+            Button(content.blockTitle(author), systemImage: "hand.raised", role: .destructive) {
+                content.block(author)
             }
         }
     }

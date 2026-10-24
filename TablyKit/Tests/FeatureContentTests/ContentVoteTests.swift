@@ -134,4 +134,58 @@ struct ContentVoteTests {
         await content.vote(on: "1", .up)
         #expect(calls.votes == 0)
     }
+
+    @Test func theFirstVoteWaitsForTheTerms() async throws {
+        let stub = StubContent(
+            result: .success(StubContent.post()),
+            commentsResult: .success([StubContent.comment("a", by: "ana")]))
+        var repositories = try stub.repositories()
+        repositories.account = SignedInAccount(username: "leitora")
+        let session = SessionModel(repositories: repositories)
+        await session.apply(.signedIn)
+        let terms = ParticipationTerms(
+            defaults: UserDefaults(suiteName: UUID().uuidString) ?? .standard)
+        let content = ContentModel(
+            reference: StubContent.reference, repositories: repositories, session: session,
+            terms: terms)
+        await content.start()
+        await content.vote(on: "1", .up)
+        #expect(stub.calls.votes == 0)
+        #expect(terms.isAsking)
+        terms.accept()
+        terms.finish()
+        while stub.calls.votes == 0 { await Task.yield() }
+        #expect(content.tabcoins(of: "1") == 20)
+    }
+
+    @Test func blockedPeopleHaveTheirCommentsHiddenAndThePostNoticed() async throws {
+        let library = LibraryState(store: MemoryLibraryStore())
+        let stub = StubContent(
+            result: .success(StubContent.post()),
+            commentsResult: .success([
+                StubContent.comment("a", by: "ana", replies: [StubContent.comment("b", by: "bia")])
+            ]))
+        let content = ContentModel(
+            reference: StubContent.reference, repositories: try stub.repositories(),
+            library: library)
+        await content.load()
+        await content.loadComments()
+        #expect(content.canBlock("ana"))
+        content.block("ana")
+        await library.blockConfirmed()
+        let rows = content.commentRows(maximumIndent: ContentModel.maximumIndent)
+        #expect(rows.map(\.isBlocked) == [true, false])
+        #expect(rows[0].authorText == "Comment from a blocked person")
+        #expect(content.document(of: rows[0]) == nil)
+        #expect(content.speechComments.map(\.author) == ["bia"])
+        #expect(content.safetyNotice == nil)
+        await content.hidePost()
+        #expect(content.safetyNotice == .hidden)
+        await content.liftSafetyNotice()
+        #expect(content.safetyNotice == nil)
+        library.askToBlock(StubContent.reference.username)
+        await library.blockConfirmed()
+        #expect(content.safetyNotice == .blocked(StubContent.reference.username))
+        #expect(content.safetyNoticeAction == "Unblock")
+    }
 }

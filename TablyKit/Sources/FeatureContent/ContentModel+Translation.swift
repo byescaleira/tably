@@ -75,7 +75,8 @@ extension ContentModel {
     }
 
     public func displayedDocument(of row: CommentRow) -> MarkdownDocument? {
-        isShowingTranslation(of: .comment(row.id))
+        guard !row.isBlocked else { return nil }
+        return isShowingTranslation(of: .comment(row.id))
             ? translatedComments[row.id] ?? document(of: row) : document(of: row)
     }
 

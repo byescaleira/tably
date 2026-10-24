@@ -101,4 +101,20 @@ struct LibraryDatabaseTests {
         let reopened = await library.recordRead(post("a"), openedAt: date, progress: 0.1)
         #expect(reopened.progress == 0.7)
     }
+
+    @Test func keepsHiddenPostsAndBlockedPeople() async throws {
+        let database = try LibraryDatabase.open(inMemory: true)
+        let publication = Publication(
+            id: "a", reference: PublicationReference(username: "ana", slug: "a"))
+        await database.saveHidden(HiddenRecord(publication: publication, hiddenAt: .now))
+        await database.saveHidden(HiddenRecord(publication: publication, hiddenAt: .now))
+        #expect(await database.hidden().map(\.reference) == [publication.reference])
+        await database.removeHidden(publication.reference)
+        #expect(await database.hidden().isEmpty)
+        await database.saveBlock(BlockRecord(username: "Ana", blockedAt: .now))
+        await database.saveBlock(BlockRecord(username: "ana", blockedAt: .now))
+        #expect(await database.blocks().count == 1)
+        await database.removeBlock("ANA")
+        #expect(await database.blocks().isEmpty)
+    }
 }

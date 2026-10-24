@@ -27,6 +27,9 @@ public enum TablyError: Error, LocalizedError, Equatable, Sendable {
     case badRequest(String)
     case damagedDownload
     case notEnoughSpace
+    case noFeedFound
+    case unreadableFeed
+    case sourceExists
 
     public var errorDescription: String? {
         switch self {
@@ -74,6 +77,12 @@ public enum TablyError: Error, LocalizedError, Equatable, Sendable {
             String(
                 appLocalized: "There isn't enough space on this device. Free some up and try again."
             )
+        case .noFeedFound:
+            String(
+                appLocalized: "This address has no RSS or Atom feed. Try the feed's own address.")
+        case .unreadableFeed:
+            String(appLocalized: "Couldn't read this feed. Check the address and try again.")
+        case .sourceExists: String(appLocalized: "This source is already in your list.")
         case .publishingBlocked:
             String(
                 appLocalized:

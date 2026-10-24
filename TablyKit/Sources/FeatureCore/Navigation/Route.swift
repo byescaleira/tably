@@ -12,6 +12,8 @@ public enum Route: Hashable, Sendable {
     case drafts
     case tabNewsDrafts
     case voices
+    case sources
+    case article(SourceArticle)
     #if DEBUG
         case markdownPreview
         case profileEditorPreview

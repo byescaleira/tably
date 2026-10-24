@@ -763,3 +763,29 @@ Pedido do usuário: Publicar vira um botão da barra no Início e no Feed; as ab
 - **Os rascunhos abertos pelo lápis** do Feed entram na coluna de leitura quando a tela divide, e na pilha quando não divide (`openDrafts` sobre `reading`).
 - **O helper `openSection` dos testes de interface** passou a aceitar o título dentro de qualquer barra, porque no iPad a aba dividida não tem uma barra com o nome da aba.
 
+## 24/10/2026: Fontes e a Busca em destaque
+
+- **A Busca é a aba de destaque** (pedido do usuário). Ela usa o papel `.prominent`, que a separa à direita da barra, como era a aba Você. O papel `.search` sozinho, criado num `ForEach`, deixava a aba dentro da barra no iOS 27.
+- **Fontes ficam no Feed** (decisões do usuário em [sources.md](sources.md)):
+  - TabNews e Fontes trocam pelo menu do título da aba (`toolbarTitleMenu`): o título mostra "TabNews" ou "Sources" com a seta, como no Fotos e no Arquivos. A escolha mora no `TablyNavigation.feedKind` e fica lembrada. O controle segmentado da primeira versão saiu (o usuário não gostou, e ele ficava pequeno no Dynamic Type grande). Na Apple TV, que não tem esse menu, um botão de menu fica no topo da aba;
+  - "See All" no Início leva direto a Feed › Fontes (`showSources()`).
+- **O estado das fontes é da janela** (`SourceLibrary` no `FeatureCore`, como o `LibraryState`), porque o Feed e o Início leem as mesmas fontes. As telas ficam no `FeatureSources`.
+- **Rede e cache:**
+  - `NetworkSourceReader` baixa RSS e Atom com `URLSession`. Ele descobre o feed pelo `<link rel="alternate">` do site ou pelos caminhos comuns (`/feed`, `/rss`, `/atom.xml`…).
+  - O último download de cada fonte fica no `CacheStore` (lista `source`, até 60), para ler sem rede.
+  - As fontes ficam na Biblioteca (`SourceEntity`) e sincronizam no Pro.
+- **O HTML do feed vira markdown** (`HTMLMarkdown`), para o artigo usar o mesmo leitor dos posts. Scripts, estilos e iframes são descartados. Quando o feed só traz resumo, o artigo mostra o resumo e "Open Website".
+- **Limite grátis de 3 fontes** (decisão do usuário: "grátis até N"; o número 3 é o exemplo dado por ele). O Pro, ainda a flag `pro`, não tem limite. O OPML importa até o limite e diz quantas ficaram de fora.
+- **Sugestões** são 8 feeds públicos de tecnologia (4 em português, 4 em inglês), verificados em 24/10/2026, sem sugerir parceria.
+- **Apple TV** lê as fontes e os artigos, mas não adiciona nem remove.
+
+## 24/10/2026: revisões de Fontes
+
+- **Refresh cancelado não é falha.** Sair da tela no meio da atualização cancelava os downloads, e o app mostrava "Couldn't load your sources" por 15 minutos. Agora o leitor devolve `CancellationError`, o resultado é descartado e a próxima abertura tenta de novo. A fonte nova já entra no cache ao ser descoberta.
+- **Um artigo aparece uma vez**, mesmo quando dois feeds do mesmo site trazem o mesmo link. As listas usam `key` (fonte + id) como identidade, e a lista junta é calculada quando as fontes ou os feeds mudam, e não a cada desenho.
+- **Feeds `http://` são lidos por `https://`** (sem exceção de ATS). "Open Website" e Compartilhar só aceitam http e https.
+- **Parser:** o `<source>` das entradas de agregadores não substitui o título e o id da entrada; conteúdo Atom `type="xhtml"` é mantido; `<script/>` autofechado não esconde o resto do artigo; o texto do HTML é escapado antes de virar markdown.
+- **Descoberta:** quando a página não declara o feed, os caminhos comuns são tentados ao mesmo tempo, e vence o primeiro da lista que responder. O OPML importa em lotes de 4, respeitando o limite, e para quando a folha fecha.
+- **A identidade da fonte** só põe o host em minúsculas; caminho e query mantêm as maiúsculas.
+- **Acessibilidade:** "Loading articles" durante a carga; o botão Add da sugestão é grande e neutro (contraste), o progresso diz "Adding <fonte>" e o VoiceOver anuncia quando a fonte entra; "See All" do Início diz de qual seção é e tem 44 pt de alvo; o + desabilitado no limite explica o motivo; na TV o vazio diz para adicionar no iPhone, iPad ou Mac.
+- **Gerenciar some enquanto não há fontes**, porque o vazio já oferece Add Source. A barra de linha selecionada é a mesma dos posts (`SelectedRow`).

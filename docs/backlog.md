@@ -62,3 +62,8 @@ O que falta, por prioridade. Itens concluídos saem daqui; o motivo das decisõe
 - **[P2] Editor com teclados de composição (japonês, chinês, coreano) e texto ainda não confirmado.** O editor reestiliza o texto a cada mudança; conferir no aparelho que a composição (texto marcado) não é interrompida. No simulador só o teclado em inglês foi usado, e uma vez uma palavra digitada apareceu sem estilo (ainda não entregue ao model) e se perdeu quando um atalho reescreveu o texto; não se repetiu nas tentativas seguintes. Se repetir, aplicar o atalho pelo próprio texto do editor em vez do texto do model.
 - **[P2] Atalhos de Markdown junto do teclado.** Hoje ficam na última seção da folha; uma barra acima do teclado (`ToolbarItemGroup(placement: .keyboard)`) deixaria os atalhos à mão em textos longos.
 - **[P2] Realce de tabelas, notas e HTML no editor.** O `MarkdownHighlighter` cobre títulos, ênfases, código, links, listas e citações; tabelas, notas de rodapé, `<details>` e fórmulas aparecem como texto comum enquanto se escreve.
+- **[P1] Esquema do CloudKit com a `SourceEntity`.** Publicar em Production junto das outras entidades da Biblioteca antes de o Pro sair da flag (Fontes).
+- **[P2] Fontes no limite grátis levam ao Pro.** Quando a loja da fase 11 existir, o rodapé do limite vira um botão para o paywall (Fontes).
+- **[P2] Curtir e ouvir artigos de fontes.** O leitor de artigos ainda não curte, não guarda progresso e não lê em voz; ligar à Biblioteca e ao Ouvir (Fontes).
+- **[P2] Atualização das fontes em segundo plano.** Hoje as fontes atualizam ao abrir o Feed ou o Início (a cada 15 minutos); a fase 12 pode buscar em segundo plano e avisar de artigos novos (Fontes).
+

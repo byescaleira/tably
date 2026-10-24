@@ -90,7 +90,9 @@ struct RouteScreen: View {
         case .article(let article):
             ModelHost(ArticleModel(article: article)) { ArticleScreen() }
         case .topic(let topic):
-            ModelHost(TopicModel(topic: topic, state: trending)) { TopicScreen() }
+            ModelHost(TopicModel(topic: topic, state: trending, filters: library)) {
+                TopicScreen()
+            }
         case .editProfile:
             ModelHost(ProfileEditorModel(session: session)) { ProfileEditorScreen() }
         case .recovery(let email):

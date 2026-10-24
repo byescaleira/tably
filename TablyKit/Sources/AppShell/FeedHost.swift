@@ -17,7 +17,7 @@ struct FeedHost: View {
         ModelHost(FeedModel(repositories: session.repositories, library: library)) {
             ModelHost(
                 SourcesModel(
-                    library: sources,
+                    library: sources, filters: library,
                     isPro: { [store, flags] in ProGate.isPro(store: store, flags: flags) })
             ) {
                 FeedSwitch()

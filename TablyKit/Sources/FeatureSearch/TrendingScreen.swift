@@ -101,6 +101,7 @@ private struct TopicWord: View {
     @Environment(\.navigationSection) private var section
     @Environment(\.appTint) private var appTint
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.pro) private var pro
     @ScaledMetric(relativeTo: .body) private var baseSize: CGFloat = .topicBase
     let topic: Topic
 
@@ -121,6 +122,13 @@ private struct TopicWord: View {
         .buttonStyle(.plain)
         .accessibilityLabel(model.label(of: topic))
         .disabled(model.isLoading)
+        #if !os(tvOS)
+            .contextMenu {
+                Button(model.muteTitle(topic), systemImage: "speaker.slash") {
+                    pro.perform { Task { await model.mute(topic) } }
+                }
+            }
+        #endif
     }
 
     private var color: Color {

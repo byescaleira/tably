@@ -18,6 +18,7 @@ struct ContentSafetySection: View {
                 ) {
                     SafetyListScreen(model: SafetyListModel(kind: .blocked, library: library))
                 }
+                FiltersRow()
             } header: {
                 Text("Content")
             } footer: {

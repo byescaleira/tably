@@ -11,16 +11,22 @@ public enum LibraryScope: String, CaseIterable, Identifiable, Sendable {
 @MainActor @Observable
 public final class LibraryState {
     public static let progressInterval: TimeInterval = 2
+    static let filterPlacesOffKey = "tably.filters.placesOff"
 
     public private(set) var likedKeys: Set<String> = []
     public internal(set) var hiddenKeys: Set<String> = []
     public internal(set) var blockedUsernames: Set<String> = []
+    public internal(set) var mutedTerms: [MutedTerm] = []
+    public internal(set) var filterPlaces: Set<FilterPlace>
+    public var filtersEnabled = false
     public internal(set) var revision = 0
     public private(set) var isReady = false
     public var requestedScope: LibraryScope?
     public var pendingBlock: String?
     @ObservationIgnored private let store: any LibraryStore
     @ObservationIgnored let safety: any SafetyStore
+    @ObservationIgnored let filters: any FilterStore
+    @ObservationIgnored let defaults: UserDefaults
     @ObservationIgnored private let now: @Sendable () -> Date
     @ObservationIgnored private var isLoaded = false
     @ObservationIgnored private var progressSavedAt: [String: Date] = [:]
@@ -28,10 +34,17 @@ public final class LibraryState {
 
     public init(
         store: any LibraryStore, safety: any SafetyStore = MemorySafetyStore(),
+        filters: any FilterStore = MemoryFilterStore(), defaults: UserDefaults = .standard,
         now: @escaping @Sendable () -> Date = { .now }
     ) {
         self.store = store
         self.safety = safety
+        self.filters = filters
+        self.defaults = defaults
+        let off = Set(
+            (defaults.stringArray(forKey: Self.filterPlacesOffKey) ?? []).compactMap(
+                FilterPlace.init(rawValue:)))
+        filterPlaces = Set(FilterPlace.allCases).subtracting(off)
         self.now = now
     }
 

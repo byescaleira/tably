@@ -8,6 +8,7 @@ struct ProPresentation: ViewModifier {
     @Environment(StoreModel.self) private var store
     @Environment(SavedLibrary.self) private var saved
     @Environment(SettingsModel.self) private var settings: SettingsModel?
+    @Environment(LibraryState.self) private var library
     @Environment(TablyNavigation.self) private var navigation
     @Environment(OnboardingModel.self) private var onboarding
     @Environment(LaunchProgress.self) private var launch
@@ -47,6 +48,7 @@ struct ProPresentation: ViewModifier {
             .task(id: ProStyleKey(isPro: isPro, isKnown: store.hasRefreshed)) {
                 guard store.hasRefreshed else { return }
                 settings?.isProActive = isPro
+                library.filtersEnabled = isPro
                 await settings?.dropProStyle()
             }
             .environment(\.pro, ProGate.access(store: store, flags: flags, navigation: navigation))

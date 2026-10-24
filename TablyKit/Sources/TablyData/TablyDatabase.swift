@@ -17,6 +17,7 @@ public struct TablyDatabase: RepositoryProvider {
     let sourceReader: any SourceReader
     let saved: any SavedStore
     let offline: any OfflineStore
+    let filters: any FilterStore
 
     init(
         credentials: any CredentialStore, cache: CacheStore,
@@ -29,7 +30,8 @@ public struct TablyDatabase: RepositoryProvider {
         sources: any SourceStore = MemorySourceStore(),
         sourceReader: (any SourceReader)? = nil,
         saved: any SavedStore = MemorySavedStore(),
-        offline: any OfflineStore = MemoryOfflineStore()
+        offline: any OfflineStore = MemoryOfflineStore(),
+        filters: any FilterStore = MemoryFilterStore()
     ) {
         session = SessionStore(credentials: credentials)
         let gateway = TabNewsGateway(client: client, session: session)
@@ -45,6 +47,7 @@ public struct TablyDatabase: RepositoryProvider {
         self.sourceReader = sourceReader ?? NetworkSourceReader(cache: cache)
         self.saved = saved
         self.offline = offline
+        self.filters = filters
         transfer = NetworkSessionTransfer(session: session) {
             guard try await account.currentAccount() != nil else { throw TablyError.pairingFailed }
         }
@@ -66,7 +69,8 @@ public struct TablyDatabase: RepositoryProvider {
             speech: inMemory ? MemorySpeechEngine() : speechEngine(),
             sources: startsWithoutSources ? MemorySourceStore() : library,
             sourceReader: NetworkSourceReader(cache: cache), saved: library,
-            offline: inMemory ? MemoryOfflineStore() : FileOfflineStore.standard())
+            offline: inMemory ? MemoryOfflineStore() : FileOfflineStore.standard(),
+            filters: library)
     }
 
     public var repositories: Repositories {
@@ -79,7 +83,8 @@ public struct TablyDatabase: RepositoryProvider {
             account: TabNewsAccountRepository(gateway: gateway, session: session),
             transfer: transfer, drafts: drafts, library: library, safety: safety, voices: voices,
             speech: speech, sources: sources, sourceReader: sourceReader,
-            topics: CachedTopicCache(cache: cache), saved: saved, offline: offline)
+            topics: CachedTopicCache(cache: cache), saved: saved, offline: offline,
+            filters: filters)
     }
 }
 

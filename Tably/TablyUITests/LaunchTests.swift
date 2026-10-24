@@ -5,7 +5,7 @@ final class LaunchTests: XCTestCase {
         continueAfterFailure = false
     }
 
-    @MainActor func testLaunchShowsTheTabsAndYouHoldsTheSettings() {
+    @MainActor func testLaunchShowsTheTabsAndSettingsHoldTheAccount() {
         let app = XCUIApplication.tably()
         app.launch()
         XCTAssertTrue(app.waitForSections())
@@ -13,13 +13,16 @@ final class LaunchTests: XCTestCase {
         capture(app, "home")
         XCTAssertTrue(app.openSection("Feed"))
         capture(app, "feed")
+        XCTAssertTrue(app.openSection("Search"))
+        XCTAssertTrue(app.staticTexts["Search Is Coming"].waitForExistence(timeout: 10))
+        capture(app, "search")
         #if !os(tvOS)
-            XCTAssertTrue(app.openSection("You"))
+            XCTAssertTrue(app.openSection("Settings"))
             let appearance = app.buttons.matching(
                 NSPredicate(format: "label BEGINSWITH 'Appearance'")
             ).firstMatch
             XCTAssertTrue(app.reveal(appearance))
-            capture(app, "you")
+            capture(app, "settings")
         #endif
     }
 

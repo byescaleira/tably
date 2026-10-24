@@ -2307,6 +2307,64 @@
         }
       }
     },
+    "Adds the Markdown where the cursor is." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fügt das Markdown an der Cursorposition ein."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añade el Markdown donde está el cursor."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajoute le Markdown à l’emplacement du curseur."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiunge il Markdown dove si trova il cursore."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カーソルの位置にMarkdownを挿入します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "커서 위치에 Markdown을 추가해요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coloca o Markdown onde está o cursor."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавляет Markdown туда, где стоит курсор."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在光标所在位置插入 Markdown。"
+          }
+        }
+      }
+    },
     "Agree" : {
       "localizations" : {
         "de" : {
@@ -3463,6 +3521,64 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已屏蔽的人"
+          }
+        }
+      }
+    },
+    "Bold" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fett"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Negrita"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gras"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grassetto"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "太字"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "굵게"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Negrito"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Жирный"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "粗体"
           }
         }
       }
@@ -4629,6 +4745,64 @@
         }
       }
     },
+    "Code Block" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Codeblock"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bloque de código"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bloc de code"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blocco di codice"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "コードブロック"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "코드 블록"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bloco de código"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Блок кода"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "代码块"
+          }
+        }
+      }
+    },
     "Coffee" : {
       "localizations" : {
         "de" : {
@@ -4857,6 +5031,64 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "想复习时随时回来。"
+          }
+        }
+      }
+    },
+    "Coming soon: posts and people from TabNews." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bald: Beiträge und Personen von TabNews."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Próximamente: publicaciones y personas de TabNews."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bientôt : publications et personnes de TabNews."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In arrivo: post e persone di TabNews."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "近日登場：TabNewsの投稿と人。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "곧 출시: TabNews의 게시물과 사람."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Em breve: publicações e pessoas do TabNews."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скоро: публикации и люди TabNews."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "即将推出：TabNews 的帖子和用户。"
           }
         }
       }
@@ -9095,6 +9327,64 @@
         }
       }
     },
+    "Drafts" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entwürfe"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Borradores"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brouillons"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bozze"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下書き"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "초안"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rascunhos"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Черновики"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "草稿"
+          }
+        }
+      }
+    },
     "Drafts on this device, then TabNews" : {
       "localizations" : {
         "de" : {
@@ -11241,6 +11531,64 @@
         }
       }
     },
+    "Heading" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Überschrift"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encabezado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Titre"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Titolo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "見出し"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "제목"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Título"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Заголовок"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "标题"
+          }
+        }
+      }
+    },
     "Hear posts and comments with a voice" : {
       "localizations" : {
         "de" : {
@@ -11933,6 +12281,64 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "首页"
+          }
+        }
+      }
+    },
+    "Home and Feed cover what you read today." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Übersicht und Feed zeigen, was du heute liest."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inicio y Feed reúnen lo que lees hoy."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accueil et Fil rassemblent ce que vous lisez aujourd’hui."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Home e Feed raccolgono quello che leggi oggi."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ホームとフィードで、今日読むものが見つかります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "홈과 피드에서 오늘 읽을 것을 볼 수 있어요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Início e Feed trazem o que você lê hoje."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Главная и Лента — то, что вы читаете сегодня."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "首页和动态涵盖你今天要读的内容。"
           }
         }
       }
@@ -12633,64 +13039,6 @@
         }
       }
     },
-    "In Publish, tap New Post. Drafts stay on this device until you publish, so you can write offline." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tippe in „Veröffentlichen“ auf „Neuer Beitrag“. Entwürfe bleiben bis zur Veröffentlichung auf diesem Gerät, sodass du auch offline schreiben kannst."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "En Publicar, toca Nueva publicación. Los borradores se quedan en este dispositivo hasta que publiques, así que puedes escribir sin conexión."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dans Publier, touchez Nouvelle publication. Les brouillons restent sur cet appareil jusqu’à la publication : vous pouvez écrire hors ligne."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "In Pubblica, tocca Nuovo post. Le bozze restano su questo dispositivo finché non pubblichi, così puoi scrivere offline."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "「公開」で「新しい投稿」をタップします。下書きは公開するまでこのデバイスに保存されるので、オフラインでも書けます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "게시에서 새 게시물을 탭하세요. 임시 저장한 글은 게시할 때까지 이 기기에 남아 있어 오프라인에서도 쓸 수 있어요."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Em Publicar, toque em Nova publicação. Os rascunhos ficam neste aparelho até você publicar, então dá para escrever sem internet."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "В разделе «Опубликовать» нажмите «Новая публикация». Черновики хранятся на устройстве до публикации, поэтому писать можно и офлайн."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在“发布”中轻点“新帖子”。草稿在发布前都保存在本机，因此离线也能写作。"
-          }
-        }
-      }
-    },
     "In Settings › Appearance, pick the theme and the accent color. The language is in Settings › Language." : {
       "localizations" : {
         "de" : {
@@ -13039,60 +13387,60 @@
         }
       }
     },
-    "It waits in the Publish tab, under On TabNews, until you publish it." : {
+    "It waits in Drafts, under On TabNews, until you publish it." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Er wartet im Tab „Veröffentlichen“ unter „Auf TabNews“, bis du ihn veröffentlichst."
+            "value" : "Er wartet unter „Entwürfe“ in „Auf TabNews“, bis du ihn veröffentlichst."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Espera en la pestaña Publicar, en En TabNews, hasta que lo publiques."
+            "value" : "Espera en Borradores, en En TabNews, hasta que lo publiques."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Il attend dans l’onglet Publier, sous Sur TabNews, jusqu’à sa publication."
+            "value" : "Il attend dans Brouillons, sous Sur TabNews, jusqu’à sa publication."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Resta nella scheda Pubblica, in Su TabNews, finché non lo pubblichi."
+            "value" : "Resta in Bozze, in Su TabNews, finché non lo pubblichi."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "「公開」タブの「TabNews上」で、公開するまで待機します。"
+            "value" : "「下書き」の「TabNews上」で、公開するまで待機します。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "'게시' 탭의 'TabNews에'에서 게시할 때까지 기다려요."
+            "value" : "'초안'의 'TabNews에'에서 게시할 때까지 기다려요."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ele espera na aba Publicar, em No TabNews, até você publicar."
+            "value" : "Ele espera em Rascunhos, em No TabNews, até você publicar."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Он ждёт на вкладке «Опубликовать» в разделе «В TabNews», пока вы его не опубликуете."
+            "value" : "Он ждёт в «Черновиках», в разделе «В TabNews», пока вы его не опубликуете."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "它会在“发布”标签页的“在 TabNews 上”中等待你发布。"
+            "value" : "它会在“草稿”的“在 TabNews 上”中等待你发布。"
           }
         }
       }
@@ -13209,6 +13557,64 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "它将从 TabNews 中为所有人删除。此操作无法撤销。"
+          }
+        }
+      }
+    },
+    "Italic" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kursiv"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cursiva"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Italique"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Corsivo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "斜体"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기울임꼴"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Itálico"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Курсив"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "斜体"
           }
         }
       }
@@ -13619,60 +14025,60 @@
         }
       }
     },
-    "Keep and Take Part" : {
+    "Keep What's Yours" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Behalten und mitmachen"
+            "value" : "Behalte, was dir gehört"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Guarda y participa"
+            "value" : "Guarda lo tuyo"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Garder et participer"
+            "value" : "Gardez ce qui est à vous"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Conserva e partecipa"
+            "value" : "Tieni ciò che è tuo"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "保存と参加"
+            "value" : "自分のものを残す"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "보관하고 참여하기"
+            "value" : "내 것을 간직하기"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Guardar e participar"
+            "value" : "Guarde o que é seu"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Сохраняйте и участвуйте"
+            "value" : "Храните своё"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "收藏与参与"
+            "value" : "保存属于你的内容"
           }
         }
       }
@@ -14605,6 +15011,122 @@
         }
       }
     },
+    "Link" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Link"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enlace"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lien"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Link"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リンク"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "링크"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Link"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ссылка"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "链接"
+          }
+        }
+      }
+    },
+    "List" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liste"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lista"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liste"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elenco"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リスト"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "목록"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lista"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Список"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "列表"
+          }
+        }
+      }
+    },
     "Listen" : {
       "localizations" : {
         "de" : {
@@ -15359,6 +15881,64 @@
         }
       }
     },
+    "Markdown" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Markdown"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Markdown"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Markdown"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Markdown"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Markdown"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Markdown"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Markdown"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Markdown"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Markdown"
+          }
+        }
+      }
+    },
     "Markdown Preview" : {
       "localizations" : {
         "de" : {
@@ -15413,6 +15993,64 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Markdown 预览"
+          }
+        }
+      }
+    },
+    "Markdown Shortcuts" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Markdown-Kurzbefehle"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atajos de Markdown"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Raccourcis Markdown"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scorciatoie Markdown"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Markdownショートカット"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Markdown 바로 가기"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atalhos de Markdown"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Быстрые вставки Markdown"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Markdown 快捷方式"
           }
         }
       }
@@ -16167,64 +16805,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "新的 TabNews 账户"
-          }
-        }
-      }
-    },
-    "New posts and your drafts." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Neue Beiträge und deine Entwürfe."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Publicaciones nuevas y tus borradores."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nouvelles publications et vos brouillons."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nuovi post e le tue bozze."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "新しい投稿と下書き。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "새 게시물과 임시 저장한 글."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Posts novos e seus rascunhos."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Новые публикации и черновики."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "新帖子和你的草稿。"
           }
         }
       }
@@ -20521,6 +21101,64 @@
         }
       }
     },
+    "Quote" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zitat"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cita"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Citation"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Citazione"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "引用"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "인용"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Citação"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Цитата"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "引用"
+          }
+        }
+      }
+    },
     "Rate" : {
       "localizations" : {
         "de" : {
@@ -21797,60 +22435,60 @@
         }
       }
     },
-    "Read and Write" : {
+    "Read Today" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lesen und schreiben"
+            "value" : "Heute lesen"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lee y escribe"
+            "value" : "Leer hoy"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lire et écrire"
+            "value" : "Lire aujourd’hui"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Leggi e scrivi"
+            "value" : "Leggi oggi"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "読む・書く"
+            "value" : "今日を読む"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "읽고 쓰기"
+            "value" : "오늘 읽기"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ler e escrever"
+            "value" : "Ler hoje"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Читайте и пишите"
+            "value" : "Читать сегодня"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "阅读与写作"
+            "value" : "今日阅读"
           }
         }
       }
@@ -23885,6 +24523,122 @@
         }
       }
     },
+    "Search" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suche"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recherche"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerca"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "検索"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "검색"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поиск"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "搜索"
+          }
+        }
+      }
+    },
+    "Search Is Coming" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Suche kommt bald"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La búsqueda está en camino"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La recherche arrive bientôt"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La ricerca è in arrivo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "検索はまもなく登場"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "검색이 곧 찾아와요"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A busca está chegando"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поиск скоро появится"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "搜索即将推出"
+          }
+        }
+      }
+    },
     "See All" : {
       "localizations" : {
         "de" : {
@@ -24171,64 +24925,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "查看完整讨论"
-          }
-        }
-      }
-    },
-    "See the markdown the way readers will." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sieh das Markdown so, wie andere es lesen werden."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mira el markdown como lo verán los lectores."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Voyez le markdown comme les lecteurs le verront."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Guarda il markdown come lo vedranno i lettori."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "読む人と同じ表示でMarkdownを確認できます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "독자가 보게 될 모습으로 마크다운을 확인하세요."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Veja o markdown do jeito que os leitores vão ver."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Посмотрите markdown так, как его увидят читатели."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "按读者看到的样子预览 Markdown。"
           }
         }
       }
@@ -25690,60 +26386,60 @@
         }
       }
     },
-    "Sign in to rate, comment and publish, or start reading now. You can sign in anytime from You." : {
+    "Sign in to rate, comment and publish, or start reading now. You can sign in anytime from Settings." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Melde dich an, um zu bewerten, zu kommentieren und zu veröffentlichen, oder fang gleich an zu lesen. Anmelden kannst du dich jederzeit unter „Du“."
+            "value" : "Melde dich an, um zu bewerten, zu kommentieren und zu veröffentlichen, oder fang gleich an zu lesen. Anmelden kannst du dich jederzeit unter „Einstellungen“."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Inicia sesión para calificar, comentar y publicar, o empieza a leer ya. Puedes iniciar sesión cuando quieras desde Tú."
+            "value" : "Inicia sesión para calificar, comentar y publicar, o empieza a leer ya. Puedes iniciar sesión cuando quieras desde Ajustes."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Connectez-vous pour évaluer, commenter et publier, ou commencez à lire tout de suite. Vous pourrez vous connecter à tout moment depuis Vous."
+            "value" : "Connectez-vous pour évaluer, commenter et publier, ou commencez à lire tout de suite. Vous pourrez vous connecter à tout moment depuis Réglages."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Accedi per valutare, commentare e pubblicare, oppure inizia subito a leggere. Puoi accedere quando vuoi da Tu."
+            "value" : "Accedi per valutare, commentare e pubblicare, oppure inizia subito a leggere. Puoi accedere quando vuoi da Impostazioni."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ログインして評価・コメント・公開するか、今すぐ読み始めましょう。ログインは「あなた」からいつでもできます。"
+            "value" : "ログインして評価・コメント・公開するか、今すぐ読み始めましょう。ログインは「設定」からいつでもできます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "로그인해서 평가, 댓글, 게시를 하거나 지금 바로 읽어 보세요. 로그인은 언제든 '나'에서 할 수 있어요."
+            "value" : "로그인해서 평가, 댓글, 게시를 하거나 지금 바로 읽어 보세요. 로그인은 언제든 '설정'에서 할 수 있어요."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Entre para qualificar, comentar e publicar, ou comece a ler agora. Você pode entrar quando quiser em Você."
+            "value" : "Entre para qualificar, comentar e publicar, ou comece a ler agora. Você pode entrar quando quiser em Ajustes."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Войдите, чтобы оценивать, комментировать и публиковать, или начните читать прямо сейчас. Войти можно в любой момент в разделе «Вы»."
+            "value" : "Войдите, чтобы оценивать, комментировать и публиковать, или начните читать прямо сейчас. Войти можно в любой момент в «Настройках»."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "登录后即可评价、评论和发布，也可以现在就开始阅读。你随时可以在“我”中登录。"
+            "value" : "登录后即可评价、评论和发布，也可以现在就开始阅读。你随时可以在“设置”中登录。"
           }
         }
       }
@@ -26209,6 +26905,64 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "天蓝"
+          }
+        }
+      }
+    },
+    "Soon you'll find TabNews posts and people here. Until then, browse the Feed or look in your Library." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bald findest du hier Beiträge und Personen von TabNews. Bis dahin stöbere im Feed oder schau in deine Bibliothek."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pronto encontrarás aquí publicaciones y personas de TabNews. Mientras tanto, recorre el Feed o busca en tu Biblioteca."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bientôt, vous trouverez ici des publications et des personnes de TabNews. D’ici là, parcourez le Fil ou votre Bibliothèque."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Presto qui troverai post e persone di TabNews. Nel frattempo, sfoglia il Feed o guarda nella tua Libreria."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "まもなく、ここでTabNewsの投稿や人を探せるようになります。それまではフィードやライブラリをご覧ください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "곧 여기에서 TabNews의 게시물과 사람을 찾을 수 있어요. 그때까지는 피드를 둘러보거나 보관함을 확인해 보세요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Em breve você vai encontrar publicações e pessoas do TabNews aqui. Até lá, navegue pelo Feed ou procure na sua Biblioteca."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скоро здесь можно будет искать публикации и людей TabNews. А пока загляните в Ленту или в свою Библиотеку."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "很快你就能在这里找到 TabNews 的帖子和用户。在此之前，可以浏览动态或查看你的资料库。"
           }
         }
       }
@@ -29464,6 +30218,64 @@
         }
       }
     },
+    "Tap a shortcut to add it where the cursor is. A blank line starts a new paragraph, and TabNews keeps every line break." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tippe auf einen Kurzbefehl, um ihn an der Cursorposition einzufügen. Eine Leerzeile beginnt einen neuen Absatz, und TabNews behält jeden Zeilenumbruch."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toca un atajo para añadirlo donde está el cursor. Una línea en blanco empieza un párrafo nuevo, y TabNews respeta cada salto de línea."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touchez un raccourci pour l’ajouter à l’emplacement du curseur. Une ligne vide commence un nouveau paragraphe, et TabNews conserve chaque retour à la ligne."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tocca una scorciatoia per aggiungerla dove si trova il cursore. Una riga vuota inizia un nuovo paragrafo, e TabNews mantiene ogni a capo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ショートカットをタップすると、カーソルの位置に挿入されます。空行で新しい段落になり、TabNewsは改行をそのまま残します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "바로 가기를 탭하면 커서 위치에 추가돼요. 빈 줄은 새 문단을 시작하고, TabNews는 모든 줄바꿈을 그대로 유지해요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toque num atalho para colocá-lo onde está o cursor. Uma linha em branco começa um parágrafo novo, e o TabNews mantém cada quebra de linha."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нажмите на вставку, чтобы добавить её туда, где стоит курсор. Пустая строка начинает новый абзац, а TabNews сохраняет каждый перенос строки."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "轻点快捷方式，即可将其插入到光标所在位置。空行会开始新段落，TabNews 会保留每一个换行。"
+          }
+        }
+      }
+    },
     "Tap an author to collapse or expand the conversation. Touch and hold to reply or see the profile." : {
       "localizations" : {
         "de" : {
@@ -29809,6 +30621,64 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "轻点帖子上的爱心，或在动态中长按帖子。"
+          }
+        }
+      }
+    },
+    "Tap the pencil at the top of Home or Feed. Drafts stay on this device until you publish, so you can write offline." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tippe oben in Übersicht oder Feed auf den Stift. Entwürfe bleiben auf diesem Gerät, bis du veröffentlichst, so kannst du auch offline schreiben."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toca el lápiz arriba en Inicio o Feed. Los borradores se quedan en este dispositivo hasta que publiques, así que puedes escribir sin conexión."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touchez le crayon en haut d’Accueil ou du Fil. Les brouillons restent sur cet appareil jusqu’à la publication, vous pouvez donc écrire hors ligne."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tocca la matita in alto in Home o Feed. Le bozze restano su questo dispositivo finché non pubblichi, così puoi scrivere anche offline."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ホームかフィードの上部にある鉛筆をタップします。下書きは公開するまでこのデバイスに残るので、オフラインでも書けます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "홈이나 피드 위쪽의 연필을 탭하세요. 초안은 게시할 때까지 이 기기에 남아 있어서 오프라인에서도 쓸 수 있어요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toque no lápis no alto do Início ou do Feed. Os rascunhos ficam neste aparelho até você publicar, então dá para escrever sem internet."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нажмите на карандаш вверху Главной или Ленты. Черновики хранятся на этом устройстве до публикации, так что писать можно и без интернета."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "轻点首页或动态顶部的铅笔。草稿会保存在此设备上直到你发布，所以离线也能写作。"
           }
         }
       }
@@ -30683,60 +31553,118 @@
         }
       }
     },
-    "The last two tabs keep what's yours." : {
+    "The last three tabs keep what's yours and what's next." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die letzten zwei Tabs bewahren, was dir gehört."
+            "value" : "Die letzten drei Tabs bewahren, was dir gehört, und was als Nächstes kommt."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Las dos últimas pestañas guardan lo tuyo."
+            "value" : "Las tres últimas pestañas guardan lo tuyo y lo que viene."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les deux derniers onglets gardent ce qui est à vous."
+            "value" : "Les trois derniers onglets gardent ce qui est à vous et ce qui arrive."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le ultime due schede custodiscono ciò che è tuo."
+            "value" : "Le ultime tre schede conservano ciò che è tuo e ciò che arriverà."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "残りの2つのタブには、あなたのものがまとまっています。"
+            "value" : "最後の3つのタブには、あなたのものとこれからの機能があります。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "마지막 두 탭에는 내 것이 모여 있어요."
+            "value" : "마지막 세 탭에는 내 것과 곧 나올 기능이 있어요."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "As duas últimas abas guardam o que é seu."
+            "value" : "As três últimas abas guardam o que é seu e o que vem por aí."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Две последние вкладки хранят ваше."
+            "value" : "Последние три вкладки хранят ваше и то, что скоро появится."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "最后两个标签页保存属于你的内容。"
+            "value" : "最后三个标签页保存属于你的内容，以及即将推出的功能。"
+          }
+        }
+      }
+    },
+    "The pencil at the top of Home and Feed. Touch and hold it for your drafts." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Stift oben in Übersicht und Feed. Halte ihn gedrückt für deine Entwürfe."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El lápiz arriba en Inicio y Feed. Mantenlo pulsado para ver tus borradores."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le crayon en haut d’Accueil et du Fil. Maintenez-le appuyé pour vos brouillons."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La matita in alto in Home e Feed. Tienila premuta per le tue bozze."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ホームとフィードの上部にある鉛筆です。長押しすると下書きが開きます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "홈과 피드 위쪽의 연필이에요. 길게 누르면 초안을 볼 수 있어요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O lápis no alto do Início e do Feed. Toque e segure para ver seus rascunhos."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Карандаш вверху Главной и Ленты. Нажмите и удерживайте, чтобы открыть черновики."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "首页和动态顶部的铅笔。按住它即可查看草稿。"
           }
         }
       }
@@ -30853,6 +31781,64 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "该帖子将从 TabNews 中为所有人删除。此操作无法撤销。"
+          }
+        }
+      }
+    },
+    "The text takes shape as you type, and the shortcuts at the end add the syntax." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Text nimmt beim Tippen Gestalt an, und die Kurzbefehle am Ende fügen die Syntax ein."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El texto toma forma mientras escribes, y los atajos del final añaden la sintaxis."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le texte prend forme pendant la saisie, et les raccourcis à la fin ajoutent la syntaxe."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il testo prende forma mentre scrivi, e le scorciatoie in fondo aggiungono la sintassi."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "入力するそばから書式が反映され、最後のショートカットで記法を挿入できます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "입력하는 대로 텍스트에 서식이 보이고, 끝에 있는 바로 가기가 문법을 추가해요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O texto ganha forma enquanto você digita, e os atalhos no fim colocam a sintaxe."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Текст обретает форму по мере ввода, а вставки в конце добавляют разметку."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "输入时文字即呈现格式，末尾的快捷方式可插入语法。"
           }
         }
       }
@@ -32361,64 +33347,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "此声音会从这台设备的所有语言中移除。你可以随时重新创建。"
-          }
-        }
-      }
-    },
-    "Three tabs cover what you read today and what you write." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Drei Tabs zeigen, was du heute liest und was du schreibst."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tres pestañas reúnen lo que lees hoy y lo que escribes."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Trois onglets couvrent ce que vous lisez aujourd’hui et ce que vous écrivez."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tre schede raccolgono ciò che leggi oggi e ciò che scrivi."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "3つのタブで、今日読むものと書くものを扱います。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "세 개의 탭에서 오늘 읽을 글과 쓰는 글을 다뤄요."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Três abas cobrem o que você lê hoje e o que você escreve."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Три вкладки — для того, что вы читаете сегодня, и того, что пишете."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "三个标签页涵盖你今天读的和你写的内容。"
           }
         }
       }
@@ -37761,6 +38689,64 @@
         }
       }
     },
+    "Your account, your profile and how Tably works." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Konto, dein Profil und wie Tably funktioniert."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu cuenta, tu perfil y cómo funciona Tably."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre compte, votre profil et le fonctionnement de Tably."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il tuo account, il tuo profilo e come funziona Tably."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アカウント、プロフィール、Tablyの設定。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "내 계정, 프로필, Tably 설정."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sua conta, seu perfil e como o Tably funciona."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваш аккаунт, профиль и настройки Tably."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的账户、个人资料以及 Tably 的设置。"
+          }
+        }
+      }
+    },
     "Your changes stay on this device until you save them." : {
       "localizations" : {
         "de" : {
@@ -38279,64 +39265,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "你的个人资料位于 tabnews.com.br/%@。"
-          }
-        }
-      }
-    },
-    "Your profile, your account and Settings." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dein Profil, dein Konto und die Einstellungen."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tu perfil, tu cuenta y los Ajustes."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Votre profil, votre compte et les Réglages."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Il tuo profilo, l’account e le Impostazioni."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "プロフィール、アカウント、設定。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "프로필, 계정, 설정."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Seu perfil, sua conta e os Ajustes."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ваш профиль, аккаунт и настройки."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "你的个人资料、账户和设置。"
           }
         }
       }

@@ -20,8 +20,7 @@ public struct MainScreen: View {
             ForEach(AppSection.tabs) { section in
                 Tab(
                     section.title,
-                    systemImage: section == .account ? session.accountSymbol : section.systemImage,
-                    value: section, role: section.role
+                    systemImage: section.systemImage, value: section, role: section.role
                 ) {
                     SectionStack(section: section)
                 }

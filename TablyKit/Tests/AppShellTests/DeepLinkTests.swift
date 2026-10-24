@@ -6,17 +6,18 @@ import Testing
 
 struct DeepLinkTests {
     @Test(arguments: [
-        ("tably://settings", DeepLink.section(.account)),
+        ("tably://settings", DeepLink.section(.settings)),
         ("tably://feed", DeepLink.section(.feed)),
         ("tably://library", DeepLink.section(.library)),
-        ("tably://publish", DeepLink.section(.publish)),
+        ("tably://publish", DeepLink.route(.drafts, in: .home)),
+        ("tably://search", DeepLink.section(.search)),
         ("tably://unknown", DeepLink.route(.person(username: "unknown"), in: .home)),
         ("tably://recentes", DeepLink.section(.home)),
         ("tably://home", DeepLink.section(.home)),
-        ("tably://account", DeepLink.section(.account)),
-        ("tably://account/sign-in", DeepLink.route(.signIn, in: .account)),
-        ("tably://account/sign-up", DeepLink.route(.signUp, in: .account)),
-        ("tably://account/recovery", DeepLink.route(.recovery(email: nil), in: .account)),
+        ("tably://account", DeepLink.section(.settings)),
+        ("tably://account/sign-in", DeepLink.route(.signIn, in: .settings)),
+        ("tably://account/sign-up", DeepLink.route(.signUp, in: .settings)),
+        ("tably://account/recovery", DeepLink.route(.recovery(email: nil), in: .settings)),
         ("tably://items/new", DeepLink.section(.home)),
         (
             "tably://filipe/como-aprendi-swift",
@@ -33,9 +34,9 @@ struct DeepLinkTests {
 
     @Test func opensTheMarkdownPreviewInDevelopment() throws {
         let url = try #require(URL(string: "tably://developer/markdown"))
-        #expect(DeepLink(url: url) == .route(.markdownPreview, in: .account))
+        #expect(DeepLink(url: url) == .route(.markdownPreview, in: .settings))
         let editor = try #require(URL(string: "tably://developer/profile-editor"))
-        #expect(DeepLink(url: editor) == .route(.profileEditorPreview, in: .account))
+        #expect(DeepLink(url: editor) == .route(.profileEditorPreview, in: .settings))
         let other = try #require(URL(string: "tably://developer/other"))
         #expect(DeepLink(url: other) == .section(.home))
     }

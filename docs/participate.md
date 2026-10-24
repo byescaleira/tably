@@ -17,9 +17,9 @@ A fase 7 do [roadmap.md](roadmap.md): qualificar com TabCoins, comentar e respon
 | `TablyDomain` | `PublicationDraft`, `VoteDirection`, `TabcoinTotals` (prontos); `ComposeTarget` (novo: post novo, resposta a um conteúdo, edição de um conteúdo seu) e as regras de tamanho do contrato |
 | `TablyData` | Repositório pronto; `FileDraftStore` (novo, etapa 7.2): rascunhos locais por alvo em arquivos no Application Support; a lista dos rascunhos enviados ao TabNews entra na 7.3 |
 | `FeatureContent` | Qualificar no cabeçalho do post e de cada comentário; Responder; Editar e Excluir no menu do que é seu |
-| `FeatureCompose` (novo) | `ComposeModel` e a folha do editor (título, link de fonte, corpo em markdown com prévia no `MarkdownView`), usada para post, comentário e edição |
+| `FeatureCompose` (novo) | `ComposeModel` e a folha do editor (título, link de fonte, corpo em markdown que ganha forma enquanto a pessoa digita, e os atalhos de Markdown no fim), usada para post, comentário e edição |
 | `FeatureCore` | `Route.compose(ComposeTarget)` e a ação que pede a conta antes de participar |
-| `AppShell` | Botão **Novo post** (barra do Início; menu da aba Você), a abertura do post publicado e as rotas de desenvolvedor (`tably://developer/compose-post`, `compose-reply`, `compose-edit`, `drafts`, `draft-saved`, `own-profile`) |
+| `AppShell` | Botão de escrever (`WriteMenu`, do `FeatureCore`, nas barras do Início e do Feed), a abertura do post publicado e as rotas de desenvolvedor (`tably://developer/compose-post`, `compose-reply`, `compose-edit`, `drafts`, `draft-saved`, `own-profile`) |
 
 ## Mecânicas e regras
 
@@ -42,23 +42,33 @@ A fase 7 do [roadmap.md](roadmap.md): qualificar com TabCoins, comentar e respon
 
 ### Comentar e responder (etapa 7.2, feita em 22/10/2026)
 
-- **Responder** no post (abaixo do corpo) e em cada comentário (menu e ação do VoiceOver) abre a folha do editor com a prévia no leitor do app; no iPad e no Mac em tamanho de formulário (decisão do usuário).
+- **Responder** no post (abaixo do corpo) e em cada comentário (menu e ação do VoiceOver) abre a folha do editor; no iPad e no Mac em tamanho de formulário (decisão do usuário).
 - **Rota:** `POST /contents` com `parent_id` e `body`, sempre com `status: published` (o padrão da API é rascunho).
 - **Corpo:** 1 a 20.000 caracteres; o contador aparece perto do limite.
 - **Depois de enviar:** a folha fecha, o comentário entra na árvore no lugar certo (o pai é expandido) e a tela rola até ele; o total de comentários do post sobe na hora.
 - **Onde fica:** **Comentar** logo abaixo do título Comentários; **Responder** no menu de tocar e segurar e nas ações do VoiceOver de cada comentário (o rodapé dos comentários diz "tocar e segurar para responder, ver o perfil ou traduzir"; no Mac, clique com Control). Sem conta, os dois pedem para entrar e a folha abre ao voltar com conta.
-- **Folha:** "Respondendo a @autor", o campo em markdown, a prévia no leitor do app logo abaixo, o rodapé "O rascunho fica neste aparelho até você enviar." e **Descartar rascunho** (com guia) quando há rascunho salvo. **Cancelar** fecha sem perguntar, porque o texto já está salvo.
-- **Rascunho local:** salvo sozinho a cada pausa (0,6 s depois da prévia) e ao fechar, em arquivo protegido no Application Support (não no `TablyCache`, que pode ser apagado ao limpar o cache); some ao enviar ou descartar.
+- **Folha:** "Respondendo a @autor", o campo em markdown, que se formata enquanto a pessoa digita, o rodapé "O rascunho fica neste aparelho até você enviar." e **Descartar rascunho** (com guia) quando há rascunho salvo. **Cancelar** fecha sem perguntar, porque o texto já está salvo.
+- **Rascunho local:** salvo sozinho a cada pausa (0,6 s sem digitar) e ao fechar, em arquivo protegido no Application Support (não no `TablyCache`, que pode ser apagado ao limpar o cache); some ao enviar ou descartar.
 
 ### Publicar (etapa 7.3, feita em 22/10/2026)
 
-- **Novo post** na barra do Início e no menu da aba Você abre a mesma folha da resposta, com título (1 a 255), fonte opcional (http/https, até 2.000, com erro embaixo do campo) e texto em markdown (1 a 20.000), e a prévia logo abaixo do texto em todos os tamanhos (a folha tem tamanho de formulário, estreita demais para dividir ao lado). Sem conta, a barra pede para entrar e abre a folha ao voltar com conta.
+- **Novo post** no botão de escrever das barras do Início e do Feed abre a mesma folha da resposta, com título (1 a 255), fonte opcional (http/https, até 2.000, com erro embaixo do campo) e texto em markdown (1 a 20.000), que se formata enquanto a pessoa digita (seção "Editor"). Sem conta, a barra pede para entrar e abre a folha ao voltar com conta.
 - **Recusas do TabNews** (código oficial): título que começa igual a outro post seu (`CHECK_FOR_CONTENT_UNIQUENESS:ALREADY_EXISTS`, campo `slug`) e bloqueio por posts recentes mal avaliados (`NEGATIVE_USER_EARNINGS`), cada um com o seu texto.
 - **Rota:** `POST /contents` sem `parent_id`, `status: published`. Depois de publicar, o post abre.
 - **Rascunhos, os dois (decisão do usuário):**
   - **No aparelho:** o texto em edição é salvo sozinho (a cada pausa e ao fechar) por alvo (post novo, resposta a X, edição de Y) e volta ao reabrir; **Descartar** pergunta antes.
-  - **No TabNews:** **Salvar como rascunho no TabNews** envia com `status: draft`. O TabNews não devolve rascunhos por nenhuma rota de leitura, então o app guarda a lista dos rascunhos que ele mesmo enviou (slug e cópia do texto) e os mostra em **Rascunhos no TabNews**, no menu da aba Você (vai para Publicar na fase 7b). Tocar num deles abre a folha com o texto; **Publicar** faz `PATCH` com `status: published` e abre o post; **Atualizar rascunho no TabNews** salva sem publicar; **Excluir rascunho** (deslizar, menu ou VoiceOver) confirma num guia e faz `PATCH` com `status: deleted`. Rascunhos criados no site não aparecem no app (o rodapé da lista explica), e a lista vazia mostra um exemplo e **Novo post**.
+  - **No TabNews:** **Salvar como rascunho no TabNews** envia com `status: draft`. O TabNews não devolve rascunhos por nenhuma rota de leitura, então o app guarda a lista dos rascunhos que ele mesmo enviou (slug e cópia do texto) e os mostra em **Rascunhos no TabNews**, hoje na tela Rascunhos (menu do botão de escrever). Tocar num deles abre a folha com o texto; **Publicar** faz `PATCH` com `status: published` e abre o post; **Atualizar rascunho no TabNews** salva sem publicar; **Excluir rascunho** (deslizar, menu ou VoiceOver) confirma num guia e faz `PATCH` com `status: deleted`. Rascunhos criados no site não aparecem no app (o rodapé da lista explica), e a lista vazia mostra um exemplo e **Novo post**.
 - **Depois de publicar**, a folha fecha e o post abre na aba em que a pessoa estava.
+
+### Editor com markdown ao vivo (24/10/2026)
+
+Pedido do usuário: a folha não tem mais prévia; o texto renderiza enquanto a pessoa digita, e a última seção traz dicas e atalhos de Markdown.
+
+- **O markdown cru continua sendo a fonte.** O campo é um `TextEditor` com `AttributedString` (iOS, iPadOS, macOS e visionOS 26 ou mais); os caracteres são exatamente o que vai para o TabNews (`ComposeModel.body`), e só os atributos mudam. As marcas (`#`, `**`, `` ` ``, `>`, `-`, `[ ](…)`) ficam visíveis em secundário, para editar sem surpresa; o conteúdo ganha o desenho: títulos de `.title` a `.subheadline`, negrito, itálico (SF padrão, porque a arredondada não tem itálico), tachado, código e blocos de código em monoespaçada sobre `.subtleFill`, citação em secundário, link na cor de destaque e código com as cores do `CodeHighlighter`.
+- **Onde fica:** `MarkdownHighlighter` (no `TablyMarkdown`, sem interface) devolve os trechos em posições UTF-8 do texto, linha a linha, reaproveitando as regras de bloco do leitor; `MarkdownSource` (no `FeatureCore`) transforma os trechos em atributos com os tokens do design system; `MarkdownEditorState` (no `FeatureCore`) guarda o texto estilizado e a seleção, para o `ComposeModel` não importar SwiftUI.
+- **A cada tecla** o texto inteiro é reestilizado no lugar, sem trocar caracteres, para o cursor não pular. Um post de 20.000 caracteres reestiliza em menos de 0,5 s no teste; texto hostil termina em menos de 2 s, como no leitor. Quebras `\r\n` viram `\n`.
+- **Atalhos (última seção, "Markdown Shortcuts"):** Título (`## ` no começo da linha), Negrito (`**`), Itálico (`*`, que funciona também no meio da palavra), Link (`[texto](https://)`, com o endereço selecionado para colar por cima), Lista (`- `), Citação (`> `) e Bloco de código (cercas em linhas próprias). Tocar coloca a sintaxe onde está o cursor (ou no fim, se a pessoa ainda não tocou no texto), em volta da seleção quando há uma, e devolve o foco ao campo. Os de linha valem para todas as linhas selecionadas. O rodapé lembra que uma linha em branco começa um parágrafo e que o TabNews mantém cada quebra de linha. A lógica é pura (`MarkdownShortcut.applied(to:selection:)`, testada no `TablyMarkdownTests`).
+- **Na Apple TV** a folha não abre; o código mantém o `TextField` simples, porque o `TextEditor` não existe no tvOS.
 
 ### Editar, excluir e saldo (etapa 7.4, feita em 22/10/2026)
 

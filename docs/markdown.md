@@ -16,9 +16,9 @@ O leitor de markdown próprio do Tably: transforma o texto de um post ou coment�
 
 | Target | O que fica nele |
 | --- | --- |
-| `TablyMarkdown` | `MarkdownDocument`, `MarkdownBlock`, `MarkdownInline`, `MarkdownList`, `MarkdownTable`, `MarkdownParser` (blocos e trechos), definições de link e notas de rodapé, e o destaque de sintaxe (`CodeHighlighter`) |
+| `TablyMarkdown` | `MarkdownDocument`, `MarkdownBlock`, `MarkdownInline`, `MarkdownList`, `MarkdownTable`, `MarkdownParser` (blocos e trechos), definições de link e notas de rodapé, o destaque de sintaxe (`CodeHighlighter`) e, para o editor, `MarkdownHighlighter`/`MarkdownSpan` e `MarkdownShortcut` |
 | `TablyMarkdownTests` | Um arquivo por construção (títulos, listas, citações, código, tabelas, trechos, links, notas), com casos no formato dos posts do TabNews |
-| `FeatureCore/Markdown` | `MarkdownView` e uma view por bloco, a conversão de trechos em `AttributedString` e a abertura de links |
+| `FeatureCore/Markdown` | `MarkdownView` e uma view por bloco, a conversão de trechos em `AttributedString`, a abertura de links e `MarkdownSource` (os atributos do texto-fonte no editor) |
 | `FeatureSettings` | Uma prévia do leitor no menu Desenvolvedor (só Debug), para conferir no aparelho antes de existir a tela do post |
 
 `TablyMarkdown` não depende de nada; `FeatureCore` passa a depender dele.
@@ -76,6 +76,16 @@ Só `http`, `https` e `mailto` abrem; outros esquemas (como `javascript:`) ficam
 - **Apple TV:** coluna de leitura de 1100 pt (cerca de 70 letras por linha no corpo da TV), código e tabela quebram linha em vez de rolar para o lado (a tela é larga), cada bloco do topo e as notas de rodapé (menos o `<details>`, cujo botão já recebe foco) recebem foco para o controle remoto rolar a página (verificado pelo `MarkdownRemoteTests` no simulador da Apple TV), e rotas entram na pilha em vez de abrir ao lado (o tvOS não tem inspector). Links aparecem, mas não abrem, porque a Apple TV não tem navegador.
 - **VoiceOver:** títulos com traço de cabeçalho; cada item de lista é um elemento, e a tarefa diz "Done" ou "To Do" como valor; cada linha da tabela é um elemento lido como "cabeçalho: valor", e a linha de cabeçalho tem traço de cabeçalho; a imagem usa o texto alternativo.
 - **Prévia:** Ajustes › Desenvolvedor › Markdown Preview (só Debug), ou `tably://developer/markdown`, também pelo argumento `-tably.developer.openURL`.
+
+### Texto-fonte no editor (24/10/2026)
+
+O editor da folha de escrever não usa a árvore: ele precisa saber **onde** cada construção está no texto que a pessoa digita. `MarkdownHighlighter.spans(in:)` devolve uma lista de `MarkdownSpan` (tipo e intervalo em posições UTF-8), linha a linha:
+
+- **Blocos:** cercas de código (com as cores do `CodeHighlighter` por linguagem, até a cerca fechar ou o texto acabar), títulos ATX, linhas (`---`, `***`, `___` e o sublinhado `===`), citações (com o que vem dentro, inclusive listas e títulos, até 32 níveis), itens de lista e tarefas. Usa as mesmas regras de bloco do leitor (`BlockSyntax`).
+- **Trechos, nesta ordem:** código entre crases (o que está dentro não é lido), links e imagens (`[texto](destino)`, `![alt](origem)`), endereços soltos `http(s)://`, negrito (`**`, `__`), tachado (`~~`), itálico (`*`, `_`, que não abre nem fecha no meio de palavra).
+- **Não é o parser completo:** não há definições de link, notas, tabelas, HTML nem regras finas de delimitadores. Serve para desenhar enquanto a pessoa escreve; o que vai para o TabNews é sempre o texto cru.
+- **Rápido e seguro:** cada linha é varrida em bytes, com busca do próximo `]`/`)` pré-calculada e sem repetir buscas que já falharam; 20.000 caracteres hostis terminam em milissegundos (testes em `SourceHighlightTests`).
+- `MarkdownShortcut` guarda os atalhos do editor (título, negrito, itálico, link, lista, citação e bloco de código) e aplica cada um a um texto e a uma seleção, devolvendo o texto novo e a seleção seguinte (`ShortcutTests`).
 
 ## Construção
 

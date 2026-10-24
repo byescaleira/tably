@@ -50,7 +50,7 @@ public struct AccountBottomSections: View {
             Section {
                 #if !os(tvOS)
                     AccountLinkRow(account.editTitle, symbol: "pencil", color: .retroDenim) {
-                        open(.editProfile, in: .account)
+                        open(.editProfile, in: .settings)
                     }
                 #endif
                 AccountActionRow(
@@ -94,7 +94,7 @@ private struct AccountCard: View {
 
     var body: some View {
         Button {
-            if let username = account.username { open(.person(username: username), in: .account) }
+            if let username = account.username { open(.person(username: username), in: .settings) }
         } label: {
             HStack(spacing: .spaceM) {
                 Image(systemName: account.session.accountSymbol)

@@ -43,7 +43,7 @@ struct SessionSheets: ViewModifier {
 
     private func expiryClosed() {
         guard session.takeSignInRequest() else { return }
-        navigation.selectedSection = .account
+        navigation.selectedSection = .settings
         #if !os(tvOS)
             navigation.present(.signIn)
         #endif

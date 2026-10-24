@@ -11,6 +11,6 @@ public enum InitialSymbol {
 
 extension SessionModel {
     public var accountSymbol: String {
-        InitialSymbol.of(account?.person.username, fallback: AppSection.account.systemImage)
+        InitialSymbol.of(account?.person.username, fallback: "person.crop.circle")
     }
 }

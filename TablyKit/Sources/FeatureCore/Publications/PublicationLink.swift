@@ -106,7 +106,7 @@ public struct PublicationLink: View {
     }
 }
 
-private struct SelectedRow: ViewModifier {
+struct SelectedRow: ViewModifier {
     let isOn: Bool
     let tint: Color
 

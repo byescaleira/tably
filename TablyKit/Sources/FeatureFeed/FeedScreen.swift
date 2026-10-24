@@ -36,7 +36,6 @@ public struct FeedScreen: View {
             guard phase == .active else { return }
             Task { await feed.refreshIfStale() }
         }
-        .navigationTitle("Feed")
         #if !os(tvOS)
             .toolbar {
                 FeedOrderMenu()

@@ -100,3 +100,16 @@ final class BlockEntity {
         self.blockedAt = blockedAt
     }
 }
+
+@Model
+final class SourceEntity {
+    var key: String = ""
+    var payload: Data = Data()
+    var addedAt: Date = Date.distantPast
+
+    init(key: String, payload: Data, addedAt: Date) {
+        self.key = key
+        self.payload = payload
+        self.addedAt = addedAt
+    }
+}

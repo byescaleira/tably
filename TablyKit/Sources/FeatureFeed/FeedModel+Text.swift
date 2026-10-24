@@ -19,6 +19,10 @@ extension FeedModel {
         }
     }
 
+    public var mutedText: String? {
+        mutedCount > 0 ? String(appLocalized: "\(mutedCount) posts hidden by your filters") : nil
+    }
+
     public func summary(of publication: Publication) -> PublicationSummary {
         PublicationSummary(publication, now: currentDate)
     }

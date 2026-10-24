@@ -69,6 +69,7 @@ extension LibraryState {
     public func blockRecords() async -> [BlockRecord] { await safety.blocks() }
 
     func loadSafety() async {
+        await loadFilters()
         hiddenKeys.formUnion(await safety.hidden().map(\.reference.key))
         blockedUsernames.formUnion(await safety.blocks().map { $0.username.lowercased() })
     }

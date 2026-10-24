@@ -7,14 +7,25 @@ import TablyDomain
 public final class TopicModel {
     public let topic: TopicReference
     public let state: TrendingState
+    @ObservationIgnored private let filters: LibraryState?
 
-    public init(topic: TopicReference, state: TrendingState) {
+    public init(topic: TopicReference, state: TrendingState, filters: LibraryState? = nil) {
         self.topic = topic
         self.state = state
+        self.filters = filters
     }
 
     public var items: [TrendingItem] {
-        state.snapshots[topic.period]?.items(of: topic.key) ?? []
+        let items = state.snapshots[topic.period]?.items(of: topic.key) ?? []
+        guard let filters, filters.filters(.trending) else { return items }
+        return items.filter { item in
+            switch item {
+            case .publication(let publication):
+                filters.isVisible(publication.reference)
+                    && !filters.isMuted(publication.title ?? "", in: .trending)
+            case .article(let article): !filters.isMuted(article.title, in: .trending)
+            }
+        }
     }
 
     public var now: Date { state.currentDate }

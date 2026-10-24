@@ -11,20 +11,36 @@ public final class TrendingModel {
     public static let highlightedCount = 5
 
     public let state: TrendingState
+    @ObservationIgnored private let filters: LibraryState?
     public var period: TopicPeriod {
         didSet { defaults.set(period.rawValue, forKey: Self.periodKey) }
     }
     @ObservationIgnored private let defaults: UserDefaults
 
-    public init(state: TrendingState, defaults: UserDefaults = .standard) {
+    public init(
+        state: TrendingState, filters: LibraryState? = nil, defaults: UserDefaults = .standard
+    ) {
         self.state = state
+        self.filters = filters
         self.defaults = defaults
         period =
             defaults.string(forKey: Self.periodKey).flatMap(TopicPeriod.init(rawValue:)) ?? .week
     }
 
     public var snapshot: TrendingSnapshot? { state.snapshots[period] }
-    public var topics: [Topic] { snapshot?.topics ?? [] }
+    public var topics: [Topic] {
+        let topics = snapshot?.topics ?? []
+        guard let filters, filters.filters(.trending) else { return topics }
+        return topics.filter { !filters.isMuted($0.title, in: .trending) }
+    }
+
+    public func muteTitle(_ topic: Topic) -> String {
+        String(appLocalized: "Mute “\(topic.title)”")
+    }
+
+    public func mute(_ topic: Topic) async {
+        await filters?.mute(topic.title)
+    }
     public var failure: TablyError? { state.failure(period) }
     public var isLoading: Bool { snapshot == nil && failure == nil }
     public var isEmpty: Bool { snapshot != nil && topics.isEmpty }

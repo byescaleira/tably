@@ -8,6 +8,7 @@ actor LibraryDatabase: LibraryStore {
         let schema = Schema([
             ReadEntity.self, LikeEntity.self, VoteEntity.self, BalanceEntity.self, VoiceEntity.self,
             HiddenEntity.self, BlockEntity.self, SourceEntity.self, SavedEntity.self,
+            MutedEntity.self,
         ])
         if syncs, !inMemory {
             let cloud = ModelConfiguration(

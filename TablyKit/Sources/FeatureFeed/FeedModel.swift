@@ -54,8 +54,10 @@ public final class FeedModel {
 
     public var isLoading: Bool { phase == .loading }
 
+    public var mutedCount: Int { library?.mutedCount(publications, in: .feed) ?? 0 }
+
     public var shownPublications: [Publication] {
-        library?.visible(publications) ?? publications
+        library?.visible(publications, in: .feed) ?? publications
     }
 
     var currentDate: Date { now() }

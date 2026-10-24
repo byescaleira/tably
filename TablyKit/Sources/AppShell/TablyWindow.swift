@@ -19,7 +19,8 @@ public struct TablyWindow {
         let repositories = provider.repositories
         session = SessionModel(repositories: repositories)
         navigation = TablyNavigation()
-        library = LibraryState(store: repositories.library, safety: repositories.safety)
+        library = LibraryState(
+            store: repositories.library, safety: repositories.safety, filters: repositories.filters)
         voices = VoiceLibrary(store: repositories.voices, engine: repositories.speech)
         player = ListenPlayer(library: voices)
         onboarding = OnboardingModel()

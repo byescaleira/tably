@@ -1,4 +1,5 @@
 import FeatureCore
+import FeatureSettings
 import FeatureStore
 import StoreKit
 import SwiftUI
@@ -6,6 +7,7 @@ import SwiftUI
 struct ProPresentation: ViewModifier {
     @Environment(StoreModel.self) private var store
     @Environment(SavedLibrary.self) private var saved
+    @Environment(SettingsModel.self) private var settings: SettingsModel?
     @Environment(TablyNavigation.self) private var navigation
     @Environment(OnboardingModel.self) private var onboarding
     @Environment(LaunchProgress.self) private var launch
@@ -42,8 +44,15 @@ struct ProPresentation: ViewModifier {
                 Task { await store.refresh() }
                 Task { await saved.load() }
             }
+            .task(id: ProStyleKey(isPro: isPro, isKnown: store.hasRefreshed)) {
+                guard store.hasRefreshed else { return }
+                settings?.isProActive = isPro
+                await settings?.dropProStyle()
+            }
             .environment(\.pro, ProGate.access(store: store, flags: flags, navigation: navigation))
     }
+
+    private var isPro: Bool { ProGate.isPro(store: store, flags: flags) }
 
     private func offer() async {
         guard launch.isDismissed, onboarding.isDone, !onboarding.isPresented,
@@ -56,6 +65,11 @@ struct ProPresentation: ViewModifier {
         store.markPaywallOffered()
         navigation.isShowingPaywall = true
     }
+}
+
+private struct ProStyleKey: Hashable {
+    let isPro: Bool
+    let isKnown: Bool
 }
 
 private struct OfferKey: Hashable {

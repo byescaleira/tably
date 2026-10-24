@@ -24,7 +24,7 @@ public struct ArticleScreen: View {
             .padding(.vertical, .spaceL)
         }
         .readableWidth()
-        .background(.groupedBackground)
+        .readingSurface()
         .fontDesign(.rounded)
         .navigationTitle(model.sourceTitle)
         #if os(iOS)

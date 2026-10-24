@@ -15,6 +15,7 @@ extension CGFloat {
     public static let rowHeight: CGFloat = 44
     public static let topicBase: CGFloat = 17
     public static let paywallColumn: CGFloat = 72
+    public static let iconChoice: CGFloat = 60
     public static let emptyAnimationWidth: CGFloat = 260
     #if os(tvOS)
         public static let readableColumn: CGFloat = 1100

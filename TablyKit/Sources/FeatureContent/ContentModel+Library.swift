@@ -16,6 +16,12 @@ extension ContentModel {
         isLiked ? String(appLocalized: "Unlike") : String(appLocalized: "Like")
     }
 
+    public func saveTitle(isSaved: Bool) -> String {
+        isSaved ? String(appLocalized: "Remove from Saved") : String(appLocalized: "Save")
+    }
+
+    public var savedValue: String { String(appLocalized: "Saved for offline reading") }
+
     public func toggleLike() async {
         guard canLike, let publication else { return }
         await library?.toggleLike(publication)

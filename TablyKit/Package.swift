@@ -74,7 +74,9 @@ let package = Package(
             dependencies: ["TablyDomain", "TablyDesignSystem", "FeatureCore"]),
         .target(
             name: "FeatureSettings",
-            dependencies: ["TablyDomain", "TablyDesignSystem", "TablyResource", "FeatureCore"]),
+            dependencies: [
+                "TablyDomain", "TablyDesignSystem", "TablyResource", "FeatureCore", "FeatureStore",
+            ]),
         .target(
             name: "AppShell",
             dependencies: [

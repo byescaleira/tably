@@ -11,6 +11,8 @@ public struct Repositories: Sendable {
     public var sources: any SourceStore
     public var sourceReader: any SourceReader
     public var topics: any TopicCache
+    public var saved: any SavedStore
+    public var offline: any OfflineStore
 
     public init(
         publications: any PublicationRepository, people: any PersonRepository,
@@ -22,7 +24,9 @@ public struct Repositories: Sendable {
         speech: any SpeechEngine = MemorySpeechEngine(),
         sources: any SourceStore = MemorySourceStore(),
         sourceReader: any SourceReader = MemorySourceReader(),
-        topics: any TopicCache = MemoryTopicCache()
+        topics: any TopicCache = MemoryTopicCache(),
+        saved: any SavedStore = MemorySavedStore(),
+        offline: any OfflineStore = MemoryOfflineStore()
     ) {
         self.publications = publications
         self.people = people
@@ -36,5 +40,7 @@ public struct Repositories: Sendable {
         self.sources = sources
         self.sourceReader = sourceReader
         self.topics = topics
+        self.saved = saved
+        self.offline = offline
     }
 }

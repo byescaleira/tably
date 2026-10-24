@@ -5,6 +5,7 @@ import SwiftUI
 
 struct ProPresentation: ViewModifier {
     @Environment(StoreModel.self) private var store
+    @Environment(SavedLibrary.self) private var saved
     @Environment(TablyNavigation.self) private var navigation
     @Environment(OnboardingModel.self) private var onboarding
     @Environment(LaunchProgress.self) private var launch
@@ -39,6 +40,7 @@ struct ProPresentation: ViewModifier {
             .onChange(of: scenePhase) { _, phase in
                 guard phase == .active else { return }
                 Task { await store.refresh() }
+                Task { await saved.load() }
             }
             .environment(\.pro, ProGate.access(store: store, flags: flags, navigation: navigation))
     }
@@ -61,4 +63,25 @@ private struct OfferKey: Hashable {
     let onboarding: Bool
     let store: Bool
     let presenting: Bool
+}
+
+public struct StandaloneProAccess: ViewModifier {
+    @Environment(StoreModel.self) private var store
+    @Environment(\.featureFlags) private var flags
+    @State private var isShowingPaywall = false
+
+    public init() {}
+
+    public func body(content: Content) -> some View {
+        content
+            .sheet(isPresented: $isShowingPaywall) { PaywallScreen().environment(store) }
+            .environment(
+                \.pro,
+                ProAccess(
+                    entitlement: store.entitlement, isEnforced: flags?.isOn(.pro) != false,
+                    isOnHold: store.isOnHold
+                ) {
+                    isShowingPaywall = true
+                })
+    }
 }

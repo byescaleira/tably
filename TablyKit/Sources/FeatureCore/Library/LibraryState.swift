@@ -3,7 +3,7 @@ import Observation
 import TablyDomain
 
 public enum LibraryScope: String, CaseIterable, Identifiable, Sendable {
-    case liked, read, rated
+    case saved, liked, read, rated
 
     public var id: String { rawValue }
 }

@@ -109,7 +109,7 @@ private final class TablyBootstrap {
             if update.isRequired {
                 UpdateRequiredScreen()
             } else {
-                NavigationStack { SettingsScreen() }
+                NavigationStack { SettingsScreen() }.modifier(StandaloneProAccess())
             }
         }
     }

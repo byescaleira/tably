@@ -46,7 +46,7 @@ public struct ContentScreen: View {
         }
         .confetti(trigger: content.celebrations, from: content.celebratedID)
         .sensoryFeedback(.impact(weight: .light), trigger: content.celebrations)
-        .background(.groupedBackground)
+        .readingSurface()
         .fontDesign(.rounded)
         .toolbar { ContentToolbar() }
         .task { await content.start() }

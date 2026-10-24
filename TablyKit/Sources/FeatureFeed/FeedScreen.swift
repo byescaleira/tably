@@ -28,6 +28,7 @@ public struct FeedScreen: View {
         }
         .fontDesign(.rounded)
         .refreshable { await feed.load() }
+        .refreshCommand { await feed.load() }
         .task(id: FeedLoadKey(order: feed.order, generation: session.generation)) {
             await feed.start(generation: session.generation)
         }
@@ -87,15 +88,23 @@ private struct FeedLoadKey: Hashable {
 
         var body: some View {
             @Bindable var feed = feed
-            Picker("Order", selection: $feed.order) {
-                ForEach(FeedModel.orders, id: \.self) { order in
-                    Text(FeedModel.title(of: order)).tag(order)
+            HStack(spacing: .spaceL) {
+                Picker("Order", selection: $feed.order) {
+                    ForEach(FeedModel.orders, id: \.self) { order in
+                        Text(FeedModel.title(of: order)).tag(order)
+                    }
                 }
+                .pickerStyle(.segmented)
+                .controlSize(.large)
+                .labelsHidden()
+                .fixedSize()
+                .sensoryFeedback(.selection, trigger: feed.order)
+                Spacer(minLength: .spaceL)
+                Button("Refresh", systemImage: "arrow.clockwise") {
+                    Task { await feed.load() }
+                }
+                .disabled(feed.isLoading)
             }
-            .pickerStyle(.segmented)
-            .controlSize(.large)
-            .labelsHidden()
-            .sensoryFeedback(.selection, trigger: feed.order)
         }
     }
 #endif

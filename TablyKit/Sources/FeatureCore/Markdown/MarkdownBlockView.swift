@@ -29,7 +29,7 @@ struct MarkdownBlockView: View {
             Divider()
         case .html(let html):
             Text(verbatim: html)
-                .font(.callout.monospaced())
+                .font(MarkdownStyle.codeFont)
                 .foregroundStyle(.secondary)
                 .markdownSelectable()
         }

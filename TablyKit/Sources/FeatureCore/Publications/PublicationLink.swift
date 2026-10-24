@@ -4,6 +4,8 @@ import TablyDomain
 public struct PublicationLink: View {
     @Environment(\.open) private var open
     @Environment(\.navigationSection) private var section
+    @Environment(\.readingRoute) private var readingRoute
+    @Environment(\.appTint) private var appTint
     @Environment(LibraryState.self) private var library: LibraryState?
     @Environment(SessionModel.self) private var session: SessionModel?
     let publication: Publication
@@ -25,6 +27,8 @@ public struct PublicationLink: View {
 
     private var canLike: Bool { library != nil && !publication.isComment }
 
+    private var isReading: Bool { readingRoute == .publication(publication.reference) }
+
     private var isLiked: Bool { library?.isLiked(publication.reference) ?? false }
 
     private var canModerate: Bool {
@@ -44,6 +48,8 @@ public struct PublicationLink: View {
             PublicationRow(summary: summary)
         }
         .buttonStyle(.plain)
+        .modifier(SelectedRow(isOn: isReading, tint: appTint))
+        .accessibilityAddTraits(isReading ? .isSelected : [])
         .contextMenu {
             if canLike {
                 Button(summary.likeTitle(isLiked), systemImage: isLiked ? "heart.slash" : "heart") {
@@ -97,5 +103,29 @@ public struct PublicationLink: View {
 
     private func openProfile() {
         open(.person(username: publication.reference.username), in: section)
+    }
+}
+
+private struct SelectedRow: ViewModifier {
+    let isOn: Bool
+    let tint: Color
+
+    func body(content: Content) -> some View {
+        if isOn {
+            content.listRowBackground(SelectedRowBackground(tint: tint))
+        } else {
+            content
+        }
+    }
+}
+
+private struct SelectedRowBackground: View {
+    let tint: Color
+
+    var body: some View {
+        HStack(spacing: 0) {
+            Rectangle().fill(tint).frame(width: .spaceXS)
+            tint.opacity(.opacitySoft)
+        }
     }
 }

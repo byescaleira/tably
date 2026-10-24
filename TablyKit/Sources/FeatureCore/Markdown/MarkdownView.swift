@@ -29,6 +29,30 @@ public struct MarkdownView: View {
     }
 }
 
+public struct MarkdownPart: View {
+    @Environment(\.appTint) private var appTint
+    private let document: MarkdownDocument
+    private let index: Int?
+
+    public init(_ document: MarkdownDocument, block index: Int?) {
+        self.document = document
+        self.index = index
+    }
+
+    public var body: some View {
+        Group {
+            if let index, document.blocks.indices.contains(index) {
+                MarkdownBlockView(block: document.blocks[index])
+            } else if index == nil, !document.footnotes.isEmpty {
+                MarkdownFootnotes(footnotes: document.footnotes)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .tint(appTint)
+        .environment(\.markdownFootnotes, document.footnoteNumbers)
+    }
+}
+
 struct MarkdownBlocks: View {
     let blocks: [MarkdownBlock]
 

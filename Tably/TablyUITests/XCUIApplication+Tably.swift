@@ -56,10 +56,11 @@ extension XCUIApplication {
             drafts.tap()
             return navigationBars["Drafts"].waitForExistence(timeout: 10)
         }
-    #endif
 
-    func openSection(_ title: String) -> Bool {
-        buttons[title].firstMatch.tap()
-        return navigationBars[title].waitForExistence(timeout: 10)
-    }
+        func openSection(_ title: String) -> Bool {
+            buttons[title].firstMatch.tap()
+            return navigationBars[title].waitForExistence(timeout: 10)
+                || navigationBars.staticTexts[title].firstMatch.waitForExistence(timeout: 5)
+        }
+    #endif
 }

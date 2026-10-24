@@ -9,6 +9,10 @@ extension HomeModel {
 
     public var seeAllTitle: String { String(appLocalized: "See All") }
 
+    public func seeAllLabel(_ section: String) -> String {
+        String(appLocalized: "See All \(section)")
+    }
+
     public var continuingTitle: String { String(appLocalized: "Continue Reading") }
 
     public var weekChangeText: String? {
@@ -110,6 +114,8 @@ extension HomeModel {
     public var signInTitle: String { String(appLocalized: "Sign In") }
 
     public var tabcoinsGuideTitle: String { String(appLocalized: "What Are Tabcoins?") }
+
+    public var sourcesTitle: String { String(appLocalized: "From Your Sources") }
 
     public var emptyHighlightsText: String { String(appLocalized: "No highlights right now") }
 

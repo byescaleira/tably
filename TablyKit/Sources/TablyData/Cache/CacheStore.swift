@@ -5,12 +5,13 @@ import TablyDomain
 @ModelActor
 actor CacheStore {
     enum ListKind: String, CaseIterable, Sendable {
-        case page, comments
+        case page, comments, source
 
         var limit: Int {
             switch self {
             case .page: 50
             case .comments: 100
+            case .source: 60
             }
         }
     }

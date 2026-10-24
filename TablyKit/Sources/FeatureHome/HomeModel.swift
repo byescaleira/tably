@@ -11,6 +11,7 @@ public final class HomeModel {
     }
 
     nonisolated public static let highlightCount = 3
+    nonisolated public static let sourcesCount = 3
     public static let highlightWindow: TimeInterval = 86_400
     public static let staleInterval: TimeInterval = 600
     nonisolated public static let placeholders = (0..<highlightCount).map {

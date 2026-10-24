@@ -8,6 +8,7 @@ public struct HomeScreen: View {
     @Environment(HomeModel.self) private var home
     @Environment(\.scenePhase) private var scenePhase
 
+    @Environment(SourceLibrary.self) private var sources: SourceLibrary?
     public init() {}
 
     public var body: some View {
@@ -24,6 +25,9 @@ public struct HomeScreen: View {
                 HomeSuggestionsSection()
             }
             HomeHighlightsSection()
+            if let sources, !sources.articles.isEmpty {
+                HomeSourcesSection(sources: sources)
+            }
             if !home.bars.isEmpty {
                 HomeEvolutionSection()
             }
@@ -35,9 +39,14 @@ public struct HomeScreen: View {
             }
         }
         .fontDesign(.rounded)
-        .refreshable { await home.refresh() }
+        .refreshable {
+            async let posts: Void = home.refresh()
+            async let articles: Void? = sources?.refresh()
+            _ = await (posts, articles)
+        }
         .refreshCommand { await home.refresh() }
         .task { await home.start() }
+        .task { await sources?.refreshIfStale() }
         .task(
             id: HomeLibraryKey(
                 revision: home.libraryRevision, owner: home.person?.id,
@@ -141,6 +150,22 @@ private struct HomeContinuingSection: View {
     }
 }
 
+private struct HomeSourcesSection: View {
+    @Environment(HomeModel.self) private var home
+    @Environment(TablyNavigation.self) private var navigation
+    let sources: SourceLibrary
+
+    var body: some View {
+        Section {
+            ForEach(sources.latest(HomeModel.sourcesCount), id: \.key) { article in
+                SourceArticleLink(article: article, now: sources.currentDate)
+            }
+        } header: {
+            HomeSectionHeader(title: home.sourcesTitle) { navigation.showSources() }
+        }
+    }
+}
+
 private struct HomeHighlightsSection: View {
     @Environment(HomeModel.self) private var home
     @Environment(TablyNavigation.self) private var navigation
@@ -169,12 +194,7 @@ private struct HomeHighlightsSection: View {
                 }
             }
         } header: {
-            AdaptiveStack(spacing: .spaceS) {
-                Text(home.highlightsTitle).frame(maxWidth: .infinity, alignment: .leading)
-                Button(home.seeAllTitle) { navigation.selectedSection = .feed }
-                    .font(.subheadline.weight(.semibold))
-                    .textCase(nil)
-            }
+            HomeSectionHeader(title: home.highlightsTitle) { navigation.selectedSection = .feed }
         }
     }
 }
@@ -267,9 +287,14 @@ private struct HomeSectionHeader: View {
     var body: some View {
         AdaptiveStack(spacing: .spaceS) {
             Text(title).frame(maxWidth: .infinity, alignment: .leading)
-            Button(home.seeAllTitle, action: seeAll)
-                .font(.subheadline.weight(.semibold))
-                .textCase(nil)
+            Button(action: seeAll) {
+                Text(home.seeAllTitle)
+                    .frame(minHeight: .rowHeight)
+                    .contentShape(.rect)
+            }
+            .font(.sectionAction)
+            .textCase(nil)
+            .accessibilityLabel(home.seeAllLabel(title))
         }
     }
 }

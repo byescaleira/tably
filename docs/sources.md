@@ -4,7 +4,7 @@ As outras fontes de informação do Tably: feeds RSS e Atom que a pessoa adicion
 
 ## Decisões do usuário (24/10/2026)
 
-- **Lugar:** a aba Feed ganha no topo o seletor **TabNews | Fontes**. O TabNews é o padrão. O Início ganha uma seção pequena, "From Your Sources". Não há aba nova, porque a barra já tem 4 abas e a Busca.
+- **Lugar:** a aba Feed troca entre **TabNews** e **Fontes** pelo menu do título (o controle segmentado foi recusado pelo usuário em 24/10/2026). O TabNews é o padrão. O Início ganha uma seção pequena, "From Your Sources". Não há aba nova, porque a barra já tem 4 abas e a Busca.
 - **Leitura:** o artigo abre no leitor do Tably, com o mesmo visual dos posts, e tem um botão para abrir o site. Quando o feed só traz um resumo, a tela mostra o resumo e o botão.
 - **Plano:** é grátis até 3 fontes, sem limite no Tably Pro. Enquanto a loja da fase 11 não existe, o Pro é a flag `pro`. No Pro, a lista de fontes também sincroniza pelo iCloud, como a Biblioteca.
 - **Adicionar:**
@@ -39,8 +39,8 @@ As outras fontes de informação do Tably: feeds RSS e Atom que a pessoa adicion
   - `NetworkSourceReader`, com `URLSession`;
   - `SourceEntity` na Biblioteca (sincronizada no Pro);
   - os artigos ficam em cache no `CacheStore`, para ler sem rede.
-- **Feature (`FeatureSources`):** `SourcesModel` (artigos juntos, atualizar, remover, limite), `AddSourceModel` (endereço, descoberta, sugestões, OPML) e as telas. A rota `.article(SourceArticleReference)` abre o leitor, inclusive na coluna larga do iPad e do Mac.
-- **Feed:** o `AppShell` monta o seletor (`FeedKind`) no topo da aba Feed e alterna entre a tela do TabNews e a de Fontes. A escolha fica lembrada.
+- **Feature (`FeatureSources`):** `SourcesModel` (artigos juntos, atualizar, remover, limite), `AddSourceModel` (endereço, descoberta, sugestões, OPML) e as telas. A rota `.article(SourceArticle)` leva o artigo inteiro (o feed não tem endereço para buscar um artigo sozinho) e abre o leitor, inclusive na coluna larga do iPad e do Mac.
+- **Feed:** o `AppShell` monta o menu do título (`FeedKind`, `toolbarTitleMenu`; na TV, um botão de menu no topo) da aba Feed e alterna entre a tela do TabNews e a de Fontes. A escolha fica lembrada.
 
 ## Sugestões
 

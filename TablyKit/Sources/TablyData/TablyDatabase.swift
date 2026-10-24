@@ -13,6 +13,8 @@ public struct TablyDatabase: RepositoryProvider {
     let safety: any SafetyStore
     let voices: any VoiceStore
     let speech: any SpeechEngine
+    let sources: any SourceStore
+    let sourceReader: any SourceReader
 
     init(
         credentials: any CredentialStore, cache: CacheStore,
@@ -21,7 +23,9 @@ public struct TablyDatabase: RepositoryProvider {
         library: any LibraryStore = MemoryLibraryStore(),
         safety: any SafetyStore = MemorySafetyStore(),
         voices: any VoiceStore = MemoryVoiceStore(),
-        speech: any SpeechEngine = MemorySpeechEngine()
+        speech: any SpeechEngine = MemorySpeechEngine(),
+        sources: any SourceStore = MemorySourceStore(),
+        sourceReader: (any SourceReader)? = nil
     ) {
         session = SessionStore(credentials: credentials)
         let gateway = TabNewsGateway(client: client, session: session)
@@ -33,6 +37,8 @@ public struct TablyDatabase: RepositoryProvider {
         self.safety = safety
         self.voices = voices
         self.speech = speech
+        self.sources = sources
+        self.sourceReader = sourceReader ?? NetworkSourceReader(cache: cache)
         transfer = NetworkSessionTransfer(session: session) {
             guard try await account.currentAccount() != nil else { throw TablyError.pairingFailed }
         }
@@ -44,13 +50,16 @@ public struct TablyDatabase: RepositoryProvider {
         let credentials: any CredentialStore =
             inMemory ? MemoryCredentialStore() : KeychainCredentialStore()
         let library = try LibraryDatabase.open(inMemory: inMemory, syncs: syncsLibrary)
+        let cache = try CacheStore.open(inMemory: inMemory)
         return TablyDatabase(
-            credentials: credentials, cache: try CacheStore.open(inMemory: inMemory),
+            credentials: credentials, cache: cache,
             drafts: inMemory ? MemoryDraftStore() : FileDraftStore.standard(),
             library: library, safety: library,
             voices: inMemory
                 ? MemoryVoiceStore() : voiceStore(backup: library),
-            speech: inMemory ? MemorySpeechEngine() : speechEngine())
+            speech: inMemory ? MemorySpeechEngine() : speechEngine(),
+            sources: startsWithoutSources ? MemorySourceStore() : library,
+            sourceReader: NetworkSourceReader(cache: cache))
     }
 
     public var repositories: Repositories {
@@ -60,11 +69,19 @@ public struct TablyDatabase: RepositoryProvider {
             people: TabNewsPersonRepository(gateway: gateway),
             account: TabNewsAccountRepository(gateway: gateway, session: session),
             transfer: transfer, drafts: drafts, library: library, safety: safety, voices: voices,
-            speech: speech)
+            speech: speech, sources: sources, sourceReader: sourceReader)
     }
 }
 
 extension TablyDatabase {
+    fileprivate static var startsWithoutSources: Bool {
+        #if DEBUG
+            UserDefaults.standard.bool(forKey: "tably.developer.emptySources")
+        #else
+            false
+        #endif
+    }
+
     fileprivate static func voiceStore(backup: any VoiceBackup) -> any VoiceStore {
         #if DEBUG
             if UserDefaults.standard.bool(forKey: "tably.developer.sampleVoices") {

@@ -156,9 +156,30 @@ private struct RestoreKey: Equatable {
 
 private struct ContentToolbar: ToolbarContent {
     @Environment(ContentModel.self) private var content
+    @Environment(SavedLibrary.self) private var saved: SavedLibrary?
+    @Environment(\.pro) private var pro
 
     var body: some ToolbarContent {
         ContentListenItem()
+        #if !os(tvOS)
+            if content.canLike, let saved, let publication = content.publication {
+                let isSaved = saved.isSaved(publication.reference)
+                ToolbarItem(placement: .primaryAction) {
+                    Button(content.saveTitle(isSaved: isSaved), systemImage: "bookmark") {
+                        if isSaved {
+                            Task { await saved.remove(publication.reference) }
+                        } else {
+                            pro.perform { Task { await saved.save(publication) } }
+                        }
+                    }
+                    .symbolEffect(.bounce, value: isSaved)
+                    .sensoryFeedback(.impact(weight: .light), trigger: isSaved)
+                    .tint(isSaved ? Color.retroMustard : Color.primary)
+                    .accessibilityValue(isSaved ? content.savedValue : pro.requirement)
+                    .accessibilityIdentifier("content.save")
+                }
+            }
+        #endif
         if content.canLike {
             ToolbarItem(placement: .primaryAction) {
                 Button(content.likeTitle, systemImage: "heart") {

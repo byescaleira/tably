@@ -5,6 +5,7 @@ import TablyDomain
 
 public struct ManageSourcesScreen: View {
     @Environment(ManageSourcesModel.self) private var model
+    @Environment(\.pro) private var pro
 
     public init() {}
 
@@ -31,9 +32,10 @@ public struct ManageSourcesScreen: View {
         #if !os(tvOS)
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
-                    Button(model.addTitle, systemImage: "plus") { model.isAdding = true }
+                    Button(model.addTitle, systemImage: "plus") {
+                        if model.canAdd { model.isAdding = true } else { pro.present() }
+                    }
                     .tint(Color.primary)
-                    .disabled(!model.canAdd)
                     .accessibilityHint(model.addHint)
                 }
             }

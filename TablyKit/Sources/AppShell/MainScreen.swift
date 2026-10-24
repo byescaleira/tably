@@ -8,6 +8,7 @@ public struct MainScreen: View {
     @Environment(SessionModel.self) private var session
     @Environment(TablyNavigation.self) private var navigation
     @Environment(LaunchProgress.self) private var launch
+    @Environment(LibraryState.self) private var library
     @Environment(\.featureFlags) private var flags
     @Environment(\.locale) private var locale
     public init() {}
@@ -64,7 +65,12 @@ public struct MainScreen: View {
                 return .handled
             }
         )
-        .onChange(of: session.generation, initial: true) { launch.finish(.content) }
+        .onChange(of: session.isRestored, initial: true) { _, isRestored in
+            if isRestored { launch.finish(.session) }
+        }
+        .onChange(of: library.isReady, initial: true) { _, isReady in
+            if isReady { launch.finish(.library) }
+        }
         .task(id: launch.isComplete) {
             try? await Task.sleep(for: launch.isComplete ? .milliseconds(600) : .seconds(8))
             launch.dismiss()
@@ -72,6 +78,7 @@ public struct MainScreen: View {
         .onChange(of: navigation.selectedSection) { navigation.closeInspectorOutsideSelection() }
         .modifier(DeepLinks())
         .modifier(SessionSheets())
+        .modifier(OnboardingPresentation())
         .modifier(UpdateRecommendation())
     }
 }

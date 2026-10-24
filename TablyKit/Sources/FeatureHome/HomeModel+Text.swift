@@ -109,6 +109,14 @@ extension HomeModel {
 
     public var signInTitle: String { String(appLocalized: "Sign In") }
 
+    public var tabcoinsGuideTitle: String { String(appLocalized: "What Are Tabcoins?") }
+
+    public var emptyHighlightsText: String { String(appLocalized: "No highlights right now") }
+
+    public var emptyHighlightsMessage: String {
+        String(appLocalized: "New posts show up here as TabNews publishes them.")
+    }
+
     public var failureTitle: String {
         failure == .offline
             ? String(appLocalized: "No connection") : String(appLocalized: "Couldn't load TabNews")

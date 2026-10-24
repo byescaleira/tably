@@ -14,6 +14,11 @@ struct TablyApp: App {
         let settings = SettingsModel()
         _settings = State(initialValue: settings)
         _bootstrap = State(initialValue: TablyBootstrap())
+        #if targetEnvironment(simulator)
+            TablyTips.configure(cloudContainer: nil)
+        #else
+            TablyTips.configure(cloudContainer: "iCloud.tably")
+        #endif
     }
 
     var body: some Scene {
@@ -110,15 +115,7 @@ private struct TablyRootView: View {
             } else if let window {
                 MainScreen().tablyWindow(window).environment(launch)
             } else if let error = bootstrap.error {
-                ContentUnavailableView {
-                    Label(
-                        "Couldn't open Tably",
-                        systemImage: "externaldrive.badge.exclamationmark")
-                } description: {
-                    Text(error)
-                } actions: {
-                    Button("Try Again") { attempt += 1 }
-                }
+                LaunchFailureScreen(message: error) { attempt += 1 }
             } else {
                 SplashScreen(progress: launch.fraction, status: launch.status)
             }

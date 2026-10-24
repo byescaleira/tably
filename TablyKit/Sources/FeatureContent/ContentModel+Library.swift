@@ -36,6 +36,7 @@ extension ContentModel {
     func recordOpen() async {
         guard !isOpenRecorded, phase == .loaded, !isUnavailable, let publication else { return }
         isOpenRecorded = true
+        Task { await TablyTips.record(TablyTips.postOpened) }
         restoredProgress = await library?.recordOpen(publication)
     }
 

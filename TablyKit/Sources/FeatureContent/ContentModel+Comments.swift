@@ -70,6 +70,10 @@ extension ContentModel {
 
     public var emptyCommentsText: String { String(appLocalized: "No comments yet") }
 
+    public var emptyCommentsMessage: String {
+        String(appLocalized: "Be the first to share what you think.")
+    }
+
     public var commentsFooter: String? {
         guard commentsPhase == .loaded, !comments.isEmpty else { return nil }
         #if os(macOS)

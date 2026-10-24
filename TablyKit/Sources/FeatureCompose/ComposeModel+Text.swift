@@ -99,18 +99,6 @@ extension ComposeModel {
 
     public var retryTitle: String { String(appLocalized: "Try Again") }
 
-    public var exampleTitle: String {
-        isPost
-            ? String(appLocalized: "How I learned Swift in 30 days")
-            : String(appLocalized: "Thanks for sharing!")
-    }
-
-    public var exampleDetails: String {
-        let age = now().addingTimeInterval(-7_200).formatted(
-            .relative(presentation: .named).locale(.app))
-        return "tabnews · \(age)"
-    }
-
     public var savedGuideTitle: String { String(appLocalized: "Draft Saved on TabNews") }
 
     public var savedGuideMessage: String {

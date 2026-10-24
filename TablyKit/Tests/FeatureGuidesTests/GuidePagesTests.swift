@@ -5,8 +5,9 @@ import Testing
 
 struct GuidePagesTests {
     @Test(arguments: Guide.allCases)
-    func everyGuideHasPages(guide: Guide) {
+    func everyGuideHasShortPages(guide: Guide) {
         #expect(!guide.pages.isEmpty)
+        #expect(guide.pages.allSatisfy { $0.steps.count <= 3 })
         #expect(guide.minutes > 0)
     }
 

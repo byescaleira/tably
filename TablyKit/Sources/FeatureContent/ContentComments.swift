@@ -27,7 +27,9 @@ struct ContentComments: View {
             } else if content.commentsFailure != nil {
                 CommentsFailure()
             } else if content.hasNoComments {
-                EmptySectionView(content.emptyCommentsText, animation: .conversation)
+                EmptySectionView(
+                    content.emptyCommentsText, message: content.emptyCommentsMessage,
+                    animation: .conversation)
             } else {
                 ForEach(
                     content.commentRows(
@@ -67,10 +69,7 @@ private struct CommentsFailure: View {
     @Environment(ContentModel.self) private var content
 
     var body: some View {
-        VStack(alignment: .leading, spacing: .spaceS) {
-            Text(content.commentsFailureDescription).font(.rowDetail).foregroundStyle(.secondary)
-            RetryButton { await content.loadComments() }
-        }
+        FailureRow(message: content.commentsFailureDescription) { await content.loadComments() }
     }
 }
 

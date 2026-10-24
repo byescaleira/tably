@@ -6,26 +6,42 @@ import XCTest
             continueAfterFailure = false
         }
 
-        @MainActor func testTheTourShowsTheThreeTabs() {
+        @MainActor func testFinishingTheTourCountsInTheHub() {
             let app = XCUIApplication.tably()
-            app.launchArguments += ["-tably.developer.openURL", "tably://settings"]
+            app.launchArguments += [
+                "-tably.developer.openURL", "tably://settings", "-tably.guides.done", "<array/>",
+            ]
             app.launch()
             let guides = app.buttons["Guides"].firstMatch
             XCTAssertTrue(app.reveal(guides))
             guides.tap()
             XCTAssertTrue(app.navigationBars["Guides"].waitForExistence(timeout: 10))
-            app.swipeDown()
-            let tour = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Meet Tably'"))
+            let progress = app.staticTexts.matching(
+                NSPredicate(format: "label BEGINSWITH '0 of '")
+            ).firstMatch
+            XCTAssertTrue(progress.waitForExistence(timeout: 10))
+            capture("hub-start")
+            let start = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Start'"))
                 .firstMatch
-            XCTAssertTrue(app.reveal(tour))
-            tour.tap()
+            XCTAssertTrue(start.waitForExistence(timeout: 10))
+            start.tap()
             let next = app.buttons["Continue"].firstMatch
             XCTAssertTrue(next.waitForExistence(timeout: 10))
             capture("tour-welcome")
             next.tap()
-            XCTAssertTrue(app.staticTexts["Three Tabs"].waitForExistence(timeout: 10))
-            XCTAssertTrue(app.staticTexts["Your profile, posts and drafts."].exists)
+            XCTAssertTrue(app.staticTexts["Read and Write"].waitForExistence(timeout: 10))
+            XCTAssertTrue(app.staticTexts["Relevant and Recent posts from TabNews."].exists)
             capture("tour-tabs")
+            next.tap()
+            let done = app.buttons["Done"].firstMatch
+            XCTAssertTrue(done.waitForExistence(timeout: 10))
+            done.tap()
+            let counted = app.staticTexts.matching(
+                NSPredicate(format: "label BEGINSWITH '1 of '")
+            ).firstMatch
+            XCTAssertTrue(counted.waitForExistence(timeout: 10))
+            XCTAssertTrue(app.staticTexts["Tabcoins and Tabcash"].exists)
+            capture("hub-next")
         }
 
         @MainActor func testDeletingAPostReadsNaturallyInEachLanguage() {

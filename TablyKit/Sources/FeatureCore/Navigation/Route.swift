@@ -9,6 +9,7 @@ public enum Route: Hashable, Sendable {
     case recovery(email: String?)
     case editProfile
     case compose(ComposeTarget)
+    case drafts
     case tabNewsDrafts
     case voices
     #if DEBUG

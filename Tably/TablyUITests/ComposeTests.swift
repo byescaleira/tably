@@ -6,7 +6,7 @@ import XCTest
             continueAfterFailure = false
         }
 
-        @MainActor func testAReplyPreviewsAndKeepsItsDraftUntilDiscarded() {
+        @MainActor func testAReplyStylesItsMarkdownAndKeepsItsDraftUntilDiscarded() {
             let app = XCUIApplication.tably()
             app.launchArguments += ["-tably.developer.openURL", "tably://developer/compose-reply"]
             app.launch()
@@ -17,17 +17,27 @@ import XCTest
                 app.buttons["Discard"].tap()
                 XCTAssertTrue(leftover.waitForNonExistence(timeout: 10))
             }
-            let field = app.textViews.firstMatch
-            let editor = field.waitForExistence(timeout: 5) ? field : app.textFields.firstMatch
-            XCTAssertTrue(app.reveal(editor))
+            let editor = app.textViews.firstMatch
+            var swipes = 0
+            while !(editor.exists && editor.isHittable) && swipes < 8 {
+                app.swipeDown()
+                swipes += 1
+            }
+            XCTAssertTrue(editor.isHittable)
             XCTAssertTrue(app.staticTexts["Replying to @filipe"].exists)
             XCTAssertFalse(app.buttons["Send"].isEnabled)
             capture("compose-empty")
             editor.tap()
             editor.typeText("Concordo com **tudo**.")
-            XCTAssertTrue(app.reveal(app.staticTexts["Preview"]))
+            XCTAssertFalse(app.staticTexts["Preview"].exists)
             XCTAssertTrue(app.buttons["Send"].isEnabled)
-            capture("compose-preview")
+            capture("compose-live-markdown")
+            let bold = app.buttons["Bold"].firstMatch
+            XCTAssertTrue(app.reveal(bold))
+            XCTAssertTrue(app.staticTexts["Markdown Shortcuts"].exists)
+            capture("compose-shortcuts")
+            bold.tap()
+            XCTAssertEqual(editor.value as? String, "Concordo com **tudo**.****")
             app.navigationBars.buttons["Cancel"].tap()
             XCTAssertTrue(app.buttons["Feed"].firstMatch.waitForExistence(timeout: 10))
             app.terminate()
@@ -122,7 +132,7 @@ import XCTest
             XCTAssertTrue(app.staticTexts["Your TabNews Account"].waitForExistence(timeout: 10))
         }
 
-        @MainActor func testALocalDraftWaitsInPublish() {
+        @MainActor func testALocalDraftWaitsInDrafts() {
             let app = XCUIApplication.tably()
             app.launchArguments += ["-tably.developer.openURL", "tably://developer/compose-post"]
             app.launch()
@@ -143,17 +153,17 @@ import XCTest
             title.tap()
             title.typeText("Rascunho do teste")
             app.navigationBars.buttons["Cancel"].tap()
-            XCTAssertTrue(app.openSection("Publish"))
+            XCTAssertTrue(app.openDrafts())
             let row = app.buttons.matching(
                 NSPredicate(format: "label BEGINSWITH 'Rascunho do teste'")
             ).firstMatch
             XCTAssertTrue(app.reveal(row))
             XCTAssertTrue(app.staticTexts["On This Device"].exists)
-            capture("publish-drafts")
+            capture("drafts-device")
             row.press(forDuration: 1)
             app.buttons["Discard Draft"].firstMatch.tap()
             XCTAssertTrue(app.staticTexts["Discard This Draft?"].waitForExistence(timeout: 10))
-            capture("publish-discard-guide")
+            capture("drafts-discard-guide")
             app.buttons["Discard"].firstMatch.tap()
             XCTAssertTrue(row.waitForNonExistence(timeout: 10))
         }
@@ -162,9 +172,12 @@ import XCTest
             let app = XCUIApplication.tably()
             app.launchArguments += ["-tably.developer.openURL", "tably://publish"]
             app.launch()
-            let newPost = app.buttons["New Post"].firstMatch
-            XCTAssertTrue(newPost.waitForExistence(timeout: 30))
-            capture("publish")
+            XCTAssertTrue(app.navigationBars["Drafts"].waitForExistence(timeout: 30))
+            capture("drafts")
+            app.navigationBars.buttons.element(boundBy: 0).tap()
+            let newPost = app.navigationBars.buttons["New Post"].firstMatch
+            XCTAssertTrue(newPost.waitForExistence(timeout: 10))
+            capture("home-write")
             newPost.tap()
             XCTAssertTrue(app.staticTexts["Your TabNews Account"].waitForExistence(timeout: 10))
         }
@@ -204,7 +217,7 @@ import XCTest
             XCTAssertTrue(app.staticTexts["Draft Saved on TabNews"].waitForExistence(timeout: 30))
             capture("draft-saved-guide")
             app.buttons["See Drafts"].tap()
-            XCTAssertTrue(app.navigationBars["Publish"].waitForExistence(timeout: 10))
+            XCTAssertTrue(app.navigationBars["Drafts"].waitForExistence(timeout: 10))
         }
 
         @MainActor func testYourOwnPostOffersEditAndDelete() {

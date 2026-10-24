@@ -2,7 +2,6 @@ import FeatureCore
 import Foundation
 import Observation
 import TablyDomain
-import TablyMarkdown
 
 @MainActor @Observable
 public final class ComposeModel {
@@ -14,7 +13,6 @@ public final class ComposeModel {
         case publishing, savingDraft
     }
 
-    public static let previewDelay = Duration.milliseconds(350)
     public static let saveDelay = Duration.milliseconds(600)
     public static let counterThreshold = 18_000
 
@@ -32,10 +30,15 @@ public final class ComposeModel {
         didSet { if sourceURL != oldValue { problem = nil } }
     }
     public var body = "" {
-        didSet { if body != oldValue { problem = nil } }
+        didSet {
+            guard body != oldValue else { return }
+            problem = nil
+            if body.contains("\r\n") { body = body.replacing("\r\n", with: "\n") }
+            editor.load(body)
+        }
     }
+    public let editor = MarkdownEditorState()
     public var isConfirmingDiscard = false
-    public private(set) var preview: MarkdownDocument?
     public private(set) var submission: Submission?
     public var requestedFocus: Field?
     public private(set) var isSent = false
@@ -90,7 +93,6 @@ public final class ComposeModel {
             }
             if target.parentID == Self.longPreviewParent {
                 body = String(repeating: "TabNews ", count: PublicationDraft.bodyLimit / 8 + 1)
-                await renderPreview()
                 return
             }
         #endif
@@ -107,7 +109,6 @@ public final class ComposeModel {
             await loadOriginal(reference)
         }
         await restoreLocalDraft()
-        await renderPreview()
     }
 
     private func restoreLocalDraft() async {
@@ -119,9 +120,6 @@ public final class ComposeModel {
     }
 
     public func textChanged() async {
-        try? await Task.sleep(for: Self.previewDelay)
-        guard !Task.isCancelled else { return }
-        await renderPreview()
         try? await Task.sleep(for: Self.saveDelay)
         guard !Task.isCancelled else { return }
         await saveDraft()
@@ -140,15 +138,6 @@ public final class ComposeModel {
         }
         await repositories.drafts.save(local, for: localKey)
         hasSavedDraft = true
-    }
-
-    public func renderPreview() async {
-        let text = body
-        let parsed = await Task.detached(priority: .userInitiated) {
-            MarkdownParser.parse(text)
-        }.value
-        guard text == body else { return }
-        preview = text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : parsed
     }
 
     public func send() async {
@@ -172,7 +161,6 @@ public final class ComposeModel {
         body = original?.body ?? sentDraft?.body ?? ""
         hasSavedDraft = false
         await repositories.drafts.remove(localKey)
-        await renderPreview()
     }
 
     public func chooseAfterSaving(showingDrafts: Bool) {
@@ -189,7 +177,6 @@ public final class ComposeModel {
         loadFailure = nil
         await loadOriginal(reference)
         await restoreLocalDraft()
-        await renderPreview()
     }
 
     private func loadOriginal(_ reference: PublicationReference) async {

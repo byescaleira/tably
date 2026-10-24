@@ -1,9 +1,9 @@
 import FeatureAccount
-import FeatureCompose
 import FeatureCore
 import FeatureFeed
 import FeatureHome
 import FeatureLibrary
+import FeatureSearch
 import FeatureSettings
 import SwiftUI
 
@@ -27,24 +27,21 @@ struct SectionScreen: View {
             ModelHost(FeedModel(repositories: session.repositories, library: library)) {
                 FeedScreen()
             }
-        case .publish:
-            ModelHost(PublishModel(repositories: session.repositories, session: session)) {
-                PublishScreen()
-            }
-            .id(session.account?.person.id)
         case .library:
             ModelHost(LibraryModel(library: library, session: session)) {
                 LibraryScreen()
             }
-        case .account:
+        case .settings:
             ModelHost(AccountModel(session: session)) {
-                SettingsScreen(title: "You") {
+                SettingsScreen(title: "Settings") {
                     AccountTopSections()
                 } bottom: {
                     AccountBottomSections()
                 }
                 .modifier(AccountGuides())
             }
+        case .search:
+            SearchScreen()
         }
     }
 }

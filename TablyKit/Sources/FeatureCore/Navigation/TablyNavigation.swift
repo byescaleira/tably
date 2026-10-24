@@ -91,6 +91,12 @@ public final class TablyNavigation {
         }
     }
 
+    public func openDrafts() {
+        let top = inspector.map { inspectorPath.last ?? $0.route } ?? paths[selectedSection]?.last
+        guard top != .drafts else { return }
+        open(.drafts, in: selectedSection)
+    }
+
     public func close(in section: AppSection, inspecting: Bool) {
         if inspecting {
             if inspectorPath.isEmpty { closeInspector() } else { inspectorPath.removeLast() }

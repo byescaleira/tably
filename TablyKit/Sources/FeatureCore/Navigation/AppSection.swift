@@ -2,7 +2,7 @@ import SwiftUI
 import TablyDomain
 
 public enum AppSection: String, CaseIterable, Identifiable, Sendable {
-    case home, feed, publish, library, account
+    case home, feed, library, settings, search
 
     public var id: String { rawValue }
 
@@ -10,9 +10,9 @@ public enum AppSection: String, CaseIterable, Identifiable, Sendable {
         switch self {
         case .home: String(appLocalized: "Home")
         case .feed: String(appLocalized: "Feed")
-        case .publish: String(appLocalized: "Publish")
         case .library: String(appLocalized: "Library")
-        case .account: String(appLocalized: "You")
+        case .settings: String(appLocalized: "Settings")
+        case .search: String(appLocalized: "Search")
         }
     }
 
@@ -20,24 +20,18 @@ public enum AppSection: String, CaseIterable, Identifiable, Sendable {
         switch self {
         case .home: "house"
         case .feed: "newspaper"
-        case .publish: "square.and.pencil"
         case .library: "books.vertical"
-        case .account: "person.crop.circle"
+        case .settings: "gearshape"
+        case .search: "magnifyingglass"
         }
     }
 
     public var role: TabRole? {
         switch self {
-        case .home, .feed, .publish, .library: nil
-        case .account: .prominent
+        case .home, .feed, .library, .settings: nil
+        case .search: .search
         }
     }
 
-    public static var tabs: [AppSection] {
-        #if os(tvOS)
-            allCases.filter { $0 != .publish }
-        #else
-            allCases
-        #endif
-    }
+    public static var tabs: [AppSection] { allCases }
 }

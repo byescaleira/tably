@@ -39,10 +39,11 @@ struct NamedAccount: AccountRepository {
 
 @MainActor
 struct AppSectionTests {
-    @Test func youIsTheProminentTab() {
-        #expect(AppSection.tabs == [.home, .feed, .publish, .library, .account])
-        #expect(AppSection.account.role == .prominent)
-        #expect(AppSection.home.role == nil)
+    @Test func searchClosesTheTabsInItsOwnRole() {
+        #expect(AppSection.tabs == [.home, .feed, .library, .settings, .search])
+        #expect(AppSection.search.role == .search)
+        #expect(AppSection.settings.role == nil)
+        #expect(AppSection.settings.systemImage == "gearshape")
     }
 
     @Test(arguments: [("filipe", "f.circle.fill"), ("9lives", "9.circle.fill")])

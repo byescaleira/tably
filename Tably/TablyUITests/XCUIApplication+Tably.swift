@@ -46,6 +46,18 @@ extension XCUIApplication {
         }
     #endif
 
+    #if !os(tvOS)
+        func openDrafts() -> Bool {
+            let write = navigationBars.buttons["New Post"].firstMatch
+            guard write.waitForExistence(timeout: 30) else { return false }
+            write.press(forDuration: 1)
+            let drafts = buttons["Drafts"].firstMatch
+            guard drafts.waitForExistence(timeout: 5) else { return false }
+            drafts.tap()
+            return navigationBars["Drafts"].waitForExistence(timeout: 10)
+        }
+    #endif
+
     func openSection(_ title: String) -> Bool {
         buttons[title].firstMatch.tap()
         return navigationBars[title].waitForExistence(timeout: 10)

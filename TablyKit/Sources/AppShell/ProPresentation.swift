@@ -1,0 +1,64 @@
+import FeatureCore
+import FeatureStore
+import StoreKit
+import SwiftUI
+
+struct ProPresentation: ViewModifier {
+    @Environment(StoreModel.self) private var store
+    @Environment(TablyNavigation.self) private var navigation
+    @Environment(OnboardingModel.self) private var onboarding
+    @Environment(LaunchProgress.self) private var launch
+    @Environment(\.featureFlags) private var flags
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.openURL) private var openURL
+
+    func body(content: Content) -> some View {
+        @Bindable var navigation = navigation
+        content
+            .sheet(isPresented: $navigation.isShowingPaywall) {
+                PaywallScreen().environment(store)
+            }
+            #if os(iOS) || os(visionOS)
+                .manageSubscriptionsSheet(isPresented: $navigation.isManagingSubscription)
+            #elseif os(macOS)
+                .onChange(of: navigation.isManagingSubscription) { _, isManaging in
+                    guard isManaging else { return }
+                    navigation.isManagingSubscription = false
+                    if let url = URL(string: "https://apps.apple.com/account/subscriptions") {
+                        openURL(url)
+                    }
+                }
+            #endif
+            .task(
+                id: OfferKey(
+                    launch: launch.isDismissed, onboarding: onboarding.isDone,
+                    store: store.hasRefreshed, presenting: onboarding.isPresented)
+            ) {
+                await offer()
+            }
+            .onChange(of: scenePhase) { _, phase in
+                guard phase == .active else { return }
+                Task { await store.refresh() }
+            }
+            .environment(\.pro, ProGate.access(store: store, flags: flags, navigation: navigation))
+    }
+
+    private func offer() async {
+        guard launch.isDismissed, onboarding.isDone, !onboarding.isPresented,
+            flags?.isOn(.pro) != false, store.isPaywallOfferDue()
+        else { return }
+        try? await Task.sleep(for: .milliseconds(500))
+        guard !Task.isCancelled, navigation.sheet == nil, navigation.guide == nil,
+            !navigation.isShowingPaywall
+        else { return }
+        store.markPaywallOffered()
+        navigation.isShowingPaywall = true
+    }
+}
+
+private struct OfferKey: Hashable {
+    let launch: Bool
+    let onboarding: Bool
+    let store: Bool
+    let presenting: Bool
+}

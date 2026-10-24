@@ -13,6 +13,7 @@ public enum TablyAnimation: String, CaseIterable, Sendable {
     case offline
     case posts
     case privacy
+    case pro
     case search
     case tabcash
     case tabcoins

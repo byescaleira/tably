@@ -95,6 +95,7 @@ private struct HomeInvitationSection: View {
     @Environment(HomeModel.self) private var home
     @Environment(TablyNavigation.self) private var navigation
     @Environment(\.appTint) private var appTint
+    @Environment(\.showGuide) private var showGuide
 
     var body: some View {
         Section {
@@ -110,6 +111,12 @@ private struct HomeInvitationSection: View {
                     Button(home.signInTitle) { navigation.present(.signIn) }
                         .primaryButton()
                 #endif
+                if let showGuide {
+                    Button(home.tabcoinsGuideTitle) { showGuide(.tabcoins) }
+                        .font(.buttonLabel)
+                        .buttonStyle(.borderless)
+                        .frame(maxWidth: .infinity, minHeight: .rowHeight)
+                }
             }
             .padding(.vertical, .space2XS)
         }
@@ -137,12 +144,13 @@ private struct HomeHighlightsSection: View {
     var body: some View {
         Section {
             if home.failure != nil {
-                VStack(alignment: .leading, spacing: .spaceS) {
-                    Text(home.failureTitle).font(.rowTitle)
-                    Text(home.failureMessage).font(.rowDetail).foregroundStyle(.secondary)
-                    RetryButton { Task { await home.load() } }
+                FailureRow(title: home.failureTitle, message: home.failureMessage) {
+                    await home.load()
                 }
-                .padding(.vertical, .space2XS)
+            } else if home.hasNoHighlights {
+                EmptySectionView(
+                    home.emptyHighlightsText, message: home.emptyHighlightsMessage,
+                    animation: .posts)
             } else if home.isLoading {
                 ForEach(home.highlights) { publication in
                     PublicationRow(summary: home.summary(of: publication))

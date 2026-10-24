@@ -2,6 +2,7 @@ import FeatureCore
 import SwiftUI
 import TablyDesignSystem
 import TablyDomain
+import TipKit
 
 struct VoteControl: View {
     @Environment(ContentModel.self) private var content
@@ -85,6 +86,9 @@ private struct VoteButton: View {
 
     var body: some View {
         Button {
+            #if !os(tvOS)
+                RateTip().invalidate(reason: .actionPerformed)
+            #endif
             Task { await content.vote(on: id, direction) }
         } label: {
             Image(systemName: direction.symbol)

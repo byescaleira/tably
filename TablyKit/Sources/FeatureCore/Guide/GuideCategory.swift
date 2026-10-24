@@ -2,13 +2,15 @@ import Foundation
 import TablyDomain
 
 public enum GuideCategory: String, CaseIterable, Identifiable, Sendable {
-    case start, personalize, data
+    case start, reading, joiningIn, personalize, data
 
     public var id: String { rawValue }
 
     public var title: String {
         switch self {
         case .start: String(appLocalized: "Start Here")
+        case .reading: String(appLocalized: "Reading")
+        case .joiningIn: String(appLocalized: "Joining In")
         case .personalize: String(appLocalized: "Personalize")
         case .data: String(appLocalized: "Data and Privacy")
         }

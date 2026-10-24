@@ -26,7 +26,7 @@ private struct BlockGuide: View {
             secondary: GuideAction("Cancel") { library.pendingBlock = nil }
         ) {
             GuidePage(verbatim: library.blockGuideTitle, message: library.blockGuideMessage) {
-                TablyAnimationView(.privacy)
+                TablyAnimationView(.block)
             }
         }
     }

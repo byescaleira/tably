@@ -3,16 +3,18 @@ import FeatureSettings
 import Observation
 import SwiftUI
 import TablyDesignSystem
+import TablyDomain
 
 @MainActor @Observable
 public final class LaunchProgress {
     public enum Step: CaseIterable, Sendable {
-        case database, content
+        case database, session, library
 
         var status: LocalizedStringKey {
             switch self {
             case .database: "Preparing your data"
-            case .content: "Loading your content"
+            case .session: "Checking your account"
+            case .library: "Loading your library"
             }
         }
     }
@@ -25,7 +27,7 @@ public final class LaunchProgress {
     public var fraction: Double { Double(finished.count) / Double(Step.allCases.count) }
     public var isComplete: Bool { finished.count == Step.allCases.count }
     public var status: LocalizedStringKey {
-        (Step.allCases.first { !finished.contains($0) } ?? .content).status
+        (Step.allCases.first { !finished.contains($0) } ?? .library).status
     }
 
     public func finish(_ step: Step) {
@@ -81,6 +83,26 @@ public struct SplashScreen<Footer: View>: View {
         .background(.groupedBackground)
         .accessibilityElement(children: .combine)
         .accessibilityLabel("Opening Tably")
+        .accessibilityValue(status.map { Text($0) } ?? Text(verbatim: ""))
+    }
+}
+
+public struct LaunchFailureScreen: View {
+    private let message: String
+    private let retry: () -> Void
+
+    public init(message: String, retry: @escaping () -> Void) {
+        self.message = message
+        self.retry = retry
+    }
+
+    public var body: some View {
+        AnimatedEmptyStateView(
+            .trouble, title: String(appLocalized: "Couldn't open Tably"), description: message
+        ) {
+            Button("Try Again", action: retry).primaryButton()
+        }
+        .fontDesign(.rounded)
     }
 }
 

@@ -671,3 +671,33 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
   - a comparação com a própria conta não diferencia maiúsculas;
   - o bloqueio em várias janelas do iPad e do Mac segue o padrão das curtidas: vale na outra janela ao reabrir o app (fica no backlog junto da notificação de mudança remota).
 
+## 24/10/2026: fase 9 (guias e primeira abertura), feita de uma vez
+
+- **Feita inteira de uma vez** (pedido do usuário), com a verificação e as revisões no fim. A spec está em [onboarding.md](onboarding.md).
+- **A splash espera as cargas reais:**
+  - o banco;
+  - a sessão salva (`SessionModel.isRestored`);
+  - a Biblioteca (`LibraryState.isReady`).
+
+  A conta da rede e o feed não seguram a abertura, porque o Início já mostra o carregamento de cada seção.
+- **O onboarding mora no `FeatureGuides`** (a tela) e no `FeatureCore` (o `OnboardingModel`), sem um target `FeatureOnboarding` próprio. Ele tem quatro passos sem formulário, e a `MainScreen` e o Desenvolvedor precisam do model. Abre uma vez por aparelho, depois da splash, e "Sign In" leva à aba Você.
+- **Tabcoins e tabcash explicados pelo código oficial** (`balance.rateContent`): quem qualifica gasta 2 tabcoins e ganha 1 tabcash, e o autor ganha ou perde 1 tabcoin. Nenhum texto promete tabcoins por publicar; eles crescem quando as pessoas qualificam.
+- **O progresso dos guias fica no `UserDefaults`** (`GuideProgress`, `tably.guides.done`). O Tably não tem XP, então concluir só alimenta o hub. Guias que dependem de flag (Ouvir) ou de participar (fora da Apple TV) somem do hub e não entram na conta.
+- **O tour fala das cinco abas** e saiu o texto do template ("Three Tabs", Ajustes como aba).
+- **Erros em tela cheia com Lottie** (`FailureStateView`): a animação `offline` sem conexão e `trouble` nos outros casos. O vazio continua com o exemplo preenchido, e assim os dois estados deixam de se confundir no Feed. Os erros dentro de listas usam um componente só (`FailureRow`).
+- **TipKit com três dicas no post** (curtir, qualificar e ouvir), no máximo uma por dia e com estado no iCloud no aparelho. Os testes de interface escondem as dicas (`-tably.tips.hidden`) e pulam o onboarding (`-tably.onboarding.done`).
+- **Animações novas:**
+  - `tabcoins`, `tabcash`, `offline`, `trouble` e `block`; a `block` também entra no guia de bloquear e nas listas de ocultos e bloqueados;
+  - `widgets` e `backup` saíram, porque eram sobras do template sem uso. A `backup` volta pelo histórico do gerador se o backup da fase 11 precisar.
+- **Novidades da 1.0 com o que o app faz hoje.** Ouvir fica de fora enquanto a flag não sair.
+- **A abertura do tour mudou de "Tably reads TabNews for you"** para "Tably brings TabNews to your Apple devices", porque a frase antiga se confundia com Ouvir.
+- **Teste de voto sem corrida:** `theFirstVoteWaitsForTheTerms` passou a esperar o saldo, e não só a chamada à API.
+- **Correções das revisões da fase 9:**
+  - a folha de guia respeita Reduzir movimento (troca de página só em fade, sem animar as cápsulas) e rola em qualquer tamanho de texto, com a altura medida, para o botão principal do onboarding (que não fecha arrastando) nunca sair da tela;
+  - o VoiceOver ouve "Step N of M", o título da página é cabeçalho e o foco volta ao topo a cada página;
+  - os guias não usam glifos (▲▼, ···) no texto: "the up or down arrow" e "the More menu";
+  - a dica de abertura de post é doada uma vez por post, sem segurar a carga dos comentários;
+  - o hub usa só tokens de fonte; a regra do botão principal do onboarding e o texto da Apple TV ("Start reading now…", sem prometer participar) moram no model;
+  - a recomendação de atualização também espera a folha de entrada aberta pelo onboarding;
+  - a animação `launch` ganhou o jornal dentro do quadrado, que parecia um ícone vazio.
+

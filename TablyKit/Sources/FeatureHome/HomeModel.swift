@@ -76,6 +76,10 @@ public final class HomeModel {
         if case .failed(let error) = phase, publications.isEmpty { error } else { nil }
     }
 
+    public var hasNoHighlights: Bool {
+        phase == .loaded && highlights.isEmpty
+    }
+
     public func start() async {
         guard let loadedAt else {
             await load()

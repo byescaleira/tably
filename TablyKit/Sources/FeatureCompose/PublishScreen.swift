@@ -108,10 +108,9 @@ private struct PublishTabNewsSection: View {
     var body: some View {
         Section {
             if publish.tabNews.drafts.isEmpty {
-                Text(publish.tabNews.emptyMessage)
-                    .font(.rowDetail)
-                    .foregroundStyle(.secondary)
-                    .padding(.vertical, .space2XS)
+                EmptySectionView(
+                    publish.tabNews.emptyTitle, message: publish.tabNews.emptyMessage,
+                    animation: .posts)
             } else {
                 ForEach(publish.tabNews.drafts) { draft in
                     DraftRow(draft: draft)

@@ -131,6 +131,11 @@ private struct ContentActions: View {
                     SummarizeAction()
                 }
             }
+            #if !os(tvOS)
+                if content.votablePostID != nil {
+                    RateTipView()
+                }
+            #endif
         }
     }
 }

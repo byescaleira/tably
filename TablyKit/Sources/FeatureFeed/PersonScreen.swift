@@ -190,10 +190,11 @@ private struct PersonPublicationsSection: View {
                         .accessibilityLabel(person.loadingListLabel)
                 }
             } else if person.listFailure != nil {
-                Text(person.listFailureDescription).foregroundStyle(.secondary)
-                RetryButton { await person.loadPublications() }
+                FailureRow(message: person.listFailureDescription) {
+                    await person.loadPublications()
+                }
             } else if person.isBlocked {
-                EmptySectionView(person.blockedListText, animation: .privacy)
+                EmptySectionView(person.blockedListText, animation: .block)
                 Button(person.unblockTitle) { Task { await person.unblock() } }
                     .font(.buttonLabel)
                     .frame(minHeight: .rowHeight)
@@ -227,9 +228,7 @@ private struct PersonFooterSection: View {
             }
         } else if person.footerError != nil {
             Section {
-                RetryButton { await person.retry() }
-            } footer: {
-                Text(person.footerErrorDescription)
+                FailureRow(message: person.footerErrorDescription) { await person.retry() }
             }
         }
     }
@@ -240,16 +239,24 @@ private struct PersonEmptyState: View {
     @Environment(\.close) private var close
 
     var body: some View {
-        EmptyStateView(
-            title: person.emptyStateTitle, description: person.emptyStateDescription,
-            actionTitle: person.emptyStateActionTitle, action: perform
-        ) {
-            VStack(alignment: .leading, spacing: .space2XS) {
-                Text(person.exampleName).font(.rowTitle)
-                Text(person.exampleDetails).font(.rowDetail).foregroundStyle(.secondary)
+        Group {
+            if let failure = person.failure, let actionTitle = person.emptyStateActionTitle {
+                FailureStateView(
+                    failure, title: person.emptyStateTitle, message: person.emptyStateDescription,
+                    actionTitle: actionTitle, action: perform)
+            } else {
+                EmptyStateView(
+                    title: person.emptyStateTitle, description: person.emptyStateDescription,
+                    actionTitle: person.emptyStateActionTitle, action: perform
+                ) {
+                    VStack(alignment: .leading, spacing: .space2XS) {
+                        Text(person.exampleName).font(.rowTitle)
+                        Text(person.exampleDetails).font(.rowDetail).foregroundStyle(.secondary)
+                    }
+                    .multilineTextAlignment(.leading)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                }
             }
-            .multilineTextAlignment(.leading)
-            .frame(maxWidth: .infinity, alignment: .leading)
         }
         .frame(maxWidth: .readableColumn)
         .frame(maxWidth: .infinity, maxHeight: .infinity)

@@ -8,13 +8,13 @@ public final class SessionModel {
     public private(set) var generation = 0
     public private(set) var state = SessionState.signedOut
     public private(set) var account: Account?
+    public private(set) var isRestored = false
     public private(set) var accountError: TablyError?
     public var hasExpired = false
     public private(set) var transferRequest: SessionTransferRequest?
     public private(set) var lastPublished: Publication?
     public private(set) var lastEdited: Publication?
     @ObservationIgnored private var isObserving = false
-    @ObservationIgnored private var hasState = false
     @ObservationIgnored private var isSigningOut = false
     @ObservationIgnored private var accountRequest = 0
     @ObservationIgnored private var wantsSignIn = false
@@ -44,8 +44,8 @@ public final class SessionModel {
 
     public func apply(_ next: SessionState) async {
         let previous = state
-        let isFirst = !hasState
-        hasState = true
+        let isFirst = !isRestored
+        isRestored = true
         state = next
         switch next {
         case .signedIn:

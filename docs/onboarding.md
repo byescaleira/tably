@@ -45,7 +45,7 @@ O erro de abertura do banco troca o `ContentUnavailableView` do sistema pelo `An
 | `tabcash` | `tabcash` | "Tabcash" | "Rating someone else's post or comment costs you 2 tabcoins and earns you 1 tabcash. The author gains or loses 1 tabcoin." | "Continue", voltar |
 | `ready` | `done` | "You're Ready" | "Sign in to rate, comment and publish, or start reading now. You can sign in anytime from You." | "Start Reading"; secundário "Sign In" (fora da Apple TV e só sem conta), voltar |
 
-"Sign In" fecha o onboarding, leva para a aba Você e abre a entrada. Com conta já salva, o último passo diz "You're signed in, so you can rate, comment and publish." e só tem "Start Reading". Os valores de tabcoins e tabcash vêm do código oficial (`balance.rateContent`, já registrado na fase 7).
+Na Apple TV, sem conta, o texto vira "Start reading now. Rating, commenting and publishing happen on iPhone, iPad and Mac." "Sign In" fecha o onboarding, leva para a aba Você e abre a entrada. Com conta já salva, o último passo diz "You're signed in, so you can rate, comment and publish." e só tem "Start Reading". Os valores de tabcoins e tabcash vêm do código oficial (`balance.rateContent`, já registrado na fase 7).
 
 ## 9.2 Guias do Tably
 
@@ -102,7 +102,7 @@ Os ids são estáveis: `tour`, `appearance` e `privacy` continuam, com as págin
 | Dica | Onde | Regra | Some quando |
 | --- | --- | --- | --- |
 | `LikeTip`: "Like to Keep It" / "Liked posts stay in Library, ready to read offline." | Popover no coração da barra | `postOpened` ≥ 2 | A pessoa curte |
-| `RateTip`: "Rate with Tabcoins" / "Use ▲ or ▼ to tell the community what helps. Each rating costs 2 tabcoins." + "Learn More" (guia `tabcoins`) | Abaixo das ações do post | `postOpened` ≥ 3 e com conta | A pessoa qualifica |
+| `RateTip`: "Rate with Tabcoins" / "Rate up or down to tell the community what helps. Each rating costs you 2 tabcoins." + "Learn More" (guia `tabcoins`) | Abaixo das ações do post | `postOpened` ≥ 3 e com conta | A pessoa qualifica |
 | `ListenTip`: "Listen to This Post" / "Hear the post and its comments while you do something else." | Popover nos fones | `postOpened` ≥ 4 | A pessoa toca Ouvir |
 
 ## 9.5 Novidades e animações

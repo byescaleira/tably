@@ -40,7 +40,7 @@ struct SafetyListScreen: View {
         List {
             Section {
                 if model.isEmpty {
-                    EmptySectionView(model.emptyTitle, animation: .privacy)
+                    EmptySectionView(model.emptyTitle, animation: .block)
                 } else if model.kind == .hidden {
                     ForEach(model.hidden, id: \.reference) { record in
                         HiddenRow(record: record)

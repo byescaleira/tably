@@ -20,32 +20,38 @@ enum DeepLink: Equatable {
             self = .section(.feed)
         case "library":
             self = .section(.library)
+        case "search":
+            self = .section(.search)
         case "publish":
-            self = AppSection.tabs.contains(.publish) ? .section(.publish) : .section(.home)
+            #if os(tvOS)
+                self = .section(.home)
+            #else
+                self = .route(.drafts, in: .home)
+            #endif
         case "settings":
-            self = .section(.account)
+            self = .section(.settings)
         case "account":
             switch path {
-            case "sign-in": self = .route(.signIn, in: .account)
-            case "sign-up": self = .route(.signUp, in: .account)
-            case "recovery": self = .route(.recovery(email: nil), in: .account)
-            default: self = .section(.account)
+            case "sign-in": self = .route(.signIn, in: .settings)
+            case "sign-up": self = .route(.signUp, in: .settings)
+            case "recovery": self = .route(.recovery(email: nil), in: .settings)
+            default: self = .section(.settings)
             }
         #if DEBUG
             case "developer" where path == "markdown":
-                self = .route(.markdownPreview, in: .account)
+                self = .route(.markdownPreview, in: .settings)
             case "developer" where path == "profile-editor":
-                self = .route(.profileEditorPreview, in: .account)
+                self = .route(.profileEditorPreview, in: .settings)
             case "developer" where path == "email-confirmation":
-                self = .route(.emailConfirmationPreview, in: .account)
+                self = .route(.emailConfirmationPreview, in: .settings)
             case "developer" where path == "delete-account":
-                self = .route(.deletionPreview, in: .account)
+                self = .route(.deletionPreview, in: .settings)
             case "developer" where path == "compose-reply":
                 self = .route(.compose(.reply(parentID: "preview", author: "filipe")), in: .home)
             case "developer" where path == "compose-post":
                 self = .route(.compose(.newPost), in: .home)
             case "developer" where path == "drafts":
-                self = .route(.tabNewsDrafts, in: .account)
+                self = .route(.tabNewsDrafts, in: .settings)
             case "developer" where path == "compose-edit":
                 self = .route(.compose(.edit(ComposeModel.editPreview)), in: .home)
             case "developer" where path == "compose-edit-missing":
@@ -53,9 +59,9 @@ enum DeepLink: Equatable {
             case "developer" where path == "draft-saved":
                 self = .route(.compose(.edit(ComposeModel.savedGuidePreview)), in: .home)
             case "developer" where path == "own-profile":
-                self = .route(.ownProfilePreview, in: .account)
+                self = .route(.ownProfilePreview, in: .settings)
             case "developer" where path == "voices":
-                self = .route(.voices, in: .account)
+                self = .route(.voices, in: .settings)
             case "developer" where path == "home-sample":
                 self = .route(.homePreview, in: .home)
             case "developer" where path == "compose-long":
@@ -75,7 +81,7 @@ enum DeepLink: Equatable {
     }
 
     static let reserved: Set<String> = [
-        "account", "home", "feed", "publish", "library", "items", "settings", "developer",
+        "account", "home", "feed", "publish", "library", "items", "settings", "search", "developer",
     ]
 
     static func handles(_ url: URL) -> Bool {

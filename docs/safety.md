@@ -34,7 +34,7 @@ A fase 8 do [roadmap.md](roadmap.md) dá à pessoa controle sobre o que vê do T
 
 ## Sobre
 
-- **Aviso de cliente não oficial:** "Tably is an independent app. It isn't made by or affiliated with TabNews.", no herói do Sobre e no rodapé da aba Você.
+- **Aviso de cliente não oficial:** "Tably is an independent app. It isn't made by or affiliated with TabNews.", no herói do Sobre e no rodapé da aba Ajustes.
 - **Textos corrigidos:** saem "Private by design" e "No servers of its own and no account to create", que vieram do template. Entram valores verdadeiros: leitura sem conta, dados no aparelho e no iCloud da pessoa, vozes geradas no aparelho.
 - **Créditos:** Pocket TTS, da Kyutai (pesos CC-BY-4.0), e FluidAudio (Apache-2.0).
 - **Links:** os endereços do `Info.plist` (suporte, ajuda, privacidade, termos, site) continuam com você; sem eles, as linhas não aparecem.

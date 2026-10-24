@@ -58,6 +58,11 @@ struct RouteScreen: View {
             ) {
                 ComposeScreen()
             }
+        case .drafts:
+            ModelHost(PublishModel(repositories: session.repositories, session: session)) {
+                PublishScreen()
+            }
+            .id(session.account?.person.id)
         case .tabNewsDrafts:
             ModelHost(
                 DraftsModel(

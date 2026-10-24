@@ -10,31 +10,44 @@ extension Guide {
                     "Tably brings TabNews to your Apple devices. Each tab keeps its own place, so you can switch without losing your way."
             ),
             TutorialPage(
-                animation: .posts, title: "Read and Write",
-                message: "Three tabs cover what you read today and what you write.",
-                steps: [
-                    GuideStep(
-                        "house", color: .retroOrange, title: "Home",
-                        detail: "Your tabcoins, what you were reading and today's highlights."),
-                    GuideStep(
-                        "newspaper", color: .retroTeal, title: "Feed",
-                        detail: "Relevant and Recent posts from TabNews."),
-                    GuideStep(
-                        "square.and.pencil", color: .retroDenim, title: "Publish",
-                        detail: "New posts and your drafts."),
-                ]),
+                animation: .posts, title: "Read Today",
+                message: "Home and Feed cover what you read today.",
+                steps: readingSteps),
             TutorialPage(
-                animation: .account, title: "Keep and Take Part",
-                message: "The last two tabs keep what's yours.",
+                animation: .account, title: "Keep What's Yours",
+                message: "The last three tabs keep what's yours and what's next.",
                 steps: [
                     GuideStep(
                         "books.vertical", color: .retroOlive, title: "Library",
                         detail: "Posts you liked, read and rated."),
                     GuideStep(
-                        "person.crop.circle", color: .retroPlum, title: "You",
-                        detail: "Your profile, your account and Settings."),
+                        "gearshape", color: .retroPlum, title: "Settings",
+                        detail: "Your account, your profile and how Tably works."),
+                    GuideStep(
+                        "magnifyingglass", color: .retroMustard, title: "Search",
+                        detail: "Coming soon: posts and people from TabNews."),
                 ]),
         ]
+    }
+
+    private static var readingSteps: [GuideStep] {
+        var steps = [
+            GuideStep(
+                "house", color: .retroOrange, title: "Home",
+                detail: "Your tabcoins, what you were reading and today's highlights."),
+            GuideStep(
+                "newspaper", color: .retroTeal, title: "Feed",
+                detail: "Relevant and Recent posts from TabNews."),
+        ]
+        #if !os(tvOS)
+            steps.append(
+                GuideStep(
+                    "square.and.pencil", color: .retroDenim, title: "New Post",
+                    detail:
+                        "The pencil at the top of Home and Feed. Touch and hold it for your drafts."
+                ))
+        #endif
+        return steps
     }
 
     static var tabcoinsPages: [TutorialPage] {

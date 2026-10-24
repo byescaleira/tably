@@ -69,8 +69,6 @@ extension ComposeModel {
         return (problem ?? loadFailure)?.errorDescription
     }
 
-    public var previewTitle: String { String(appLocalized: "Preview") }
-
     public var sendTitle: String {
         if isEditingPublished { return String(appLocalized: "Save") }
         return isPost ? String(appLocalized: "Publish") : String(appLocalized: "Send")
@@ -102,7 +100,7 @@ extension ComposeModel {
     public var savedGuideTitle: String { String(appLocalized: "Draft Saved on TabNews") }
 
     public var savedGuideMessage: String {
-        String(appLocalized: "It waits in the Publish tab, under On TabNews, until you publish it.")
+        String(appLocalized: "It waits in Drafts, under On TabNews, until you publish it.")
     }
 
     public var saveToTabNewsTitle: String {

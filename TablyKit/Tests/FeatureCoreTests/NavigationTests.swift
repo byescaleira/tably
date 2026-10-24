@@ -53,6 +53,22 @@ struct NavigationTests {
         #expect(navigation.paths[.feed, default: []].isEmpty)
     }
 
+    @Test func draftsOpenOnceInTheCurrentTab() {
+        let navigation = TablyNavigation(terms: Self.acceptedTerms())
+        navigation.fit(width: 800)
+        navigation.selectedSection = .feed
+        navigation.openDrafts()
+        navigation.openDrafts()
+        #expect(navigation.paths[.feed] == [.drafts])
+        navigation.fit(width: 1200)
+        guard Self.readsBesideHere else { return }
+        navigation.selectedSection = .library
+        navigation.openDrafts()
+        navigation.openDrafts()
+        #expect(navigation.reading[.library]?.route == .drafts)
+        #expect(navigation.readingPaths[.library, default: []].isEmpty)
+    }
+
     @Test func closingTheReadingColumnStepsBackThenEmpties() {
         let navigation = TablyNavigation(terms: Self.acceptedTerms())
         navigation.fit(width: 1200)

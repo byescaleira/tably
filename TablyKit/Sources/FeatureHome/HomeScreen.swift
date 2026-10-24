@@ -50,6 +50,9 @@ public struct HomeScreen: View {
             Task { await home.start() }
         }
         .navigationTitle(home.title)
+        #if !os(tvOS)
+            .toolbar { WriteMenu() }
+        #endif
     }
 }
 

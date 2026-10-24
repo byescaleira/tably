@@ -16,17 +16,26 @@ public struct ComposeScreen: View {
             if model.isOriginalMissing {
                 ComposeLoadFailure()
             } else {
-                Form {
-                    if model.showsPostFields {
-                        ComposeTitleSection(focus: $focus)
-                        ComposeSourceSection(focus: $focus)
+                ScrollViewReader { proxy in
+                    Form {
+                        if model.showsPostFields {
+                            ComposeTitleSection(focus: $focus)
+                            ComposeSourceSection(focus: $focus)
+                        }
+                        ComposeBodySection(focus: $focus)
+                        if model.showsTabNewsDraft {
+                            TabNewsDraftSection()
+                        }
+                        DiscardDraftSection()
+                        #if !os(tvOS)
+                            ComposeShortcutsSection()
+                        #endif
                     }
-                    ComposeBodySection(focus: $focus)
-                    ComposePreviewSection()
-                    if model.showsTabNewsDraft {
-                        TabNewsDraftSection()
+                    .onChange(of: model.requestedFocus) { _, requested in
+                        if requested == .body {
+                            proxy.scrollTo(ComposeModel.Field.body, anchor: .bottom)
+                        }
                     }
-                    DiscardDraftSection()
                 }
             }
         }
@@ -56,7 +65,7 @@ public struct ComposeScreen: View {
         .onChange(of: model.isSent) {
             guard model.isSent else { return }
             close()
-            if model.wantsDrafts { navigation.selectedSection = .publish }
+            if model.wantsDrafts { navigation.openDrafts() }
         }
         .sensoryFeedback(.success, trigger: model.isShowingSavedGuide) { _, isShowing in isShowing }
         .sheet(isPresented: $model.isConfirmingDiscard) { DiscardDraftGuide().environment(model) }
@@ -171,13 +180,9 @@ private struct ComposeBodySection: View {
     var focus: FocusState<ComposeModel.Field?>.Binding
 
     var body: some View {
-        @Bindable var model = model
         Section {
-            TextField(model.bodyPlaceholder, text: $model.body, axis: .vertical)
-                .lineLimit(6...20)
-                .focused(focus, equals: .body)
-                .accessibilityLabel(model.bodyTitle)
-                .accessibilityHint(model.bodyHint)
+            ComposeBodyEditor(focus: focus)
+                .id(ComposeModel.Field.body)
             if let counter = model.counter {
                 CharacterCounter(
                     text: counter, label: model.counterLabel, isOverLimit: model.isBodyTooLong
@@ -188,20 +193,6 @@ private struct ComposeBodySection: View {
             ComposeHeader()
         } footer: {
             FieldFooter(message: model.footerText, error: model.errorMessage)
-        }
-    }
-}
-
-private struct ComposePreviewSection: View {
-    @Environment(ComposeModel.self) private var model
-
-    var body: some View {
-        if let preview = model.preview {
-            Section {
-                MarkdownView(preview)
-            } header: {
-                Text(model.previewTitle).sectionTitle()
-            }
         }
     }
 }

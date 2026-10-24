@@ -51,4 +51,7 @@ O que falta, por prioridade. Itens concluídos saem daqui; o motivo das decisõe
 - **[P2] Dicas no aparelho.** O TipKit não roda nos testes de unidade e os de interface escondem as dicas; conferir no iPhone, com "Show All Tips on Next Launch", o popover do coração e dos fones e a dica de qualificar abaixo das ações do post (fase 9).
 - **[P2] Progresso dos guias no iCloud.** Hoje fica no `UserDefaults` de cada aparelho; poderia ir para o `NSUbiquitousKeyValueStore` junto dos Ajustes (fase 9).
 - **[P2] Guias na janela de Ajustes do Mac.** A janela (⌘,) não tem sessão nem `showGuide`, então esconde a linha Guides, como já acontece com Voices (fase 9).
+- **[P2] Diagramas em código na TV.** No leitor paginado, blocos de código quebram linha (decisão da fase 5 para a TV) e desmontam desenhos em ASCII; reduzir a fonte do bloco até caber na largura da página resolveria (fase 10).
+- **[P2] Lista recriada ao mudar de coluna.** Girar o iPad 11" ou redimensionar a janela entre uma e duas colunas recria a tela do Feed ou da Biblioteca e recarrega a lista; subir o model da lista para fora da estrutura manteria a posição (fase 10).
+- **[P1] Mac e Vision Pro na tela.** A fase 10 só compilou o Mac (menus, atalhos, janela) e o visionOS (duas colunas); conferir no Mac aberto e num Vision Pro ou runtime do visionOS (fase 10).
 

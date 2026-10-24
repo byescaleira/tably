@@ -11,6 +11,7 @@ public struct MainScreen: View {
     @Environment(LibraryState.self) private var library
     @Environment(\.featureFlags) private var flags
     @Environment(\.locale) private var locale
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     public init() {}
 
     @ViewBuilder
@@ -41,15 +42,13 @@ public struct MainScreen: View {
         .animation(.easeOut(duration: 0.4), value: launch.isDismissed)
         .sheet(item: $navigation.guide) { GuideScreen($0) }
         .environment(\.showGuide, ShowGuideAction { navigation.guide = $0 })
-        .routeInspector(isPresented: navigation.isInspecting) {
-            if let inspector = navigation.inspector {
-                InspectorScreen(inspector: inspector)
-            }
-        }
         .onGeometryChange(for: CGFloat.self) {
             $0.size.width
         } action: {
             navigation.fit(width: $0)
+        }
+        .onChange(of: dynamicTypeSize.isAccessibilitySize, initial: true) { _, isLarge in
+            navigation.fit(isAccessibilitySize: isLarge)
         }
         .environment(
             \.open,
@@ -75,7 +74,11 @@ public struct MainScreen: View {
             try? await Task.sleep(for: launch.isComplete ? .milliseconds(600) : .seconds(8))
             launch.dismiss()
         }
-        .onChange(of: navigation.selectedSection) { navigation.closeInspectorOutsideSelection() }
+        .focusedSceneValue(\.tablyNavigation, navigation)
+        .focusedSceneValue(\.tablySession, session)
+        #if os(macOS)
+            .frame(minWidth: 720, minHeight: 560)
+        #endif
         .modifier(DeepLinks())
         .modifier(SessionSheets())
         .modifier(OnboardingPresentation())

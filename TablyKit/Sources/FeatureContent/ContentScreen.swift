@@ -12,12 +12,15 @@ public struct ContentScreen: View {
     @State private var position = ScrollPosition(edge: .top)
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.accessibilityVoiceOverEnabled) private var voiceOverEnabled
 
     public init() {}
 
     private var navigationTitle: String {
         #if os(iOS)
             scrolledPastHeader ? content.displayedTitle : ""
+        #elseif os(tvOS)
+            ""
         #else
             content.displayedTitle
         #endif
@@ -30,74 +33,15 @@ public struct ContentScreen: View {
             } else if content.safetyNotice != nil {
                 ContentSafetyNotice()
             } else {
-                ScrollViewReader { proxy in
-                    ScrollView {
-                        LazyVStack(alignment: .leading, spacing: .spaceXL) {
-                            ContentHeader()
-                                .onGeometryChange(for: CGFloat.self) {
-                                    $0.size.height
-                                } action: {
-                                    headerHeight = $0
-                                }
-                            ContentDiscussionLink()
-                            ContentBody()
-                                .onGeometryChange(for: CGRect.self) {
-                                    $0.frame(in: .scrollView)
-                                } action: {
-                                    reading.bodyTop = Double($0.minY)
-                                    reading.bodyHeight =
-                                        content.isReadyForReading ? Double($0.height) : 0
-                                }
-                            ContentComments()
-                        }
-                        .padding(.horizontal, .spaceInset)
-                        .padding(.vertical, .spaceL)
+                #if os(tvOS)
+                    if voiceOverEnabled {
+                        scrollingContent
+                    } else {
+                        ContentPages()
                     }
-                    .readableWidth()
-                    .scrollPosition($position)
-                    .onScrollGeometryChange(for: CGFloat.self) {
-                        $0.contentOffset.y + $0.contentInsets.top
-                    } action: { _, offset in
-                        scrolledPastHeader = headerHeight > 0 && offset > headerHeight
-                        reading.offset = Double(offset)
-                    }
-                    .onScrollGeometryChange(for: CGFloat.self) {
-                        $0.containerSize.height
-                    } action: { _, height in
-                        reading.visibleHeight = Double(height)
-                    }
-                    .onChange(of: reading.progress) { _, progress in
-                        Task { await content.readingProgressChanged(progress) }
-                    }
-                    .onChange(
-                        of: RestoreKey(
-                            isMeasured: reading.isMeasured,
-                            isPending: content.restoredProgress != nil),
-                        initial: true
-                    ) {
-                        guard reading.isMeasured, let progress = content.takeRestoredProgress()
-                        else { return }
-                        position.scrollTo(y: CGFloat(reading.restoreOffset(for: progress)))
-                    }
-                    .onChange(of: scenePhase) { _, phase in
-                        guard phase == .background else { return }
-                        Task { await content.readingProgressChanged(reading.progress, force: true) }
-                    }
-                    .onDisappear {
-                        Task { await content.readingProgressChanged(reading.progress, force: true) }
-                    }
-                    .onChange(of: content.commentsScrollRequest) {
-                        withAnimation(reduceMotion ? nil : .smooth) {
-                            proxy.scrollTo(ContentModel.commentsAnchor, anchor: .top)
-                        }
-                    }
-                    .onChange(of: content.focusedCommentID) { _, id in
-                        guard let id else { return }
-                        withAnimation(reduceMotion ? nil : .smooth) {
-                            proxy.scrollTo(id, anchor: .top)
-                        }
-                    }
-                }
+                #else
+                    scrollingContent
+                #endif
             }
         }
         .confetti(trigger: content.celebrations, from: content.celebratedID)
@@ -113,6 +57,79 @@ public struct ContentScreen: View {
         #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
         #endif
+    }
+}
+
+extension ContentScreen {
+    @ViewBuilder fileprivate var scrollingContent: some View {
+        ScrollViewReader { proxy in
+            ScrollView {
+                LazyVStack(alignment: .leading, spacing: .spaceXL) {
+                    ContentHeader()
+                        .onGeometryChange(for: CGFloat.self) {
+                            $0.size.height
+                        } action: {
+                            headerHeight = $0
+                        }
+                    ContentDiscussionLink()
+                    ContentBody()
+                        .onGeometryChange(for: CGRect.self) {
+                            $0.frame(in: .scrollView)
+                        } action: {
+                            reading.bodyTop = Double($0.minY)
+                            reading.bodyHeight =
+                                content.isReadyForReading ? Double($0.height) : 0
+                        }
+                    ContentComments()
+                }
+                .padding(.horizontal, .spaceInset)
+                .padding(.vertical, .spaceL)
+            }
+            .readableWidth()
+            .scrollPosition($position)
+            .onScrollGeometryChange(for: CGFloat.self) {
+                $0.contentOffset.y + $0.contentInsets.top
+            } action: { _, offset in
+                scrolledPastHeader = headerHeight > 0 && offset > headerHeight
+                reading.offset = Double(offset)
+            }
+            .onScrollGeometryChange(for: CGFloat.self) {
+                $0.containerSize.height
+            } action: { _, height in
+                reading.visibleHeight = Double(height)
+            }
+            .onChange(of: reading.progress) { _, progress in
+                Task { await content.readingProgressChanged(progress) }
+            }
+            .onChange(
+                of: RestoreKey(
+                    isMeasured: reading.isMeasured,
+                    isPending: content.restoredProgress != nil),
+                initial: true
+            ) {
+                guard reading.isMeasured, let progress = content.takeRestoredProgress()
+                else { return }
+                position.scrollTo(y: CGFloat(reading.restoreOffset(for: progress)))
+            }
+            .onChange(of: scenePhase) { _, phase in
+                guard phase == .background else { return }
+                Task { await content.readingProgressChanged(reading.progress, force: true) }
+            }
+            .onDisappear {
+                Task { await content.readingProgressChanged(reading.progress, force: true) }
+            }
+            .onChange(of: content.commentsScrollRequest) {
+                withAnimation(reduceMotion ? nil : .smooth) {
+                    proxy.scrollTo(ContentModel.commentsAnchor, anchor: .top)
+                }
+            }
+            .onChange(of: content.focusedCommentID) { _, id in
+                guard let id else { return }
+                withAnimation(reduceMotion ? nil : .smooth) {
+                    proxy.scrollTo(id, anchor: .top)
+                }
+            }
+        }
     }
 }
 

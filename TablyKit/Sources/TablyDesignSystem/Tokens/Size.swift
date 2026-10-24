@@ -14,10 +14,13 @@ extension CGFloat {
     public static let emptyAnimationWidth: CGFloat = 260
     #if os(tvOS)
         public static let readableColumn: CGFloat = 1100
+        public static let groupedColumn: CGFloat = 560
     #else
         public static let readableColumn: CGFloat = 560
+        public static let groupedColumn: CGFloat = 320
     #endif
     public static let inspectorMin: CGFloat = 320
     public static let inspectorIdeal: CGFloat = 400
+    public static let listColumn: CGFloat = 380
     public static let inspectorMax: CGFloat = 480
 }

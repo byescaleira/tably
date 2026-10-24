@@ -26,6 +26,25 @@ import XCTest
             capture("feed-landscape")
         }
 
+        @MainActor func testAWideWindowReadsBesideTheList() throws {
+            let app = XCUIApplication.tably()
+            app.launchArguments += ["-tably.developer.openURL", "tably://feed"]
+            app.launch()
+            let rows = app.buttons.matching(NSPredicate(format: "label CONTAINS 'tabcoin'"))
+            XCTAssertTrue(rows.firstMatch.waitForExistence(timeout: 30))
+            try XCTSkipIf(
+                app.windowWidth < 960, "Two columns need a window of 960 points or more.")
+            XCTAssertTrue(app.staticTexts["Choose a Post"].waitForExistence(timeout: 10))
+            capture("split-empty")
+            rows.element(boundBy: 1).tap()
+            let close = app.buttons["Close"].firstMatch
+            XCTAssertTrue(close.waitForExistence(timeout: 30))
+            XCTAssertTrue(rows.element(boundBy: 0).isHittable)
+            capture("split-reading")
+            close.tap()
+            XCTAssertTrue(app.staticTexts["Choose a Post"].waitForExistence(timeout: 10))
+        }
+
         @MainActor private func capture(_ name: String) {
             let screenshot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
             screenshot.name = name

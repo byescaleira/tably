@@ -46,8 +46,10 @@ extension XCUIApplication {
         }
     #endif
 
-    func openSection(_ title: String) -> Bool {
-        buttons[title].firstMatch.tap()
-        return navigationBars[title].waitForExistence(timeout: 10)
-    }
+    #if !os(tvOS)
+        func openSection(_ title: String) -> Bool {
+            buttons[title].firstMatch.tap()
+            return navigationBars[title].waitForExistence(timeout: 10)
+        }
+    #endif
 }

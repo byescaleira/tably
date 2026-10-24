@@ -26,6 +26,20 @@ public enum AppSection: String, CaseIterable, Identifiable, Sendable {
         }
     }
 
+    public var readsBeside: Bool {
+        switch self {
+        case .feed, .library: true
+        case .home, .publish, .account: false
+        }
+    }
+
+    public var refreshes: Bool {
+        switch self {
+        case .home, .feed: true
+        case .publish, .library, .account: false
+        }
+    }
+
     public var role: TabRole? {
         switch self {
         case .home, .feed, .publish, .library: nil

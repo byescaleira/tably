@@ -22,13 +22,20 @@ struct TablyApp: App {
     }
 
     var body: some Scene {
-        WindowGroup {
+        WindowGroup(id: TablyScene.main) {
             TablyRootView()
                 .environment(bootstrap)
                 .environment(bootstrap.update)
                 .featureFlags(bootstrap.flags)
                 .tablySettings(settings)
         }
+        #if os(macOS)
+            .defaultSize(width: 1200, height: 800)
+            .windowResizability(.contentMinSize)
+        #endif
+        #if !os(tvOS)
+            .commands { TablyCommands() }
+        #endif
         #if os(macOS)
             Settings {
                 TablySettingsWindow()

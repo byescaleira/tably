@@ -45,7 +45,7 @@ final class NowPlaying {
         #endif
     }
 
-    func update(script: SpeechScript?, index: Int, isPlaying: Bool, rate: Double) {
+    func update(script: SpeechScript?, index: Int, count: Int, isPlaying: Bool, rate: Double) {
         let center = MPNowPlayingInfoCenter.default()
         guard let script else {
             center.nowPlayingInfo = nil
@@ -56,7 +56,7 @@ final class NowPlaying {
             return
         }
         setCommands(enabled: true)
-        let count = max(script.lines.count, 1)
+        let count = max(count, 1)
         center.nowPlayingInfo = [
             MPMediaItemPropertyTitle: script.title,
             MPMediaItemPropertyArtist: script.author,

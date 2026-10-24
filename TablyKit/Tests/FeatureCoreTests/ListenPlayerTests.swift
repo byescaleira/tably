@@ -149,4 +149,57 @@ struct ListenPlayerTests {
         #expect(player.phase == .idle)
         #expect(!player.isPresented)
     }
+
+    private var scriptWithComments: SpeechScript {
+        SpeechScript(
+            reference: PublicationReference(username: "ana", slug: "post"),
+            title: "Como aprendi Swift em 30 dias", author: "ana",
+            document: MarkdownParser.parse("Primeira frase do post, bem simples."),
+            comments: [
+                SpeechComment(
+                    author: "bia", isReply: false,
+                    document: MarkdownParser.parse("Gostei muito do post, obrigado."))
+            ])
+    }
+
+    @Test func commentsCanBeLeftOutAndTheChoiceIsRemembered() async {
+        let (player, _) = player()
+        player.readsComments = false
+        let script = scriptWithComments
+        let postLines = script.firstComment ?? 0
+        #expect(await player.start(script))
+        await waitForFrames(postLines)
+        #expect(output.scheduled == Array(0..<postLines))
+        #expect(player.hasComments)
+        #expect(player.lines.count == postLines)
+        let reopened = ListenPlayer(
+            library: player.library, output: FakeAudioOutput(), defaults: defaults)
+        #expect(!reopened.readsComments)
+    }
+
+    @Test func turningCommentsOnWhilePlayingReadsThemToo() async {
+        let (player, _) = player()
+        player.readsComments = false
+        let script = scriptWithComments
+        _ = await player.start(script)
+        await waitForFrames(script.firstComment ?? 0)
+        player.readsComments = true
+        await waitForFrames(script.lines.count)
+        #expect(output.scheduled == Array(0..<script.lines.count))
+        #expect(player.lines.count == script.lines.count)
+    }
+
+    @Test func turningCommentsOffInsideThemEndsAtThePost() async {
+        let (player, _) = player()
+        let script = scriptWithComments
+        let postLines = script.firstComment ?? 0
+        _ = await player.start(script)
+        await waitForFrames(script.lines.count)
+        player.jump(to: script.lines.count - 1)
+        player.toggle()
+        player.readsComments = false
+        #expect(player.phase == .finished)
+        #expect(player.index == postLines - 1)
+        #expect(player.progress == 1)
+    }
 }

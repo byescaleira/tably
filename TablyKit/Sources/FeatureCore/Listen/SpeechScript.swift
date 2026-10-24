@@ -12,6 +12,19 @@ public struct SpeechLine: Identifiable, Hashable, Sendable {
     public let text: String
     public let language: VoiceLanguage
     public let kind: Kind
+    public var isComment = false
+}
+
+public struct SpeechComment: Hashable, Sendable {
+    public let author: String
+    public let isReply: Bool
+    public let document: MarkdownDocument?
+
+    public init(author: String, isReply: Bool, document: MarkdownDocument?) {
+        self.author = author
+        self.isReply = isReply
+        self.document = document
+    }
 }
 
 public struct SpeechScript: Identifiable, Hashable, Sendable {
@@ -22,11 +35,15 @@ public struct SpeechScript: Identifiable, Hashable, Sendable {
 
     public var id: String { reference.key }
 
+    public static let commentLimit = 50
+
     public var languages: Set<VoiceLanguage> { Set(lines.map(\.language)) }
+
+    public var firstComment: Int? { lines.firstIndex(where: \.isComment) }
 
     public init(
         reference: PublicationReference, title: String, author: String,
-        document: MarkdownDocument?
+        document: MarkdownDocument?, comments: [SpeechComment] = []
     ) {
         self.reference = reference
         self.title = title
@@ -40,7 +57,40 @@ public struct SpeechScript: Identifiable, Hashable, Sendable {
         for block in document?.blocks ?? [] {
             builder.add(block)
         }
+        let read = comments.prefix(Self.commentLimit)
+        if !read.isEmpty {
+            builder.isComment = true
+            builder.add(
+                Self.commentCount(read.count, in: fallback), kind: .notice, language: fallback)
+            for comment in read {
+                let language =
+                    comment.document.flatMap { Self.language(of: $0.plainText) } ?? fallback
+                builder.add(
+                    Self.commenter(comment, in: language), kind: .byline, language: language)
+                for block in comment.document?.blocks ?? [] {
+                    builder.add(block)
+                }
+            }
+        }
         lines = builder.lines
+    }
+
+    static func commentCount(_ count: Int, in language: VoiceLanguage) -> String {
+        switch (language, count) {
+        case (.portuguese, 1): "1 comentário."
+        case (.portuguese, _): "\(count) comentários."
+        case (.english, 1): "1 comment."
+        case (.english, _): "\(count) comments."
+        }
+    }
+
+    static func commenter(_ comment: SpeechComment, in language: VoiceLanguage) -> String {
+        switch (language, comment.isReply) {
+        case (.portuguese, false): "\(comment.author) comentou."
+        case (.portuguese, true): "\(comment.author) respondeu."
+        case (.english, false): "\(comment.author) commented."
+        case (.english, true): "\(comment.author) replied."
+        }
     }
 
     static func byline(_ author: String, in language: VoiceLanguage) -> String {
@@ -80,12 +130,16 @@ public struct SpeechScript: Identifiable, Hashable, Sendable {
     private struct Builder {
         let fallback: VoiceLanguage
         var lines: [SpeechLine] = []
+        var isComment = false
 
         mutating func add(_ text: String, kind: SpeechLine.Kind, language: VoiceLanguage) {
             let clean = text.split(whereSeparator: \.isNewline).joined(separator: " ")
                 .trimmingCharacters(in: .whitespaces)
             guard clean.contains(where: { $0.isLetter || $0.isNumber }) else { return }
-            lines.append(SpeechLine(id: lines.count, text: clean, language: language, kind: kind))
+            lines.append(
+                SpeechLine(
+                    id: lines.count, text: clean, language: language, kind: kind,
+                    isComment: isComment))
         }
 
         mutating func add(_ block: MarkdownBlock) {

@@ -16,6 +16,7 @@ public final class LibraryState {
     public internal(set) var hiddenKeys: Set<String> = []
     public internal(set) var blockedUsernames: Set<String> = []
     public internal(set) var revision = 0
+    public private(set) var isReady = false
     public var requestedScope: LibraryScope?
     public var pendingBlock: String?
     @ObservationIgnored private let store: any LibraryStore
@@ -39,6 +40,7 @@ public final class LibraryState {
         isLoaded = true
         likedKeys.formUnion(await store.likes().map(\.reference.key))
         await loadSafety()
+        isReady = true
     }
 
     var currentDate: Date { now() }

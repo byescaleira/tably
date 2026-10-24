@@ -29,7 +29,6 @@ O que falta, por prioridade. Itens concluídos saem daqui; o motivo das decisõe
 - **[P2] Datas formatadas uma vez.** `PublicationSummary.age` cria um `RelativeDateTimeFormatter` por chamada e as linhas de comentário refazem as datas a cada desenho; guardar o texto na carga ou usar um formatador em cache.
 - **[P2] Testes de interface sem o TabNews real.** `ContentTests` depende de posts que existem hoje; um argumento `-tably.developer.fixtures` com respostas gravadas deixaria a suíte estável sem rede (Xcode Cloud).
 - **[P1] Site público com o texto do template.** `site/index.html` ainda fala de itens e de iCloud; refazer com o feed, o post e o perfil antes do lançamento.
-- **[P2] Animação `backup` sem uso.** Saiu do guia de privacidade na 5.5; fica em `TablyAnimation`, no `TablyResourceAnimation` e no `scripts/animations.py` para voltar com o backup dos salvos na fase 11 (ou sair de vez se não voltar).
 - **[P2] `CloudDocuments` nos entitlements.** Sem uso desde a 5.5; conferir e tirar junto com a configuração do iCloud da fase 11.
 - **[P2] Atalhos e App Intents (fase 12).** O atalho "New Item" do template saiu na 5.5; o `AppShortcuts.xcstrings` está vazio esperando as intents do Tably.
 - **[P2] Ícones alternativos do Tably Pro.** Hoje a banca de jornal varia só por cor (`scripts/app-icon.py <saída> <clara> <escura>`); variar o conteúdo da prateleira pede um parâmetro novo no gerador. Na fase de temas e ícones, falta escolher as coleções, acrescentar os `case` em `AppIcon` (hoje só `standard`) e ligar a troca pelo `AppIconSwitching`; o `ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES` já está no projeto.
@@ -49,5 +48,7 @@ O que falta, por prioridade. Itens concluídos saem daqui; o motivo das decisõe
 - **[P2] Bloquear no fim da lista.** Bloquear o autor das últimas linhas do Feed ou do perfil não dispara a próxima página, porque as linhas que sobram já passaram do gatilho; carregar mais quando a lista visível encolher para dentro da distância de prefetch (revisão de código da fase 8).
 - **[P2] Mais de 3 páginas filtradas seguidas.** Depois do limite de páginas puladas, a lista pode ficar em branco com mais páginas disponíveis; mostrar o rodapé de carregar mais nesse caso (revisão de código da fase 8).
 - **[P2] Ocultar e bloquear entre janelas.** No iPad e no Mac com várias janelas, um bloqueio vale nas outras ao reabrir o app, como as curtidas; ouvir a mudança do banco resolveria as duas coisas.
-- **[P2] Animação do guia de bloqueio.** Hoje usa a `privacy` (escudo e Face ID), que sugere autenticação; uma animação própria (mão ou conversa) seria mais clara (revisão de design da fase 8).
+- **[P2] Dicas no aparelho.** O TipKit não roda nos testes de unidade e os de interface escondem as dicas; conferir no iPhone, com "Show All Tips on Next Launch", o popover do coração e dos fones e a dica de qualificar abaixo das ações do post (fase 9).
+- **[P2] Progresso dos guias no iCloud.** Hoje fica no `UserDefaults` de cada aparelho; poderia ir para o `NSUbiquitousKeyValueStore` junto dos Ajustes (fase 9).
+- **[P2] Guias na janela de Ajustes do Mac.** A janela (⌘,) não tem sessão nem `showGuide`, então esconde a linha Guides, como já acontece com Voices (fase 9).
 

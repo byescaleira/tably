@@ -5,15 +5,18 @@ import TablyResource
 
 public enum TablyAnimation: String, CaseIterable, Sendable {
     case account
-    case backup
+    case block
     case conversation
     case done
     case editor
     case launch
+    case offline
     case posts
     case privacy
+    case tabcash
+    case tabcoins
+    case trouble
     case voices
-    case widgets
 }
 
 public struct TablyAnimationView: View {

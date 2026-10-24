@@ -145,9 +145,7 @@ private struct FeedFooterSection: View {
             }
         } else if feed.footerError != nil {
             Section {
-                RetryButton { await feed.retry() }
-            } footer: {
-                Text(feed.footerErrorDescription)
+                FailureRow(message: feed.footerErrorDescription) { await feed.retry() }
             }
         } else if feed.suggestsRecent {
             Section {
@@ -169,13 +167,22 @@ private struct FeedEmptyState: View {
                     .padding(.horizontal, .spaceInset)
                     .padding(.top, .spaceS)
             #endif
-            EmptyStateView(
-                title: feed.emptyStateTitle, description: feed.emptyStateDescription,
-                actionTitle: feed.emptyStateActionTitle,
-                action: { Task { await feed.emptyStateAction() } }
-            ) {
-                ForEach(feed.examples, id: \.self) { summary in
-                    PublicationRow(summary: summary)
+            if let failure = feed.failure {
+                FailureStateView(
+                    failure, title: feed.emptyStateTitle, message: feed.emptyStateDescription,
+                    actionTitle: feed.emptyStateActionTitle
+                ) {
+                    Task { await feed.emptyStateAction() }
+                }
+            } else {
+                EmptyStateView(
+                    title: feed.emptyStateTitle, description: feed.emptyStateDescription,
+                    actionTitle: feed.emptyStateActionTitle,
+                    action: { Task { await feed.emptyStateAction() } }
+                ) {
+                    ForEach(feed.examples, id: \.self) { summary in
+                        PublicationRow(summary: summary)
+                    }
                 }
             }
         }

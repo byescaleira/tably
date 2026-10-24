@@ -88,12 +88,11 @@ private struct ComposeLoadFailure: View {
     var body: some View {
         GeometryReader { proxy in
             ScrollView {
-                EmptyStateView(
-                    title: model.loadFailureTitle, description: model.loadFailureMessage,
-                    actionTitle: model.retryTitle,
-                    action: { Task { await model.retryOriginal() } }
+                FailureStateView(
+                    model.loadFailure, title: model.loadFailureTitle,
+                    message: model.loadFailureMessage, actionTitle: model.retryTitle
                 ) {
-                    DraftRowLabel(title: model.exampleTitle, detail: model.exampleDetails)
+                    Task { await model.retryOriginal() }
                 }
                 .frame(maxWidth: .readableColumn)
                 .frame(maxWidth: .infinity, minHeight: proxy.size.height)

@@ -5,6 +5,7 @@ import FeatureCore
 import FeatureFeed
 import FeatureHome
 import FeatureListen
+import FeatureSearch
 import FeatureSources
 import SwiftUI
 
@@ -14,6 +15,7 @@ struct RouteScreen: View {
     @Environment(LibraryState.self) private var library: LibraryState?
     @Environment(VoiceLibrary.self) private var voices
     @Environment(SourceLibrary.self) private var sources
+    @Environment(TrendingState.self) private var trending
     @Environment(\.featureFlags) private var flags
     let route: Route
 
@@ -84,6 +86,8 @@ struct RouteScreen: View {
             }
         case .article(let article):
             ModelHost(ArticleModel(article: article)) { ArticleScreen() }
+        case .topic(let topic):
+            ModelHost(TopicModel(topic: topic, state: trending)) { TopicScreen() }
         case .editProfile:
             ModelHost(ProfileEditorModel(session: session)) { ProfileEditorScreen() }
         case .recovery(let email):

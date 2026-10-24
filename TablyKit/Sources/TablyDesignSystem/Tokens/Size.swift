@@ -13,6 +13,7 @@ extension CGFloat {
     public static let editorHeight: CGFloat = 220
     public static let editorMaxHeight: CGFloat = 480
     public static let rowHeight: CGFloat = 44
+    public static let topicBase: CGFloat = 17
     public static let emptyAnimationWidth: CGFloat = 260
     #if os(tvOS)
         public static let readableColumn: CGFloat = 1100

@@ -69,7 +69,8 @@ public struct TablyDatabase: RepositoryProvider {
             people: TabNewsPersonRepository(gateway: gateway),
             account: TabNewsAccountRepository(gateway: gateway, session: session),
             transfer: transfer, drafts: drafts, library: library, safety: safety, voices: voices,
-            speech: speech, sources: sources, sourceReader: sourceReader)
+            speech: speech, sources: sources, sourceReader: sourceReader,
+            topics: CachedTopicCache(cache: cache))
     }
 }
 

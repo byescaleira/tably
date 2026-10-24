@@ -12,6 +12,7 @@ public struct TablyWindow {
     public let onboarding: OnboardingModel
     public let guides: GuideProgress
     public let sources: SourceLibrary
+    public let trending: TrendingState
 
     public init(provider: any RepositoryProvider) {
         let repositories = provider.repositories
@@ -23,6 +24,8 @@ public struct TablyWindow {
         onboarding = OnboardingModel()
         guides = GuideProgress()
         sources = SourceLibrary(store: repositories.sources, reader: repositories.sourceReader)
+        trending = TrendingState(
+            publications: repositories.publications, cache: repositories.topics, sources: sources)
     }
 }
 
@@ -36,6 +39,7 @@ extension View {
             .environment(window.onboarding)
             .environment(window.guides)
             .environment(window.sources)
+            .environment(window.trending)
             .task { await window.library.load() }
     }
 }

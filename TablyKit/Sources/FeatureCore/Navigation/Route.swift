@@ -14,6 +14,7 @@ public enum Route: Hashable, Sendable {
     case voices
     case sources
     case article(SourceArticle)
+    case topic(TopicReference)
     #if DEBUG
         case markdownPreview
         case profileEditorPreview

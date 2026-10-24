@@ -6,9 +6,12 @@ import TablyDesignSystem
 public final class TablyNavigation {
     public var selectedSection: AppSection = .home
     public var paths: [AppSection: [Route]] = [:]
-    public var inspector: Inspector?
-    public private(set) var opensBeside = false
-    public var inspectorPath: [Route] = []
+    public private(set) var reading: [AppSection: Reading] = [:]
+    public var readingPaths: [AppSection: [Route]] = [:]
+    public private(set) var readsBeside = false
+    @ObservationIgnored private var width: CGFloat = 0
+    @ObservationIgnored private var isAccessibilitySize = false
+    public private(set) var refreshes: [AppSection: Int] = [:]
     public var guide: Guide?
     public var sheet: Sheet?
     public private(set) var routeAfterSignIn: Route?
@@ -55,68 +58,126 @@ public final class TablyNavigation {
         if isSignedIn { present(route, isSignedIn: true) }
     }
 
-    public struct Inspector: Identifiable, Equatable {
+    public struct Reading: Identifiable, Equatable {
         public let id = UUID()
         public let route: Route
-        public let section: AppSection
     }
 
     public func path(for section: AppSection) -> Binding<[Route]> {
         Binding(get: { self.paths[section, default: []] }, set: { self.paths[section] = $0 })
     }
 
-    public var isInspecting: Binding<Bool> {
-        Binding(get: { self.inspector != nil }, set: { if !$0 { self.closeInspector() } })
+    public func readingPath(for section: AppSection) -> Binding<[Route]> {
+        Binding(
+            get: { self.readingPaths[section, default: []] },
+            set: { self.readingPaths[section] = $0 })
+    }
+
+    public func splitsReading(_ section: AppSection) -> Bool {
+        readsBeside && section.readsBeside
     }
 
     public func fit(width: CGFloat) {
-        opensBeside = Self.opensRoutesBeside && width >= .readableColumn + .inspectorIdeal
+        self.width = width
+        refit()
+    }
+
+    public func fit(isAccessibilitySize: Bool) {
+        self.isAccessibilitySize = isAccessibilitySize
+        refit()
+    }
+
+    private func refit() {
+        let wide =
+            Self.opensRoutesBeside && !isAccessibilitySize
+            && width >= .readableColumn + .inspectorIdeal
+        guard wide != readsBeside else { return }
+        readsBeside = wide
+        if wide { moveStacksToReading() } else { moveReadingToStacks() }
     }
 
     public func open(_ route: Route, in section: AppSection) {
-        open(route, in: section, beside: opensBeside)
+        open(route, in: section, fromReading: false)
     }
 
-    public func open(_ route: Route, in section: AppSection, beside: Bool) {
-        if inspector != nil {
-            inspectorPath.append(route)
+    public func open(_ route: Route, in section: AppSection, fromReading: Bool) {
+        selectedSection = section
+        guard splitsReading(section) else {
+            paths[section, default: []].append(route)
             return
         }
-        selectedSection = section
-        if beside {
-            inspectorPath = []
-            inspector = Inspector(route: route, section: section)
+        if fromReading, reading[section] != nil {
+            readingPaths[section, default: []].append(route)
         } else {
-            paths[section, default: []].append(route)
+            reading[section] = Reading(route: route)
+            readingPaths[section] = []
         }
     }
 
     public func openDrafts() {
-        let top = inspector.map { inspectorPath.last ?? $0.route } ?? paths[selectedSection]?.last
+        let section = selectedSection
+        let top =
+            reading[section].map { readingPaths[section]?.last ?? $0.route }
+            ?? paths[section]?.last
         guard top != .drafts else { return }
-        open(.drafts, in: selectedSection)
+        open(.drafts, in: section)
     }
 
-    public func close(in section: AppSection, inspecting: Bool) {
-        if inspecting {
-            if inspectorPath.isEmpty { closeInspector() } else { inspectorPath.removeLast() }
+    public func close(in section: AppSection, reading isReading: Bool) {
+        if isReading {
+            if readingPaths[section]?.isEmpty == false {
+                readingPaths[section]?.removeLast()
+            } else {
+                closeReading(in: section)
+            }
         } else if paths[section]?.isEmpty == false {
             paths[section]?.removeLast()
         }
     }
 
-    public func closeInspectorOutsideSelection() {
-        if inspector?.section != selectedSection { closeInspector() }
+    public func closeReading(in section: AppSection) {
+        reading[section] = nil
+        readingPaths[section] = []
     }
 
-    public func closeInspector() {
-        inspector = nil
-        inspectorPath = []
+    public var canRefresh: Bool { selectedSection.refreshes }
+
+    public func refreshSelected() {
+        guard canRefresh else { return }
+        refreshes[selectedSection, default: 0] += 1
+    }
+
+    public func refreshCount(for section: AppSection) -> Int {
+        refreshes[section, default: 0]
+    }
+
+    public func selectTab(at index: Int) {
+        let tabs = AppSection.tabs
+        guard tabs.indices.contains(index) else { return }
+        selectedSection = tabs[index]
     }
 
     public func reset() {
         paths = [:]
-        closeInspector()
+        reading = [:]
+        readingPaths = [:]
+    }
+
+    private func moveStacksToReading() {
+        for section in AppSection.allCases where section.readsBeside {
+            guard let first = paths[section]?.first else { continue }
+            reading[section] = Reading(route: first)
+            readingPaths[section] = Array(paths[section, default: []].dropFirst())
+            paths[section] = []
+        }
+    }
+
+    private func moveReadingToStacks() {
+        for (section, opened) in reading {
+            paths[section, default: []] += [opened.route] + readingPaths[section, default: []]
+        }
+        reading = [:]
+        readingPaths = [:]
     }
 
     static var opensRoutesBeside: Bool {

@@ -6,7 +6,8 @@ extension XCUIApplication {
         let app = XCUIApplication()
         app.launchArguments += [
             "-AppleLanguages", "(en)", "-AppleLocale", "en_US", "-tably.terms.accepted", "YES",
-            "-tably.onboarding.done", "YES", "-tably.tips.hidden", "YES",
+            "-tably.onboarding.done", "YES", "-tably.tips.hidden", "YES", "-tably.paywall.offers",
+            "NO",
         ]
         if let tint = ProcessInfo.processInfo.environment["TABLY_TINT"] {
             app.launchArguments += ["-tably.settings.tint", tint]

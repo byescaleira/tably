@@ -126,6 +126,9 @@ let package = Package(
             name: "FeatureSourcesTests",
             dependencies: ["TablyDomain", "FeatureCore", "FeatureSources"]),
         .testTarget(
+            name: "FeatureSearchTests",
+            dependencies: ["TablyDomain", "FeatureCore", "FeatureSearch"]),
+        .testTarget(
             name: "FeatureSettingsTests",
             dependencies: ["TablyDomain", "TablyData", "FeatureCore", "FeatureSettings"]),
         .testTarget(

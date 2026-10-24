@@ -39,7 +39,7 @@ struct SectionScreen: View {
                 .modifier(AccountGuides())
             }
         case .search:
-            SearchScreen()
+            TrendingHost()
         }
     }
 }

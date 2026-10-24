@@ -16,18 +16,20 @@ public struct FeedQuery: Hashable, Sendable {
     public var scope: Scope
     public var page: Int
     public var pageSize: Int
+    public var isCached: Bool
 
     public init(
         order: Order = .relevant, scope: Scope = .posts, page: Int = 1,
-        pageSize: Int = FeedQuery.defaultPageSize
+        pageSize: Int = FeedQuery.defaultPageSize, isCached: Bool = true
     ) {
         self.order = order
         self.scope = scope
+        self.isCached = isCached
         self.page = max(page, 1)
         self.pageSize = min(max(pageSize, Self.pageSizes.lowerBound), Self.pageSizes.upperBound)
     }
 
     public func next(_ page: Int) -> FeedQuery {
-        FeedQuery(order: order, scope: scope, page: page, pageSize: pageSize)
+        FeedQuery(order: order, scope: scope, page: page, pageSize: pageSize, isCached: isCached)
     }
 }

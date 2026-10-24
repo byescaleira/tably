@@ -61,7 +61,7 @@ private struct PlayerLines: View {
         ScrollViewReader { proxy in
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: .spaceL) {
-                    ForEach(player.script?.lines ?? []) { line in
+                    ForEach(player.lines) { line in
                         PlayerLine(line: line)
                             .id(line.id)
                     }
@@ -180,6 +180,7 @@ private struct PlayerTransport: View {
 
 private struct PlayerOptions: View {
     @Environment(ListenPlayer.self) private var player
+    @Environment(\.appTint) private var appTint
     @Environment(\.open) private var open
     @Environment(\.navigationSection) private var section
 
@@ -201,6 +202,21 @@ private struct PlayerOptions: View {
             }
             .accessibilityLabel(player.speedTitle)
             .accessibilityValue(player.rateTitle(player.rate))
+            if player.hasComments {
+                Button {
+                    player.readsComments.toggle()
+                } label: {
+                    Label(player.commentsTitle, systemImage: "bubble.left.and.bubble.right")
+                        .labelStyle(.iconOnly)
+                        .font(.icon(.m, weight: .semibold))
+                        .foregroundStyle(player.readsComments ? appTint : Color.secondary)
+                        .frame(maxWidth: .infinity, minHeight: .rowHeight)
+                        .contentShape(.rect)
+                }
+                .accessibilityValue(player.commentsValue)
+                .accessibilityAddTraits(player.readsComments ? .isSelected : [])
+                .accessibilityIdentifier("listen.comments")
+            }
             #if os(iOS)
                 RoutePicker()
                     .frame(width: .rowHeight, height: .rowHeight)

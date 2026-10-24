@@ -45,8 +45,14 @@ extension ListenPlayer {
         "\(value.formatted(.number.precision(.fractionLength(0...2)).locale(.app)))×"
     }
 
+    public var commentsTitle: String { String(appLocalized: "Read Comments") }
+
+    public var commentsValue: String {
+        readsComments ? String(appLocalized: "On") : String(appLocalized: "Off")
+    }
+
     public var progressText: String {
-        let count = script?.lines.count ?? 0
+        let count = lines.count
         let current = min(index + 1, count)
         return String(appLocalized: "Sentence \(current) of \(count)")
     }

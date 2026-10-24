@@ -701,3 +701,43 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
   - a recomendação de atualização também espera a folha de entrada aberta pelo onboarding;
   - a animação `launch` ganhou o jornal dentro do quadrado, que parecia um ícone vazio.
 
+## 24/10/2026: fase 10 (layout por plataforma), feita de uma vez
+
+- **Feita de uma vez** (pedido do usuário, "pode seguir"). A spec está em [platforms.md](platforms.md).
+- **Duas colunas só nas abas que são listas (Feed e Biblioteca):** a aba vira um `NavigationSplitView` a partir de 960 pt.
+  - A lista fica com 320 a 480 pt (ideal 380).
+  - O post fica com a coluna larga, com "Choose a Post" quando vazia.
+  - O Início, Publicar e Você continuam empurrando na pilha, porque o painel do Início ficaria espremido.
+  - O painel lateral de 400 pt (`.inspector`, folha no visionOS) saiu: o post ficava estreito e o feed largo, o contrário da leitura.
+- **A leitura fica presa à aba** (`reading`, `readingPath`): trocar de aba não fecha o post da outra.
+  - Abrir da lista troca o post.
+  - Abrir de dentro da coluna (perfil, outro post) empilha nela, porque a coluna injeta o próprio `open`.
+  - Ao estreitar abaixo de 960 pt, a leitura vai para a pilha da aba.
+  - Trocar de estrutura recria a tela da lista (o feed recarrega), e isso fica registrado no backlog.
+- **Mac:**
+  - janela padrão de 1200 × 800 e mínima de 720 × 560;
+  - menus New Post (⌘N), New Window (⇧⌘N), Refresh (⌘R) e as abas (⌘1…), lendo a janela ativa por `focusedSceneValue`;
+  - Refresh é um contador por aba no `TablyNavigation`, que o Início e o Feed observam (`refreshCommand`);
+  - os atalhos também valem no iPad com teclado.
+- **Apple TV:**
+  - o post é lido em duas páginas lado a lado (`ContentPages`): ← e → viram, select avança e, na última, abre os comentários (Menu volta às páginas);
+  - a página começa com o cabeçalho próprio (título, autor, data, tabcoins, fonte), sem botões;
+  - o título grande da barra saiu do leitor;
+  - o progresso de leitura é a página atual sobre o total.
+- **Regra de paginação mudou durante a implementação:** encolher um bloco grande até 60% deixava um parágrafo longo ilegível na TV, e os posts do TabNews costumam ter parágrafos enormes. Agora nada encolhe:
+  - o bloco grande começa no espaço que sobra e segue em fatias de linhas inteiras;
+  - a altura da linha é medida na tela, comparando um texto de uma linha com um de duas;
+  - os títulos descem junto com o bloco seguinte.
+- **Feed na TV** ganhou o botão Refresh ao lado do seletor, e as colunas dos painéis vão a 560 pt (`.groupedColumn`) para não quebrar palavras.
+- **Testes de interface do tvOS** voltaram a compilar: o `openSection` usava `tap()`, que não existe no tvOS.
+- **Correções das revisões da fase 10:**
+  - na TV com VoiceOver, o post volta à leitura contínua (o leitor paginado existe por causa do controle remoto, e um botão único escondia o texto);
+  - "Select to read the comments" abre só a lista de comentários, sem gravar progresso de rolagem, e o Menu volta à mesma página (o `PageReader` vive acima das duas telas);
+  - alargar a janela leva o post empilhado do Feed ou da Biblioteca para a coluna de leitura, e estreitar faz o caminho inverso;
+  - nos tamanhos de acessibilidade, o iPad e o Mac ficam numa coluna só;
+  - a linha aberta ganha uma barra na cor de destaque, além do fundo, e o VoiceOver é avisado quando a coluna de leitura muda;
+  - Close fica num grupo próprio da barra e responde ao Esc;
+  - a paginação saiu da view para o `PageReader` (testado), o leitor mostra uma marca de foco, o rodapé fica oculto para o VoiceOver e a virada respeita Reduzir movimento;
+  - blocos de código são fatiados pela altura da linha da fonte monoespaçada (`MarkdownStyle.codeFont`);
+  - New Window não aparece no Vision Pro.
+

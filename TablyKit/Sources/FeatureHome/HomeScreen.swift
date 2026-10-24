@@ -36,6 +36,7 @@ public struct HomeScreen: View {
         }
         .fontDesign(.rounded)
         .refreshable { await home.refresh() }
+        .refreshCommand { await home.refresh() }
         .task { await home.start() }
         .task(
             id: HomeLibraryKey(

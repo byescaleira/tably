@@ -15,7 +15,7 @@ struct MarkdownCode: View {
             }
             MarkdownHorizontalScroll {
                 Text(text)
-                    .font(.callout.monospaced())
+                    .font(MarkdownStyle.codeFont)
                     .markdownSelectable()
             }
         }

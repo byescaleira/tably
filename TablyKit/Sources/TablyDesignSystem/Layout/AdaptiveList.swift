@@ -7,7 +7,7 @@ public struct AdaptiveList<SelectionValue: Hashable, Content: View>: View {
     @State private var columns = 1
 
     public init(
-        selection: Binding<Set<SelectionValue>>?, columnWidth: CGFloat = 320,
+        selection: Binding<Set<SelectionValue>>?, columnWidth: CGFloat = .groupedColumn,
         @ViewBuilder content: () -> Content
     ) {
         self.selection = selection
@@ -47,7 +47,7 @@ public struct AdaptiveList<SelectionValue: Hashable, Content: View>: View {
 }
 
 extension AdaptiveList where SelectionValue == Never {
-    public init(columnWidth: CGFloat = 320, @ViewBuilder content: () -> Content) {
+    public init(columnWidth: CGFloat = .groupedColumn, @ViewBuilder content: () -> Content) {
         self.init(selection: nil, columnWidth: columnWidth, content: content)
     }
 }

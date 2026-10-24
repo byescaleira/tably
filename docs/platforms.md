@@ -56,9 +56,10 @@ Em tela grande, ler é a tarefa principal. O post fica com a coluna larga, e a l
 - **Paginação** (`ReaderPagination`, testável, no `FeatureCore`):
   - cada bloco é medido na largura da página e entra na página atual se couber;
   - se não couber, abre página nova;
-  - um bloco maior que a página inteira (código longo, imagem alta) ocupa uma página sozinho e encolhe até caber, no mínimo a 60%;
-  - abaixo de 60%, ele fica cortado com um degradê, e um select abre o bloco inteiro numa folha.
-- **Comentários:** a última página termina com "Read Comments (N)", que leva à lista atual de comentários (rolagem com foco). Menu volta às páginas.
+  - um título nunca fica sozinho no pé da página: ele desce junto com o bloco seguinte;
+  - um bloco maior que a página inteira (um parágrafo longo, código) começa no espaço que sobra, se couberem pelo menos 3 linhas, e continua nas páginas seguintes, cortado em linhas inteiras (a altura da linha é medida na tela). Nada encolhe: texto pequeno não se lê de longe, e as imagens do markdown são inline.
+- **Comentários:** na última página, select abre a lista de comentários (rolagem com foco), e Menu volta à mesma página.
+- **VoiceOver:** com ele ligado, a TV mostra o post em leitura contínua, porque o leitor paginado depende do controle remoto.
 - **Progresso de leitura:** a página atual dividida pelo total, gravada como hoje na Biblioteca. Ao reabrir, volta à página.
 - **O título grande da barra sai do leitor da TV,** porque ficava por cima do texto ao rolar.
 - **Feed:** ganha o botão "Refresh" ao lado do seletor de ordem.

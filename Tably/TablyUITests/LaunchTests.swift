@@ -11,9 +11,9 @@ final class LaunchTests: XCTestCase {
         XCTAssertTrue(app.waitForSections())
         XCTAssertTrue(app.buttons["Home"].firstMatch.exists)
         capture(app, "home")
-        XCTAssertTrue(app.openSection("Feed"))
-        capture(app, "feed")
         #if !os(tvOS)
+            XCTAssertTrue(app.openSection("Feed"))
+            capture(app, "feed")
             XCTAssertTrue(app.openSection("You"))
             let appearance = app.buttons.matching(
                 NSPredicate(format: "label BEGINSWITH 'Appearance'")

@@ -64,6 +64,7 @@ public final class HomeModel {
 
     public var highlights: [Publication] {
         if isLoading { return Self.placeholders }
+        let publications = library?.visible(self.publications) ?? self.publications
         let today = publications.filter { publication in
             guard let date = publication.publishedAt else { return false }
             return currentDate.timeIntervalSince(date) < Self.highlightWindow

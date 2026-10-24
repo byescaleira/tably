@@ -5,13 +5,26 @@ import TablyDesignSystem
 import TablyResource
 
 struct AboutValuesSection: View {
+    @Environment(\.featureFlags) private var flags
+
     var body: some View {
         Section {
             IconRow(
-                "Private by design", detail: "No servers of its own and no account to create.",
-                symbol: "lock", color: .retroDenim)
+                "Read without an account", detail: "Posts and comments open without signing in.",
+                symbol: "book", color: .retroTeal)
             IconRow(
-                "No ads, no tracking", detail: "Nothing about you is sold, shared or measured.",
+                "Your library stays yours",
+                detail: "What you like, read and rate lives on your devices and in your iCloud.",
+                symbol: "lock", color: .retroDenim)
+            if flags?.isOn(.voices) == true {
+                IconRow(
+                    "Voices made on device",
+                    detail: "Listening never sends the text of a post anywhere.",
+                    symbol: "waveform", color: .retroPlum)
+            }
+            IconRow(
+                "No tracking",
+                detail: "Tably adds no ads of its own and sells or shares nothing about you.",
                 symbol: "hand.raised", color: .retroOlive)
         } header: {
             Text("What Tably Stands For").sectionTitle()
@@ -132,6 +145,27 @@ struct AboutCreditsSection: View {
                 "Made by one person in Brazil",
                 detail: "Every message reaches the person who writes the code.", symbol: "person",
                 color: .retroMustard)
+            if let url = about.tabNewsURL {
+                Link(destination: url) {
+                    AboutLinkLabel(
+                        title: "TabNews", detail: "Posts and comments, by their authors",
+                        symbol: "newspaper", color: .retroOrange)
+                }
+            }
+            if let url = about.pocketURL {
+                Link(destination: url) {
+                    AboutLinkLabel(
+                        title: "Pocket TTS by Kyutai", detail: "Voice model · CC BY 4.0",
+                        symbol: "waveform", color: .retroTeal)
+                }
+            }
+            if let url = about.fluidAudioURL {
+                Link(destination: url) {
+                    AboutLinkLabel(
+                        title: "FluidAudio", detail: "On-device voice · Apache License 2.0",
+                        symbol: "cpu", color: .retroDenim)
+                }
+            }
             if let url = about.lottieURL {
                 Link(destination: url) {
                     AboutLinkLabel(

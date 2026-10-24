@@ -26,6 +26,8 @@ public struct ContentScreen: View {
         Group {
             if content.showsEmptyState {
                 ContentEmptyState()
+            } else if content.safetyNotice != nil {
+                ContentSafetyNotice()
             } else {
                 ScrollViewReader { proxy in
                     ScrollView {
@@ -149,6 +151,28 @@ private struct ContentToolbar: ToolbarContent {
                     }
                     .tint(Color.primary)
                 }
+            } else if content.canModeratePost, let author = content.publication?.reference.username
+            {
+                ToolbarItem(placement: .primaryAction) {
+                    Menu {
+                        if content.canHidePost {
+                            Button(content.hidePostTitle, systemImage: "eye.slash") {
+                                Task { await content.hidePost() }
+                            }
+                        }
+                        if content.canBlock(author) {
+                            Button(
+                                content.blockTitle(author), systemImage: "hand.raised",
+                                role: .destructive
+                            ) {
+                                content.block(author)
+                            }
+                        }
+                    } label: {
+                        Label(content.moreTitle, systemImage: "ellipsis")
+                    }
+                    .tint(Color.primary)
+                }
             }
             if let url = content.shareURL {
                 FixedToolbarSpacer(placement: .primaryAction)
@@ -266,6 +290,19 @@ private struct DeleteContentGuide: View {
             GuidePage(verbatim: content.deleteGuideTitle, message: content.deleteGuideMessage) {
                 TablyAnimationView(.editor)
             }
+        }
+    }
+}
+
+private struct ContentSafetyNotice: View {
+    @Environment(ContentModel.self) private var content
+
+    var body: some View {
+        AnimatedEmptyStateView(
+            .privacy, title: content.safetyNoticeTitle, description: content.safetyNoticeMessage
+        ) {
+            Button(content.safetyNoticeAction) { Task { await content.liftSafetyNotice() } }
+                .primaryButton()
         }
     }
 }

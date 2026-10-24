@@ -20,7 +20,7 @@ public struct HomeScreen: View {
             if !home.shownContinuing.isEmpty {
                 HomeContinuingSection()
             }
-            if !home.suggestions.isEmpty {
+            if !home.shownSuggestions.isEmpty {
                 HomeSuggestionsSection()
             }
             HomeHighlightsSection()
@@ -267,7 +267,7 @@ private struct HomeSuggestionsSection: View {
 
     var body: some View {
         Section {
-            ForEach(home.suggestions) { suggestion in
+            ForEach(home.shownSuggestions) { suggestion in
                 PublicationLink(
                     publication: suggestion.publication, summary: home.summary(of: suggestion))
             }

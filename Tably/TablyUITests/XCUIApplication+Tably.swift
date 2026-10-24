@@ -4,7 +4,9 @@ import XCTest
 extension XCUIApplication {
     static func tably() -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments += ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launchArguments += [
+            "-AppleLanguages", "(en)", "-AppleLocale", "en_US", "-tably.terms.accepted", "YES",
+        ]
         if let tint = ProcessInfo.processInfo.environment["TABLY_TINT"] {
             app.launchArguments += ["-tably.settings.tint", tint]
         }

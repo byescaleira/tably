@@ -9,6 +9,7 @@ import SwiftUI
 
 struct RouteScreen: View {
     @Environment(SessionModel.self) private var session
+    @Environment(TablyNavigation.self) private var navigation
     @Environment(LibraryState.self) private var library: LibraryState?
     @Environment(VoiceLibrary.self) private var voices
     @Environment(\.featureFlags) private var flags
@@ -33,7 +34,7 @@ struct RouteScreen: View {
                 ContentModel(
                     reference: reference, repositories: session.repositories,
                     isTranslationOn: { [flags] in flags?.isOn(.translation) != false },
-                    session: session, library: library,
+                    session: session, library: library, terms: navigation.terms,
                     summarizer: summarizer,
                     previewOwner: Self.previewOwner)
             ) {
@@ -42,7 +43,7 @@ struct RouteScreen: View {
         case .person(let username):
             ModelHost(
                 PersonModel(
-                    username: username, repositories: session.repositories,
+                    username: username, repositories: session.repositories, library: library,
                     isOwnProfile: username == session.account?.person.username)
             ) {
                 PersonScreen()

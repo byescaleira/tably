@@ -12,6 +12,7 @@ public final class FeedModel {
 
     public static let orders: [FeedQuery.Order] = [.relevant, .new]
     public static let prefetchDistance = 5
+    public static let skippedPagesLimit = 3
     public static let staleInterval: TimeInterval = 600
     static let orderKey = "tably.feed.order"
 
@@ -37,11 +38,14 @@ public final class FeedModel {
     @ObservationIgnored private var isRefreshing = false
     @ObservationIgnored private var loadedGeneration: Int?
 
+    @ObservationIgnored private let library: LibraryState?
+
     public init(
-        repositories: Repositories, defaults: UserDefaults = .standard,
-        now: @escaping @Sendable () -> Date = { .now }
+        repositories: Repositories, library: LibraryState? = nil,
+        defaults: UserDefaults = .standard, now: @escaping @Sendable () -> Date = { .now }
     ) {
         self.repositories = repositories
+        self.library = library
         self.defaults = defaults
         self.now = now
         let saved = defaults.string(forKey: Self.orderKey).flatMap(FeedQuery.Order.init(rawValue:))
@@ -50,16 +54,20 @@ public final class FeedModel {
 
     public var isLoading: Bool { phase == .loading }
 
+    public var shownPublications: [Publication] {
+        library?.visible(publications) ?? publications
+    }
+
     var currentDate: Date { now() }
 
     public var failure: TablyError? {
         if case .failed(let error) = phase, publications.isEmpty { error } else { nil }
     }
 
-    public var isEmpty: Bool { phase == .loaded && publications.isEmpty }
+    public var isEmpty: Bool { phase == .loaded && shownPublications.isEmpty && nextPage == nil }
 
     public var hasReachedEnd: Bool {
-        phase == .loaded && nextPage == nil && !publications.isEmpty
+        phase == .loaded && nextPage == nil && !shownPublications.isEmpty
     }
 
     public var suggestsRecent: Bool { hasReachedEnd && order == .relevant }
@@ -76,6 +84,11 @@ public final class FeedModel {
     }
 
     public func load() async {
+        await loadFirstPage()
+        if phase == .loaded, shownPublications.isEmpty, nextPage != nil { await loadMore() }
+    }
+
+    private func loadFirstPage() async {
         request += 1
         let current = request
         isLoadingMore = false
@@ -120,13 +133,19 @@ public final class FeedModel {
         isLoadingMore = true
         defer { if current == request { isLoadingMore = false } }
         do {
-            let next = try await repositories.publications.feed(
-                FeedQuery(order: order).next(page))
-            guard current == request else { return }
-            let known = Set(publications.map(\.id))
-            publications += Self.unique(next.items.filter { !known.contains($0.id) })
-            nextPage = next.nextPage
-            moreError = nil
+            var page = page
+            for _ in 0..<Self.skippedPagesLimit {
+                let next = try await repositories.publications.feed(
+                    FeedQuery(order: order).next(page))
+                guard current == request else { return }
+                let shown = shownPublications.count
+                let known = Set(publications.map(\.id))
+                publications += Self.unique(next.items.filter { !known.contains($0.id) })
+                nextPage = next.nextPage
+                moreError = nil
+                guard shownPublications.count == shown, let following = nextPage else { break }
+                page = following
+            }
         } catch is CancellationError {
         } catch {
             guard current == request else { return }
@@ -135,9 +154,10 @@ public final class FeedModel {
     }
 
     public func loadMoreIfNeeded(after publication: Publication) async {
+        let shown = shownPublications
         guard footerError == nil,
-            let index = publications.firstIndex(where: { $0.id == publication.id }),
-            index >= publications.count - Self.prefetchDistance
+            let index = shown.firstIndex(where: { $0.id == publication.id }),
+            index >= shown.count - Self.prefetchDistance
         else { return }
         await loadMore()
     }

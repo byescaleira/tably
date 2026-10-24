@@ -38,6 +38,7 @@ public final class ContentModel {
     public internal(set) var isPostDeleted = false
     @ObservationIgnored let session: SessionModel?
     @ObservationIgnored let library: LibraryState?
+    @ObservationIgnored let terms: ParticipationTerms?
     @ObservationIgnored var isOpenRecorded = false
     public internal(set) var restoredProgress: Double?
     public internal(set) var summaryState = SummaryState.idle
@@ -66,8 +67,10 @@ public final class ContentModel {
         isTranslationOn: @escaping @MainActor () -> Bool = { true },
         appLanguage: @escaping @Sendable () -> Locale.Language = { Locale.app.language },
         session: SessionModel? = nil, library: LibraryState? = nil,
+        terms: ParticipationTerms? = nil,
         summarizer: (any PostSummarizer)? = nil, previewOwner: String? = nil
     ) {
+        self.terms = terms
         self.reference = reference
         self.repositories = repositories
         self.now = now

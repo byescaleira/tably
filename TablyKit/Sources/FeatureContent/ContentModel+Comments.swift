@@ -57,7 +57,7 @@ extension ContentModel {
     }
 
     public func document(of row: CommentRow) -> MarkdownDocument? {
-        commentDocuments[row.id]
+        row.isBlocked ? nil : commentDocuments[row.id]
     }
 
     public var commentCount: Int {
@@ -129,13 +129,15 @@ extension ContentModel {
     ) {
         let isCollapsed = collapsed.contains(node.id)
         let hidden = isCollapsed ? node.replies.reduce(0) { $0 + $1.visibleCount } : 0
-        let author = node.content?.reference.username
+        let username = node.content?.reference.username
+        let isBlocked = username.map { library?.isBlocked($0) == true } ?? false
+        let author = isBlocked ? nil : username
         rows.append(
             CommentRow(
                 id: node.id, depth: min(depth, maximumIndent), author: author,
-                details: details(of: node.content),
+                details: isBlocked ? nil : details(of: node.content),
                 replyingTo: depth > maximumIndent ? parent : nil, isCollapsed: isCollapsed,
-                hiddenReplies: hidden))
+                hiddenReplies: hidden, isBlocked: isBlocked))
         guard !isCollapsed else { return }
         for reply in node.replies {
             append(

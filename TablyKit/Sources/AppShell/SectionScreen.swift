@@ -24,7 +24,7 @@ struct SectionScreen: View {
                 HomeScreen()
             }
         case .feed:
-            ModelHost(FeedModel(repositories: session.repositories)) {
+            ModelHost(FeedModel(repositories: session.repositories, library: library)) {
                 FeedScreen()
             }
         case .publish:

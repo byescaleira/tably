@@ -5,6 +5,7 @@ public struct PublicationLink: View {
     @Environment(\.open) private var open
     @Environment(\.navigationSection) private var section
     @Environment(LibraryState.self) private var library: LibraryState?
+    @Environment(SessionModel.self) private var session: SessionModel?
     let publication: Publication
     let summary: PublicationSummary
     var showsAuthorProfile = true
@@ -25,6 +26,16 @@ public struct PublicationLink: View {
     private var canLike: Bool { library != nil && !publication.isComment }
 
     private var isLiked: Bool { library?.isLiked(publication.reference) ?? false }
+
+    private var canModerate: Bool {
+        #if os(tvOS)
+            false
+        #else
+            library != nil && !publication.isComment
+                && publication.reference.username.lowercased()
+                    != session?.account?.person.username.lowercased()
+        #endif
+    }
 
     public var body: some View {
         Button {
@@ -47,6 +58,13 @@ public struct PublicationLink: View {
                 Button(
                     removeTitle, systemImage: "minus.circle", role: .destructive, action: onRemove)
             }
+            if canModerate {
+                Divider()
+                Button(summary.hideTitle, systemImage: "eye.slash", action: hide)
+                Button(
+                    summary.blockTitle, systemImage: "hand.raised", role: .destructive,
+                    action: block)
+            }
         }
         .accessibilityActions {
             if canLike {
@@ -58,7 +76,19 @@ public struct PublicationLink: View {
             if let removeTitle, let onRemove {
                 Button(removeTitle, action: onRemove)
             }
+            if canModerate {
+                Button(summary.hideTitle, action: hide)
+                Button(summary.blockTitle, action: block)
+            }
         }
+    }
+
+    private func hide() {
+        Task { await library?.hide(publication) }
+    }
+
+    private func block() {
+        library?.askToBlock(publication.reference.username)
     }
 
     private func toggleLike() {

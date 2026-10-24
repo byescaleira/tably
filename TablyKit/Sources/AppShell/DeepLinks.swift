@@ -35,6 +35,9 @@ struct DeepLinks: ViewModifier {
             }
         #endif
         switch DeepLink(url: url) {
+        case .route(.drafts, let section):
+            navigation.selectedSection = section
+            navigation.openDrafts()
         case .section(let section):
             navigation.selectedSection = section
         case .route(let route, let section) where route.isSheet:

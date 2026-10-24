@@ -119,7 +119,7 @@ A fase 7c do [roadmap.md](roadmap.md) faz o Tably ler o post e os comentários e
     - **O texto acompanha a leitura, como a letra no Música** (pedido do usuário em 23/10/2026): o post aparece frase a frase, a que está sendo lida fica em destaque e o texto rola sozinho para mantê-la à vista. As já lidas ficam mais apagadas, e tocar numa frase pula para ela.
     - Com Reduzir movimento, o texto pula para a frase atual em vez de rolar animado.
     - O VoiceOver lê a frase atual como valor do texto, sem anunciar cada rolagem.
-  - **Vozes:** na aba Você, na seção própria dentro da Pro, e pelo atalho do player.
+  - **Vozes:** na aba Ajustes, na seção própria dentro da Pro, e pelo atalho do player.
 - **Acessibilidade:**
   - Com o VoiceOver ligado, Ouvir avisa que vai tocar por cima e pausa quando o VoiceOver fala.
   - Os controles têm rótulos e valores.

@@ -3,7 +3,7 @@ import Foundation
 import TablyDomain
 
 extension PublishModel {
-    public var title: String { String(appLocalized: "Publish") }
+    public var title: String { String(appLocalized: "Drafts") }
 
     public var newPostTitle: String { String(appLocalized: "New Post") }
 

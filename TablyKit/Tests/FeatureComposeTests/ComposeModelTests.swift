@@ -50,6 +50,26 @@ struct ComposeModelTests {
         #expect(post.wantsDrafts)
     }
 
+    @Test func theBodyStaysMarkdownWhileTheEditorStylesIt() throws {
+        let (post, _, _, _) = try model(.newPost)
+        var typed = post.editor.text
+        typed.append(AttributedString("**forte**\r\nlinha"))
+        post.editBody(typed)
+        #expect(post.body == "**forte**\nlinha")
+        #expect(post.editor.plain == post.body)
+        #expect(post.draft().body == "**forte**\nlinha")
+    }
+
+    @Test func aShortcutLandsInTheBodyAndAsksForTheField() throws {
+        let (post, _, _, _) = try model(.newPost)
+        post.body = "Veja"
+        post.insert(.link)
+        #expect(post.body == "Veja[](https://)")
+        #expect(post.requestedFocus == .body)
+        #expect(post.shortcuts.count == 7)
+        #expect(post.title(of: .code) == String(appLocalized: "Code Block"))
+    }
+
     @Test func returnInTheTitleMovesToTheSource() throws {
         let (post, _, _, _) = try model(.newPost)
         #expect(post.initialFocus == .title)
@@ -126,7 +146,7 @@ struct ComposeModelTests {
         let second = ComposeModel(target: target, repositories: repositories)
         await second.start()
         #expect(second.body == "Rascunho em andamento")
-        #expect(second.preview != nil)
+        #expect(second.editor.plain == "Rascunho em andamento")
         await second.discard()
         #expect(second.body.isEmpty)
         #expect(await drafts.draft(for: target.draftKey) == nil)

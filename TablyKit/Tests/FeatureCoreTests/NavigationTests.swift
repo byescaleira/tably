@@ -1,4 +1,5 @@
 import Foundation
+import TablyDesignSystem
 import Testing
 
 @testable import FeatureCore
@@ -39,6 +40,20 @@ struct NavigationTests {
         navigation.close(in: .home, inspecting: true)
         navigation.close(in: .home, inspecting: true)
         #expect(navigation.inspector == nil)
+    }
+
+    @Test func draftsOpenOnceInTheCurrentTab() {
+        let navigation = TablyNavigation(terms: Self.acceptedTerms())
+        navigation.selectedSection = .feed
+        navigation.openDrafts()
+        navigation.openDrafts()
+        #expect(navigation.paths[.feed] == [.drafts])
+        navigation.fit(width: .readableColumn + .inspectorIdeal)
+        navigation.selectedSection = .home
+        navigation.openDrafts()
+        navigation.openDrafts()
+        #expect(navigation.inspector?.route == .drafts)
+        #expect(navigation.inspectorPath.isEmpty)
     }
 
     @Test func switchingTabsClosesTheInspectorOfAnotherTab() {

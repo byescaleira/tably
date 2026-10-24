@@ -1,6 +1,6 @@
 # Painel e cinco abas (fase 7b)
 
-A fase 7b do [roadmap.md](roadmap.md): o Início vira um painel pessoal, o feed ganha aba própria, e as abas passam a ser **Início · Feed · Publicar · Biblioteca · Você**, com Você em destaque e os Ajustes dentro dela. O app passa a lembrar o que a pessoa leu, curtiu e qualificou, tudo no aparelho. Os extras Pro (perfil de gosto, iCloud e resumos) entram na última etapa, atrás de flag. Usa o feed da [feed.md](feed.md), a conta da [account.md](account.md) e a participação da [participate.md](participate.md). As decisões estão em [decisions.md](decisions.md); o que falta fazer, em [backlog.md](backlog.md).
+A fase 7b do [roadmap.md](roadmap.md): o Início vira um painel pessoal, o feed ganha aba própria, e as abas passam a ser **Início · Feed · Publicar · Biblioteca · Você**, com Você em destaque e os Ajustes dentro dela. Em 24/10/2026, a pedido do usuário, as abas viraram **Início · Feed · Biblioteca · Ajustes · Busca**: Publicar saiu da barra para um botão nas barras do Início e do Feed, Você passou a se chamar Ajustes e a Busca entrou no papel de busca do sistema (seção "Abas"). O app passa a lembrar o que a pessoa leu, curtiu e qualificou, tudo no aparelho. Os extras Pro (perfil de gosto, iCloud e resumos) entram na última etapa, atrás de flag. Usa o feed da [feed.md](feed.md), a conta da [account.md](account.md) e a participação da [participate.md](participate.md). As decisões estão em [decisions.md](decisions.md); o que falta fazer, em [backlog.md](backlog.md).
 
 ## Princípios
 
@@ -8,21 +8,23 @@ A fase 7b do [roadmap.md](roadmap.md): o Início vira um painel pessoal, o feed 
 - **Curtir é grátis e não é qualificar.** Curtir guarda o post na Biblioteca e não conta para o TabNews. Qualificar continua sendo a ação do site, com tabcoins.
 - **O painel mostra só o que existe.** Cada cartão do Início aparece quando tem dado. Sem conta ou sem histórico, o painel começa pelos destaques do dia, nunca por um cartão vazio.
 - **O app só sabe o que ele viu.** A API do TabNews não lista leituras, qualificações nem o histórico do saldo. O app registra o que acontece nele, desde a instalação, e diz isso onde a pessoa poderia esperar mais.
-- **A Apple TV só lê.** Na TV há Início, Feed, Biblioteca e Você. Não há Publicar, e curtir fica no menu do post, porque é uma marca local, não participação.
+- **A Apple TV só lê.** Na TV há Início, Feed, Biblioteca, Ajustes e Busca. Não há o botão de escrever, e curtir fica no menu do post, porque é uma marca local, não participação.
 
 ## Abas
 
 | Aba | `AppSection` | Ícone | O que mostra |
 | --- | --- | --- | --- |
-| Início | `.home` | `house` | O painel (abaixo) |
-| Feed | `.feed` | `newspaper` | O feed de hoje: lista plain com a linha nova (autor e tempo em cima, título, fonte, ▲ tabcoins e comentários) e Relevantes/Recentes num menu da barra |
-| Publicar | `.publish` | `square.and.pencil` | A mesa de escrita: Novo post, rascunhos do aparelho e rascunhos no TabNews |
+| Início | `.home` | `house` | O painel (abaixo), com o botão de escrever na barra |
+| Feed | `.feed` | `newspaper` | O feed de hoje: lista plain com a linha nova (autor e tempo em cima, título, fonte, ▲ tabcoins e comentários), Relevantes/Recentes num menu da barra e o botão de escrever ao lado |
 | Biblioteca | `.library` | `books.vertical` | Curtidos, Lidos e Qualificados |
-| Você | `.account` | `person.crop.circle` (com conta, a inicial do nome em círculo) | Conta, perfil e Ajustes, com `TabRole.prominent` (iOS 27), que dá à aba o lugar separado na barra |
+| Ajustes | `.settings` | `gearshape` | O que era Você: cartão da conta (com a inicial do nome), Ajustes e Conta |
+| Busca | `.search` | `magnifyingglass` | Por enquanto, um estado vazio com a animação `search` dizendo que a busca está chegando, sem campo e sem resultado de mentira. Usa `TabRole.search`; no iPhone 17 com iOS 27 ela aparece como a última aba da mesma cápsula |
 
-- **iPad e Mac:** barra lateral adaptável (`.sidebarAdaptable`), na mesma ordem. No Mac, a janela Ajustes (⌘,) continua existindo, além da seção dentro de Você.
-- **Apple TV:** quatro abas, sem Publicar.
-- **Deep links:** `tably://home`, `tably://feed`, `tably://publish`, `tably://library` e `tably://account`. `tably://settings` passa a abrir Você, com os Ajustes à vista.
+- **Escrever:** o botão `square.and.pencil` (`WriteMenu`, no `FeatureCore`) fica na barra do Início e do Feed. Tocar abre Novo post pelo caminho de sempre (termos, depois conta, `navigation.present(.compose(.newPost), isSignedIn:)`); tocar e segurar abre o menu com Novo post e **Rascunhos**, que empilha a mesa de escrita (`Route.drafts`, a `PublishScreen` de antes) na aba atual, ou ao lado no iPad e no Mac. O VoiceOver tem a ação "Drafts" no mesmo botão.
+- **Ajustes sem destaque** (decisão de 24/10/2026): a Busca tem o papel de busca do sistema, e um segundo papel especial dividiria a barra em grupos; Ajustes fica como as outras abas, com `gearshape`, e a inicial da conta continua no cartão do topo.
+- **iPad e Mac:** barra lateral adaptável (`.sidebarAdaptable`), na mesma ordem. No Mac, a janela Ajustes (⌘,) continua existindo, além da aba.
+- **Apple TV:** as mesmas cinco abas, sem o botão de escrever.
+- **Deep links:** `tably://home`, `tably://feed`, `tably://library`, `tably://settings` (e `tably://account`, que continua valendo) e `tably://search`. `tably://publish` abre Rascunhos sobre o Início (na Apple TV, o Início).
 
 ## Mecânicas e regras
 
@@ -61,18 +63,20 @@ O banco é um SwiftData local próprio, `TablyLibrary`, separado do cache (`Tabl
 - **Offline:** tudo abre pelo cache. Um post que saiu do cache abre pela rede, e sem rede mostra o estado de post indisponível que já existe.
 - **Estados vazios:** um por escopo, com exemplo, como a receita pede. Curtidos, por exemplo: "Posts you like stay here", com um exemplo de linha e o coração.
 
-### Publicar (etapa 7b.3)
+### Publicar (etapa 7b.3), hoje Rascunhos
+
+Desde 24/10/2026 esta tela não é mais uma aba: é a rota `Route.drafts`, chamada "Drafts", aberta pelo menu do botão de escrever (Início e Feed), por `tably://publish` e pelo "See Drafts" do guia de rascunho salvo (que não empilha uma segunda cópia se ela já estiver no topo, `TablyNavigation.openDrafts()`). O conteúdo é o mesmo:
 
 - **Herói:** um cartão "Write for TabNews" com o botão **Novo post** (principal), que abre o editor (`Route.compose(.newPost)`) depois de pedir a conta. Ele sai da barra do Feed e da seção Atividade de Você (que deixa de existir) e passa a morar aqui.
 - **No aparelho:** os rascunhos locais da conta (posts novos, respostas e edições), do mais recente para o mais antigo. Cada linha mostra o título ou o começo do texto, o tipo ("Post", "Reply to @fulano", "Edit") e "Saved 5 min ago". Tocar reabre o editor no mesmo alvo; deslizar descarta, com guia.
   - Para listar, o `LocalDraft` passa a guardar a chave e o alvo (`key`, `target: ComposeTarget?`), e o `DraftStore` ganha `localDrafts()`. Só aparecem os rascunhos com chave da conta atual (ou, sem conta, os escritos sem conta); os gravados antes da 7b.3 não têm chave nem dono e ficam de fora até serem abertos pelo próprio post e salvos de novo.
-- **No TabNews:** a lista que era a `DraftsScreen` vira a seção "On TabNews" desta tela, com a mesma exclusão por guia. O guia de rascunho salvo leva a esta aba ("See Drafts"); a rota `tabNewsDrafts` continua para o link de desenvolvedor.
+- **No TabNews:** a lista que era a `DraftsScreen` vira a seção "On TabNews" desta tela, com a mesma exclusão por guia. O guia de rascunho salvo leva a esta tela ("See Drafts"); a rota `tabNewsDrafts` continua para o link de desenvolvedor.
 - **Sem conta:** o cartão diz que publicar pede conta (o botão abre Entrar e continua para o editor), e os rascunhos escritos sem conta continuam visíveis.
 - **Dicas:** o rodapé do cartão lembra que o TabNews usa Markdown e o limite do título (255).
 
-### Você (etapa 7b.1)
+### Você (etapa 7b.1), hoje Ajustes
 
-- **Ícone:** o TabNews não tem foto de perfil, então, com conta, o ícone é a inicial do nome no símbolo `<letra>.circle.fill` (letras e números do ASCII). Sem conta, `person.crop.circle`.
+- **Nome e ícone:** desde 24/10/2026 a aba se chama Ajustes e usa `gearshape`, sem destaque. O cartão da conta continua com a inicial do nome no símbolo `<letra>.circle.fill` (letras e números do ASCII), porque o TabNews não tem foto de perfil; sem conta, `person.crop.circle`.
 - **Conteúdo, de cima para baixo:**
   1. **Cartão da conta:** foto, nome, tabcoins e tabcash. Tocar abre o perfil próprio (`PersonScreen` com `isOwnProfile`, já com o rodapé do saldo logo abaixo do herói, por decisão do usuário). Sem conta, o convite para entrar ou criar conta.
   2. ~~Atividade~~: existiu na 7b.1 (Novo post e Rascunhos no TabNews) e saiu na 7b.3, quando os dois foram para a aba Publicar. As publicações e os comentários estão no perfil, que o cartão abre.
@@ -127,7 +131,7 @@ Não há loja até a fase 11, então tudo isto fica atrás da flag local e remot
    Testes: `ReadingProgressTests`, `BalanceTrendTests` e `TasteProfileTests`.
 2. **Dados** (`TablyData`): o `LibraryDatabase` com SwiftData (`TablyLibrary`) e os quatro modelos. Testes com banco em memória: poda, um registro por post e por dia, e por conta.
 3. **Navegação** (`FeatureCore`):
-   - `AppSection` com cinco casos e `role` (`.prominent` em Você);
+   - `AppSection` com cinco casos e `role` (`.search` na Busca; até 24/10/2026, `.prominent` em Você);
    - `LibraryScope` e `LibraryState.requestedScope` para o "See All" abrir a Biblioteca no escopo certo;
    - `navigation.selectedSection` para trocar de aba.
 
@@ -142,7 +146,7 @@ Não há loja até a fase 11, então tudo isto fica atrás da flag local e remot
 
    Os textos ficam nos `+Text.swift`; os testes de cada model usam fontes falsas.
 5. **Integrações:** `FeatureFlag.pro` e a captura do saldo no `SessionModel`. Swift Charts e Foundation Models são importados só nos targets que usam.
-6. **Textos:** chaves em inglês no catálogo, com as 9 traduções. Os termos fixos são "Library" (Biblioteca), "Like" (Curtir), "Publish" (Publicar) e "You" (Você).
+6. **Textos:** chaves em inglês no catálogo, com as 9 traduções. Os termos fixos são "Library" (Biblioteca), "Like" (Curtir), "Publish" (Publicar) e "You" (Você); desde 24/10/2026 a aba é "Settings" (Ajustes), e "You" ficou só como nome do cartão da conta quando ainda não há nome de usuário.
 7. **Testes de interface** (iPhone, claro e escuro+AX3):
    - as cinco abas e Você em destaque;
    - curtir e achar na Biblioteca;

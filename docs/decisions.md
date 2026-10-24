@@ -701,3 +701,18 @@ Registro das decisões que moldam o código, em ordem. Cada entrada diz o que fo
   - a recomendação de atualização também espera a folha de entrada aberta pelo onboarding;
   - a animação `launch` ganhou o jornal dentro do quadrado, que parecia um ícone vazio.
 
+
+## 24/10/2026: abas novas, escrever na barra e editor com markdown ao vivo
+
+Pedido do usuário: Publicar vira um botão da barra no Início e no Feed; as abas passam a ser Início, Feed, Biblioteca, Ajustes e Busca; Você vira Ajustes; o editor de post novo não tem prévia, o texto renderiza enquanto a pessoa digita, e a última seção traz dicas e atalhos de Markdown. Specs em [dashboard.md](dashboard.md) (abas) e [participate.md](participate.md) (editor).
+
+- **`AppSection` muda de casos:** `.publish` sai, `.account` vira `.settings` e entra `.search`. `tably://account` continua abrindo a aba (agora Ajustes) e `tably://publish` abre Rascunhos sobre o Início.
+- **Ajustes sem destaque e com `gearshape`:** a Busca usa o papel de busca do sistema (`TabRole.search`), que é a última aba; dois papéis especiais dividiriam a barra em grupos. A inicial da conta continua no cartão do topo da aba. No iPhone 17 com iOS 27 a Busca apareceu dentro da mesma cápsula, como última aba, e não separada; o papel continua certo para quando a busca tiver campo.
+- **A Busca é um placeholder honesto:** a animação nova `search` e "Search Is Coming", sem campo nem resultado; o target `FeatureSearch` já existe para receber a busca de verdade.
+- **Escrever é um menu com ação principal (`WriteMenu`, no `FeatureCore`):** tocar abre Novo post pelo mesmo caminho de termos e conta; tocar e segurar mostra Novo post e Rascunhos. A mesa de escrita virou a rota `Route.drafts` ("Drafts"), empilhada na aba atual ou ao lado no iPad e no Mac, sem duplicar quando já está no topo (`openDrafts()`). Na Apple TV o botão não existe.
+- **Editor: o texto cru é a fonte.** Mostrar o markdown formatado escondendo as marcas faria o cursor pular e tornaria impossível editar um `**` sem ver; as marcas ficam visíveis em secundário e o conteúdo ganha o desenho do leitor. O que vai para o TabNews é o `body` cru, idêntico ao que foi digitado (só `\r\n` vira `\n`).
+- **O realce é um scanner próprio, não o `MarkdownParser`:** o parser devolve árvore sem posições no texto, e reestilizar a cada tecla precisa de intervalos. `MarkdownHighlighter` reaproveita as regras de bloco do leitor e varre trechos em bytes, linear mesmo com entrada hostil.
+- **O estado do editor fica no `FeatureCore` (`MarkdownEditorState`):** `AttributedTextSelection` e as fontes são tipos do SwiftUI, e os models das features não importam SwiftUI.
+- **Atalhos valem para post, resposta e edição:** é a mesma folha. Itálico usa `*` (funciona no meio da palavra); o link deixa `https://` selecionado para colar por cima; sem cursor posto, o atalho vai para o fim do texto.
+- **Novos tokens `.editorHeight` (220) e `.editorMaxHeight` (480):** o campo cresce com o texto até 480 pt e depois rola por dentro, para o contador, o aviso de limite e os atalhos continuarem a uma rolagem de distância num post de 20.000 caracteres (sem o teto, o teste do post longo não achava o aviso e a célula desenhava o texto inteiro).
+- **Tour e guias reescritos:** "Read Today" (Início, Feed e, fora da TV, o lápis) e "Keep What's Yours" (Biblioteca, Ajustes e Busca); o guia de publicar fala do lápis e do markdown ao vivo, sem a prévia.

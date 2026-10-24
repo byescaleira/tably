@@ -117,7 +117,7 @@ public final class OnboardingModel {
         } else if canSignIn {
             String(
                 appLocalized:
-                    "Sign in to rate, comment and publish, or start reading now. You can sign in anytime from You."
+                    "Sign in to rate, comment and publish, or start reading now. You can sign in anytime from Settings."
             )
         } else {
             String(

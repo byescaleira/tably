@@ -43,9 +43,9 @@ O erro de abertura do banco troca o `ContentUnavailableView` do sistema pelo `An
 | `welcome` | `launch` | "Welcome to Tably" | "Read TabNews, the community for tech and programming, right away. No account needed." | "Get Started" |
 | `tabcoins` | `tabcoins` | "Tabcoins" | "Every post and comment has tabcoins, the score the community gives it. Yours grow when people rate what you publish." | "Continue", voltar |
 | `tabcash` | `tabcash` | "Tabcash" | "Rating someone else's post or comment costs you 2 tabcoins and earns you 1 tabcash. The author gains or loses 1 tabcoin." | "Continue", voltar |
-| `ready` | `done` | "You're Ready" | "Sign in to rate, comment and publish, or start reading now. You can sign in anytime from You." | "Start Reading"; secundário "Sign In" (fora da Apple TV e só sem conta), voltar |
+| `ready` | `done` | "You're Ready" | "Sign in to rate, comment and publish, or start reading now. You can sign in anytime from Settings." | "Start Reading"; secundário "Sign In" (fora da Apple TV e só sem conta), voltar |
 
-Na Apple TV, sem conta, o texto vira "Start reading now. Rating, commenting and publishing happen on iPhone, iPad and Mac." "Sign In" fecha o onboarding, leva para a aba Você e abre a entrada. Com conta já salva, o último passo diz "You're signed in, so you can rate, comment and publish." e só tem "Start Reading". Os valores de tabcoins e tabcash vêm do código oficial (`balance.rateContent`, já registrado na fase 7).
+Na Apple TV, sem conta, o texto vira "Start reading now. Rating, commenting and publishing happen on iPhone, iPad and Mac." "Sign In" fecha o onboarding, leva para a aba Ajustes e abre a entrada. Com conta já salva, o último passo diz "You're signed in, so you can rate, comment and publish." e só tem "Start Reading". Os valores de tabcoins e tabcash vêm do código oficial (`balance.rateContent`, já registrado na fase 7).
 
 ## 9.2 Guias do Tably
 
@@ -90,7 +90,7 @@ Os ids são estáveis: `tour`, `appearance` e `privacy` continuam, com as págin
 | Lugar | Hoje | Depois |
 | --- | --- | --- |
 | Comentários | "No comments yet" | + "Be the first to share what you think." |
-| Publicar › On TabNews | Só um texto | Seção com a animação `posts`, "Nothing on TabNews yet" e "Posts you publish show up here." |
+| Rascunhos › On TabNews | Só um texto | Seção com a animação `posts`, "Nothing on TabNews yet" e "Posts you publish show up here." |
 | Início › Destaques vazio | Só o cabeçalho | Seção com a animação `posts` e "No highlights right now" |
 | Início sem conta | Linha-convite | + o botão "What Are Tabcoins?", que abre o guia `tabcoins` |
 

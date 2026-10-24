@@ -29,12 +29,14 @@ import XCTest
             XCTAssertTrue(next.waitForExistence(timeout: 10))
             capture("tour-welcome")
             next.tap()
-            XCTAssertTrue(app.staticTexts["Read and Write"].waitForExistence(timeout: 10))
+            XCTAssertTrue(app.staticTexts["Read Today"].waitForExistence(timeout: 10))
             XCTAssertTrue(app.staticTexts["Relevant and Recent posts from TabNews."].exists)
             capture("tour-tabs")
             next.tap()
             let done = app.buttons["Done"].firstMatch
             XCTAssertTrue(done.waitForExistence(timeout: 10))
+            XCTAssertTrue(app.staticTexts["Keep What's Yours"].exists)
+            capture("tour-settings-search")
             done.tap()
             let counted = app.staticTexts.matching(
                 NSPredicate(format: "label BEGINSWITH '1 of '")

@@ -59,6 +59,10 @@ public struct PublicationSummary: Hashable, Sendable {
         isLiked ? String(appLocalized: "Unlike") : String(appLocalized: "Like")
     }
 
+    public var hideTitle: String { String(appLocalized: "Hide Post") }
+
+    public var blockTitle: String { String(appLocalized: "Block @\(author)") }
+
     public var authorProfileTitle: String {
         String(appLocalized: "View Profile of \(author)")
     }

@@ -64,6 +64,7 @@ private struct SettingsSections<Top: View, Bottom: View>: View {
         } header: {
             Text("General")
         }
+        ContentSafetySection()
         Section {
             if showGuide != nil, flags?.isOn(.guides) != false {
                 SettingsRow("Guides", symbol: "book", color: RetroColor.avocado.color) {
@@ -78,6 +79,8 @@ private struct SettingsSections<Top: View, Bottom: View>: View {
             }
         } header: {
             Text("Help")
+        } footer: {
+            Text("Tably is an independent app and isn't affiliated with TabNews.")
         }
         if flags?.isOn(.pro) == true {
             ProPreviewSection()

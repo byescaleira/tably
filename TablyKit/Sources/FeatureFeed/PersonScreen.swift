@@ -131,6 +131,26 @@ private struct PersonHero: View {
                 .tint(Color.primary)
                 .sensoryFeedback(.selection, trigger: person.scope)
             }
+            if person.canBlock {
+                ToolbarItem(placement: .primaryAction) {
+                    Menu {
+                        if person.isBlocked {
+                            Button(person.unblockTitle, systemImage: "hand.raised.slash") {
+                                Task { await person.unblock() }
+                            }
+                        } else {
+                            Button(
+                                person.blockTitle, systemImage: "hand.raised", role: .destructive
+                            ) {
+                                person.block()
+                            }
+                        }
+                    } label: {
+                        Label(person.moreTitle, systemImage: "ellipsis")
+                    }
+                    .tint(Color.primary)
+                }
+            }
         }
     }
 #endif
@@ -172,10 +192,15 @@ private struct PersonPublicationsSection: View {
             } else if person.listFailure != nil {
                 Text(person.listFailureDescription).foregroundStyle(.secondary)
                 RetryButton { await person.loadPublications() }
+            } else if person.isBlocked {
+                EmptySectionView(person.blockedListText, animation: .privacy)
+                Button(person.unblockTitle) { Task { await person.unblock() } }
+                    .font(.buttonLabel)
+                    .frame(minHeight: .rowHeight)
             } else if person.showsEmptyList {
                 EmptySectionView(person.emptyListText, animation: person.emptyListAnimation)
             } else {
-                ForEach(person.publications) { publication in
+                ForEach(person.shownPublications) { publication in
                     PublicationLink(
                         publication: publication, summary: person.summary(of: publication),
                         showsAuthorProfile: false

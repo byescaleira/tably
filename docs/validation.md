@@ -14,7 +14,7 @@ scripts/test.sh
 scripts/audit.sh
 ```
 
-- Zero warnings em iOS, macOS, visionOS e nos testes do pacote.
+- Zero warnings em iOS, macOS, tvOS, visionOS e nos testes do pacote.
 - `scripts/test.sh` usa o simulador só pelo sim-monitor (`scripts/simulator.sh acquire`, `TABLY_TEST_DESTINATION="platform=iOS Simulator,id=<udid>"`, `release`).
 - `scripts/ui-test.sh` confere o layout em telas grandes (iPad).
 - `scripts/store-test.sh` roda o `TablyStoreTests` com o test plan `StoreKit` (ver [subscription-sandbox.md](subscription-sandbox.md#storekit-local)).
@@ -32,31 +32,22 @@ Build: `____` · Data: `__/__/____`
 - [ ] iPhone físico com a build do TestFlight (Release, ambiente de produção do CloudKit).
 - [ ] Segundo aparelho assinado com a mesma conta do iCloud (iPad ou outro iPhone).
 - [ ] Mac com o app de macOS, se a versão for para o Mac.
+- [ ] Apple TV ou simulador de tvOS, se a versão for para a Apple TV.
 - [ ] Apple Vision Pro ou simulador de visionOS, se a versão for para o visionOS.
 - [ ] Cada plataforma do envio tem capturas reais dela (ver [app-store/media/README.md](app-store/media/README.md)).
 
-### CloudKit em dois aparelhos
+### CloudKit e leitura sem rede
 
-- [ ] Schema publicado em Production pelo usuário no CloudKit Console.
-- [ ] Criar no aparelho A e ver chegar no B; editar no B e ver voltar no A.
-- [ ] Excluir num aparelho e conferir que some no outro.
-- [ ] Offline num aparelho: criar e editar, reconectar e conferir que nada se perde nem duplica.
-- [ ] Conflito: editar o mesmo item nos dois aparelhos sem rede e reconectar; o resultado é previsível.
-- [ ] Duas janelas no iPad (e no Mac) mostram a mesma mudança.
-- [ ] Conta do iCloud desligada ou cheia: o app continua funcionando com o banco local.
-
-### Backup e exportação
-
-- [ ] Exportar os dados (JSON) e abrir o arquivo: tudo presente e legível.
-- [ ] Apagar tudo, importar o backup e conferir contagens e totais.
-- [ ] Importar num segundo aparelho com iCloud e ver os registros chegarem ao primeiro.
-- [ ] Exportar continua livre sem assinatura e na tela de atualização obrigatória.
+- [ ] Schema do banco público (flags e versões) publicado em Production pelo usuário no CloudKit Console.
+- [ ] Modo avião: o feed e os posts já abertos aparecem do cache, com o chip "Sem conexão".
+- [ ] Sincronização entre aparelhos, backup e exportação voltam com os salvos da fase 11 (`backlog.md`).
 
 ### Interface por plataforma
 
-- [ ] iPhone retrato e paisagem: criar, editar e excluir em cada editor.
-- [ ] iPad: barra lateral, inspetor, Split View e Stage Manager; rotação com editor aberto.
+- [ ] iPhone retrato e paisagem: abrir o feed, um post com comentários e um perfil, e girar com o post aberto.
+- [ ] iPad: barra lateral, post ao lado do feed, Split View e Stage Manager; rotação com o post aberto.
 - [ ] Mac: janela redimensionada, Ajustes em janela própria, atalhos de teclado e menus.
+- [ ] Apple TV: foco pelo controle remoto em todas as telas, ícone em camadas com profundidade ao focar, Top Shelf, menus de contexto no lugar dos gestos de deslizar.
 - [ ] visionOS: ornamentos, profundidade e alvos de toque.
 - [ ] Tema claro e escuro, cada cor de destaque e os 10 idiomas (textos longos em alemão e russo, sem corte).
 - [ ] Estados vazios com exemplo e guia; erros com mensagem e saída.
@@ -92,7 +83,7 @@ Detalhes em [force-update.md](force-update.md#como-testar).
 
 - [ ] Política `AppRelease` com a mínima acima da build instalada bloqueia o app ao abrir.
 - [ ] Modo avião e reabrir: continua bloqueado (vale o cache).
-- [ ] **Export Data** funciona na tela de bloqueio; **Update** abre a página do app na App Store.
+- [ ] **Update** abre a página do app na App Store (o **Export Data** volta com os salvos da fase 11).
 - [ ] Baixar a mínima no admin e voltar ao primeiro plano depois de 1 minuto: o bloqueio sai.
 - [ ] Só a recomendada acima: o aviso aparece uma única vez para aquela versão.
 - [ ] Política final em Production deixa a build da revisão em `current`.

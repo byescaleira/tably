@@ -1,0 +1,9 @@
+{
+  "error_id": "6a7b8c9d-0e1f-4a2b-8c3d-4e5f60718293",
+  "request_id": "3a2b1c0d-9e8f-4b7a-8c6d-5e4f3a2b1c0d",
+  "name": "ForbiddenError",
+  "message": "Não é possível publicar porque há outras publicações mal avaliadas que ainda não foram excluídas.",
+  "action": "Exclua seus conteúdos mais recentes que estiverem classificados como não relevantes.",
+  "status_code": 403,
+  "error_location_code": "MODEL:CONTENT:CREDIT_OR_DEBIT_TABCOINS:NEGATIVE_USER_EARNINGS"
+}

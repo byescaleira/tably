@@ -26,6 +26,26 @@
             skipped = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
+               BlueprintIdentifier = "TablyAPITests"
+               BuildableName = "TablyAPITests"
+               BlueprintName = "TablyAPITests"
+               ReferencedContainer = "container:TablyKit">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "TablyMarkdownTests"
+               BuildableName = "TablyMarkdownTests"
+               BlueprintName = "TablyMarkdownTests"
+               ReferencedContainer = "container:TablyKit">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
                BlueprintIdentifier = "TablyDataTests"
                BuildableName = "TablyDataTests"
                BlueprintName = "TablyDataTests"
@@ -76,6 +96,36 @@
             skipped = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
+               BlueprintIdentifier = "FeatureAccountTests"
+               BuildableName = "FeatureAccountTests"
+               BlueprintName = "FeatureAccountTests"
+               ReferencedContainer = "container:TablyKit">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "FeatureComposeTests"
+               BuildableName = "FeatureComposeTests"
+               BlueprintName = "FeatureComposeTests"
+               ReferencedContainer = "container:TablyKit">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "FeatureContentTests"
+               BuildableName = "FeatureContentTests"
+               BlueprintName = "FeatureContentTests"
+               ReferencedContainer = "container:TablyKit">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
                BlueprintIdentifier = "FeatureHomeTests"
                BuildableName = "FeatureHomeTests"
                BlueprintName = "FeatureHomeTests"
@@ -86,9 +136,69 @@
             skipped = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
+               BlueprintIdentifier = "FeatureLibraryTests"
+               BuildableName = "FeatureLibraryTests"
+               BlueprintName = "FeatureLibraryTests"
+               ReferencedContainer = "container:TablyKit">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "FeatureListenTests"
+               BuildableName = "FeatureListenTests"
+               BlueprintName = "FeatureListenTests"
+               ReferencedContainer = "container:TablyKit">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "FeatureFeedTests"
+               BuildableName = "FeatureFeedTests"
+               BlueprintName = "FeatureFeedTests"
+               ReferencedContainer = "container:TablyKit">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
                BlueprintIdentifier = "FeatureSettingsTests"
                BuildableName = "FeatureSettingsTests"
                BlueprintName = "FeatureSettingsTests"
+               ReferencedContainer = "container:TablyKit">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "FeatureSourcesTests"
+               BuildableName = "FeatureSourcesTests"
+               BlueprintName = "FeatureSourcesTests"
+               ReferencedContainer = "container:TablyKit">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "FeatureSearchTests"
+               BuildableName = "FeatureSearchTests"
+               BlueprintName = "FeatureSearchTests"
+               ReferencedContainer = "container:TablyKit">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "FeatureStoreTests"
+               BuildableName = "FeatureStoreTests"
+               BlueprintName = "FeatureStoreTests"
                ReferencedContainer = "container:TablyKit">
             </BuildableReference>
          </TestableReference>

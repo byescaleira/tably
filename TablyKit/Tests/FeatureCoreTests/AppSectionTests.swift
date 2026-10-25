@@ -1,0 +1,58 @@
+import Foundation
+import TablyData
+import TablyDomain
+import Testing
+
+@testable import FeatureCore
+
+struct NamedAccount: AccountRepository {
+    let username: String
+
+    func sessionStates() async -> AsyncStream<SessionState> {
+        AsyncStream { $0.yield(.signedIn) }
+    }
+
+    func currentAccount() async throws -> Account? {
+        Account(person: Person(id: "1", username: username))
+    }
+
+    func signIn(email: String, password: String) async throws -> Account {
+        throw TablyError.onSave
+    }
+
+    func signOut() async throws {}
+
+    func signUp(username: String, email: String, password: String) async throws {}
+
+    func activate(token: String) async throws {}
+
+    func confirmEmail(token: String) async throws {}
+
+    func requestPasswordReset(email: String) async throws {}
+
+    func resetPassword(token: String, password: String) async throws {}
+
+    func updateProfile(_ changes: ProfileChanges) async throws -> Account {
+        throw TablyError.onSave
+    }
+}
+
+@MainActor
+struct AppSectionTests {
+    @Test func searchClosesTheTabsAsTheProminentTab() {
+        #expect(AppSection.tabs == [.home, .feed, .library, .settings, .search])
+        #expect(AppSection.search.role == .prominent)
+        #expect(AppSection.settings.role == nil)
+        #expect(AppSection.settings.systemImage == "gearshape")
+    }
+
+    @Test(arguments: [("filipe", "f.circle.fill"), ("9lives", "9.circle.fill")])
+    func theAccountTabShowsTheInitial(username: String, symbol: String) async throws {
+        var repositories = try TablyDatabase.open(inMemory: true).repositories
+        repositories.account = NamedAccount(username: username)
+        let session = SessionModel(repositories: repositories)
+        #expect(session.accountSymbol == "person.crop.circle")
+        await session.apply(.signedIn)
+        #expect(session.accountSymbol == symbol)
+    }
+}

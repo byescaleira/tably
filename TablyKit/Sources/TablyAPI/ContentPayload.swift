@@ -1,0 +1,24 @@
+import Foundation
+
+public struct ContentPayload: Decodable, Equatable, Sendable {
+    public let id: String?
+    public let ownerId: String?
+    public let parentId: String?
+    public let slug: String?
+    public let title: String?
+    public let body: String?
+    public let status: ContentStatus?
+    public let type: ContentKind?
+    public let sourceUrl: String?
+    public let createdAt: Date?
+    public let updatedAt: Date?
+    public let publishedAt: Date?
+    public let deletedAt: Date?
+    public let ownerUsername: String?
+    public let tabcoins: Int?
+    public let tabcoinsCredit: Int?
+    public let tabcoinsDebit: Int?
+    public let childrenDeepCount: Int?
+    public let tabcash: Int?
+    public let children: [ContentPayload]?
+}

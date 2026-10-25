@@ -1,7 +1,7 @@
-import AppIntents
 import AppShell
 import FeatureCore
 import FeatureSettings
+import FeatureStore
 import Observation
 import SwiftUI
 import TablyData
@@ -12,30 +12,37 @@ struct TablyApp: App {
     @State private var bootstrap: TablyBootstrap
 
     init() {
-        #if DEBUG && !targetEnvironment(simulator)
-            if CommandLine.arguments.contains("-TablyInitializeCloudSchema") {
-                TablyDatabase.initializeCloudSchema()
-            }
-        #endif
         let settings = SettingsModel()
         _settings = State(initialValue: settings)
         _bootstrap = State(initialValue: TablyBootstrap())
-        NewItemIntent.open = { TablyServices.shared.pendingURL = $0 }
+        #if targetEnvironment(simulator)
+            TablyTips.configure(cloudContainer: nil)
+        #else
+            TablyTips.configure(cloudContainer: "iCloud.tably")
+        #endif
     }
 
     var body: some Scene {
-        WindowGroup {
+        WindowGroup(id: TablyScene.main) {
             TablyRootView()
                 .environment(bootstrap)
                 .environment(bootstrap.update)
+                .environment(bootstrap.store)
                 .featureFlags(bootstrap.flags)
                 .tablySettings(settings)
         }
         #if os(macOS)
+            .defaultSize(width: 1200, height: 800)
+            .windowResizability(.contentMinSize)
+        #endif
+        #if !os(tvOS)
+            .commands { TablyCommands() }
+        #endif
+        #if os(macOS)
             Settings {
                 TablySettingsWindow()
                     .environment(bootstrap.update)
-                    .environment(bootstrap.export)
+                    .environment(bootstrap.store)
                     .featureFlags(bootstrap.flags)
                     .tablySettings(settings)
             }
@@ -46,9 +53,10 @@ struct TablyApp: App {
 @MainActor @Observable
 private final class TablyBootstrap {
     private(set) var database: TablyDatabase?
-    private(set) var export: DataExportModel?
     private(set) var error: String?
+    @ObservationIgnored private var isStoreStarted = false
     let flags: FeatureFlags
+    let store = StoreModel()
     let update: AppUpdateModel
     let hold: UpdateHoldModel
 
@@ -63,26 +71,30 @@ private final class TablyBootstrap {
         hold = UpdateHoldModel(update: update)
     }
 
+    private func syncsLibrary() async -> Bool {
+        #if targetEnvironment(simulator)
+            false
+        #else
+            await ProRule.isPro(isEnforced: flags.isOn(.pro))
+        #endif
+    }
+
     func prepare() async {
         guard database == nil else { return }
         error = nil
+        if !isStoreStarted {
+            isStoreStarted = true
+            Task { [store] in await store.start() }
+        }
         if update.isRequired {
             await update.refresh(force: true)
         } else {
             Task { await update.refresh() }
         }
         do {
-            let database = try await TablyServices.shared.database(
-                cloudSync: TablyServices.launchCloudSync && !update.isRequired)
-            self.database = database
-            export = DataExportModel(repositories: database.repositories)
+            database = try await TablyServices.shared.database(syncsLibrary: await syncsLibrary())
             Task { await flags.refresh() }
             await hold.attach([])
-            #if DEBUG
-                if UserDefaults.standard.bool(forKey: "tably.developer.showcase") {
-                    try? await ShowcaseData.seed(database.repositories)
-                }
-            #endif
         } catch {
             self.error = error.localizedDescription
         }
@@ -97,7 +109,7 @@ private final class TablyBootstrap {
             if update.isRequired {
                 UpdateRequiredScreen()
             } else {
-                NavigationStack { SettingsScreen() }
+                NavigationStack { SettingsScreen() }.modifier(StandaloneProAccess())
             }
         }
     }
@@ -115,20 +127,11 @@ private struct TablyRootView: View {
         Group {
             if update.isRequired {
                 UpdateRequiredScreen()
-                    .environment(bootstrap.export)
                     .transition(.opacity)
             } else if let window {
                 MainScreen().tablyWindow(window).environment(launch)
             } else if let error = bootstrap.error {
-                ContentUnavailableView {
-                    Label(
-                        "Couldn't open Tably",
-                        systemImage: "externaldrive.badge.exclamationmark")
-                } description: {
-                    Text(error)
-                } actions: {
-                    Button("Try Again") { attempt += 1 }
-                }
+                LaunchFailureScreen(message: error) { attempt += 1 }
             } else {
                 SplashScreen(progress: launch.fraction, status: launch.status)
             }
@@ -149,17 +152,5 @@ private struct TablyRootView: View {
                 launch.finish(.database)
             }
         }
-    }
-}
-
-struct TablyShortcuts: AppShortcutsProvider {
-    static var appShortcuts: [AppShortcut] {
-        AppShortcut(
-            intent: NewItemIntent(),
-            phrases: [
-                "Add an item in \(.applicationName)",
-                "Create an item in \(.applicationName)",
-            ],
-            shortTitle: "New Item", systemImageName: "plus.circle")
     }
 }

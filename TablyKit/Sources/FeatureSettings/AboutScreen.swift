@@ -13,7 +13,9 @@ private struct AboutPage: View {
         SettingsPage("About Tably") {
             AboutHeroSection()
             AboutValuesSection()
-            AboutShareSection()
+            #if !os(tvOS)
+                AboutShareSection()
+            #endif
             AboutLinksSection()
             AboutCreditsSection()
         }
@@ -39,6 +41,10 @@ private struct AboutHeroSection: View {
                         .foregroundStyle(.secondary)
                         .monospacedDigit()
                 }
+                Text("An independent app. It isn't made by or affiliated with TabNews.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
             }
             .frame(maxWidth: .infinity)
             .padding(.vertical, .spaceM)

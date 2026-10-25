@@ -229,17 +229,6 @@ def dot(color, diameter, opacity=100):
 # --- Animations ------------------------------------------------------------------------------
 
 
-def backup():
-    cloud = icon("icloud.fill", "teal", 84, (150, 84), delay=0, scale=breathe(40, 2, step=45))
-    arrow = icon("arrow.up", "ink", 26, move([(40, (150, 112)), (80, (150, 76))]), alpha=45,
-                 opacity=anim([(40, 0), (50, 100), (76, 100), (88, 0)]))
-    drive = icon("externaldrive.fill", "tint", 44, (236, 128), delay=26)
-    drive["ks"]["s"] = appear(26, overshoot=110, start=40)
-    check = icon("checkmark.circle.fill", "olive", 30, (88, 128), delay=84)
-    check["ks"]["s"] = appear(84, overshoot=116, start=40)
-    return [cloud, arrow, drive, check]
-
-
 def done():
     check = icon("checkmark.circle.fill", "olive", 96, (160, 90), delay=0)
     check["ks"]["s"] = appear(0, 34, overshoot=110, start=40)
@@ -272,7 +261,8 @@ def launch():
                        opacity=anim([(0, 0), (30, 100), (90, 100), (120, 0), (END, 0)]))
     spark_left = icon("sparkles", "ink", 26, (70, 126), alpha=45, scale=breathe(0, -20, step=75),
                       opacity=anim([(0, 100), (40, 100), (70, 0), (110, 0), (END, 100)]))
-    return [spark_left, star, card, spark_right]
+    paper = icon("newspaper.fill", "paper", 38, float_y(150, 92, 5, step=75), scale=breathe(0, 3, step=75))
+    return [spark_left, star, card, paper, spark_right]
 
 def privacy():
     shield = icon("lock.shield.fill", "tint", 88, (130, 90), delay=0)
@@ -282,26 +272,150 @@ def privacy():
     return [shield, face]
 
 
-def widgets():
-    phone = icon("iphone", "ink", 100, (96, 90), delay=0, alpha=35)
-    layers = [phone]
-    for index, (name, x, y, width, height) in enumerate([("tint", 190, 60, 56, 56), ("olive", 262, 60, 56, 56), ("mustard", 226, 128, 128, 44)]):
-        delay = 20 + index * 12
-        layers.append(layer(name, [group([rect((width, height), 12), fill(name), transform()])], position=(x, y),
-                            scale=appear(delay, overshoot=108, start=40), opacity=fade(delay)))
-    lock = icon("lock.fill", "ink", 28, (96, 92), delay=72, alpha=55)
-    lock["ks"]["s"] = appear(72, overshoot=116, start=40)
-    return layers + [lock]
+def conversation():
+    left = icon("bubble.left.fill", "tint", 72, float_y(118, 84, 4, start=40, step=60), delay=0)
+    left["ks"]["s"] = appear(0, 30, overshoot=108, start=40)
+    right = icon("bubble.right.fill", "denim", 58, float_y(214, 104, 4, start=60, step=60), delay=18)
+    right["ks"]["s"] = appear(18, 30, overshoot=110, start=40)
+    dots = icon("ellipsis", "paper", 10, (118, 78), alpha=100,
+                opacity=anim([(30, 0), (44, 100), (100, 100), (112, 40), (124, 100)]))
+    return [left, right, dots]
 
+
+def posts():
+    page = icon("doc.text.fill", "tint", 84, float_y(150, 90, 4, start=40, step=60), delay=0)
+    page["ks"]["s"] = appear(0, 30, overshoot=106, start=50)
+    spark = icon("sparkles", "mustard", 36, (222, 52), delay=30)
+    spark["ks"]["s"] = appear(30, 26, overshoot=120, start=40)
+    pencil = icon("pencil", "ink", 32, (92, 128), delay=44, alpha=55, rotation=settle(44, [-10, 4]))
+    return [page, spark, pencil]
+
+
+def account():
+    person = icon("person.crop.circle.fill", "tint", 88, float_y(140, 90, 4, start=40, step=60), delay=0)
+    person["ks"]["s"] = appear(0, 32, overshoot=106, start=50)
+    vote = icon("arrow.up.circle.fill", "olive", 40, (232, 56), delay=26)
+    vote["ks"]["s"] = appear(26, overshoot=114, start=40)
+    reply = icon("bubble.left.fill", "denim", 40, (238, 124), delay=40)
+    reply["ks"]["s"] = appear(40, overshoot=112, start=40)
+    pencil = icon("pencil", "ink", 30, (64, 128), delay=54, alpha=55, rotation=settle(54, [-10, 4]))
+    return [person, vote, reply, pencil]
+
+
+def voices():
+    phones = icon("headphones", "tint", 84, float_y(136, 90, 4, start=40, step=60), delay=0)
+    phones["ks"]["s"] = appear(0, 32, overshoot=106, start=50)
+    wave = icon("waveform", "olive", 44, (238, 60), delay=26, scale=breathe(60, 6, step=30))
+    wave["ks"]["s"] = appear(26, overshoot=114, start=40)
+    quote = icon("quote.bubble.fill", "denim", 38, (242, 126), delay=40)
+    quote["ks"]["s"] = appear(40, overshoot=112, start=40)
+    spark = icon("sparkles", "ink", 28, (60, 128), delay=54, alpha=55)
+    spark["ks"]["s"] = appear(54, overshoot=118, start=40)
+    return [phones, wave, quote, spark]
+
+
+def tabcoins():
+    up = icon("arrowtriangle.up.circle.fill", "tint", 84, float_y(132, 88, 4, start=60, step=60), delay=0)
+    up["ks"]["s"] = appear(0, 32, overshoot=108, start=50)
+    down = icon("arrowtriangle.down.circle.fill", "ink", 34, (236, 128), delay=34, alpha=35)
+    down["ks"]["s"] = appear(34, overshoot=112, start=40)
+    layers = [up, down]
+    for index, x in enumerate([212, 240, 268]):
+        delay = 22 + index * 10
+        coin = icon("circle.fill", "mustard", 22, move([(delay, (x, 74)), (delay + 26, (x, 56 - index * 8))]),
+                    opacity=anim([(delay, 0), (delay + 10, 100)]))
+        coin["ks"]["s"] = appear(delay, 20, overshoot=120, start=30)
+        layers.append(coin)
+    spark = icon("sparkles", "mustard", 28, (70, 52), delay=60)
+    spark["ks"]["s"] = appear(60, overshoot=120, start=40)
+    return layers + [spark]
+
+
+def tabcash():
+    spent = anim([(0, 0), (10, 100), (50, 100), (64, 40)])
+    first = icon("circle.fill", "mustard", 34, (78, 76), opacity=spent)
+    first["ks"]["s"] = appear(0, 24, overshoot=112, start=40)
+    second = icon("circle.fill", "mustard", 34, (96, 108), opacity=anim([(6, 0), (16, 100), (50, 100), (64, 40)]))
+    second["ks"]["s"] = appear(6, 24, overshoot=112, start=40)
+    arrow = icon("arrow.right", "ink", 30, move([(24, (140, 92)), (50, (160, 92))]), alpha=40,
+                 opacity=anim([(24, 0), (38, 100)]))
+    gift = icon("gift.fill", "tint", 80, float_y(236, 90, 4, start=96, step=60), delay=56)
+    gift["ks"]["s"] = appear(56, 32, overshoot=112, start=40)
+    spark = icon("sparkles", "mustard", 30, (284, 46), delay=80)
+    spark["ks"]["s"] = appear(80, overshoot=120, start=40)
+    return [first, second, arrow, gift, spark]
+
+
+def offline():
+    cloud = icon("icloud.fill", "denim", 84, float_y(142, 90, 4, start=40, step=60), delay=0)
+    cloud["ks"]["s"] = appear(0, 30, overshoot=106, start=50)
+    wifi = icon("wifi.slash", "ink", 40, (240, 116), delay=28, alpha=55)
+    wifi["ks"]["s"] = appear(28, overshoot=114, start=40)
+    return [cloud, wifi]
+
+
+def trouble():
+    sign = icon("exclamationmark.triangle.fill", "mustard", 80, (138, 88), delay=0,
+                rotation=settle(10, [-6, 4, -2]))
+    sign["ks"]["s"] = appear(0, 30, overshoot=110, start=50)
+    retry = icon("arrow.clockwise", "tint", 40, (240, 112), delay=34,
+                 rotation=anim([(40, 0), (100, 360)]))
+    retry["ks"]["s"] = appear(34, overshoot=114, start=40)
+    return [sign, retry]
+
+
+def block():
+    hand = icon("hand.raised.fill", "tint", 84, (130, 90), delay=0)
+    hand["ks"]["s"] = appear(0, 30, overshoot=110, start=50)
+    person = icon("person.crop.circle.badge.xmark", "ink", 44, (240, 70), delay=26, alpha=55)
+    person["ks"]["s"] = appear(26, overshoot=112, start=40)
+    hidden = icon("eye.slash.fill", "denim", 34, (244, 128), delay=42)
+    hidden["ks"]["s"] = appear(42, overshoot=114, start=40)
+    return [hand, person, hidden]
+
+
+def search():
+    glass = icon("magnifyingglass", "tint", 84, float_y(132, 90, 4, start=40, step=60), delay=0,
+                 rotation=settle(10, [-8, 4]))
+    glass["ks"]["s"] = appear(0, 32, overshoot=106, start=50)
+    paper = icon("newspaper.fill", "denim", 42, (236, 64), delay=26)
+    paper["ks"]["s"] = appear(26, overshoot=112, start=40)
+    person = icon("person.fill", "olive", 36, (240, 126), delay=40)
+    person["ks"]["s"] = appear(40, overshoot=114, start=40)
+    spark = icon("sparkles", "mustard", 28, (62, 52), delay=54)
+    spark["ks"]["s"] = appear(54, overshoot=120, start=40)
+    return [glass, paper, person, spark]
+
+
+def pro():
+    crown = icon("crown.fill", "mustard", 84, float_y(140, 90, 4, start=40, step=60), delay=0,
+                 rotation=settle(10, [-6, 3]))
+    crown["ks"]["s"] = appear(0, 32, overshoot=108, start=50)
+    saved = icon("bookmark.fill", "tint", 40, (240, 62), delay=26)
+    saved["ks"]["s"] = appear(26, overshoot=114, start=40)
+    cloud = icon("icloud.fill", "denim", 40, (244, 126), delay=40)
+    cloud["ks"]["s"] = appear(40, overshoot=112, start=40)
+    spark = icon("sparkles", "mustard", 30, (60, 52), delay=54)
+    spark["ks"]["s"] = appear(54, overshoot=120, start=40)
+    return [crown, saved, cloud, spark]
 
 
 ANIMATIONS = {
-    "backup": backup,
+    "account": account,
+    "block": block,
+    "conversation": conversation,
+    "posts": posts,
     "done": done,
     "editor": editor,
     "launch": launch,
+    "offline": offline,
     "privacy": privacy,
-    "widgets": widgets,
+    "pro": pro,
+    "search": search,
+    "tabcash": tabcash,
+    "tabcoins": tabcoins,
+    "trouble": trouble,
+    "voices": voices,
 }
 
 

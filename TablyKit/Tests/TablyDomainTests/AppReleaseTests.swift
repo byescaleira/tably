@@ -108,4 +108,20 @@ struct AppReleaseTests {
         try Data("not json".utf8).write(to: directory.appending(path: AppReleaseStore.fileName))
         #expect(store.read() == AppReleaseCache())
     }
+
+    @Test func platformsMatchCloudKitRecordNames() {
+        #expect(AppPlatform.allCases.map(\.rawValue) == ["ios", "macos", "tvos", "visionos"])
+    }
+
+    @Test func currentPlatformOnTheTestHost() {
+        #if os(macOS)
+            #expect(AppPlatform.current == .macos)
+        #elseif os(tvOS)
+            #expect(AppPlatform.current == .tvos)
+        #elseif os(visionOS)
+            #expect(AppPlatform.current == .visionos)
+        #else
+            #expect(AppPlatform.current == .ios)
+        #endif
+    }
 }

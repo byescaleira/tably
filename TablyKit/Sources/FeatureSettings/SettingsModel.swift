@@ -22,7 +22,12 @@ public final class SettingsModel {
             languageSetting.language = language
         }
     }
-    public let appIcon = AppIcon.standard
+    public private(set) var appIcon: AppIcon
+    public var readingTheme: ReadingTheme {
+        didSet { defaults.set(readingTheme.rawValue, forKey: Key.readingTheme) }
+    }
+    public var isProActive = true
+    public var isConfirmingTasteReset = false
     public let info: AppInfo
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private let languageSetting: LanguageSetting
@@ -41,14 +46,53 @@ public final class SettingsModel {
         appearance =
             defaults.string(forKey: Key.appearance).flatMap(Appearance.init(rawValue:)) ?? .system
         tint = defaults.string(forKey: Key.tint) ?? RetroColor.default.hex
+        readingTheme =
+            defaults.string(forKey: Key.readingTheme).flatMap(ReadingTheme.init(rawValue:))
+            ?? .standard
+        appIcon = AppIcon(assetName: AppIconSwitcher.current)
+    }
+
+    public var effectiveTint: String {
+        ProColor(hex: tint) != nil && !isProActive ? RetroColor.default.hex : tint
+    }
+
+    public var effectiveReadingTheme: ReadingTheme {
+        readingTheme.isPro && !isProActive ? .standard : readingTheme
+    }
+
+    public func setIcon(_ icon: AppIcon) async {
+        guard icon != appIcon else { return }
+        if await AppIconSwitcher.set(icon.assetName) { appIcon = icon }
+    }
+
+    public func dropProStyle() async {
+        guard !isProActive, appIcon.isPro else { return }
+        await setIcon(.standard)
     }
 
     public var locale: Locale { languageSetting.locale }
+
+    public var tasteResetTitle: String { String(appLocalized: "Reset Your Taste Profile?") }
+
+    public var tasteResetMessage: String {
+        String(
+            appLocalized: "For You starts over from what you do from now on. Your Library stays.")
+    }
+
+    public func confirmTasteReset() {
+        isConfirmingTasteReset = true
+    }
+
+    public func resetTaste(at date: Date = .now) {
+        defaults.set(date, forKey: TasteProfile.resetKey)
+        isConfirmingTasteReset = false
+    }
 
     private enum Key {
         static let appearance = "tably.settings.appearance"
         static let language = "tably.settings.language"
         static let systemLanguages = "AppleLanguages"
         static let tint = "tably.settings.tint"
+        static let readingTheme = "tably.settings.readingTheme"
     }
 }

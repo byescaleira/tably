@@ -1,6 +1,6 @@
 # Tably
 
-App SwiftUI para iOS, iPadOS, macOS e visionOS 27, com SwiftData local e sincronização CloudKit em aparelhos assinados. Criado com o template do plugin `apple-sdd`.
+Cliente nativo do TabNews para iOS, iPadOS, macOS, tvOS e visionOS 27: feed, posts em markdown, comentários e perfis, com cache local para ler sem rede. Criado com o template do plugin `apple-sdd`.
 
 - [Arquitetura](docs/architecture.md)
 - [Design system](docs/design-system.md)
@@ -27,4 +27,4 @@ scripts/ui-test.sh
 scripts/audit.sh
 ```
 
-O simulador usa o banco local com CloudKit desligado. Nos aparelhos, o app usa o container `iCloud.tably`.
+O app lê o TabNews (`tabnews.com.br`) e guarda um cache local em SwiftData. O container `iCloud.tably` só serve o banco público das flags e das versões mínimas.

@@ -1,0 +1,9 @@
+{
+  "error_id": "5f607182-93a4-4b5c-8d6e-7f8091a2b3c4",
+  "request_id": "4b3a2918-0716-4e5d-8c7b-6a5f4e3d2c1b",
+  "name": "UnprocessableEntityError",
+  "message": "Você não pode realizar esta operação em conteúdos de sua própria autoria.",
+  "action": "Realize esta operação em conteúdos de outros usuários.",
+  "status_code": 422,
+  "error_location_code": "CONTROLLER:CONTENT:TABCOINS:OWN_CONTENT"
+}

@@ -5,14 +5,25 @@ final class LaunchTests: XCTestCase {
         continueAfterFailure = false
     }
 
-    @MainActor func testLaunchShowsHomeAndOpensSettings() {
+    @MainActor func testLaunchShowsTheTabsAndSettingsHoldTheAccount() {
         let app = XCUIApplication.tably()
         app.launch()
         XCTAssertTrue(app.waitForSections())
         XCTAssertTrue(app.buttons["Home"].firstMatch.exists)
         capture(app, "home")
-        XCTAssertTrue(app.openSettings())
-        capture(app, "settings")
+        #if !os(tvOS)
+            XCTAssertTrue(app.openSection("Feed"))
+            capture(app, "feed")
+            XCTAssertTrue(app.openSection("Search"))
+            XCTAssertTrue(app.staticTexts["Search Is Coming"].waitForExistence(timeout: 10))
+            capture(app, "search")
+            XCTAssertTrue(app.openSection("Settings"))
+            let appearance = app.buttons.matching(
+                NSPredicate(format: "label BEGINSWITH 'Appearance'")
+            ).firstMatch
+            XCTAssertTrue(app.reveal(appearance))
+            capture(app, "settings")
+        #endif
     }
 
     @MainActor private func capture(_ app: XCUIApplication, _ name: String) {

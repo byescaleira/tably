@@ -79,7 +79,7 @@ private struct ThemeCanvasRow: View {
                 Text(row.title).font(.rowTitle).lineLimit(1)
                 Spacer(minLength: 0)
             }
-            ProgressView(value: row.fraction).tint(appTint)
+            ProgressBar(value: row.fraction, color: appTint)
             Text(row.detail).font(.rowDetail).foregroundStyle(.secondary)
         }
     }
@@ -91,7 +91,7 @@ private struct ThemeCanvasTabBar: View {
     var body: some View {
         HStack(spacing: .spaceS) {
             HStack(spacing: .spaceM) {
-                ForEach(AppSection.allCases) { section in
+                ForEach(AppSection.tabs) { section in
                     Image(systemName: section.systemImage)
                         .foregroundStyle(section == .home ? appTint : Color.secondary)
                 }

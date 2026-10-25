@@ -3,6 +3,7 @@ import SwiftUI
 
 struct DeepLinks: ViewModifier {
     @Environment(TablyNavigation.self) private var navigation
+    @Environment(SessionModel.self) private var session
 
     func body(content: Content) -> some View {
         content
@@ -27,9 +28,23 @@ struct DeepLinks: ViewModifier {
 
     private func handle(_ url: URL) {
         guard DeepLink.handles(url) else { return }
+        #if DEBUG
+            if url.host() == "developer", url.lastPathComponent == "tv-sign-in" {
+                session.previewTransfer()
+                return
+            }
+        #endif
         switch DeepLink(url: url) {
+        case .route(.drafts, let section):
+            navigation.selectedSection = section
+            navigation.openDrafts()
         case .section(let section):
             navigation.selectedSection = section
+        case .route(let route, let section) where route.isSheet:
+            navigation.selectedSection = section
+            #if !os(tvOS)
+                navigation.present(route)
+            #endif
         case .route(let route, let section):
             navigation.open(route, in: section)
         }

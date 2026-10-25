@@ -1,6 +1,7 @@
 export const PLATFORMS = [
   { name: 'ios', title: 'iPhone e iPad' },
   { name: 'macos', title: 'Mac' },
+  { name: 'tvos', title: 'Apple TV' },
   { name: 'visionos', title: 'Apple Vision Pro' },
 ];
 

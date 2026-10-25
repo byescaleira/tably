@@ -30,7 +30,7 @@ public struct GuidePage<Artwork: View, Content: View>: View {
     public var body: some View {
         VStack(spacing: .spaceXL) {
             VStack(spacing: .spaceS) {
-                title.font(.titleLarge)
+                title.font(.titleLarge).accessibilityAddTraits(.isHeader)
                 message.font(.body).foregroundStyle(.secondary)
             }
             .multilineTextAlignment(.center)

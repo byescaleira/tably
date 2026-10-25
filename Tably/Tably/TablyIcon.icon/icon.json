@@ -35,12 +35,37 @@
               }
             }
           ],
-          "glass": false,
-          "image-name": "Star.svg",
-          "name": "Star",
-          "opacity": 1,
+          "glass": true,
+          "image-name": "Stripes.svg",
+          "name": "Stripes",
           "position": {
-            "scale": 0.5,
+            "scale": 1,
+            "translation-in-points": [
+              0,
+              0
+            ]
+          },
+          "opacity": 0.6
+        },
+        {
+          "fill-specializations": [
+            {
+              "value": {
+                "solid": "srgb:0.14118,0.46667,0.72157,1.00000"
+              }
+            },
+            {
+              "appearance": "dark",
+              "value": {
+                "solid": "srgb:0.35294,0.69020,0.91765,1.00000"
+              }
+            }
+          ],
+          "glass": true,
+          "image-name": "Awning.svg",
+          "name": "Awning",
+          "position": {
+            "scale": 1,
             "translation-in-points": [
               0,
               0
@@ -48,7 +73,96 @@
           }
         }
       ],
-      "name": "Star",
+      "name": "Awning",
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.4
+      },
+      "translucency": {
+        "enabled": true,
+        "value": 0.2
+      }
+    },
+    {
+      "layers": [
+        {
+          "fill-specializations": [
+            {
+              "value": {
+                "solid": "srgb:0.82353,0.72941,0.58039,1.00000"
+              }
+            },
+            {
+              "appearance": "dark",
+              "value": {
+                "solid": "srgb:0.77647,0.68235,0.53333,1.00000"
+              }
+            }
+          ],
+          "glass": false,
+          "image-name": "Print.svg",
+          "name": "Print",
+          "position": {
+            "scale": 1,
+            "translation-in-points": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "fill-specializations": [
+            {
+              "value": {
+                "solid": "srgb:0.98431,0.95686,0.90196,1.00000"
+              }
+            },
+            {
+              "appearance": "dark",
+              "value": {
+                "solid": "srgb:0.95294,0.90196,0.80000,1.00000"
+              }
+            }
+          ],
+          "glass": false,
+          "image-name": "Paper.svg",
+          "name": "Paper",
+          "position": {
+            "scale": 1,
+            "translation-in-points": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "fill-specializations": [
+            {
+              "value": {
+                "solid": "srgb:0.98431,0.95686,0.90196,1.00000"
+              }
+            },
+            {
+              "appearance": "dark",
+              "value": {
+                "solid": "srgb:0.95294,0.90196,0.80000,1.00000"
+              }
+            }
+          ],
+          "glass": false,
+          "image-name": "BackSheet.svg",
+          "name": "BackSheet",
+          "position": {
+            "scale": 1,
+            "translation-in-points": [
+              0,
+              0
+            ]
+          },
+          "opacity": 0.7
+        }
+      ],
+      "name": "Paper",
       "shadow": {
         "kind": "neutral",
         "opacity": 0.3
@@ -64,19 +178,83 @@
           "fill-specializations": [
             {
               "value": {
-                "solid": "srgb:0.78431,0.39216,0.16863,1.00000"
+                "solid": "srgb:0.46275,0.65098,0.78824,1.00000"
               }
             },
             {
               "appearance": "dark",
               "value": {
-                "solid": "srgb:0.85098,0.45098,0.22745,1.00000"
+                "solid": "srgb:0.53333,0.75294,0.88235,1.00000"
               }
             }
           ],
           "glass": true,
-          "image-name": "Rectangle 2.svg",
-          "name": "Rectangle 2",
+          "image-name": "Shelf.svg",
+          "name": "Shelf",
+          "position": {
+            "scale": 1,
+            "translation-in-points": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "fill-specializations": [
+            {
+              "value": {
+                "solid": "srgb:0.16863,0.34902,0.50196,1.00000"
+              }
+            },
+            {
+              "appearance": "dark",
+              "value": {
+                "solid": "srgb:0.24314,0.40392,0.51373,1.00000"
+              }
+            }
+          ],
+          "glass": false,
+          "image-name": "Interior.svg",
+          "name": "Interior",
+          "position": {
+            "scale": 1,
+            "translation-in-points": [
+              0,
+              0
+            ]
+          },
+          "opacity": 0.55
+        }
+      ],
+      "name": "Stall",
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.2
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    },
+    {
+      "layers": [
+        {
+          "fill-specializations": [
+            {
+              "value": {
+                "solid": "srgb:0.14118,0.46667,0.72157,1.00000"
+              }
+            },
+            {
+              "appearance": "dark",
+              "value": {
+                "solid": "srgb:0.35294,0.69020,0.91765,1.00000"
+              }
+            }
+          ],
+          "glass": true,
+          "image-name": "Folder.svg",
+          "name": "Folder",
           "position": {
             "scale": 1,
             "translation-in-points": [
@@ -86,14 +264,14 @@
           }
         }
       ],
-      "name": "Card",
+      "name": "Folder",
       "shadow": {
         "kind": "neutral",
         "opacity": 0.5
       },
       "translucency": {
         "enabled": true,
-        "value": 0.5
+        "value": 0.4
       }
     }
   ],

@@ -3,7 +3,9 @@ import TablyResource
 import Testing
 
 struct AnimationResourceTests {
-    @Test(arguments: ["backup", "done", "editor", "launch", "privacy", "widgets"])
+    @Test(arguments: [
+        "block", "done", "editor", "launch", "offline", "privacy", "tabcash", "tabcoins", "trouble",
+    ])
     func embedsAPlayableAnimation(name: String) throws {
         let json = try #require(TablyResourceAnimation.json(named: name))
         let object = try #require(

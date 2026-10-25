@@ -10,7 +10,7 @@ const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
 createServer(async (request, response) => {
   const path = decodeURIComponent(new URL(request.url, 'http://site').pathname);
   if (path.startsWith('/bridge/')) return handle(request, response);
-  const candidates = path.endsWith('/') ? [`${path}index.html`] : [path, `${path}.html`];
+  const candidates = path.endsWith('/') ? [`${path}index.html`] : [path, `${path}.html`, `${path}/index.html`];
   for (const candidate of candidates) {
     try {
       const file = join(root, normalize(candidate));

@@ -6,6 +6,10 @@ from pathlib import Path
 
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr", "path", "rect", "circle"}
 PAGES = ["index.html", "privacy.html", "terms.html", "support.html"]
+
+
+def pages(site):
+    return PAGES + sorted(str(path.relative_to(site)) for path in (site / "docs").glob("*.html"))
 LANGS = ["en", "pt-BR", "es", "de", "fr", "it", "ja", "ko", "zh-Hans", "ru"]
 
 
@@ -70,14 +74,14 @@ def extract(site):
             sys.exit(f"conflict for {key} in {where}: {strings[key]!r} vs {value!r}")
         strings[key] = value
 
-    for page in PAGES:
+    for page in pages(site):
         source = (site / page).read_text()
         builder = Builder()
         builder.feed(source)
         for node in walk(builder.root):
             if "data-i18n" in node.attrs:
                 put(node.attrs["data-i18n"], text_value(node), page)
-            for attr in ("content", "aria-label", "alt"):
+            for attr in ("content", "aria-label", "alt", "placeholder"):
                 key = node.attrs.get("data-i18n-" + attr)
                 if key:
                     put(key, node.attrs[attr], page)

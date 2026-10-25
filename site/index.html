@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-i18n="home.meta.title">Tably · What matters, at a glance</title>
-<meta name="description" data-i18n-content="home.meta.description" content="Tably is a private app for iPhone and iPad that keeps what matters at a glance. No account, no ads, no tracking.">
+<title data-i18n="home.meta.title">Tably · TabNews, native on every Apple screen</title>
+<meta name="description" data-i18n-content="home.meta.description" content="Tably is an unofficial, transparent TabNews client for iPhone, iPad, Mac, Apple TV and Apple Vision Pro. Read, rate with TabCoins, comment and publish, for free. No account with us and no data collected.">
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-<meta property="og:title" data-i18n-content="home.meta.title" content="Tably · What matters, at a glance">
-<meta property="og:description" data-i18n-content="home.meta.ogDescription" content="What matters, at a glance, with your data in your own iCloud. No account, no ads, no tracking.">
+<meta property="og:title" data-i18n-content="home.meta.title" content="Tably · TabNews, native on every Apple screen">
+<meta property="og:description" data-i18n-content="home.meta.ogDescription" content="Read, rate with TabCoins, comment and publish on TabNews in a native app for every Apple device. Free, unofficial and transparent.">
 <meta property="og:image" content="https://tably.byescaleira.com/assets/icon.png">
 <link rel="icon" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/icon.png">
@@ -16,7 +16,8 @@
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<nav class="nav">
+<a class="skip-link" href="#main" data-i18n="common.skip">Skip to content</a>
+<nav class="nav" aria-label="Main" data-i18n-aria-label="common.nav.label">
 <div class="page">
 <a class="brand" href="/"><img class="icon-light" src="/assets/icon.png" alt=""><img class="icon-dark" src="/assets/icon-dark.png" alt="">Tably</a>
 <div class="nav-links">
@@ -24,65 +25,72 @@
 <a class="optional" href="#devices" data-i18n="common.nav.devices">Devices</a>
 <a class="optional" href="#tips" data-i18n="common.nav.tips">Tips</a>
 <a class="optional" href="#pricing" data-i18n="common.nav.pricing">Pricing</a>
-<a class="nav-web" href="/app"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span data-i18n="home.web.nav">Tably on the Web</span></a>
-<a class="button small" href="https://apps.apple.com/app/id0" data-i18n="common.nav.get">Get Tably</a>
+<a href="/docs" data-i18n="common.nav.docs">Docs</a>
+<a class="button small" href="https://apps.apple.com/app/id0" data-app-store data-i18n="common.nav.get">Get Tably</a>
 </div>
 </div>
 </nav>
 
-<main class="page">
+<main class="page" id="main">
 <header class="hero">
 <div>
 <img class="hero-icon icon-light" src="/assets/icon.png" alt="Tably app icon" data-i18n-alt="home.hero.iconAlt">
 <img class="hero-icon icon-dark" src="/assets/icon-dark.png" alt="Tably app icon" data-i18n-alt="home.hero.iconAlt">
-<h1 data-i18n-html="home.hero.title">What matters, <span>at a glance.</span></h1>
-<p class="lead" data-i18n="home.hero.lead">Tably keeps what matters in one calm place on your iPhone and iPad, ready the moment you open it. Private by design: no account, no ads, no tracking.</p>
+<h1 data-i18n-html="home.hero.title">TabNews, native on <span>every Apple screen.</span></h1>
+<p class="lead" data-i18n="home.hero.lead">Read the feed, rate with TabCoins, comment and publish in an app made for iPhone, iPad, Mac, Apple TV and Apple Vision Pro. Unofficial and transparent: Tably talks only to TabNews, with no server of its own in between.</p>
 <div class="actions">
-<a class="button" href="https://apps.apple.com/app/id0" data-i18n="home.download">Download on the App Store</a>
+<a class="button" href="https://apps.apple.com/app/id0" data-app-store data-i18n="common.download">Download on the App Store</a>
 <a class="button quiet" href="#features" data-i18n="home.hero.howItWorks">See how it works</a>
 </div>
-<p class="footnote" data-i18n="home.hero.footnote">Free to download. Tably Pro starts with 7 days free.</p>
-<a class="hero-web" href="/app"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span data-i18n="home.web.heroLink">On a computer? Open Tably on the Web</span><span aria-hidden="true">→</span></a>
+<p class="footnote" data-i18n="home.hero.footnote">Free to download. Everything the TabNews website does is free in Tably. Tably Pro starts with 7 days free.</p>
 <div class="platforms">
-<span class="chip capsule" style="--chip: var(--denim)">iPhone</span>
+<span class="chip capsule" style="--chip: var(--sky)">iPhone</span>
 <span class="chip capsule" style="--chip: var(--teal)">iPad</span>
-<span class="chip capsule" style="--chip: var(--secondary)" data-i18n="home.comingSoon">Mac and Vision Pro coming soon</span>
+<span class="chip capsule" style="--chip: var(--denim)">Mac</span>
+<span class="chip capsule" style="--chip: var(--plum)">Apple TV</span>
+<span class="chip capsule" style="--chip: var(--brown)">Apple Vision Pro</span>
 </div>
 </div>
 
-<div class="iphone" role="img" aria-label="Tably on iPhone showing the Home tab" data-i18n-aria-label="home.hero.iphoneLabel">
+<div class="iphone" role="img" aria-label="Tably on iPhone showing the TabNews feed" data-i18n-aria-label="home.hero.iphoneLabel">
 <span class="side action"></span><span class="side volume-up"></span><span class="side volume-down"></span><span class="side power"></span><span class="side camera"></span>
 <div class="bezel">
 <div class="screen">
-<div class="status" aria-hidden="true"><span data-date="2026-10-17T09:41" data-format="clock">9:41</span><span class="status-icons"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.5 6.9a6.4 6.4 0 0 1 9 0l-1.4 1.4a4.4 4.4 0 0 0-6.2 0zM1.3 4.7a9.5 9.5 0 0 1 13.4 0l-1.4 1.4a7.5 7.5 0 0 0-10.6 0z"/></svg><span class="battery"><i></i></span></span></div>
+<div class="status" aria-hidden="true"><span data-date="2026-10-24T09:41" data-format="clock">9:41</span><span class="status-icons"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.5 6.9a6.4 6.4 0 0 1 9 0l-1.4 1.4a4.4 4.4 0 0 0-6.2 0zM1.3 4.7a9.5 9.5 0 0 1 13.4 0l-1.4 1.4a7.5 7.5 0 0 0-10.6 0z"/></svg><span class="battery"><i></i></span></span></div>
 <span class="island" aria-hidden="true"></span>
-<p class="screen-title" data-i18n="mock.home">Home</p>
-<div class="month-header">
-<div class="subheadline" data-i18n="mock.yourItems">Your Items</div>
-<div class="amount-hero" data-number="12">12</div>
-<div class="subheadline" data-i18n="mock.lastAdded">Last added on <data data-slot="date" data-date="2026-10-17" data-format="long">October 17, 2026</data></div>
+<div class="toolbar" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M4 7h16M7 12h10M10 17h4"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M13 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M18.4 3.6a2 2 0 0 1 2.9 2.9L13 14.8l-3.8 1 1-3.8z"/></svg></span></div>
+<p class="screen-title">TabNews<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></p>
+<div class="feed">
+<div class="post-row">
+<div class="byline"><span class="avatar" style="--avatar: var(--teal)">M</span><b>marinacodes</b><span>· 2h</span></div>
+<p class="post-title">Como reduzi pela metade o tempo de build do meu app iOS</p>
+<div class="post-meta"><span class="coins"><svg viewBox="0 0 24 24"><path d="M12 5 20 18H4z"/></svg><data data-number="48">48</data></span><span><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><data data-number="23">23</data></span></div>
 </div>
-<p class="d-caption" data-i18n="mock.latest">Latest</p>
-<div class="group">
-<div class="row budget">
-<span class="badge" style="--badge: var(--mustard)"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></span>
-<div><div class="budget-top"><span data-i18n="mock.firstIdea">First idea</span><span data-i18n="mock.today">Today</span></div></div>
+<div class="post-row">
+<div class="byline"><span class="avatar" style="--avatar: var(--plum)">R</span><b>ruan_dev</b><span>· 4h</span></div>
+<p class="post-title">Pitch: um leitor de RSS de terminal escrito em Rust</p>
+<div class="post-source"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>github.com</div>
+<div class="post-meta"><span class="coins"><svg viewBox="0 0 24 24"><path d="M12 5 20 18H4z"/></svg><data data-number="31">31</data></span><span><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><data data-number="12">12</data></span></div>
 </div>
-<div class="row budget">
-<span class="badge" style="--badge: var(--teal)"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span>
-<div><div class="budget-top"><span data-i18n="mock.weekendPlan">Weekend plan</span><span data-i18n="mock.yesterday">Yesterday</span></div></div>
+<div class="post-row">
+<div class="byline"><span class="avatar" style="--avatar: var(--olive)">B</span><b>bea.lima</b><span>· 6h</span></div>
+<p class="post-title">O que aprendi trocando um cron por uma fila de mensagens</p>
+<div class="post-meta"><span class="coins"><svg viewBox="0 0 24 24"><path d="M12 5 20 18H4z"/></svg><data data-number="27">27</data></span><span><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><data data-number="18">18</data></span></div>
 </div>
-<div class="row budget">
-<span class="badge" style="--badge: var(--denim)"><svg viewBox="0 0 24 24"><path d="M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h9"/></svg></span>
-<div><div class="budget-top"><span data-i18n="mock.readingList">Reading list</span><span data-date="2026-10-15" data-format="long">October 15, 2026</span></div></div>
+<div class="post-row">
+<div class="byline"><span class="avatar" style="--avatar: var(--mustard)">C</span><b>caio</b><span>· 9h</span></div>
+<p class="post-title">Concorrência no Swift 6 sem medo: um guia prático</p>
+<div class="post-meta"><span class="coins"><svg viewBox="0 0 24 24"><path d="M12 5 20 18H4z"/></svg><data data-number="19">19</data></span><span><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><data data-number="7">7</data></span></div>
 </div>
 </div>
-<p class="footnote" data-i18n="mock.tapToEdit">Tap an item to edit or delete it.</p>
 <div class="tabbar" aria-hidden="true">
 <div class="tabbar-pill">
-<span class="selected" data-i18n="mock.home"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Home</span>
+<span data-i18n="mock.home"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Home</span>
+<span class="selected" data-i18n="mock.feed"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="M17 9h3v8a2 2 0 0 1-2 2M7 9h6M7 12.5h6M7 16h4"/></svg>Feed</span>
+<span data-i18n="mock.library"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="4" height="16" rx="1"/><rect x="10" y="4" width="4" height="16" rx="1"/><path d="m16.4 5.4 2.9-.8 3.1 14.6-2.9.8z"/></svg>Library</span>
 <span data-i18n="mock.settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>Settings</span>
 </div>
+<span class="tabbar-solo"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg></span>
 </div>
 <span class="home-indicator" aria-hidden="true"></span>
 </div>
@@ -91,213 +99,274 @@
 </header>
 
 <section class="values" aria-label="Tably at a glance" data-i18n-aria-label="home.values.label">
-<div class="value" style="--accent: var(--denim)"><strong data-i18n="home.values.accountsValue">0 accounts</strong><span data-i18n="home.values.accountsText">nothing to sign up for</span></div>
-<div class="value" style="--accent: var(--olive)"><strong data-i18n="home.values.icloudValue">Your iCloud</strong><span data-i18n="home.values.icloudText">the only place your data syncs</span></div>
-<div class="value" style="--accent: var(--plum)"><strong>iPhone + iPad</strong><span data-i18n="home.comingSoon">Mac and Vision Pro coming soon</span></div>
-<div class="value" style="--accent: var(--mustard)"><strong data-i18n="home.values.languagesValue">10 languages</strong><span data-i18n="home.values.languagesText">on every screen</span></div>
+<div class="value" style="--accent: var(--sky)"><strong data-i18n="home.values.serversValue">0 servers</strong><span data-i18n="home.values.serversText">of ours: Tably talks straight to TabNews</span></div>
+<div class="value" style="--accent: var(--olive)"><strong data-i18n="home.values.freeValue">Free</strong><span data-i18n="home.values.freeText">to read, rate, comment and publish</span></div>
+<div class="value" style="--accent: var(--plum)"><strong data-i18n="home.values.platformsValue">5 platforms</strong><span data-i18n="home.values.platformsText">iPhone, iPad, Mac, Apple TV and Vision Pro</span></div>
+<div class="value" style="--accent: var(--mustard)"><strong data-i18n="home.values.languagesValue">10 languages</strong><span data-i18n="home.values.languagesText">and posts translated on device</span></div>
 </section>
 
 <section class="everywhere" id="devices">
 <div class="section-head">
 <span class="eyebrow" style="--accent: var(--plum)" data-i18n="home.devices.eyebrow">Every screen</span>
-<h2 data-i18n="home.devices.title">Made for iPhone and iPad. Mac and Vision Pro are next.</h2>
-<p class="lead" data-i18n="home.devices.lead">Your items follow you through your own iCloud. On iPad, details open beside the list instead of covering it, and the Mac app works the same way when it arrives.</p>
+<h2 data-i18n="home.devices.title">One app for every screen you read on.</h2>
+<p class="lead" data-i18n="home.devices.lead">On iPad, Mac and Vision Pro the post opens in a wide column beside the list. On Apple TV, posts read like an open book, two pages at a time, turned with the remote.</p>
 </div>
 <div class="devices">
-<div class="macbook" role="img" aria-label="Tably for Mac, coming soon, with an item open in the inspector" data-i18n-aria-label="home.devices.macLabel">
+<div class="macbook" role="img" aria-label="Tably for Mac with the feed beside an open post" data-i18n-aria-label="home.devices.macLabel">
 <div class="mac-lid">
 <div class="mac-display">
-<div class="menubar" aria-hidden="true"><span><b>Tably</b><span data-i18n="mock.menu.file">File</span><span data-i18n="mock.menu.edit">Edit</span><span data-i18n="mock.menu.view">View</span><span data-i18n="mock.menu.window">Window</span><span data-i18n="mock.menu.help">Help</span></span><span data-date="2026-10-17T09:41" data-format="menubar">Sat Oct 17  9:41 AM</span></div>
+<div class="menubar" aria-hidden="true"><span><b>Tably</b><span data-i18n="mock.menu.file">File</span><span data-i18n="mock.menu.edit">Edit</span><span data-i18n="mock.menu.view">View</span><span data-i18n="mock.menu.window">Window</span><span data-i18n="mock.menu.help">Help</span></span><span data-date="2026-10-24T09:41" data-format="menubar">Sat Oct 24  9:41 AM</span></div>
 <span class="notch" aria-hidden="true"></span>
 <div class="window">
 <aside class="mac-sidebar">
 <div class="lights"><i></i><i></i><i></i></div>
-<span class="side-item selected" data-i18n="mock.home"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Home</span>
+<span class="side-item" data-i18n="mock.home"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Home</span>
+<span class="side-item selected" data-i18n="mock.feed"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="M17 9h3v8a2 2 0 0 1-2 2M7 9h6M7 12.5h6M7 16h4"/></svg>Feed</span>
+<span class="side-item" data-i18n="mock.library"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="4" height="16" rx="1"/><rect x="10" y="4" width="4" height="16" rx="1"/><path d="m16.4 5.4 2.9-.8 3.1 14.6-2.9.8z"/></svg>Library</span>
 <span class="side-item" data-i18n="mock.settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>Settings</span>
+<span class="side-item" data-i18n="mock.search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg>Search</span>
 </aside>
-<div class="mac-content">
-<p class="d-title" data-i18n="mock.home">Home</p>
-<div class="d-hero">
-<span class="chip capsule" data-i18n="mock.yourItems">Your Items</span>
-<strong data-number="12">12</strong>
-<span data-i18n="mock.lastAdded">Last added on <data data-slot="date" data-date="2026-10-17" data-format="long">October 17, 2026</data></span>
+<div class="mac-list">
+<p class="d-title">TabNews</p>
+<div class="post-row selected">
+<div class="byline"><span class="avatar" style="--avatar: var(--teal)">M</span><b>marinacodes</b><span>· 2h</span></div>
+<p class="post-title">Como reduzi pela metade o tempo de build do meu app iOS</p>
+<div class="post-meta"><span class="coins"><svg viewBox="0 0 24 24"><path d="M12 5 20 18H4z"/></svg><data data-number="48">48</data></span><span><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><data data-number="23">23</data></span></div>
 </div>
-<div class="d-group">
-<p class="d-caption" data-i18n="mock.latest">Latest</p>
-<div class="d-row"><span class="d-badge" style="--badge: var(--mustard)"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></span><div class="d-grow"><div class="d-line"><span data-i18n="mock.firstIdea">First idea</span><b data-i18n="mock.today">Today</b></div></div></div>
-<div class="d-row"><span class="d-badge" style="--badge: var(--teal)"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><div class="d-grow"><div class="d-line"><span data-i18n="mock.weekendPlan">Weekend plan</span><b data-i18n="mock.yesterday">Yesterday</b></div></div></div>
-<div class="d-row"><span class="d-badge" style="--badge: var(--denim)"><svg viewBox="0 0 24 24"><path d="M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h9"/></svg></span><div class="d-grow"><div class="d-line"><span data-i18n="mock.readingList">Reading list</span><b data-date="2026-10-15" data-format="long">October 15, 2026</b></div></div></div>
+<div class="post-row">
+<div class="byline"><span class="avatar" style="--avatar: var(--plum)">R</span><b>ruan_dev</b><span>· 4h</span></div>
+<p class="post-title">Pitch: um leitor de RSS de terminal escrito em Rust</p>
+<div class="post-meta"><span class="coins"><svg viewBox="0 0 24 24"><path d="M12 5 20 18H4z"/></svg><data data-number="31">31</data></span><span><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><data data-number="12">12</data></span></div>
+</div>
+<div class="post-row">
+<div class="byline"><span class="avatar" style="--avatar: var(--olive)">B</span><b>bea.lima</b><span>· 6h</span></div>
+<p class="post-title">O que aprendi trocando um cron por uma fila de mensagens</p>
+<div class="post-meta"><span class="coins"><svg viewBox="0 0 24 24"><path d="M12 5 20 18H4z"/></svg><data data-number="27">27</data></span><span><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><data data-number="18">18</data></span></div>
+</div>
+<div class="post-row">
+<div class="byline"><span class="avatar" style="--avatar: var(--mustard)">C</span><b>caio</b><span>· 9h</span></div>
+<p class="post-title">Concorrência no Swift 6 sem medo: um guia prático</p>
+<div class="post-meta"><span class="coins"><svg viewBox="0 0 24 24"><path d="M12 5 20 18H4z"/></svg><data data-number="19">19</data></span><span><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><data data-number="7">7</data></span></div>
 </div>
 </div>
-<aside class="mac-inspector">
-<p class="d-caption" data-i18n="mock.editItem">Edit Item</p>
-<div class="d-hero small">
-<span class="d-badge" style="--badge: var(--mustard)"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></span>
-<span data-i18n="mock.firstIdea">First idea</span>
-</div>
-<div class="d-group">
-<div class="d-line d-plain"><span data-i18n="mock.title">Title</span><b data-i18n="mock.firstIdea">First idea</b></div>
-<div class="d-line d-plain"><span data-i18n="mock.color">Color</span><b style="color: var(--mustard)">●</b></div>
-</div>
-<div class="chips"><span class="chip" style="--chip: var(--mustard)" data-i18n="mock.today">Today</span></div>
-</aside>
+<article class="reader">
+<h3>Como reduzi pela metade o tempo de build do meu app iOS</h3>
+<div class="byline"><span class="avatar" style="--avatar: var(--teal)">M</span><b>marinacodes</b><span>· 2h ·</span><span data-i18n="mock.comments"><data data-slot="count" data-number="23">23</data> comments</span></div>
+<span class="vote"><svg class="up" viewBox="0 0 24 24"><path d="M12 5 20 18H4z"/></svg><span data-i18n="mock.tabcoins"><data data-slot="count" data-number="48">48</data> tabcoins</span><svg class="down" viewBox="0 0 24 24"><path d="M12 19 4 6h16z"/></svg></span>
+<p>O build limpo levava quatro minutos. Separei o app em pacotes, liguei o cache e medi cada etapa antes de mexer.</p>
+<h4>O que mudou</h4>
+<pre class="code"><span class="k">let</span> cache = <span class="t">BuildCache</span>(path: <span class="s">".build"</span>)
+<span class="k">try await</span> cache.warm()
+<span class="c">// 4 min → 1 min 52 s</span></pre>
+<p>O maior ganho veio de onde eu menos esperava: os recursos que eram copiados a cada build.</p>
+</article>
 </div>
 </div>
 </div>
 <div class="mac-base" aria-hidden="true"></div>
 </div>
 
-<div class="ipad" role="img" aria-label="Tably on iPad showing the list and an item side by side" data-i18n-aria-label="home.devices.ipadLabel">
+<div class="ipad" role="img" aria-label="Tably on iPad with the Library beside a translated post" data-i18n-aria-label="home.devices.ipadLabel">
 <div class="ipad-display">
 <span class="ipad-camera" aria-hidden="true"></span>
-<div class="ipad-status" aria-hidden="true"><span data-date="2026-10-17T09:41" data-format="statusbar">9:41  Sat Oct 17</span><span class="status-icons"><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.5 6.9a6.4 6.4 0 0 1 9 0l-1.4 1.4a4.4 4.4 0 0 0-6.2 0zM1.3 4.7a9.5 9.5 0 0 1 13.4 0l-1.4 1.4a7.5 7.5 0 0 0-10.6 0z"/></svg><span class="battery"><i></i></span></span></div>
-<div class="ipad-tabs" aria-hidden="true"><span class="selected" data-i18n="mock.home">Home</span><span data-i18n="mock.settings">Settings</span></div>
+<div class="ipad-status" aria-hidden="true"><span data-date="2026-10-24T09:41" data-format="statusbar">9:41  Sat Oct 24</span><span class="status-icons"><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.5 6.9a6.4 6.4 0 0 1 9 0l-1.4 1.4a4.4 4.4 0 0 0-6.2 0zM1.3 4.7a9.5 9.5 0 0 1 13.4 0l-1.4 1.4a7.5 7.5 0 0 0-10.6 0z"/></svg><span class="battery"><i></i></span></span></div>
+<div class="ipad-tabs" aria-hidden="true"><span data-i18n="mock.home">Home</span><span data-i18n="mock.feed">Feed</span><span class="selected" data-i18n="mock.library">Library</span><span data-i18n="mock.settings">Settings</span><span data-i18n="mock.search">Search</span></div>
 <div class="ipad-columns">
-<div>
-<p class="d-title" data-i18n="mock.home">Home</p>
-<p class="d-caption" data-i18n="mock.latest">Latest</p>
-<div class="d-group">
-<div class="d-row"><span class="d-badge" style="--badge: var(--mustard)"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></span><div class="d-grow"><div class="d-line"><span data-i18n="mock.firstIdea">First idea</span><b data-i18n="mock.today">Today</b></div></div></div>
-<div class="d-row"><span class="d-badge" style="--badge: var(--teal)"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><div class="d-grow"><div class="d-line"><span data-i18n="mock.weekendPlan">Weekend plan</span><b data-i18n="mock.yesterday">Yesterday</b></div></div></div>
-<div class="d-row"><span class="d-badge" style="--badge: var(--denim)"><svg viewBox="0 0 24 24"><path d="M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h9"/></svg></span><div class="d-grow"><div class="d-line"><span data-i18n="mock.readingList">Reading list</span><b data-date="2026-10-15" data-format="long">October 15, 2026</b></div></div></div>
+<div class="mac-list">
+<p class="d-title" data-i18n="mock.read">Read</p>
+<div class="post-row selected">
+<div class="byline"><span class="avatar" style="--avatar: var(--olive)">B</span><b>bea.lima</b><span>·</span><span data-i18n="mock.readToday">Read today</span></div>
+<p class="post-title">O que aprendi trocando um cron por uma fila de mensagens</p>
+<div class="progress"><i style="--value: 40%"></i></div>
+</div>
+<div class="post-row">
+<div class="byline"><span class="avatar" style="--avatar: var(--mustard)">C</span><b>caio</b><span>·</span><span data-i18n="mock.readYesterday">Read yesterday</span></div>
+<p class="post-title">Concorrência no Swift 6 sem medo: um guia prático</p>
+<div class="progress"><i style="--value: 100%"></i></div>
+</div>
+<div class="post-row">
+<div class="byline"><span class="avatar" style="--avatar: var(--rust)">L</span><b>lu.ferraz</b><span>·</span><span data-i18n="mock.readYesterday">Read yesterday</span></div>
+<p class="post-title">Minha primeira contribuição open source</p>
+<div class="progress"><i style="--value: 70%"></i></div>
 </div>
 </div>
-<div>
-<p class="d-title" data-i18n="mock.editItem">Edit Item</p>
-<div class="d-group">
-<div class="d-line d-plain"><span data-i18n="mock.title">Title</span><b data-i18n="mock.weekendPlan">Weekend plan</b></div>
-<div class="d-line d-plain"><span data-i18n="mock.color">Color</span><b style="color: var(--teal)">●</b></div>
-</div>
-<div class="d-group">
-<div class="bar" style="--bar: var(--mustard); --value: 45%"><i></i></div>
-<div class="bar" style="--bar: var(--teal); --value: 70%"><i></i></div>
-<div class="bar" style="--bar: var(--denim); --value: 30%"><i></i></div>
-</div>
-</div>
+<article class="reader">
+<div class="translated"><span class="chip" data-i18n="mock.translatedFrom">Translated from Portuguese</span><span class="link" data-i18n="mock.seeOriginal">See Original</span></div>
+<h3 data-i18n="mock.translatedTitle">What I learned swapping a cron job for a message queue</h3>
+<div class="byline"><span class="avatar" style="--avatar: var(--olive)">B</span><b>bea.lima</b><span>· 6h</span></div>
+<span class="vote"><svg class="up" viewBox="0 0 24 24"><path d="M12 5 20 18H4z"/></svg><span data-i18n="mock.tabcoins"><data data-slot="count" data-number="27">27</data> tabcoins</span><svg class="down" viewBox="0 0 24 24"><path d="M12 19 4 6h16z"/></svg></span>
+<p data-i18n="mock.translatedBody">The job ran every minute and, on busy days, two runs overlapped. With a queue, each task runs once, and a failure tries again on its own.</p>
+</article>
 </div>
 <span class="home-indicator ipad-indicator" aria-hidden="true"></span>
 </div>
 </div>
+</div>
+
+<div class="tv" role="img" aria-label="Tably on Apple TV reading a post in two pages" data-i18n-aria-label="home.devices.tvLabel">
+<div class="tv-screen">
+<div class="tv-display">
+<div class="tv-page">
+<h3>O que aprendi trocando um cron por uma fila de mensagens</h3>
+<div class="byline"><span class="avatar" style="--avatar: var(--olive)">B</span><b>bea.lima</b><span>· 6h ·</span><span data-i18n="mock.tabcoins"><data data-slot="count" data-number="27">27</data> tabcoins</span></div>
+<p>A tarefa rodava a cada minuto e, nos dias de pico, duas execuções se atropelavam. O banco travava e o alerta chegava tarde.</p>
+<p>Com uma fila, cada tarefa roda uma vez só, e uma falha tenta de novo sozinha, com espera crescente.</p>
+</div>
+<div class="tv-page">
+<p>Comecei pelo mais simples: uma tabela de tarefas com um campo de estado e um trabalhador que pega a próxima com bloqueio.</p>
+<p>Depois de uma semana, o tempo de resposta caiu e os alertas noturnos sumiram.</p>
+<p>O que mais ajudou foi medir antes de mudar: cada etapa ganhou um contador, e o gargalo apareceu no primeiro dia.</p>
+</div>
+<span class="tv-pages" data-i18n="mock.tvPages">Pages <data data-slot="first" data-number="1">1</data>–<data data-slot="last" data-number="2">2</data> of <data data-slot="total" data-number="6">6</data></span>
+</div>
+</div>
+<div class="tv-stand" aria-hidden="true"></div>
 </div>
 </section>
 
 <section class="explore" id="features">
 <div class="section-head">
 <span class="eyebrow" data-i18n="home.features.eyebrow">Features</span>
-<h2 data-i18n="home.features.title">Built around your day, not the other way around.</h2>
-<p class="lead" data-i18n="home.features.lead">Tap through what Tably does. Every preview uses the same pieces you will see in the app.</p>
+<h2 data-i18n="home.features.title">Everything TabNews does, in a native app.</h2>
+<p class="lead" data-i18n="home.features.lead">Tap through what Tably does. Every preview uses the same pieces you'll see in the app.</p>
 </div>
 
 <div class="tabs" role="tablist" aria-label="Features" data-i18n-aria-label="home.features.eyebrow">
-<button role="tab" id="tab-capture" aria-controls="panel-capture" aria-selected="true" style="--accent: var(--denim)" data-i18n="home.tabs.capture">Capture</button>
-<button role="tab" id="tab-glance" aria-controls="panel-glance" aria-selected="false" tabindex="-1" style="--accent: var(--olive)" data-i18n="home.tabs.glance">Glance</button>
-<button role="tab" id="tab-sync" aria-controls="panel-sync" aria-selected="false" tabindex="-1" style="--accent: var(--teal)" data-i18n="home.tabs.sync">Sync</button>
-<button role="tab" id="tab-privacy" aria-controls="panel-privacy" aria-selected="false" tabindex="-1" style="--accent: var(--rust)" data-i18n="home.privacy">Privacy</button>
+<button role="tab" id="tab-read" aria-controls="panel-read" aria-selected="true" data-i18n="home.tabs.read">Feed and reading</button>
+<button role="tab" id="tab-join" aria-controls="panel-join" aria-selected="false" tabindex="-1" data-i18n="home.tabs.join">Participate with TabCoins</button>
+<button role="tab" id="tab-library" aria-controls="panel-library" aria-selected="false" tabindex="-1" data-i18n="home.tabs.library">Library and Home</button>
+<button role="tab" id="tab-sources" aria-controls="panel-sources" aria-selected="false" tabindex="-1" data-i18n="home.tabs.sources">Sources (RSS)</button>
+<button role="tab" id="tab-trending" aria-controls="panel-trending" aria-selected="false" tabindex="-1" data-i18n="mock.trending">Trending</button>
+<button role="tab" id="tab-translate" aria-controls="panel-translate" aria-selected="false" tabindex="-1" data-i18n="mock.translate">Translate</button>
 </div>
 
-<div class="panel" role="tabpanel" id="panel-capture" aria-labelledby="tab-capture" style="--accent: var(--denim)">
+<div class="panel" role="tabpanel" id="panel-read" aria-labelledby="tab-read" tabindex="0" style="--accent: var(--teal)">
 <div>
-<h3 data-i18n="home.capture.title">Add it before you forget it.</h3>
-<p class="lead" data-i18n="home.capture.lead">A new item takes a title and a tap. Everything else can wait.</p>
+<h3 data-i18n="home.read.title">A reader made for code, tables and long threads.</h3>
+<p class="lead" data-i18n="home.read.lead">Relevant and Recent, in the same order as the website. Posts open in Tably's own Markdown reader, and comments stay readable at any depth.</p>
 <ul class="points">
-<li data-i18n="home.capture.point1">Short titles you recognize in the list</li>
-<li data-i18n="home.capture.point2">Edit or delete with a single tap</li>
-<li data-i18n="home.capture.point3">Newest first, always</li>
+<li data-i18n="home.read.point1">Code with syntax highlighting, tables, task lists, footnotes and images</li>
+<li data-i18n="home.read.point2">Comment trees: tap an author to collapse or expand a whole branch</li>
+<li data-i18n="home.read.point3">Public profiles with posts, comments and tabcoins</li>
+<li data-i18n="home.read.point4">Posts you've opened stay on your device to read without a connection</li>
 </ul>
 </div>
 <div class="feature-media">
-<div class="lottie" data-animation="editor" aria-hidden="true"></div>
+<div class="lottie" data-animation="posts" aria-hidden="true"></div>
+<div class="mini" aria-hidden="true">
+<div class="segmented"><span class="on" data-i18n="mock.relevant">Relevant</span><span data-i18n="mock.recent">Recent</span></div>
+<div class="post-row">
+<div class="byline"><span class="avatar" style="--avatar: var(--teal)">M</span><b>marinacodes</b><span>· 2h</span></div>
+<p class="post-title">Como reduzi pela metade o tempo de build do meu app iOS</p>
+<div class="post-meta"><span class="coins"><svg viewBox="0 0 24 24"><path d="M12 5 20 18H4z"/></svg><data data-number="48">48</data></span><span><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><data data-number="23">23</data></span></div>
+</div>
+</div>
 </div>
 </div>
 
-<div class="panel" role="tabpanel" id="panel-glance" aria-labelledby="tab-glance" style="--accent: var(--olive)" hidden>
+<div class="panel" role="tabpanel" id="panel-join" aria-labelledby="tab-join" tabindex="0" style="--accent: var(--olive)" hidden>
 <div>
-<h3 data-i18n="home.glance.title">The answer on the first screen.</h3>
-<p class="lead" data-i18n="home.glance.lead">Home shows what matters right now, so you rarely need to dig.</p>
+<h3 data-i18n="home.join.title">Rate, comment and publish. All free.</h3>
+<p class="lead" data-i18n="home.join.lead">Sign in with your TabNews account and take part just like on the website. Your session stays in the Keychain of your device.</p>
 <ul class="points">
-<li data-i18n="home.glance.point1">A clear summary at the top of Home</li>
-<li data-i18n="home.glance.point2">Light and dark themes with your accent color</li>
-<li data-i18n="home.glance.point3">Guides that explain each screen</li>
+<li data-i18n="home.join.point1">Rate posts and comments up or down with tabcoins</li>
+<li data-i18n="home.join.point2">Comment on a post and reply anywhere in the tree</li>
+<li data-i18n="home.join.point3">Write in an editor that styles Markdown as you type, with shortcuts</li>
+<li data-i18n="home.join.point4">Drafts save themselves on your device, or on TabNews when you choose</li>
+<li data-i18n="home.join.point5">Edit and delete what's yours, and edit your profile</li>
 </ul>
 </div>
 <div class="feature-media">
-<div class="lottie" data-animation="widgets" aria-hidden="true"></div>
+<div class="lottie" data-animation="tabcoins" aria-hidden="true"></div>
+<div class="mini" aria-hidden="true">
+<div class="source-row"><span class="badge" style="--badge: var(--olive)"><svg viewBox="0 0 24 24"><path d="M12 5 20 18H4z"/></svg></span><div><b data-i18n="mock.rateUp">Rate Up</b><small data-i18n="mock.rateUpDetail">The author gains 1 tabcoin.</small></div><span></span></div>
+<div class="source-row"><span class="badge" style="--badge: var(--rust)"><svg viewBox="0 0 24 24"><path d="M12 19 4 6h16z"/></svg></span><div><b data-i18n="mock.rateDown">Rate Down</b><small data-i18n="mock.rateDownDetail">The author loses 1 tabcoin.</small></div><span></span></div>
+<div class="source-row"><span class="badge" style="--badge: var(--mustard)"><svg viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M12 9v11M3 9h18M12 9c-2-4-6-4-6-1.5S10 9 12 9c2 0 6 1 6-1.5S14 5 12 9"/></svg></span><div><b data-i18n="mock.tabcash">Tabcash</b><small data-i18n="mock.tabcashDetail">You spend 2 tabcoins and earn 1 tabcash.</small></div><span></span></div>
+</div>
 </div>
 </div>
 
-<div class="panel" role="tabpanel" id="panel-sync" aria-labelledby="tab-sync" style="--accent: var(--teal)" hidden>
+<div class="panel" role="tabpanel" id="panel-library" aria-labelledby="tab-library" tabindex="0" style="--accent: var(--denim)" hidden>
 <div>
-<h3 data-i18n="home.sync.title">On every device you own.</h3>
-<p class="lead" data-i18n="home.sync.lead">Every device signed in to your Apple Account shows the same data.</p>
+<h3 data-i18n="home.library.title">Your reading, kept on your side.</h3>
+<p class="lead" data-i18n="home.library.lead">Home is a personal dashboard: your tabcoins, what you were reading and today's highlights. Library keeps every post you liked, read and rated.</p>
 <ul class="points">
-<li data-i18n="home.sync.point1">Sync goes only through your own iCloud account</li>
-<li data-i18n="home.sync.point2">Works offline and catches up later</li>
-<li data-i18n="home.sync.point3">The same screens on iPhone and iPad</li>
+<li data-i18n="home.library.point1">Continue Reading picks up where you stopped</li>
+<li data-i18n="home.library.point2">Your tabcoins over the last 14 days, recorded each day you open Tably</li>
+<li data-i18n="home.library.point3">Like a post to keep it, without spending tabcoins</li>
+<li data-i18n="home.library.point4">All on your device, never sent to TabNews or to us</li>
 </ul>
 </div>
 <div class="feature-media">
-<div class="lottie" data-animation="backup" aria-hidden="true"></div>
+<div class="lottie" data-animation="account" aria-hidden="true"></div>
+<div class="mini" aria-hidden="true">
+<div class="mini-head"><span data-i18n="mock.tabcoinsToday">Tabcoins today</span></div>
+<div class="balance"><strong data-number="1284">1,284</strong><span class="chip capsule" style="--chip: var(--olive)" data-i18n="mock.thisWeek">+<data data-slot="count" data-number="12">12</data> this week</span></div>
+<div class="mini-head"><span data-i18n="mock.last14">Tabcoins, Last 14 Days</span></div>
+<div class="week-bars"><i style="--h: 52%"></i><i style="--h: 55%"></i><i style="--h: 54%"></i><i style="--h: 60%"></i><i style="--h: 63%"></i><i style="--h: 61%"></i><i style="--h: 66%"></i><i style="--h: 70%"></i><i style="--h: 72%"></i><i style="--h: 71%"></i><i style="--h: 78%"></i><i style="--h: 84%"></i><i style="--h: 88%"></i><i style="--h: 94%"></i></div>
+</div>
 </div>
 </div>
 
-<div class="panel" role="tabpanel" id="panel-privacy" aria-labelledby="tab-privacy" style="--accent: var(--rust)" hidden>
+<div class="panel" role="tabpanel" id="panel-sources" aria-labelledby="tab-sources" tabindex="0" style="--accent: var(--orange)" hidden>
 <div>
-<h3 data-i18n="home.data.title">Your data stays yours.</h3>
-<p class="lead" data-i18n="home.data.lead">Everything lives on your device and in your iCloud. No account, no servers, no third parties.</p>
+<h3 data-i18n="home.sources.title">TabNews first, your favorite blogs right beside it.</h3>
+<p class="lead" data-i18n="home.sources.lead">Follow blogs, newsletters and sites with RSS or Atom in the Feed tab, switched from the title menu. Articles open in the same reader as posts.</p>
 <ul class="points">
-<li data-i18n="home.data.point1">Nothing about you is sold, shared or measured</li>
-<li data-i18n="home.data.point2">No servers of its own and no account to create</li>
-<li data-i18n="home.data.point3">No ads and no tracking, ever</li>
+<li data-i18n="home.sources.point1">Paste a site or its feed: Tably finds the RSS or Atom feed on its own</li>
+<li data-i18n="home.sources.point2">Pick from tech suggestions in English and Portuguese</li>
+<li data-i18n="home.sources.point3">Import an OPML file from another RSS reader</li>
+<li data-i18n="home.sources.point4">The newest articles also show on Home, in From Your Sources</li>
 </ul>
 </div>
 <div class="feature-media">
-<div class="lottie" data-animation="privacy" aria-hidden="true"></div>
-<div class="chips">
-<span class="chip" style="--chip: var(--rust)" data-i18n="home.data.noAccount">No account</span>
-<span class="chip" style="--chip: var(--rust)" data-i18n="home.data.noAds">No ads</span>
-<span class="chip" style="--chip: var(--rust)" data-i18n="home.data.noTracking">No tracking</span>
-<span class="chip" style="--chip: var(--denim)" data-i18n="home.data.icloudSync">iCloud sync</span>
+<div class="lottie" data-animation="launch" aria-hidden="true"></div>
+<div class="mini" aria-hidden="true">
+<div class="mini-head" data-i18n="mock.sources">Sources</div>
+<div class="source-row"><span class="badge" style="--badge: var(--orange)"><svg viewBox="0 0 24 24"><path d="M5 5a14 14 0 0 1 14 14M5 11a8 8 0 0 1 8 8"/><circle cx="6" cy="18" r="1.4"/></svg></span><div><b>Swift.org Blog</b><small>swift.org</small></div><span class="footnote" data-i18n="mock.articles"><data data-slot="count" data-number="20">20</data> articles</span></div>
+<div class="source-row"><span class="badge" style="--badge: var(--denim)"><svg viewBox="0 0 24 24"><path d="M5 5a14 14 0 0 1 14 14M5 11a8 8 0 0 1 8 8"/><circle cx="6" cy="18" r="1.4"/></svg></span><div><b>The GitHub Blog</b><small>github.blog</small></div><span class="footnote" data-i18n="mock.articles"><data data-slot="count" data-number="10">10</data> articles</span></div>
+<div class="source-row"><span class="badge" style="--badge: var(--teal)"><svg viewBox="0 0 24 24"><path d="M5 5a14 14 0 0 1 14 14M5 11a8 8 0 0 1 8 8"/><circle cx="6" cy="18" r="1.4"/></svg></span><div><b>Tecnoblog</b><small>tecnoblog.net</small></div><span class="footnote" data-i18n="mock.articles"><data data-slot="count" data-number="30">30</data> articles</span></div>
+<p class="footnote" style="margin: 0" data-i18n="mock.sourcesLimit">Free includes <data data-slot="count" data-number="3">3</data> sources. Tably Pro has no limit.</p>
 </div>
 </div>
 </div>
-</section>
 
-<section class="feature web-feature" id="web" style="--accent: var(--denim)">
+<div class="panel" role="tabpanel" id="panel-trending" aria-labelledby="tab-trending" tabindex="0" style="--accent: var(--mustard)" hidden>
 <div>
-<div class="eyebrow-row"><span class="eyebrow" data-i18n="home.web.nav">Tably on the Web</span><span class="chip capsule" style="--chip: var(--mustard)">Tably Pro</span></div>
-<h2 data-i18n="home.web.title">Tably on the big screen.</h2>
-<p class="lead" data-i18n="home.web.lead">See your summary, your list and your progress on any computer. Nothing to install, no password to type.</p>
-<ol class="steps">
-<li><b>1</b><span data-i18n="home.web.step1">On your computer, open tably.byescaleira.com/app.</span></li>
-<li><b>2</b><span data-i18n="home.web.step2">Scan the QR code with the iPhone Camera, or in Tably › Settings › Tably on the Web.</span></li>
-<li><b>3</b><span data-i18n="home.web.step3">Your data appears in seconds and stays up to date for 24 hours.</span></li>
-</ol>
-<div class="actions">
-<a class="button" href="/app" data-i18n="home.web.open">Open Tably on the Web</a>
-</div>
-<p class="footnote" data-i18n="home.web.privacy">Encrypted end to end: only that browser holds the key. Our bridge can't read your data.</p>
+<h3 data-i18n="home.trending.title">See what the community is talking about.</h3>
+<p class="lead" data-i18n="home.trending.lead">Trending turns the last 24 hours, 7 days or 30 days of TabNews posts and your Sources into a cloud of topics, sized by relevance. Tap a topic to read its posts.</p>
+<ul class="points">
+<li data-i18n="home.trending.point1">Topics are worked out on your device, from titles and summaries</li>
+<li data-i18n="home.trending.point2">Well-rated and much-discussed posts weigh more</li>
+<li data-i18n="home.trending.point3">Works from the cache when you're offline</li>
+</ul>
 </div>
 <div class="feature-media">
-<div class="browser" role="img" aria-label="Tably on the Web in a browser, showing the overview" data-i18n-aria-label="home.web.label">
-<div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>tably.byescaleira.com/app</span></div>
-<div class="browser-body" aria-hidden="true">
-<div class="browser-side"><span class="on"></span><span></span><span></span></div>
-<div class="browser-main">
-<span class="chip capsule" data-date="2026-10-01" data-format="monthUpper">OCTOBER 2026</span>
-<div class="browser-kpis">
-<div><span data-i18n="mock.yourItems">Your Items</span><strong data-number="12">12</strong></div>
-<div><span data-i18n="mock.thisWeek">This week</span><strong data-number="3">3</strong></div>
-<div><span data-i18n="mock.done">Done</span><strong style="color: var(--positive)" data-percent="0.58">58%</strong></div>
-</div>
-<div class="browser-panels">
-<div class="browser-chart"><i style="--h: 46%"></i><i style="--h: 70%"></i><i style="--h: 30%"></i><i style="--h: 88%"></i><i style="--h: 52%"></i><i style="--h: 64%"></i><i style="--h: 38%"></i><i style="--h: 58%"></i><i style="--h: 24%"></i><i style="--h: 76%"></i></div>
-<div class="browser-budgets">
-<div><span data-i18n="mock.firstIdea">First idea</span><div class="bar" style="--bar: var(--mustard); --value: 45%"><i></i></div></div>
-<div><span data-i18n="mock.weekendPlan">Weekend plan</span><div class="bar" style="--bar: var(--teal); --value: 70%"><i></i></div></div>
-<div><span data-i18n="mock.readingList">Reading list</span><div class="bar" style="--bar: var(--denim); --value: 30%"><i></i></div></div>
+<div class="lottie" data-animation="search" aria-hidden="true"></div>
+<div class="mini" aria-hidden="true">
+<div class="mini-head"><span class="chip capsule" data-i18n="mock.sevenDays">7 Days</span></div>
+<div class="cloud"><span style="--s: 1.1">Docker</span><span class="mid" style="--s: 1.4">Python</span><span class="top" style="--s: 2.2">Swift</span><span class="top" style="--s: 2.8">IA</span><span class="top" style="--s: 2.4">carreira</span><span class="mid" style="--s: 1.5">Rust</span><span style="--s: 1.15">Linux</span><span style="--s: 1">PHP</span><span class="top" style="--s: 1.9">open source</span><span class="mid" style="--s: 1.6">segurança</span><span class="top" style="--s: 1.8">Claude Code</span><span class="mid" style="--s: 1.3">banco de dados</span><span style="--s: 1.05">vagas</span><span style="--s: 1.2">JavaScript</span></div>
+<p class="footnote" style="margin: 0; text-align: center" data-i18n="mock.trendingFooter">From <data data-slot="posts" data-number="412">412</data> posts and <data data-slot="articles" data-number="36">36</data> articles in the last 7 days.</p>
 </div>
 </div>
 </div>
+
+<div class="panel" role="tabpanel" id="panel-translate" aria-labelledby="tab-translate" tabindex="0" style="--accent: var(--plum)" hidden>
+<div>
+<h3 data-i18n="home.translate.title">Read every post in your language.</h3>
+<p class="lead" data-i18n="home.translate.lead">TabNews writes mostly in Portuguese. Tap Translate and Apple translates the post or comment right on your device. See Original brings it back.</p>
+<ul class="points">
+<li data-i18n="home.translate.point1">Free and private: the text never leaves your device</li>
+<li data-i18n="home.translate.point2">Code blocks, links and usernames stay as they are</li>
+<li data-i18n="home.translate.point3">On iPhone, iPad and Mac</li>
+</ul>
+</div>
+<div class="feature-media">
+<div class="lottie" data-animation="conversation" aria-hidden="true"></div>
+<div class="mini" aria-hidden="true">
+<div class="translated"><span class="chip" style="--chip: var(--plum)" data-i18n="mock.translatedFrom">Translated from Portuguese</span><span class="footnote" data-i18n="mock.seeOriginal">See Original</span></div>
+<p class="post-title" data-i18n="mock.translatedTitle">What I learned swapping a cron job for a message queue</p>
+<p class="footnote" style="margin: 0" data-i18n="mock.translatedBody">The job ran every minute and, on busy days, two runs overlapped. With a queue, each task runs once, and a failure tries again on its own.</p>
 </div>
 </div>
 </div>
@@ -306,63 +375,88 @@
 <section class="versus">
 <div class="section-head">
 <span class="eyebrow" style="--accent: var(--teal)" data-i18n="home.versus.eyebrow">Why Tably</span>
-<h2 data-i18n="home.versus.title">The speed of an app, the privacy of a notebook.</h2>
+<h2 data-i18n="home.versus.title">The whole TabNews, with the ease of a native app.</h2>
+<p class="lead" data-i18n="home.versus.lead">How Tably compares with the other ways to follow TabNews on Apple devices.</p>
 </div>
-<div class="table wide">
-<div class="line head"><span></span><span data-i18n="home.versus.notes">Notes app</span><span data-i18n="home.versus.others">Other apps</span><span class="brandcol">Tably</span></div>
-<div class="line"><span data-i18n="home.versus.row1">Ready the moment you open it</span><span class="no">—</span><span class="yes">✓</span><span class="yes">✓</span></div>
-<div class="line"><span data-i18n="home.versus.row2">No account required</span><span class="yes">✓</span><span class="no">—</span><span class="yes">✓</span></div>
-<div class="line"><span data-i18n="home.versus.row3">Data only in your own iCloud</span><span class="yes">✓</span><span class="no">—</span><span class="yes">✓</span></div>
-<div class="line"><span data-i18n="home.versus.row4">Made for this one job</span><span class="no">—</span><span class="yes">✓</span><span class="yes">✓</span></div>
+<div class="table wide" role="table" aria-label="Comparison" data-i18n-aria-label="home.versus.label">
+<div class="line head" role="row"><span role="columnheader"></span><span role="columnheader" data-i18n="home.versus.safari">Website in Safari</span><span role="columnheader" data-i18n="home.versus.rss">RSS reader</span><span role="columnheader" data-i18n="home.versus.others">Other TabNews apps</span><span role="columnheader" class="brandcol">Tably</span></div>
+<div class="line" role="row"><span role="rowheader" data-i18n="home.versus.row1">Comment trees, TabCoins and profiles</span><span role="cell" class="yes">✓</span><span role="cell" class="no">—</span><span role="cell" class="some" data-i18n="home.versus.some">Some</span><span role="cell" class="yes">✓</span></div>
+<div class="line" role="row"><span role="rowheader" data-i18n="home.versus.row2">Rate, comment and publish</span><span role="cell" class="yes">✓</span><span role="cell" class="no">—</span><span role="cell" class="some" data-i18n="home.versus.some">Some</span><span role="cell" class="yes">✓</span></div>
+<div class="line" role="row"><span role="rowheader" data-i18n="home.versus.row3">Sign-in kept in the Keychain</span><span role="cell" class="no">—</span><span role="cell" class="no">—</span><span role="cell" class="some" data-i18n="home.versus.some">Some</span><span role="cell" class="yes">✓</span></div>
+<div class="line" role="row"><span role="rowheader" data-i18n="home.versus.row4">Posts you opened, offline</span><span role="cell" class="no">—</span><span role="cell" class="some" data-i18n="home.versus.some">Some</span><span role="cell" class="some" data-i18n="home.versus.some">Some</span><span role="cell" class="yes">✓</span></div>
+<div class="line" role="row"><span role="rowheader" data-i18n="home.versus.row5">TabNews beside your RSS sources</span><span role="cell" class="no">—</span><span role="cell" class="yes">✓</span><span role="cell" class="no">—</span><span role="cell" class="yes">✓</span></div>
+<div class="line" role="row"><span role="rowheader" data-i18n="home.versus.row6">Native on Mac, Apple TV and Vision Pro</span><span role="cell" class="no">—</span><span role="cell" class="some" data-i18n="home.versus.some">Some</span><span role="cell" class="no">—</span><span role="cell" class="yes">✓</span></div>
 </div>
 </section>
 
 <section class="tips" id="tips">
 <div class="section-head">
 <span class="eyebrow" style="--accent: var(--mustard)" data-i18n="common.nav.tips">Tips</span>
-<h2 data-i18n="home.tips.title">Get more out of Tably.</h2>
+<h2 data-i18n="home.tips.title">Get more out of TabNews.</h2>
 <p class="lead" data-i18n="home.tips.lead">Small tricks from the guides inside the app.</p>
 </div>
 
 <div class="filters" role="group" aria-label="Filter tips" data-i18n-aria-label="home.tips.filterLabel">
 <button type="button" aria-pressed="true" data-filter="all" data-i18n="home.tips.all">All</button>
-<button type="button" aria-pressed="false" data-filter="start" style="--accent: var(--denim)" data-i18n="home.tips.start">Getting started</button>
-<button type="button" aria-pressed="false" data-filter="personalize" style="--accent: var(--olive)" data-i18n="home.tips.personalize">Personalize</button>
-<button type="button" aria-pressed="false" data-filter="privacy" style="--accent: var(--rust)" data-i18n="home.privacy">Privacy</button>
+<button type="button" aria-pressed="false" data-filter="reading" style="--accent: var(--teal)" data-i18n="home.tips.reading">Reading</button>
+<button type="button" aria-pressed="false" data-filter="joining" style="--accent: var(--olive)" data-i18n="home.tips.joining">Joining in</button>
+<button type="button" aria-pressed="false" data-filter="feed" style="--accent: var(--denim)" data-i18n="home.tips.feed">Your feed</button>
 </div>
 
 <div class="tip-grid">
-<article class="tip" data-topic="start" style="--accent: var(--denim)">
-<span class="chip" data-i18n="home.tips.start">Getting started</span>
-<h3 data-i18n="home.tips.tabs.title">Two tabs</h3>
-<p data-i18n="home.tips.tabs.text">Everything starts on the Home tab. Settings keeps the choices that are yours.</p>
-<span class="where" data-i18n="mock.home">Home</span>
+<article class="tip" data-topic="reading" style="--accent: var(--teal)">
+<span class="chip" data-i18n="home.tips.reading">Reading</span>
+<h3 data-i18n="home.tips.collapse.title">Fold a long thread</h3>
+<p data-i18n="home.tips.collapse.text">Tap an author to collapse or expand the conversation below them. Touch and hold a comment to reply, see the profile or translate.</p>
+<span class="where" data-i18n="home.tips.collapse.where">Post › Comments</span>
 </article>
-<article class="tip" data-topic="start" style="--accent: var(--denim)">
-<span class="chip" data-i18n="home.tips.start">Getting started</span>
-<h3 data-i18n="home.tips.place.title">Each tab keeps its place</h3>
-<p data-i18n="home.tips.place.text">Each tab keeps its own place, so you can switch without losing your way.</p>
+<article class="tip" data-topic="reading" style="--accent: var(--teal)">
+<span class="chip" data-i18n="home.tips.reading">Reading</span>
+<h3 data-i18n="home.tips.offline.title">Read on the subway</h3>
+<p data-i18n="home.tips.offline.text">Posts you've opened stay on this device, so you can read them without a connection.</p>
+<span class="where" data-i18n="home.tips.offline.where">Library › Read</span>
 </article>
-<article class="tip" data-topic="personalize" style="--accent: var(--olive)">
-<span class="chip" data-i18n="home.tips.personalize">Personalize</span>
-<h3 data-i18n="home.tips.theme.title">Make it yours</h3>
-<p data-i18n="home.tips.theme.text">In Settings › Appearance, pick the theme and the accent color. The language is in Settings › Language.</p>
-<span class="where" data-i18n="home.tips.theme.where">Settings › Appearance</span>
+<article class="tip" data-topic="reading" style="--accent: var(--teal)">
+<span class="chip" data-i18n="home.tips.reading">Reading</span>
+<h3 data-i18n="home.tips.continue.title">Pick up where you stopped</h3>
+<p data-i18n="home.tips.continue.text">Posts you left halfway in the last 7 days wait on Home, and open right where you were.</p>
+<span class="where" data-i18n="home.tips.continue.where">Home › Continue Reading</span>
 </article>
-<article class="tip" data-topic="personalize" style="--accent: var(--olive)">
-<span class="chip" data-i18n="home.tips.personalize">Personalize</span>
-<h3 data-i18n="home.tips.accent.title">Pick an accent color</h3>
-<p data-i18n="home.tips.accent.text">The accent color appears on buttons, tabs, selections and charts.</p>
-<div class="mini-bars">
-<div class="bar" style="--bar: var(--orange); --value: 45%"><i></i></div>
-<div class="bar" style="--bar: var(--teal); --value: 70%"><i></i></div>
-<div class="bar" style="--bar: var(--plum); --value: 90%"><i></i></div>
-</div>
+<article class="tip" data-topic="joining" style="--accent: var(--olive)">
+<span class="chip" data-i18n="home.tips.joining">Joining in</span>
+<h3 data-i18n="home.tips.rate.title">Rate what helps</h3>
+<p data-i18n="home.tips.rate.text">Each rating costs you 2 tabcoins and earns you 1 tabcash. The author gains or loses 1 tabcoin.</p>
+<span class="where" data-i18n="home.tips.rate.where">Post › ▲ ▼</span>
 </article>
-<article class="tip" data-topic="privacy" style="--accent: var(--rust)">
-<span class="chip" data-i18n="home.privacy">Privacy</span>
-<h3 data-i18n="home.tips.icloud.title">Your iCloud, your call</h3>
-<p data-i18n="home.tips.icloud.text">Sync goes only through your own iCloud account. Turn iCloud off for Tably and your data stays on this device.</p>
+<article class="tip" data-topic="joining" style="--accent: var(--olive)">
+<span class="chip" data-i18n="home.tips.joining">Joining in</span>
+<h3 data-i18n="home.tips.drafts.title">Write offline</h3>
+<p data-i18n="home.tips.drafts.text">Tap the pencil at the top of Home or Feed. Drafts stay on this device until you publish. Touch and hold the pencil for your drafts.</p>
+<span class="where" data-i18n="home.tips.drafts.where">Home › New Post</span>
+</article>
+<article class="tip" data-topic="joining" style="--accent: var(--olive)">
+<span class="chip" data-i18n="home.tips.joining">Joining in</span>
+<h3 data-i18n="home.tips.markdown.title">Markdown without memorizing it</h3>
+<p data-i18n="home.tips.markdown.text">The text takes shape as you type, and the shortcuts at the end add titles, bold, links, lists, quotes and code.</p>
+<span class="where" data-i18n="home.tips.markdown.where">New Post › Markdown Shortcuts</span>
+</article>
+<article class="tip" data-topic="feed" style="--accent: var(--denim)">
+<span class="chip" data-i18n="home.tips.feed">Your feed</span>
+<h3 data-i18n="home.tips.block.title">Hide and block</h3>
+<p data-i18n="home.tips.block.text">Open the More menu of a post, comment or profile to hide a post or block a person. Only Tably changes: TabNews isn't notified.</p>
+<span class="where" data-i18n="home.tips.block.where">Settings › Hidden Posts</span>
+</article>
+<article class="tip" data-topic="feed" style="--accent: var(--denim)">
+<span class="chip" data-i18n="home.tips.feed">Your feed</span>
+<h3 data-i18n="home.tips.opml.title">Bring your RSS reader</h3>
+<p data-i18n="home.tips.opml.text">Export an OPML file from the reader you use today and import it in Tably. Your sources show up beside TabNews.</p>
+<span class="where" data-i18n="home.tips.opml.where">Feed › Sources › Import OPML</span>
+</article>
+<article class="tip" data-topic="feed" style="--accent: var(--denim)">
+<span class="chip" data-i18n="home.tips.feed">Your feed</span>
+<h3 data-i18n="home.tips.mute.title">Mute a topic from Trending</h3>
+<p data-i18n="home.tips.mute.text">With Tably Pro, touch and hold a topic in Trending and choose Mute. Posts with it in the title leave Feed, Home, Trending and Sources.</p>
+<span class="where" data-i18n="home.tips.mute.where">Search › Trending</span>
 </article>
 </div>
 </section>
@@ -370,31 +464,46 @@
 <section class="pricing" id="pricing">
 <div class="section-head">
 <span class="eyebrow" style="--accent: var(--mustard)" data-i18n="common.nav.pricing">Pricing</span>
-<h2 data-i18n="home.pricing.title">Free to start. Pro to go further.</h2>
-<p class="lead" data-i18n="home.pricing.lead">Everything you need every day is free forever. Tably Pro adds the extras.</p>
+<h2 data-i18n="home.pricing.title">The whole TabNews is free. Pro is for the extras.</h2>
+<p class="lead" data-i18n="home.pricing.lead">Reading, rating, commenting and publishing are free forever. Tably Pro adds saved posts offline, iCloud, filters and themes.</p>
 </div>
 <div class="plans">
 <div class="plan">
 <span class="chip" style="--chip: var(--olive)" data-i18n="home.pricing.free">Free</span>
 <h3>Tably</h3>
 <ul class="points" style="--accent: var(--olive)">
-<li data-i18n="home.pricing.free1">Unlimited items</li>
-<li data-i18n="home.pricing.free2">iCloud sync on all your devices</li>
-<li data-i18n="home.pricing.free3">Themes, accent colors and guides</li>
+<li data-i18n="home.pricing.free1">Read, rate, comment and publish, with drafts</li>
+<li data-i18n="home.pricing.free2">Translate posts, hide posts and block people</li>
+<li data-i18n="home.pricing.free3">Library and Home on your device, and Trending</li>
+<li data-i18n="home.pricing.free4">Up to 3 RSS sources</li>
 </ul>
-<a class="button quiet" href="https://apps.apple.com/app/id0" data-i18n="home.pricing.downloadFree">Download free</a>
+<a class="button quiet" href="https://apps.apple.com/app/id0" data-app-store data-i18n="home.pricing.downloadFree">Download free</a>
 </div>
 <div class="plan featured">
 <span class="chip" style="--chip: var(--mustard)" data-i18n="home.pricing.trial">7 days free</span>
 <h3>Tably Pro</h3>
+<p class="price" data-i18n-html="home.pricing.price"><strong>R$ 14.90</strong> a month or <strong>R$ 99.90</strong> a year</p>
 <ul class="points" style="--accent: var(--mustard)">
-<li data-i18n="home.pricing.pro1">Tably on the Web, on any computer</li>
-<li data-i18n="home.pricing.pro2">Exclusive app icons</li>
-<li data-i18n="home.pricing.pro3">Every Pro feature as it arrives</li>
+<li data-i18n="home.pricing.pro1">Saved posts downloaded with comments and images, to read offline</li>
+<li data-i18n="home.pricing.pro2">Library, Sources and filters in iCloud on all your devices</li>
+<li data-i18n="home.pricing.pro3">Unlimited sources</li>
+<li data-i18n="home.pricing.pro4">Mute words and topics in Feed, Home, Trending and Sources</li>
+<li data-i18n="home.pricing.pro5">Exclusive app icons, Pro accent colors and Sepia, Paper and Night reading themes</li>
 </ul>
-<p class="footnote" data-i18n="home.pricing.footnote">Monthly or yearly. Cancel anytime in your Apple Account.</p>
-<a class="button" href="https://apps.apple.com/app/id0" data-i18n="home.pricing.startTrial">Start the free trial</a>
+<p class="footnote" data-i18n="home.pricing.footnote">Prices in Brazil; other countries pay Apple's equivalent. 7 days free if you've never subscribed. Cancel anytime in your Apple Account.</p>
+<a class="button" href="https://apps.apple.com/app/id0" data-app-store data-i18n="home.pricing.startTrial">Start the free trial</a>
 </div>
+</div>
+<div class="table" role="table" aria-label="Free and Tably Pro" data-i18n-aria-label="home.pricing.tableLabel">
+<div class="line head" role="row"><span role="columnheader"></span><span role="columnheader" data-i18n="home.pricing.free">Free</span><span role="columnheader" class="procol">Pro</span></div>
+<div class="line" role="row"><span role="rowheader" data-i18n="home.pricing.row1">Read, vote, comment and publish</span><span role="cell" class="yes">✓</span><span role="cell" class="yes">✓</span></div>
+<div class="line" role="row"><span role="rowheader" data-i18n="home.pricing.row2">Hide, block and translate</span><span role="cell" class="yes">✓</span><span role="cell" class="yes">✓</span></div>
+<div class="line" role="row"><span role="rowheader" data-i18n="home.pricing.row3">Trending topics</span><span role="cell" class="yes">✓</span><span role="cell" class="yes">✓</span></div>
+<div class="line" role="row"><span role="rowheader" data-i18n="home.pricing.row4">RSS sources</span><span role="cell" class="text" data-i18n="home.pricing.upTo3">Up to 3</span><span role="cell" class="text" data-i18n="home.pricing.unlimited">Unlimited</span></div>
+<div class="line" role="row"><span role="rowheader" data-i18n="home.pricing.row5">Saved posts to read offline</span><span role="cell" class="no">—</span><span role="cell" class="yes">✓</span></div>
+<div class="line" role="row"><span role="rowheader" data-i18n="home.pricing.row6">Library in iCloud</span><span role="cell" class="text" data-i18n="home.pricing.thisDevice">This device</span><span role="cell" class="yes">✓</span></div>
+<div class="line" role="row"><span role="rowheader" data-i18n="home.pricing.row7">Mute words and topics</span><span role="cell" class="no">—</span><span role="cell" class="yes">✓</span></div>
+<div class="line" role="row"><span role="rowheader" data-i18n="home.pricing.row8">Exclusive icons and reading themes</span><span role="cell" class="no">—</span><span role="cell" class="yes">✓</span></div>
 </div>
 </section>
 
@@ -405,20 +514,32 @@
 </div>
 <div class="faq-list">
 <details>
+<summary data-i18n="home.faq.official.q">Is Tably the official TabNews app?</summary>
+<p data-i18n="home.faq.official.a">No. Tably is an independent app. It isn't made by or affiliated with TabNews. It talks only to the public TabNews API, and what you publish goes to TabNews exactly as it would from the website.</p>
+</details>
+<details>
 <summary data-i18n="home.faq.account.q">Do I need an account?</summary>
-<p data-i18n="home.faq.account.a">No. Tably works without signing up. Your data stays on your devices and in your own iCloud.</p>
+<p data-i18n="home.faq.account.a">Not to read: the feed, posts, comments and profiles open without signing in. To rate, comment and publish, sign in with your TabNews account, or create one right in the app.</p>
 </details>
 <details>
-<summary data-i18n="home.faq.storage.q">Where is my data stored?</summary>
-<p data-i18n-html="home.faq.storage.a">On your devices and, with iCloud on, in your own private iCloud. There is no Tably account or server. Read the <a href="/privacy">Privacy Policy</a>.</p>
+<summary data-i18n="home.faq.privacy.q">What does Tably do with my data?</summary>
+<p data-i18n-html="home.faq.privacy.a">Nothing reaches us. There's no Tably account, no server of ours, no ads and no tracking. Your session stays in the Keychain, and your Library stays on your device, or in your own iCloud with Pro. Read the <a href="/privacy">Privacy Policy</a>.</p>
 </details>
 <details>
-<summary data-i18n="home.faq.cancel.q">What happens if I cancel Pro?</summary>
-<p data-i18n="home.faq.cancel.a">Everything you recorded stays readable and editable. Only the Pro features stop.</p>
+<summary data-i18n="home.faq.cancel.q">How do I cancel Tably Pro, and what happens then?</summary>
+<p data-i18n="home.faq.cancel.a">Cancel anytime in your Apple Account, or in Tably under Settings › Tably Pro › Manage Subscription. Nothing disappears: saved posts you downloaded stay readable, extra sources keep updating and your filters are kept for later.</p>
 </details>
 <details>
-<summary data-i18n="home.faq.devices.q">Which devices and languages?</summary>
-<p data-i18n="home.faq.devices.a">iPhone and iPad today, with Mac and Apple Vision Pro coming soon. In English, Portuguese, Spanish, German, French, Italian, Japanese, Korean, Chinese and Russian.</p>
+<summary data-i18n="home.faq.tv.q">What does Tably do on Apple TV?</summary>
+<p data-i18n="home.faq.tv.a">Apple TV is for reading: the feed, posts in two pages turned with the remote, comments, Library, Trending and Sources. To sign in, confirm on your iPhone, on an Apple TV 4K. Rating, commenting and publishing happen on iPhone, iPad and Mac.</p>
+</details>
+<details>
+<summary data-i18n="home.faq.offline.q">Can I read without a connection?</summary>
+<p data-i18n="home.faq.offline.a">Yes. The feed and posts you've opened stay on your device for free. With Tably Pro, saved posts download with their comments and images, so they're there whenever you need them.</p>
+</details>
+<details>
+<summary data-i18n="home.faq.languages.q">Which languages does Tably speak?</summary>
+<p data-i18n="home.faq.languages.a">English, Portuguese, Spanish, German, French, Italian, Japanese, Korean, Chinese and Russian. Posts in another language can be translated on device on iPhone, iPad and Mac.</p>
 </details>
 </div>
 </section>
@@ -426,19 +547,19 @@
 <section class="closing">
 <img class="icon-light" src="/assets/icon.png" alt="">
 <img class="icon-dark" src="/assets/icon-dark.png" alt="">
-<h2 data-i18n="home.closing.title">Make it part of your day.</h2>
-<p class="lead" data-i18n="home.closing.lead">Free on the App Store for iPhone and iPad.</p>
+<h2 data-i18n="home.closing.title">Your TabNews, wherever you read.</h2>
+<p class="lead" data-i18n="home.closing.lead">Free on the App Store for iPhone, iPad, Mac, Apple TV and Apple Vision Pro.</p>
 <div class="actions">
-<a class="button" href="https://apps.apple.com/app/id0" data-i18n="home.download">Download on the App Store</a>
+<a class="button" href="https://apps.apple.com/app/id0" data-app-store data-i18n="common.download">Download on the App Store</a>
 </div>
 </section>
 </main>
 
 <footer class="site">
 <div class="page">
-<span>© Rafael Escaleira</span>
+<span data-i18n="common.footer.copyright">© 2026 Rafael Escaleira. Tably is an independent app, not affiliated with TabNews.</span>
 <div class="footer-end">
-<span><a href="/support" data-i18n="common.footer.support">Support</a><a href="/privacy" data-i18n="common.footer.privacy">Privacy</a><a href="/terms" data-i18n="common.footer.terms">Terms</a></span>
+<span class="footer-links"><a href="/docs" data-i18n="common.nav.docs">Docs</a><a href="/support" data-i18n="common.footer.support">Support</a><a href="/privacy" data-i18n="common.footer.privacy">Privacy</a><a href="/terms" data-i18n="common.footer.terms">Terms</a></span>
 <details class="locale-picker">
 <summary><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3c-2.5 2.6-3.8 5.6-3.8 9s1.3 6.4 3.8 9"/></svg><span class="label" data-i18n="common.language">Language</span><span data-locale-name>English</span></summary>
 <ul>

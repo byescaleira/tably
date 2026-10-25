@@ -6,6 +6,7 @@
 @font-face { font-family: "Tably Rounded"; font-weight: 900; src: local("SF Pro Rounded Black"), url("file:///Library/Fonts/SF-Pro-Rounded-Black.otf"); }
 
 :root {
+  --sky: #2477b8;
   --mustard: #b8841c;
   --orange: #c2602a;
   --rust: #a63d2c;

@@ -119,8 +119,6 @@ struct StubAccount: AccountRepository {
 
     func signOut() async throws {}
 
-    func signUp(username: String, email: String, password: String) async throws {}
-
     func activate(token: String) async throws {}
 
     func confirmEmail(token: String) async throws {}

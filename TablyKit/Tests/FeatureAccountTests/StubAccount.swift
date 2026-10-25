@@ -10,8 +10,6 @@ final class StubAccount: AccountRepository, Sendable {
         var states: [AsyncStream<SessionState>.Continuation] = []
         var signInCalls: [(email: String, password: String)] = []
         var signOutCalls = 0
-        var signUp: Result<Void, TablyError> = .success(())
-        var signUpCalls: [String] = []
         var activate: Result<Void, TablyError> = .success(())
         var activated: [String] = []
         var request: Result<Void, TablyError> = .success(())
@@ -42,17 +40,10 @@ final class StubAccount: AccountRepository, Sendable {
 
     var signInCalls: [(email: String, password: String)] { storage.withLock { $0.signInCalls } }
 
-    var signUpResult: Result<Void, TablyError> {
-        get { storage.withLock { $0.signUp } }
-        set { storage.withLock { $0.signUp = newValue } }
-    }
-
     var activateResult: Result<Void, TablyError> {
         get { storage.withLock { $0.activate } }
         set { storage.withLock { $0.activate = newValue } }
     }
-
-    var signUpCalls: [String] { storage.withLock { $0.signUpCalls } }
 
     var requestResult: Result<Void, TablyError> {
         get { storage.withLock { $0.request } }
@@ -115,13 +106,6 @@ final class StubAccount: AccountRepository, Sendable {
 
     func signOut() async throws {
         storage.withLock { $0.signOutCalls += 1 }
-    }
-
-    func signUp(username: String, email: String, password: String) async throws {
-        try storage.withLock { state in
-            state.signUpCalls.append(username)
-            return state.signUp
-        }.get()
     }
 
     func activate(token: String) async throws {

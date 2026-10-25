@@ -33,7 +33,12 @@ enum DeepLink: Equatable {
         case "account":
             switch path {
             case "sign-in": self = .route(.signIn, in: .settings)
-            case "sign-up": self = .route(.signUp, in: .settings)
+            case "sign-up":
+                #if os(tvOS)
+                    self = .section(.settings)
+                #else
+                    self = .route(.signUp, in: .settings)
+                #endif
             case "recovery": self = .route(.recovery(email: nil), in: .settings)
             default: self = .section(.settings)
             }

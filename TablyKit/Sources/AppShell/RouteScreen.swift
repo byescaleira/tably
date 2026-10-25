@@ -55,7 +55,11 @@ struct RouteScreen: View {
         case .signIn:
             ModelHost(SignInModel(repositories: session.repositories)) { SignInScreen() }
         case .signUp:
-            ModelHost(SignUpModel(repositories: session.repositories)) { SignUpScreen() }
+            #if os(tvOS)
+                ModelHost(SignInModel(repositories: session.repositories)) { SignInScreen() }
+            #else
+                ModelHost(SignUpModel()) { SignUpScreen() }
+            #endif
         case .compose(let target):
             ModelHost(
                 ComposeModel(target: target, repositories: session.repositories, session: session)

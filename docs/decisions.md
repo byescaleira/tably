@@ -808,3 +808,11 @@ Pedido do usuário: Publicar vira um botão da barra no Início e no Feed; as ab
   - Um único `NLTagger` atende o ranking inteiro.
   - As expressões só casam em palavra inteira.
   - O intervalo de atualização é de 15 minutos em 24 horas, 30 minutos em 7 dias e 1 hora em 30 dias.
+
+## 24/10/2026: criar conta pelo site do TabNews
+
+- **O TabNews pôs `POST /api/v1/users` atrás do desafio gerenciado do Cloudflare.** A rota responde 403 com a página "Just a moment..." em vez de JSON, e o site mostra a caixa "verifique se você é humano" no cadastro. Entrar (`POST /sessions`) e recuperar a senha (`/recovery`) continuam respondendo JSON. O pedido do app nunca passaria, e criar conta falhava.
+- **Criar conta virou um guia que abre `https://www.tabnews.com.br/cadastro` dentro do app.** O Safari em folha (`onOpenURL(prefersInApp: true)`, do SDK 26+) resolve o desafio como um navegador; no Mac abre o navegador padrão. O guia explica os três passos (cadastro no site, link de ativação do e-mail, entrar aqui com o mesmo e-mail e senha), mantém o aviso dos termos de uso, com o link numa linha própria de 44 pt (a revisão de acessibilidade pediu, porque link dentro da frase só aparece no rotor e o teclado do Mac nem sempre chega nele), e tem Entrar como segundo botão. Continua sendo possível criar a conta sem sair do app, como dizem as notas para a revisão da Apple.
+- **Sem cadastro na Apple TV:** a TV não tem navegador; o deep link de criar conta leva a Ajustes e a tela de entrar não oferece Criar conta.
+- **Saiu o caminho nativo:** `TabNewsRoutes.createUser`, `NewUserBody`, `AccountRepository.signUp`, as fixtures `user-created` e os testes delas. A ativação continua: quem entra com uma conta ainda não ativada cai no passo de colar o link, e o `EmailLink` reconhece `/cadastro/ativar/`.
+- **O `GuideStep` ganhou um init `verbatim`** para os passos com texto vindo do model (`String(appLocalized:)`).

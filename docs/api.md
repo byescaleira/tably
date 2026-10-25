@@ -82,7 +82,6 @@ Cada rota é uma função de `TabNewsRoutes` que devolve o `Endpoint` tipado; o 
 | `POST /sessions` | `createSession(email:password:)` | `SessionPayload` com `token` (201) + `SessionCookie.set` |
 | `DELETE /sessions` | `deleteSession()` | `SessionPayload` sem token + `SessionCookie.cleared`; só encerra a sessão atual |
 | `GET /user` | `currentUser()` | `UserPayload` com `email`, `notifications` e saldo; o TabNews renova a sessão e soma a recompensa diária aqui |
-| `POST /users` | `createUser(username:email:password:)` | `UserPayload` com só `read:activation_token` (201); e-mail já usado também responde 201, sem mandar e-mail |
 | `GET /users/[username]` | `user(username:)` | `UserPayload` público (sem e-mail) |
 | `PATCH /users/[username]` | `updateUser(username:_:)` | `UserPayload`; nome, e-mail, descrição e notificações (senha não, o TabNews ignora); e-mail novo só muda depois da confirmação |
 | `PATCH /activation` | `activate(tokenId:)` | `TokenPayload`; não faz login |

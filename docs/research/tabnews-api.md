@@ -16,7 +16,7 @@ Auth legend: `anon` = no session needed; `session` = valid `session_id` cookie; 
 | 2 | DELETE | `/sessions` | session, `feat:read:session` | Log out (expire current session) |
 | 3 | GET | `/user` | session, `feat:read:session` | Current user (+ daily reward, session renewal) |
 | 4 | GET | `/users` | `feat:read:user:list` (mod) | Paginated list of all users |
-| 5 | POST | `/users` | anon only (`create:user`) + fw | Sign up |
+| 5 | POST | `/users` | anon only (`create:user`) + fw + Cloudflare challenge | Sign up (browser only, see below) |
 | 6 | GET | `/users/[username]` | anon | Public profile |
 | 7 | PATCH | `/users/[username]` | `feat:update:user` (self) / `update:user:others` | Edit profile |
 | 8 | DELETE | `/users/[username]` | `feat:ban:user` (mod) | Nuke (permanent ban) |
@@ -134,6 +134,7 @@ A storable response is forbidden from carrying `Set-Cookie` (the server throws 5
 - Headers `Link`, `X-Pagination-Total-Rows` (§4).
 
 #### POST `/api/v1/users` — sign up
+- **Behind a Cloudflare managed challenge on production (checked 24/10/2026).** `POST https://www.tabnews.com.br/api/v1/users` answers 403 with the "Just a moment..." HTML page instead of JSON, while `POST /sessions` and `/recovery` still answer JSON. Only a browser that passes the challenge (the Turnstile checkbox on `/cadastro`) can sign up, so Tably opens `/cadastro` in the in-app browser and has no native route for this.
 - Pipeline: validate body → `canRequest('create:user')` (**anonymous only**; a logged-in user gets 403) → `firewall.canRequest('create:user')` → handler. Cache `noCache`.
 - Body (all required): `username` (alphanumeric 3–30, trimmed, not reserved), `email` (7–254), `password` (8–72).
 - Behavior:

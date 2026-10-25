@@ -1,53 +1,43 @@
 import FeatureCore
 import Foundation
-import TablyDomain
 
 extension SignUpModel {
-    public var title: String { String(appLocalized: "Create Account") }
+    public var title: String { String(appLocalized: "Create Your Account on TabNews") }
 
-    public var workingLabel: String { String(appLocalized: "Creating Account") }
-
-    public var heading: String { String(appLocalized: "New TabNews Account") }
-
-    public var usernameCounter: String {
-        "\(trimmedUsername.count.formatted(.number.locale(.app)))/\(AccountRules.usernameLength.upperBound.formatted(.number.locale(.app)))"
-    }
-
-    public var usernameCounterLabel: String {
+    public var message: String {
         String(
             appLocalized:
-                "Characters used: \(trimmedUsername.count) of \(AccountRules.usernameLength.upperBound)"
+                "TabNews asks for a quick human check on its website, so your account is created there."
         )
     }
 
-    public var usernameFooter: String {
-        String(
-            appLocalized: "Your public name on TabNews: letters and numbers, 3 to 30 characters.")
+    public var websiteStepTitle: String { String(appLocalized: "Sign Up on TabNews") }
+
+    public var websiteStepDetail: String {
+        String(appLocalized: "Choose a username, email and password, and confirm you're human.")
     }
 
-    public var usernameError: String? {
-        if error == .usernameUnavailable { return error?.errorDescription }
-        if hasInvalidUsernameCharacters {
-            return String(appLocalized: "Use only letters and numbers, with no spaces or accents.")
-        }
-        if isUsernameTooLong {
-            return String(appLocalized: "Use up to 30 characters.")
-        }
-        return nil
+    public var emailStepTitle: String { String(appLocalized: "Confirm Your Email") }
+
+    public var emailStepDetail: String {
+        String(appLocalized: "Open the activation link TabNews sends to your inbox.")
     }
 
-    public var credentialsFooter: AttributedString {
-        AttributedString(
-            appLocalized:
-                "Your password needs at least 8 characters. By creating an account, you agree to the [TabNews Terms of Use](https://www.tabnews.com.br/termos-de-uso)."
-        )
+    public var signInStepTitle: String { String(appLocalized: "Sign In to Tably") }
+
+    public var signInStepDetail: String {
+        String(appLocalized: "Come back to Tably and use the same email and password.")
     }
 
-    public var credentialsError: String? {
-        switch error {
-        case nil, .usernameUnavailable: nil
-        case .onSave, .onFetch: String(appLocalized: "Couldn't create the account. Try again.")
-        case let error?: error.errorDescription
-        }
+    public var openTitle: String { String(appLocalized: "Continue on TabNews") }
+
+    public var openHint: String { String(appLocalized: "Opens the TabNews sign-up page.") }
+
+    public var signInTitle: String { String(appLocalized: "Sign In") }
+
+    public var termsNotice: String {
+        String(appLocalized: "By creating an account, you agree to the TabNews Terms of Use.")
     }
+
+    public var termsTitle: String { String(appLocalized: "Read the Terms of Use") }
 }

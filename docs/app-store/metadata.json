@@ -8,87 +8,87 @@
   "locales": {
     "en-US": {
       "name": "Tably: Tech News Reader",
-      "subtitle": "",
-      "promotionalText": "",
-      "keywords": "",
+      "subtitle": "Read, rate and post on TabNews",
+      "promotionalText": "TabNews in a native app for iPhone, iPad, Mac, Apple TV and Apple Vision Pro. Read, rate with TabCoins, comment and publish. Everything the website does is free.",
+      "keywords": "tabcoins,developer,programming,dev,community,forum,articles,offline,brazil,software,coding",
       "whatsNew": "",
-      "description": ""
+      "description": "Tably brings TabNews to every Apple screen. Read the feed, rate with TabCoins, comment and publish in an app made for iPhone, iPad, Mac, Apple TV and Apple Vision Pro.\n\nEVERYTHING TABNEWS DOES, FREE\n• Relevant, New and Old feeds, with posts and comment threads that load fast and read well\n• Rate with TabCoins, comment, reply and publish with a Markdown editor and preview\n• Edit and delete your content, and edit your profile\n• Hide posts and block people\n• Translate posts and comments on device\n• Trending: a word cloud of the topics people are talking about\n• Up to 3 Sources next to TabNews\n\nMADE FOR EACH DEVICE\n• iPhone and iPad with Dynamic Type, VoiceOver and dark mode\n• Mac with a sidebar, keyboard shortcuts and a Settings window\n• Apple TV to read on the big screen\n• Apple Vision Pro in its own window\n\nTABLY PRO\nTably Pro adds what only an app can do:\n• Saved posts downloaded with comments and images, to read offline, synced with iCloud\n• Mute words and topics across the Feed, Home, Trending and Sources\n• Unlimited Sources\n• Your Library in iCloud on all your devices\n• Exclusive app icons, accent colors and Sepia, Paper and Night reading themes\n\nStart with a 7-day free trial, then choose monthly or yearly. Payment is charged to your Apple Account. The subscription renews automatically unless cancelled at least 24 hours before the end of the current period. Manage or cancel it in your Apple Account settings.\n\nPRIVATE BY DESIGN\nTably is an independent app, not made by or affiliated with TabNews. It talks only to the public TabNews API. There is no Tably account, no ads and no tracking. Your session stays in the Keychain.\n\nTerms of Use: https://tably.byescaleira.com/terms\nPrivacy Policy: https://tably.byescaleira.com/privacy"
     },
     "pt-BR": {
       "name": "Tably: Notícias de Tecnologia",
-      "subtitle": "",
-      "promotionalText": "",
-      "keywords": "",
+      "subtitle": "Leia e comente no TabNews",
+      "promotionalText": "O TabNews num app nativo para iPhone, iPad, Mac, Apple TV e Apple Vision Pro. Leia, qualifique com TabCoins, comente e publique. Tudo o que o site faz é grátis.",
+      "keywords": "tabcoins,programação,desenvolvedor,dev,comunidade,fórum,artigos,offline,software,código,ti",
       "whatsNew": "",
-      "description": ""
+      "description": "O Tably leva o TabNews a todas as telas da Apple. Leia o feed, qualifique com TabCoins, comente e publique num app feito para iPhone, iPad, Mac, Apple TV e Apple Vision Pro.\n\nTUDO O QUE O TABNEWS FAZ, DE GRAÇA\n• Feeds Relevantes, Recentes e Antigos, com posts e comentários em árvore que carregam rápido e são gostosos de ler\n• Qualifique com TabCoins, comente, responda e publique com um editor de Markdown com prévia\n• Edite e exclua seus conteúdos e edite seu perfil\n• Oculte posts e bloqueie pessoas\n• Traduza posts e comentários no próprio aparelho\n• Em alta: uma nuvem com os assuntos de que todo mundo está falando\n• Até 3 Fontes ao lado do TabNews\n\nFEITO PARA CADA APARELHO\n• iPhone e iPad com Tipo Dinâmico, VoiceOver e modo escuro\n• Mac com barra lateral, atalhos de teclado e janela de Ajustes\n• Apple TV para ler na tela grande\n• Apple Vision Pro numa janela própria\n\nTABLY PRO\nO Tably Pro acrescenta o que só um app consegue fazer:\n• Posts salvos baixados com comentários e imagens, para ler offline, sincronizados pelo iCloud\n• Silenciar palavras e assuntos no Feed, no Início, no Em alta e nas Fontes\n• Fontes sem limite\n• Sua Biblioteca no iCloud, em todos os seus aparelhos\n• Ícones exclusivos, cores de destaque e os temas de leitura Sépia, Papel e Noite\n\nComece com 7 dias grátis e depois escolha o plano mensal ou anual. O pagamento é cobrado na sua Conta Apple. A assinatura renova automaticamente, a menos que seja cancelada até 24 horas antes do fim do período atual. Gerencie ou cancele nos ajustes da sua Conta Apple.\n\nPRIVADO DESDE O COMEÇO\nO Tably é um app independente, sem vínculo com o TabNews. Ele fala só com a API pública do TabNews. Não há conta do Tably, anúncios nem rastreamento. Sua sessão fica guardada com segurança no aparelho.\n\nTermos de Uso: https://tably.byescaleira.com/terms\nPolítica de Privacidade: https://tably.byescaleira.com/privacy"
     },
     "es-ES": {
       "name": "Tably: Noticias de Tecnología",
-      "subtitle": "",
-      "promotionalText": "",
-      "keywords": "",
+      "subtitle": "Lee y participa en TabNews",
+      "promotionalText": "TabNews en una app nativa para iPhone, iPad, Mac, Apple TV y Apple Vision Pro. Lee, califica con TabCoins, comenta y publica. Todo lo que hace la web es gratis.",
+      "keywords": "tabcoins,programación,desarrollador,dev,comunidad,foro,artículos,offline,software,código,brasil",
       "whatsNew": "",
-      "description": ""
+      "description": "Tably lleva TabNews a todas las pantallas de Apple. Lee el feed, califica con TabCoins, comenta y publica en una app hecha para iPhone, iPad, Mac, Apple TV y Apple Vision Pro.\n\nTODO LO QUE HACE TABNEWS, GRATIS\n• Feeds Relevantes, Recientes y Más antiguos, con publicaciones e hilos de comentarios que cargan rápido y se leen de maravilla\n• Califica con TabCoins, comenta, responde y publica con un editor de Markdown con vista previa\n• Edita y elimina tu contenido, y edita tu perfil\n• Oculta publicaciones y bloquea a personas\n• Traduce publicaciones y comentarios en el propio dispositivo\n• Tendencias: una nube de palabras con los temas de los que todo el mundo habla\n• Hasta 3 Fuentes junto a TabNews\n\nHECHA PARA CADA DISPOSITIVO\n• iPhone y iPad con texto dinámico, VoiceOver y modo oscuro\n• Mac con barra lateral, atajos de teclado y ventana de Ajustes\n• Apple TV para leer en la pantalla grande\n• Apple Vision Pro en su propia ventana\n\nTABLY PRO\nTably Pro añade lo que solo una app puede hacer:\n• Publicaciones guardadas y descargadas con comentarios e imágenes para leer sin conexión, sincronizadas con iCloud\n• Silenciar palabras y temas en Feed, Inicio, Tendencias y Fuentes\n• Fuentes ilimitadas\n• Tu Biblioteca en iCloud, en todos tus dispositivos\n• Iconos de la app exclusivos, colores de acento y los temas de lectura Sepia, Papel y Noche\n\nEmpieza con una prueba gratuita de 7 días y después elige el plan mensual o anual. El pago se carga en tu Cuenta de Apple. La suscripción se renueva automáticamente salvo que se cancele al menos 24 horas antes del final del periodo actual. Gestiónala o cancélala en los ajustes de tu Cuenta de Apple.\n\nPRIVACIDAD DE SERIE\nTably es una app independiente: no la ha creado TabNews ni tiene relación con TabNews. Solo se comunica con la API pública de TabNews. No hay cuenta de Tably, ni anuncios, ni rastreo. Tu sesión se guarda en el Llavero.\n\nTérminos de uso: https://tably.byescaleira.com/terms\nPolítica de privacidad: https://tably.byescaleira.com/privacy"
     },
     "de-DE": {
       "name": "Tably: Tech-News lesen",
-      "subtitle": "",
-      "promotionalText": "",
-      "keywords": "",
+      "subtitle": "TabNews bewerten und mitreden",
+      "promotionalText": "TabNews als native App für iPhone, iPad, Mac, Apple TV und Apple Vision Pro. Lesen, mit TabCoins bewerten, kommentieren, posten. Alles, was die Website kann, ist gratis.",
+      "keywords": "tabcoins,programmierung,entwickler,dev,community,forum,artikel,offline,software,coding,it,blog",
       "whatsNew": "",
-      "description": ""
+      "description": "Tably bringt TabNews auf jeden Apple-Bildschirm. Lies den Feed, bewerte mit TabCoins, kommentiere und veröffentliche – in einer App für iPhone, iPad, Mac, Apple TV und Apple Vision Pro.\n\nALLES, WAS TABNEWS KANN, KOSTENLOS\n• Feeds nach Relevant, Neueste und Älteste, mit Beiträgen und Kommentar-Threads, die schnell laden und sich angenehm lesen\n• Mit TabCoins bewerten, kommentieren, antworten und mit einem Markdown-Editor samt Vorschau veröffentlichen\n• Eigene Inhalte bearbeiten und löschen, Profil bearbeiten\n• Beiträge ausblenden und Personen blockieren\n• Beiträge und Kommentare direkt auf dem Gerät übersetzen\n• Trends: eine Wortwolke mit den Themen, über die gerade alle reden\n• Bis zu 3 Quellen neben TabNews\n\nFÜR JEDES GERÄT GEMACHT\n• iPhone und iPad mit dynamischer Schriftgröße, VoiceOver und Dunkelmodus\n• Mac mit Seitenleiste, Tastaturkurzbefehlen und Einstellungsfenster\n• Apple TV zum Lesen auf dem großen Bildschirm\n• Apple Vision Pro in einem eigenen Fenster\n\nTABLY PRO\nTably Pro ergänzt, was nur eine App kann:\n• Gespeicherte Beiträge samt Kommentaren und Bildern geladen, offline verfügbar und über iCloud synchronisiert\n• Wörter und Themen stummschalten – in Feed, Übersicht, Trends und Quellen\n• Unbegrenzt viele Quellen\n• Deine Bibliothek in iCloud auf all deinen Geräten\n• Exklusive App-Symbole, Akzentfarben und die Lesethemen Sepia, Papier und Nacht\n\nStarte mit einem 7-tägigen kostenlosen Testzeitraum und wähle danach monatlich oder jährlich. Die Zahlung wird über deinen Apple Account abgerechnet. Das Abo verlängert sich automatisch, sofern es nicht mindestens 24 Stunden vor Ende des aktuellen Zeitraums gekündigt wird. Verwalten oder kündigen kannst du es in den Einstellungen deines Apple Accounts.\n\nPRIVAT VON ANFANG AN\nTably ist eine unabhängige App und weder von TabNews entwickelt noch mit TabNews verbunden. Sie kommuniziert nur mit der öffentlichen TabNews-API. Es gibt kein Tably-Konto, keine Werbung und kein Tracking. Deine Sitzung bleibt im Schlüsselbund.\n\nNutzungsbedingungen: https://tably.byescaleira.com/terms\nDatenschutzrichtlinie: https://tably.byescaleira.com/privacy"
     },
     "fr-FR": {
       "name": "Tably : Actualités Tech",
-      "subtitle": "",
-      "promotionalText": "",
-      "keywords": "",
+      "subtitle": "Lisez et participez à TabNews",
+      "promotionalText": "TabNews dans une app native pour iPhone, iPad, Mac, Apple TV et Apple Vision Pro. Lisez, évaluez en TabCoins, commentez, publiez. Tout ce que fait le site est gratuit.",
+      "keywords": "tabcoins,programmation,développeur,dev,communauté,forum,articles,logiciel,code,informatique,web",
       "whatsNew": "",
-      "description": ""
+      "description": "Tably apporte TabNews sur tous les écrans Apple. Parcourez le fil, évaluez avec des TabCoins, commentez et publiez dans une app conçue pour iPhone, iPad, Mac, Apple TV et Apple Vision Pro.\n\nTOUT CE QUE FAIT TABNEWS, GRATUITEMENT\n• Fils Pertinents, Récents et Plus anciens, avec des publications et des fils de commentaires qui se chargent vite et se lisent avec plaisir\n• Évaluez avec des TabCoins, commentez, répondez et publiez avec un éditeur Markdown et son aperçu\n• Modifiez et supprimez vos contenus, modifiez votre profil\n• Masquez des publications et bloquez des personnes\n• Traduisez publications et commentaires directement sur l’appareil\n• Tendances : un nuage de mots des sujets dont tout le monde parle\n• Jusqu’à 3 Sources à côté de TabNews\n\nPENSÉ POUR CHAQUE APPAREIL\n• iPhone et iPad avec la taille de texte dynamique, VoiceOver et le mode sombre\n• Mac avec barre latérale, raccourcis clavier et fenêtre Réglages\n• Apple TV pour lire sur grand écran\n• Apple Vision Pro dans sa propre fenêtre\n\nTABLY PRO\nTably Pro ajoute ce que seule une app sait faire :\n• Publications enregistrées téléchargées avec commentaires et images, à lire hors ligne, synchronisées avec iCloud\n• Masquer des mots et des sujets dans le Fil, l’Accueil, les Tendances et les Sources\n• Sources illimitées\n• Votre Bibliothèque dans iCloud, sur tous vos appareils\n• Icônes d’app exclusives, couleurs d’accent et thèmes de lecture Sépia, Papier et Nuit\n\nCommencez par un essai gratuit de 7 jours, puis choisissez la formule mensuelle ou annuelle. Le paiement est débité sur votre compte Apple. L’abonnement se renouvelle automatiquement, sauf annulation au moins 24 heures avant la fin de la période en cours. Gérez-le ou annulez-le dans les réglages de votre compte Apple.\n\nCONFIDENTIEL PAR NATURE\nTably est une app indépendante, ni conçue par TabNews ni affiliée à TabNews. Elle communique uniquement avec l’API publique de TabNews. Pas de compte Tably, pas de publicité, pas de pistage. Votre session reste dans le trousseau.\n\nConditions d’utilisation : https://tably.byescaleira.com/terms\nPolitique de confidentialité : https://tably.byescaleira.com/privacy"
     },
     "it": {
       "name": "Tably: Notizie di Tecnologia",
-      "subtitle": "",
-      "promotionalText": "",
-      "keywords": "",
+      "subtitle": "Leggi e partecipa a TabNews",
+      "promotionalText": "TabNews in un’app nativa per iPhone, iPad, Mac, Apple TV e Apple Vision Pro. Leggi, valuta con i TabCoins, commenta e pubblica. Tutto ciò che fa il sito è gratis.",
+      "keywords": "tabcoins,programmazione,sviluppatore,dev,community,forum,articoli,offline,software,codice,coding",
       "whatsNew": "",
-      "description": ""
+      "description": "Tably porta TabNews su ogni schermo Apple. Leggi il feed, valuta con i TabCoins, commenta e pubblica in un’app pensata per iPhone, iPad, Mac, Apple TV e Apple Vision Pro.\n\nTUTTO QUELLO CHE FA TABNEWS, GRATIS\n• Feed Rilevanti, Recenti e Meno recenti, con post e discussioni nei commenti che si caricano in fretta e si leggono bene\n• Valuta con i TabCoins, commenta, rispondi e pubblica con un editor Markdown con anteprima\n• Modifica ed elimina i tuoi contenuti e modifica il tuo profilo\n• Nascondi post e blocca persone\n• Traduci post e commenti direttamente sul dispositivo\n• Tendenze: una nuvola di parole con gli argomenti di cui parlano tutti\n• Fino a 3 Fonti accanto a TabNews\n\nPENSATA PER OGNI DISPOSITIVO\n• iPhone e iPad con testo dinamico, VoiceOver e modalità scura\n• Mac con barra laterale, scorciatoie da tastiera e finestra Impostazioni\n• Apple TV per leggere sul grande schermo\n• Apple Vision Pro in una finestra tutta sua\n\nTABLY PRO\nTably Pro aggiunge ciò che solo un’app sa fare:\n• Post salvati scaricati con commenti e immagini, da leggere offline, sincronizzati con iCloud\n• Silenzia parole e argomenti in Feed, Home, Tendenze e Fonti\n• Fonti illimitate\n• La tua Libreria su iCloud, su tutti i tuoi dispositivi\n• Icone dell’app esclusive, colori di risalto e i temi di lettura Seppia, Carta e Notte\n\nInizia con 7 giorni di prova gratuita, poi scegli il piano mensile o annuale. Il pagamento viene addebitato sul tuo Account Apple. L’abbonamento si rinnova automaticamente se non viene disdetto almeno 24 ore prima della fine del periodo in corso. Gestiscilo o disdicilo nelle impostazioni del tuo Account Apple.\n\nPRIVACY FIN DAL PRINCIPIO\nTably è un’app indipendente, non realizzata da TabNews né affiliata a TabNews. Comunica solo con l’API pubblica di TabNews. Niente account Tably, niente pubblicità e nessun tracciamento. La tua sessione resta nel Portachiavi.\n\nTermini di utilizzo: https://tably.byescaleira.com/terms\nInformativa sulla privacy: https://tably.byescaleira.com/privacy"
     },
     "ja": {
       "name": "Tably テックニュース",
-      "subtitle": "",
-      "promotionalText": "",
-      "keywords": "",
+      "subtitle": "TabNewsを読んで評価・投稿",
+      "promotionalText": "TabNewsをiPhone、iPad、Mac、Apple TV、Apple Vision Proのネイティブアプリで。読む、TabCoinsで評価する、コメントする、投稿する。サイトでできることはすべて無料です。",
+      "keywords": "tabcoins,プログラミング,エンジニア,開発者,技術,記事,オフライン,掲示板",
       "whatsNew": "",
-      "description": ""
+      "description": "TablyはTabNewsをすべてのAppleデバイスへ。フィードを読み、TabCoinsで評価し、コメントや投稿ができるアプリです。iPhone、iPad、Mac、Apple TV、Apple Vision Proに対応しています。\n\nTabNewsの機能を、すべて無料で\n• 注目・新着・古い順のフィード。投稿とコメントのスレッドがすばやく読み込まれ、快適に読めます\n• TabCoinsで評価、コメント、返信。プレビュー付きのMarkdownエディタで投稿も\n• 自分のコンテンツの編集・削除、プロフィールの編集\n• 投稿の非表示とユーザーのブロック\n• 投稿やコメントをデバイス上で翻訳\n• トレンド：みんなが話題にしているトピックのワードクラウド\n• TabNewsのほかにソースを3つまで追加\n\nそれぞれのデバイスに最適化\n• iPhoneとiPadはDynamic Type、VoiceOver、ダークモードに対応\n• Macではサイドバー、キーボードショートカット、設定ウインドウ\n• Apple TVなら大画面で読める\n• Apple Vision Proでは専用のウインドウで\n\nTABLY PRO\nTably Proは、アプリならではの機能を追加します：\n• 保存済みの投稿をコメントや画像ごとダウンロードしてオフラインで読め、iCloudで同期\n• フィード、ホーム、トレンド、ソースで単語やトピックをミュート\n• ソース無制限\n• ライブラリをiCloudで、すべてのデバイスに\n• 限定アプリアイコン、アクセントカラー、読書テーマ（セピア、ペーパー、ナイト）\n\n7日間の無料トライアルのあと、月額または年額プランを選べます。お支払いはApple Accountに請求されます。サブスクリプションは、現在の期間が終了する24時間以上前に解約しない限り自動的に更新されます。管理や解約はApple Accountの設定から行えます。\n\nプライバシーを最優先に\nTablyは独立したアプリで、TabNewsが開発したものでも、TabNewsと提携しているものでもありません。通信するのはTabNewsの公開APIだけです。Tablyのアカウント、広告、トラッキングは一切ありません。セッションはキーチェーンに保存されます。\n\n利用規約：https://tably.byescaleira.com/terms\nプライバシーポリシー：https://tably.byescaleira.com/privacy"
     },
     "ko": {
       "name": "Tably 테크 뉴스 리더",
-      "subtitle": "",
-      "promotionalText": "",
-      "keywords": "",
+      "subtitle": "TabNews 읽고 평가하고 게시하기",
+      "promotionalText": "iPhone, iPad, Mac, Apple TV, Apple Vision Pro용 네이티브 앱으로 만나는 TabNews. 읽고, TabCoins로 평가하고, 댓글을 달고, 게시하세요. 웹사이트의 모든 기능이 무료입니다.",
+      "keywords": "tabcoins,프로그래밍,개발자,코딩,커뮤니티,포럼,기사,오프라인,IT,기술,dev",
       "whatsNew": "",
-      "description": ""
+      "description": "Tably는 TabNews를 모든 Apple 화면으로 가져옵니다. 피드를 읽고, TabCoins로 평가하고, 댓글을 달고, 글을 게시하세요. iPhone, iPad, Mac, Apple TV, Apple Vision Pro를 위해 만든 앱입니다.\n\nTabNews의 모든 기능을 무료로\n• 인기, 최신, 오래된 순 피드. 게시물과 댓글 스레드가 빠르게 열리고 읽기 편합니다\n• TabCoins로 평가하고, 댓글과 답글을 달고, 미리 보기가 있는 Markdown 편집기로 게시\n• 내 콘텐츠 편집 및 삭제, 프로필 편집\n• 게시물 숨기기와 사용자 차단\n• 게시물과 댓글을 기기에서 바로 번역\n• 트렌드: 모두가 이야기하는 주제를 담은 워드 클라우드\n• TabNews 외에 소스 최대 3개\n\n기기마다 꼭 맞게\n• iPhone과 iPad: Dynamic Type, VoiceOver, 다크 모드 지원\n• Mac: 사이드바, 키보드 단축키, 설정 윈도우\n• Apple TV: 큰 화면에서 읽기\n• Apple Vision Pro: 전용 윈도우\n\nTABLY PRO\nTably Pro는 앱만이 할 수 있는 기능을 더합니다.\n• 저장한 게시물을 댓글과 이미지까지 다운로드해 오프라인으로 읽고, iCloud로 동기화\n• 피드, 홈, 트렌드, 소스에서 단어와 주제 뮤트\n• 무제한 소스\n• 모든 기기에서 iCloud로 이어지는 보관함\n• 독점 앱 아이콘, 강조 색상, 세피아·페이퍼·나이트 읽기 테마\n\n7일 무료 체험으로 시작한 뒤 월간 또는 연간 플랜을 선택하세요. 결제 금액은 Apple 계정으로 청구됩니다. 구독은 현재 기간이 끝나기 최소 24시간 전에 취소하지 않으면 자동으로 갱신됩니다. Apple 계정 설정에서 구독을 관리하거나 취소할 수 있습니다.\n\n처음부터 프라이버시 중심\nTably는 독립 앱으로, TabNews가 만들거나 TabNews와 제휴한 앱이 아닙니다. TabNews의 공개 API와만 통신합니다. Tably 계정, 광고, 추적이 없습니다. 세션은 키체인에 보관됩니다.\n\n이용 약관: https://tably.byescaleira.com/terms\n개인정보 처리방침: https://tably.byescaleira.com/privacy"
     },
     "zh-Hans": {
       "name": "Tably 科技新闻阅读",
-      "subtitle": "",
-      "promotionalText": "",
-      "keywords": "",
+      "subtitle": "在 TabNews 浏览、评价和发帖",
+      "promotionalText": "TabNews 原生 App，支持 iPhone、iPad、Mac、Apple TV 和 Apple Vision Pro。浏览、用 TabCoins 评价、评论和发布。网站上能做的一切都免费。",
+      "keywords": "tabcoins,编程,程序员,开发者,技术社区,论坛,文章,离线,软件,代码,IT",
       "whatsNew": "",
-      "description": ""
+      "description": "Tably 把 TabNews 带到每一块 Apple 屏幕上。浏览动态、用 TabCoins 评价、发表评论和文章，iPhone、iPad、Mac、Apple TV 和 Apple Vision Pro 都能用。\n\nTabNews 的全部功能，免费使用\n• 热门、最新、最早三种动态，文章和评论串加载迅速、读起来舒服\n• 用 TabCoins 评价、评论、回复，并用带预览的 Markdown 编辑器发布\n• 编辑和删除自己的内容，编辑个人资料\n• 隐藏文章、屏蔽用户\n• 在设备上直接翻译文章和评论\n• 趋势：用词云呈现大家正在讨论的话题\n• 在 TabNews 之外最多添加 3 个来源\n\n为每台设备打造\n• iPhone 和 iPad 支持动态字体、VoiceOver 和深色模式\n• Mac 上有边栏、键盘快捷键和设置窗口\n• Apple TV 上在大屏幕上看\n• Apple Vision Pro 上拥有独立窗口\n\nTABLY PRO\nTably Pro 带来只有 App 才能做到的功能：\n• 已保存的文章连同评论和图片一起下载，可离线阅读，并通过 iCloud 同步\n• 在动态、首页、趋势和来源中过滤词语和话题\n• 不限数量的来源\n• 你的资料库存放在 iCloud，所有设备都能用\n• 专属 App 图标、强调色，以及复古褐、纸张和夜间阅读主题\n\n先免费试用 7 天，之后可选择按月或按年订阅。费用将从你的 Apple 账户扣除。除非在当前订阅期结束前至少 24 小时取消，否则订阅将自动续期。你可以在 Apple 账户设置中管理或取消订阅。\n\n隐私为本\nTably 是一款独立 App，并非由 TabNews 开发，也与 TabNews 没有关联。它只与 TabNews 的公开 API 通信。没有 Tably 账户，没有广告，也没有跟踪。你的登录会话保存在钥匙串中。\n\n使用条款：https://tably.byescaleira.com/terms\n隐私政策：https://tably.byescaleira.com/privacy"
     },
     "ru": {
       "name": "Tably: новости технологий",
-      "subtitle": "",
-      "promotionalText": "",
-      "keywords": "",
+      "subtitle": "Читайте и оценивайте TabNews",
+      "promotionalText": "TabNews в нативном приложении для iPhone, iPad, Mac, Apple TV и Apple Vision Pro. Читайте, оценивайте с TabCoins, комментируйте, пишите. Всё, что умеет сайт, бесплатно.",
+      "keywords": "tabcoins,программист,разработка,форум,статьи,офлайн,код,IT",
       "whatsNew": "",
-      "description": ""
+      "description": "Tably переносит TabNews на все экраны Apple. Читайте ленту, оценивайте с TabCoins, комментируйте и публикуйте в приложении для iPhone, iPad, Mac, Apple TV и Apple Vision Pro.\n\nВСЁ, ЧТО УМЕЕТ TABNEWS, БЕСПЛАТНО\n• Ленты «Актуальные», «Новые» и «Старые»: публикации и ветки комментариев быстро загружаются и удобно читаются\n• Оценивайте с TabCoins, комментируйте, отвечайте и публикуйте в редакторе Markdown с предпросмотром\n• Редактируйте и удаляйте свои материалы, меняйте профиль\n• Скрывайте публикации и блокируйте людей\n• Переводите публикации и комментарии прямо на устройстве\n• Тренды: облако слов с темами, которые все обсуждают\n• До 3 Источников рядом с TabNews\n\nДЛЯ КАЖДОГО УСТРОЙСТВА\n• iPhone и iPad с динамическим шрифтом, VoiceOver и тёмным оформлением\n• Mac с боковой панелью, сочетаниями клавиш и окном настроек\n• Apple TV для чтения на большом экране\n• Apple Vision Pro в собственном окне\n\nTABLY PRO\nTably Pro добавляет то, что может только приложение:\n• Сохранённые публикации загружаются с комментариями и изображениями для чтения офлайн и синхронизируются через iCloud\n• Скрывайте слова и темы в Ленте, на Главной, в Трендах и Источниках\n• Неограниченное число источников\n• Ваша Библиотека в iCloud на всех устройствах\n• Эксклюзивные значки приложения, цвета акцента и темы чтения «Сепия», «Бумага» и «Ночь»\n\nНачните с 7-дневного бесплатного пробного периода, затем выберите ежемесячный или ежегодный план. Оплата списывается с вашего Аккаунта Apple. Подписка продлевается автоматически, если не отменить её как минимум за 24 часа до конца текущего периода. Управлять подпиской или отменить её можно в настройках Аккаунта Apple.\n\nПРИВАТНОСТЬ ПО УМОЛЧАНИЮ\nTably — независимое приложение, не созданное TabNews и не связанное с ним. Оно обращается только к публичному API TabNews. Нет ни аккаунта Tably, ни рекламы, ни отслеживания. Ваша сессия хранится в Связке ключей.\n\nУсловия использования: https://tably.byescaleira.com/terms\nПолитика конфиденциальности: https://tably.byescaleira.com/privacy"
     }
   },
   "review": {
-    "notes": "",
-    "contact": ""
+    "notes": "Tably is an independent, unofficial client for TabNews (https://www.tabnews.com.br), a Brazilian tech community. It talks only to the public TabNews API; there is no Tably server or account.\n\nReading needs no sign-in. To rate, comment and publish, sign in with a TabNews account or create one in the app (TabNews sends a confirmation email).\n\nUser-generated content (guideline 1.2): the first time someone rates, comments or publishes, Tably shows the TabNews terms and asks them to agree. Every post has Hide Post and Block @person (long press on a row, the post's More menu, each comment's menu and the profile); blocked people disappear from lists and their comments collapse. Hidden posts and blocked people can be restored in Settings. Account deletion: Settings > Account > Delete Account explains that TabNews has no deletion API and opens an email to the TabNews team, who delete the account and its content.\n\nTably Pro (auto-renewable subscription, monthly and yearly, 7-day free trial) adds saved posts for offline reading, word filters, unlimited Sources, iCloud sync of the Library, and exclusive icons and themes. Everything the TabNews website does stays free.\n\nApple TV is read-only.",
+    "contact": "support@byescaleira.com"
   }
 }

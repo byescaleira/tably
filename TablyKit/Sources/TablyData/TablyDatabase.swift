@@ -15,6 +15,9 @@ public struct TablyDatabase: RepositoryProvider {
     let speech: any SpeechEngine
     let sources: any SourceStore
     let sourceReader: any SourceReader
+    let saved: any SavedStore
+    let offline: any OfflineStore
+    let filters: any FilterStore
 
     init(
         credentials: any CredentialStore, cache: CacheStore,
@@ -25,7 +28,10 @@ public struct TablyDatabase: RepositoryProvider {
         voices: any VoiceStore = MemoryVoiceStore(),
         speech: any SpeechEngine = MemorySpeechEngine(),
         sources: any SourceStore = MemorySourceStore(),
-        sourceReader: (any SourceReader)? = nil
+        sourceReader: (any SourceReader)? = nil,
+        saved: any SavedStore = MemorySavedStore(),
+        offline: any OfflineStore = MemoryOfflineStore(),
+        filters: any FilterStore = MemoryFilterStore()
     ) {
         session = SessionStore(credentials: credentials)
         let gateway = TabNewsGateway(client: client, session: session)
@@ -39,6 +45,9 @@ public struct TablyDatabase: RepositoryProvider {
         self.speech = speech
         self.sources = sources
         self.sourceReader = sourceReader ?? NetworkSourceReader(cache: cache)
+        self.saved = saved
+        self.offline = offline
+        self.filters = filters
         transfer = NetworkSessionTransfer(session: session) {
             guard try await account.currentAccount() != nil else { throw TablyError.pairingFailed }
         }
@@ -59,18 +68,23 @@ public struct TablyDatabase: RepositoryProvider {
                 ? MemoryVoiceStore() : voiceStore(backup: library),
             speech: inMemory ? MemorySpeechEngine() : speechEngine(),
             sources: startsWithoutSources ? MemorySourceStore() : library,
-            sourceReader: NetworkSourceReader(cache: cache))
+            sourceReader: NetworkSourceReader(cache: cache), saved: library,
+            offline: inMemory ? MemoryOfflineStore() : FileOfflineStore.standard(),
+            filters: library)
     }
 
     public var repositories: Repositories {
         Repositories(
-            publications: CachedPublicationRepository(
-                network: TabNewsPublicationRepository(gateway: gateway), cache: cache),
+            publications: OfflinePublicationRepository(
+                base: CachedPublicationRepository(
+                    network: TabNewsPublicationRepository(gateway: gateway), cache: cache),
+                offline: offline),
             people: TabNewsPersonRepository(gateway: gateway),
             account: TabNewsAccountRepository(gateway: gateway, session: session),
             transfer: transfer, drafts: drafts, library: library, safety: safety, voices: voices,
             speech: speech, sources: sources, sourceReader: sourceReader,
-            topics: CachedTopicCache(cache: cache))
+            topics: CachedTopicCache(cache: cache), saved: saved, offline: offline,
+            filters: filters)
     }
 }
 

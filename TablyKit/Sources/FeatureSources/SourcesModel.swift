@@ -9,12 +9,21 @@ public final class SourcesModel {
     public var isAdding = false
     @ObservationIgnored private let isPro: @MainActor () -> Bool
 
-    public init(library: SourceLibrary, isPro: @escaping @MainActor () -> Bool) {
+    @ObservationIgnored private let filters: LibraryState?
+
+    public init(
+        library: SourceLibrary, filters: LibraryState? = nil,
+        isPro: @escaping @MainActor () -> Bool
+    ) {
         self.library = library
+        self.filters = filters
         self.isPro = isPro
     }
 
-    public var articles: [SourceArticle] { library.articles }
+    public var articles: [SourceArticle] {
+        guard let filters, filters.filters(.sources) else { return library.articles }
+        return library.articles.filter { !filters.isMuted($0.title, in: .sources) }
+    }
     public var now: Date { library.currentDate }
     public var isLoading: Bool { !library.isLoaded || (library.isRefreshing && articles.isEmpty) }
     public var showsEmptyState: Bool { library.isEmpty }

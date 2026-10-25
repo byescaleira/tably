@@ -87,7 +87,7 @@ public enum Guide: String, CaseIterable, Identifiable, Sendable {
     public func isAvailable(flags: FeatureFlags?, isTV: Bool = Guide.isTV) -> Bool {
         switch self {
         case .translate: !isTV && flags?.isOn(.translation) != false
-        case .listen: !isTV && flags?.isOn(.pro) == true && flags?.isOn(.voices) == true
+        case .listen: !isTV && flags?.isOn(.voices) == true
         case .participate, .publish: !isTV
         case .tour, .tabcoins, .library, .safety, .appearance, .privacy: true
         }

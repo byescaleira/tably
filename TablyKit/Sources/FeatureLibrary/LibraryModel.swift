@@ -12,6 +12,7 @@ public final class LibraryModel {
         public let date: Date
         public let progress: Double?
         public let direction: VoteDirection?
+        public var status: SavedStatus?
 
         public var id: String {
             "\(publication.reference.key)-\(date.timeIntervalSinceReferenceDate)"
@@ -31,16 +32,19 @@ public final class LibraryModel {
     public private(set) var items: [Item] = []
     public private(set) var isLoaded = false
     public var isConfirmingClear = false
+    public var isConfirmingRemoveSaved = false
     @ObservationIgnored private let library: LibraryState
+    @ObservationIgnored private let saved: SavedLibrary?
     @ObservationIgnored private let session: SessionModel?
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private let now: @Sendable () -> Date
 
     public init(
-        library: LibraryState, session: SessionModel? = nil, defaults: UserDefaults = .standard,
-        now: @escaping @Sendable () -> Date = { .now }
+        library: LibraryState, session: SessionModel? = nil, saved: SavedLibrary? = nil,
+        defaults: UserDefaults = .standard, now: @escaping @Sendable () -> Date = { .now }
     ) {
         self.library = library
+        self.saved = saved
         self.session = session
         self.defaults = defaults
         self.now = now
@@ -53,7 +57,21 @@ public final class LibraryModel {
 
     public var owner: String? { session?.account?.person.id }
 
-    public var scopes: [Scope] { owner == nil ? [.liked, .read] : Scope.allCases }
+    public var scopes: [Scope] {
+        let saved: [Scope] = self.saved == nil ? [] : [.saved]
+        return saved + (owner == nil ? [.liked, .read] : [.liked, .read, .rated])
+    }
+
+    public var savedRevision: Int {
+        var hasher = Hasher()
+        for record in saved?.records ?? [] {
+            hasher.combine(record.reference.key)
+            hasher.combine(saved?.status(of: record.reference).map { "\($0)" })
+        }
+        return hasher.finalize()
+    }
+
+    public var savedSize: Int64 { saved?.size ?? 0 }
 
     public var shownScope: Scope { scopes.contains(scope) ? scope : .liked }
 
@@ -63,6 +81,12 @@ public final class LibraryModel {
         let shown = shownScope
         let loaded: [Item]
         switch shown {
+        case .saved:
+            loaded = (saved?.records ?? []).map {
+                Item(
+                    publication: $0.publication, date: $0.savedAt, progress: nil, direction: nil,
+                    status: saved?.status(of: $0.reference))
+            }
         case .liked:
             loaded = await library.likes().map {
                 Item(publication: $0.publication, date: $0.likedAt, progress: nil, direction: nil)
@@ -87,6 +111,7 @@ public final class LibraryModel {
 
     public func remove(_ item: Item) async {
         switch shownScope {
+        case .saved: await saved?.remove(item.publication.reference)
         case .liked: await library.removeLike(item.publication.reference)
         case .read: await library.removeRead(item.publication.reference)
         case .rated:
@@ -105,6 +130,16 @@ public final class LibraryModel {
 
     public func confirmClear() {
         isConfirmingClear = true
+    }
+
+    public func confirmRemoveSaved() {
+        isConfirmingRemoveSaved = true
+    }
+
+    public func removeAllSaved() async {
+        isConfirmingRemoveSaved = false
+        await saved?.removeAll()
+        await load()
     }
 
     public func clearReads() async {

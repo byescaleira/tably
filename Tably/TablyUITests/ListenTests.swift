@@ -9,8 +9,8 @@ import XCTest
         @MainActor func testAPostIsReadWithTheMiniAndFullPlayer() {
             let app = XCUIApplication.tably()
             app.launchArguments += [
-                "-tably.flags.overrides",
-                "<dict><key>pro</key><true/><key>voices</key><true/></dict>",
+                "-tably.flags.overrides", "<dict><key>voices</key><true/></dict>",
+                "-tably.developer.store.plan", "pro",
                 "-tably.developer.sampleVoices", "YES",
                 "-tably.developer.openURL",
                 "tably://welovetech/sera-que-esse-sera-o-futuro-do-dev",

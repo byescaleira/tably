@@ -7,6 +7,7 @@ import SwiftUI
 #endif
 
 extension Color {
+    public static let tablySky = Color(light: 0x2477B8, dark: 0x5AB0EA)
     public static let retroMustard = Color(light: 0xB8841C, dark: 0xE3B04B)
     public static let retroOrange = Color(light: 0xC2602A, dark: 0xE38049)
     public static let retroRust = Color(light: 0xA63D2C, dark: 0xDC6A54)

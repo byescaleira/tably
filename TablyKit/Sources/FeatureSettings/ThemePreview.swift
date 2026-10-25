@@ -79,7 +79,7 @@ private struct ThemeCanvasRow: View {
                 Text(row.title).font(.rowTitle).lineLimit(1)
                 Spacer(minLength: 0)
             }
-            ProgressView(value: row.fraction).tint(appTint)
+            ProgressBar(value: row.fraction, color: appTint)
             Text(row.detail).font(.rowDetail).foregroundStyle(.secondary)
         }
     }

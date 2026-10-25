@@ -7,6 +7,10 @@ struct AppearanceScreen: View {
         SettingsPage("Appearance") {
             ThemeSection()
             AccentColorSection()
+            ProColorSection()
+            ReadingThemeSection()
+            AppIconSection()
+            ProShowcaseSection(.appearance)
         }
     }
 }

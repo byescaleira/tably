@@ -39,8 +39,7 @@ private struct GuidesProgressCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: .spaceS) {
             Text(verbatim: overview.progressTitle).font(.rowTitle)
-            ProgressView(value: overview.fraction)
-                .tint(appTint)
+            ProgressBar(value: overview.fraction, color: appTint)
                 .accessibilityHidden(true)
             Text(verbatim: overview.remainingText).font(.rowDetail).foregroundStyle(.secondary)
         }

@@ -7,6 +7,7 @@ import FeatureHome
 import FeatureListen
 import FeatureSearch
 import FeatureSources
+import FeatureStore
 import SwiftUI
 
 struct RouteScreen: View {
@@ -17,13 +18,14 @@ struct RouteScreen: View {
     @Environment(SourceLibrary.self) private var sources
     @Environment(TrendingState.self) private var trending
     @Environment(\.featureFlags) private var flags
+    @Environment(StoreModel.self) private var store
     let route: Route
 
     private var summarizer: (any PostSummarizer)? {
         #if os(tvOS)
             return nil
         #else
-            guard flags?.isOn(.pro) == true else { return nil }
+            guard ProGate.isPro(store: store, flags: flags) else { return nil }
             #if DEBUG
                 if SampleSummarizer.isRequested { return SampleSummarizer() }
             #endif
@@ -80,14 +82,17 @@ struct RouteScreen: View {
         case .sources:
             ModelHost(
                 ManageSourcesModel(
-                    library: sources, isPro: { [flags] in flags?.isOn(.pro) == true })
+                    library: sources,
+                    isPro: { [store, flags] in ProGate.isPro(store: store, flags: flags) })
             ) {
                 ManageSourcesScreen()
             }
         case .article(let article):
             ModelHost(ArticleModel(article: article)) { ArticleScreen() }
         case .topic(let topic):
-            ModelHost(TopicModel(topic: topic, state: trending)) { TopicScreen() }
+            ModelHost(TopicModel(topic: topic, state: trending, filters: library)) {
+                TopicScreen()
+            }
         case .editProfile:
             ModelHost(ProfileEditorModel(session: session)) { ProfileEditorScreen() }
         case .recovery(let email):

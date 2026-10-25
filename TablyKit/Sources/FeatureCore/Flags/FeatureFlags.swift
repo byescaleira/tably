@@ -21,18 +21,27 @@ public final class FeatureFlags {
             (defaults.data(forKey: Key.remote)).flatMap {
                 try? JSONDecoder().decode([String: RemoteFlag].self, from: $0)
             } ?? [:]
-        overrides = defaults.dictionary(forKey: Key.overrides) as? [String: Bool] ?? [:]
+        #if DEBUG
+            overrides = defaults.dictionary(forKey: Key.overrides) as? [String: Bool] ?? [:]
+        #else
+            overrides = [:]
+        #endif
     }
 
     public func isOn(_ flag: FeatureFlag) -> Bool {
+        #if !DEBUG
+            if flag == .pro { return true }
+        #endif
         if let value = overrides[flag.rawValue] { return value }
         if let value = remote[flag.rawValue] { return value.isOn && bucket < value.rollout }
         return flag.defaultValue
     }
 
     public func override(_ flag: FeatureFlag, _ value: Bool?) {
-        overrides[flag.rawValue] = value
-        defaults.set(overrides, forKey: Key.overrides)
+        #if DEBUG
+            overrides[flag.rawValue] = value
+            defaults.set(overrides, forKey: Key.overrides)
+        #endif
     }
 
     public func refresh() async {

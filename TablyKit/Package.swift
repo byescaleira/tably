@@ -9,7 +9,10 @@ let package = Package(
         .library(name: "TablyWidgetKit", targets: ["TablyDomain", "TablyDesignSystem"]),
         .library(
             name: "TablyKit",
-            targets: ["TablyDomain", "TablyData", "FeatureCore", "FeatureSettings", "AppShell"]),
+            targets: [
+                "TablyDomain", "TablyData", "FeatureCore", "FeatureSettings", "FeatureStore",
+                "AppShell",
+            ]),
     ],
     dependencies: [
         .package(url: "https://github.com/airbnb/lottie-spm.git", from: "4.5.0"),
@@ -64,18 +67,23 @@ let package = Package(
             name: "FeatureSources",
             dependencies: ["TablyDomain", "TablyDesignSystem", "TablyMarkdown", "FeatureCore"]),
         .target(
+            name: "FeatureStore",
+            dependencies: ["TablyDomain", "TablyDesignSystem", "TablyResource", "FeatureCore"]),
+        .target(
             name: "FeatureSearch",
             dependencies: ["TablyDomain", "TablyDesignSystem", "FeatureCore"]),
         .target(
             name: "FeatureSettings",
-            dependencies: ["TablyDomain", "TablyDesignSystem", "TablyResource", "FeatureCore"]),
+            dependencies: [
+                "TablyDomain", "TablyDesignSystem", "TablyResource", "FeatureCore", "FeatureStore",
+            ]),
         .target(
             name: "AppShell",
             dependencies: [
                 "TablyDomain", "TablyData", "TablyDesignSystem", "FeatureCore",
                 "FeatureAccount", "FeatureCompose", "FeatureContent", "FeatureFeed",
                 "FeatureGuides", "FeatureHome", "FeatureLibrary", "FeatureListen",
-                "FeatureSearch", "FeatureSettings", "FeatureSources",
+                "FeatureSearch", "FeatureSettings", "FeatureSources", "FeatureStore",
             ]),
         .testTarget(name: "TablyDomainTests", dependencies: ["TablyDomain"]),
         .testTarget(name: "TablyMarkdownTests", dependencies: ["TablyMarkdown"]),
@@ -125,6 +133,9 @@ let package = Package(
         .testTarget(
             name: "FeatureSourcesTests",
             dependencies: ["TablyDomain", "FeatureCore", "FeatureSources"]),
+        .testTarget(
+            name: "FeatureStoreTests",
+            dependencies: ["TablyDomain", "FeatureCore", "FeatureStore"]),
         .testTarget(
             name: "FeatureSearchTests",
             dependencies: ["TablyDomain", "FeatureCore", "FeatureSearch"]),

@@ -81,6 +81,7 @@ public struct MainScreen: View {
         .modifier(DeepLinks())
         .modifier(SessionSheets())
         .modifier(OnboardingPresentation())
+        .modifier(ProPresentation())
         .modifier(UpdateRecommendation())
     }
 }

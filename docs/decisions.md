@@ -808,3 +808,75 @@ Pedido do usuário: Publicar vira um botão da barra no Início e no Feed; as ab
   - Um único `NLTagger` atende o ranking inteiro.
   - As expressões só casam em palavra inteira.
   - O intervalo de atualização é de 15 minutos em 24 horas, 30 minutos em 7 dias e 1 hora em 30 dias.
+
+## 24/10/2026: fase 11, Tably Pro
+
+- **Planos (decisão do usuário):** Mensal R$ 14,90 e Anual R$ 99,90, com 7 dias grátis para quem nunca assinou. O Anual fica no nível 1 do grupo, e não há vitalício nem Loja avulsa. Os alertas de respostas são grátis e entram na fase 12.
+- **A flag `pro` mudou de sentido:** era "Tably Pro Preview", desligada por padrão; agora é o interruptor do portão, ligado por padrão. Desligada, todo mundo é Pro (testes e emergência na revisão). Os testes de interface que usavam a flag passaram a usar a simulação (`-tably.developer.store.plan pro`).
+- **Uma regra só para "é Pro":** `StoreState` junta o estado do grupo (`Product.SubscriptionInfo.status`) e as transações. Vale a referência do byescaleira-sdd:
+  - carência é Pro;
+  - nova tentativa de cobrança não é Pro ("On Hold");
+  - renovação atrasada vale por mais 1 dia;
+  - reembolso e upgrade são tratados.
+  O `ProRule` usa a mesma regra fora da janela, para decidir na abertura se a Biblioteca sincroniza pelo iCloud.
+- **O `FeatureStore` foi escrito a partir da referência, não copiado do Cashly.** O código do Cashly não tinha o estado do grupo, a troca de plano nem o `ProRule`.
+- **Portão `ProAccess`** no ambiente:
+  - montado na `MainScreen` e na janela de Ajustes do Mac (`StandaloneProAccess`);
+  - os models que precisam saber recebem um closure que lê o `StoreModel` e a flag (`ProGate`), para nunca guardar um valor velho.
+- **Paywall próprio** com a animação `pro`, a tabela Grátis × Pro (a linha de Ouvir só aparece com a flag `voices`), a linha do tempo do teste, os planos e o rodapé com Restore, Redeem Code, Terms e Privacy.
+- **Oferta automática no máximo a cada 7 dias**, depois do onboarding e fora de "On Hold". Os testes de interface desligam a oferta com `-tably.paywall.offers NO`.
+- **Ajustes › Tably Pro** mostra as sete situações da assinatura, a troca de plano numa folha (`PlanSwitchScreen`, nunca um `confirmationDialog`), o Gerenciar assinatura, Restaurar e o perfil de gosto do Para você (que saiu da seção "Tably Pro Preview").
+- **Salvos e leitura offline:**
+  - cada salvo vira uma pasta própria em Application Support (`Saved/<hash>/post.json` e `images/`), gravada numa pasta temporária e movida no fim, para nunca ficar pela metade;
+  - o `OfflinePublicationRepository` envolve o repositório de posts e devolve o salvo quando a rede cai;
+  - o `MarkdownImage` usa o arquivo baixado quando existe.
+  O registro do salvo (`SavedEntity`) sincroniza pelo iCloud no Pro. Ao abrir o app, os salvos que chegaram de outro aparelho ou que esperavam a rede são baixados.
+- **Ao perder o Pro nada some:** os salvos continuam legíveis, as Fontes além de 3 continuam lidas, e os filtros ficam guardados, mas param de valer. Ícone, cor e tema de leitura exclusivos voltam ao padrão sem apagar a escolha: o ícone volta de verdade, e a cor e o tema são calculados (`effectiveTint`, `effectiveReadingTheme`). Assim, quem assina de novo encontra tudo como deixou.
+- **Ícones Pro:** Midnight, Forest, Wine e Gold, gerados pelo `scripts/app-icon.py` com a mesma ilustração e outra cor. A escolha de ícone só aparece onde o sistema permite (iPhone, iPad e Vision Pro).
+- **Temas de leitura** (Sépia, Papel e Noite) valem no post e no artigo das Fontes. Cada um fixa o esquema de cores da leitura (claro ou escuro), sem mudar o resto do app.
+- **Filtros:**
+  - termos silenciados (`MutedEntity`, sincronizado no Pro) em palavra inteira, ignorando maiúsculas e acentos;
+  - um interruptor por lugar: Feed, Início (destaques e sugestões, não a Biblioteca da pessoa), Em alta e Fontes;
+  - o Feed diz quantos posts os filtros esconderam;
+  - tocar e segurar um tema do Em alta oferece "Mute".
+- **Revisões da fase 11:**
+  - **Flag:** ganhou a chave `proGate`, para um registro remoto `pro` antigo não liberar o Pro.
+  - **Versão da loja:** o portão fica sempre ligado. As substituições de flag e a simulação da loja só existem em Debug, porque o cache das flags e as preferências podem ser editados no Mac ou num backup, e o banco público aceita registros de qualquer usuário. O interruptor de emergência vale só em desenvolvimento.
+  - **Imagens dos salvos:**
+    - só `https` e nada de rede local (IP privado, `.local`, host sem ponto);
+    - até 50 por post e até 10 MB cada, só `image/*`;
+    - sessão efêmera sem rede cara nem Modo de Pouco Dado;
+    - se uma falhar por falta de rede, o salvo fica "Waiting for a connection" e tenta de novo.
+  - **Arquivos dos salvos:**
+    - os nomes usam SHA-256, e a leitura offline confere que o post do arquivo é o mesmo pedido;
+    - a pasta `Saved` fica fora do backup, e as pastas temporárias de uma gravação interrompida são apagadas ao abrir;
+    - um salvo removido em outro aparelho apaga os arquivos daqui.
+  - **`Tably.storekit`:** sai do build Release.
+  - **Acessibilidade:**
+    - em tamanhos de acessibilidade, a tabela do paywall empilha cada linha, e a barra de compra vai para dentro da rolagem;
+    - os links legais quebram linha e têm 44 pt;
+    - a troca de plano rola e abre em tela cheia;
+    - as cores Pro têm uma versão clara para o escuro;
+    - os temas de leitura têm um secundário próprio (contraste);
+    - os nomes dos temas quebram linha;
+    - um filtro precisa de pelo menos 2 letras.
+  - **Ícones na barra:** Salvar e Curtir continuam em contorno, porque a regra da barra é sem `.fill`. O estado vai no rótulo e no valor para o VoiceOver.
+  - **Para o lançamento:** preencher `TablyTermsURL` e `TablyPrivacyURL` (exigência da diretriz 3.1.2), citar na privacidade a sincronização de Salvos e Filtros pelo iCloud e o download de imagens de terceiros, e conferir em Production que o papel `_icloud` não pode criar `FeatureFlag` nem `AppRelease`.
+
+## 24/10/2026: identidade azul céu
+
+- **O azul céu é a cor do Tably** (decisão do usuário). Cada produto da byescaleira tem a sua cor da mesma paleta retrô, e o Cashly é laranja. A regra entrou no byescaleira-workspace.
+- **Token `tablySky`:** `#2477B8` no claro, onde o texto branco nos botões fica em cerca de 4,8:1, e `#5AB0EA` no escuro. A amostra "Sky" do seletor passou a ser essa cor, e ela é o destaque padrão (`RetroColor.default`), o `AccentColor` do sistema e a cor do ícone Classic (`scripts/app-icon.py Tably/Tably/TablyIcon.icon 2477B8 5AB0EA`).
+- **O Pro continua mostarda**, e as cores Pro (Gold, Midnight, Forest, Wine) continuam iguais.
+
+## 24/10/2026: barras de progresso com Gauge
+
+- **Barra de progresso é `Gauge` com `.linearCapacity`**, não `ProgressView` (pedido do usuário). O `ProgressBar` do design system substituiu as barras do exemplo de estado vazio, da `SegmentedBar`, da linha de leitura, da splash, dos Guias, do download de vozes e da prévia de tema. Na Apple TV, que não tem `Gauge`, ele usa `ProgressView`. A barra do player espera o redesenho dos controles. A regra entrou no byescaleira-workspace.
+- **Exceção na auditoria:** a regra `circular-progress` do byescaleira-sdd ainda trata todo `Gauge` como anel. O `ProgressBar.swift` usa só `.linearCapacity`, que é uma barra, e por isso entrou em `.apple-sdd.json › allow` até a auditoria do workspace aprender a regra nova.
+
+## 24/10/2026: re-revisão da fase 11
+
+- **Teto de 50 MB por post salvo.** Cada imagem ainda vai até 10 MB, mas a soma de um post para no teto (`SavedImages.maxTotalBytes`), para um post com 50 imagens grandes não levar o app a ficar sem memória (revisão de segurança). As que passam do teto ficam com o endereço original.
+- **Imagens só por nome de domínio.** Endereços literais (IPv6, IPv4 em qualquer forma, como `127.1` ou `0x7f.0.0.1`) são recusados de vez; um TLD nunca é número.
+- **Órfãos também ao voltar ao app.** `refresh()` apaga os arquivos de um salvo removido em outro aparelho, como o `load()`.
+- **Unmute com 44 pt de toque.** O quadro e o `contentShape` foram para dentro do rótulo do botão, onde aumentam a área tocável.

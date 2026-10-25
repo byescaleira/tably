@@ -17,6 +17,8 @@ public final class TablyNavigation {
     }
     @ObservationIgnored private let defaults: UserDefaults
     public var guide: Guide?
+    public var isShowingPaywall = false
+    public var isManagingSubscription = false
     public var sheet: Sheet?
     public private(set) var routeAfterSignIn: Route?
     public let terms: ParticipationTerms
@@ -31,6 +33,10 @@ public final class TablyNavigation {
     }
 
     static let feedKindKey = "tably.feed.kind"
+
+    public func presentPro(isOnHold: Bool) {
+        if isOnHold { isManagingSubscription = true } else { isShowingPaywall = true }
+    }
 
     public func showSources() {
         feedKind = .sources

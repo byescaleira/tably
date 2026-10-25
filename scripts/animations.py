@@ -387,6 +387,19 @@ def search():
     return [glass, paper, person, spark]
 
 
+def pro():
+    crown = icon("crown.fill", "mustard", 84, float_y(140, 90, 4, start=40, step=60), delay=0,
+                 rotation=settle(10, [-6, 3]))
+    crown["ks"]["s"] = appear(0, 32, overshoot=108, start=50)
+    saved = icon("bookmark.fill", "tint", 40, (240, 62), delay=26)
+    saved["ks"]["s"] = appear(26, overshoot=114, start=40)
+    cloud = icon("icloud.fill", "denim", 40, (244, 126), delay=40)
+    cloud["ks"]["s"] = appear(40, overshoot=112, start=40)
+    spark = icon("sparkles", "mustard", 30, (60, 52), delay=54)
+    spark["ks"]["s"] = appear(54, overshoot=120, start=40)
+    return [crown, saved, cloud, spark]
+
+
 ANIMATIONS = {
     "account": account,
     "block": block,
@@ -397,6 +410,7 @@ ANIMATIONS = {
     "launch": launch,
     "offline": offline,
     "privacy": privacy,
+    "pro": pro,
     "search": search,
     "tabcash": tabcash,
     "tabcoins": tabcoins,

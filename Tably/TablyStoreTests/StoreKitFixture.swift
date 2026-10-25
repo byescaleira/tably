@@ -10,7 +10,11 @@ final class StoreKitFixture {
     let session: SKTestSession
 
     init() throws {
-        session = try SKTestSession(configurationFileNamed: "Tably")
+        if let url = Bundle.main.url(forResource: "Tably", withExtension: "storekit") {
+            session = try SKTestSession(contentsOf: url)
+        } else {
+            session = try SKTestSession(configurationFileNamed: "Tably")
+        }
         session.resetToDefaultState()
         session.disableDialogs = true
         session.clearTransactions()

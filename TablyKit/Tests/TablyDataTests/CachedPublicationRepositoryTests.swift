@@ -95,6 +95,7 @@ struct CachedPublicationRepositoryTests {
 
     @Test func theAppDatabaseReadsThroughTheCache() throws {
         let repositories = try TablyDatabase.open(inMemory: true).repositories
-        #expect(repositories.publications is CachedPublicationRepository)
+        let offline = try #require(repositories.publications as? OfflinePublicationRepository)
+        #expect(offline.base is CachedPublicationRepository)
     }
 }

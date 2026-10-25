@@ -85,7 +85,7 @@ public struct ExampleBar: View {
                 .foregroundStyle(color)
             }
             .lineLimit(1)
-            ProgressView(value: min(ratio, 1)).tint(color)
+            ProgressBar(value: ratio, color: color)
         }
     }
 }

@@ -40,8 +40,7 @@ public struct PublicationRow: View {
             }
             .monospacedDigit()
             if let progress = summary.progress {
-                ProgressView(value: progress)
-                    .tint(appTint)
+                ProgressBar(value: progress, color: appTint)
                     .accessibilityHidden(true)
             }
         }

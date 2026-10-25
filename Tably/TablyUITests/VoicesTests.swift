@@ -10,10 +10,11 @@ import XCTest
             let app = XCUIApplication.tably()
             let flags =
                 voices
-                ? "<dict><key>pro</key><true/><key>voices</key><true/></dict>"
-                : "<dict><key>pro</key><true/></dict>"
+                ? "<dict><key>voices</key><true/></dict>"
+                : "<dict/>"
             app.launchArguments += [
                 "-tably.flags.overrides", flags, "-tably.developer.sampleVoices", "YES",
+                "-tably.developer.store.plan", "pro",
                 "-tably.developer.openURL", url, "-tably.voices.chosen", "<dict/>",
             ]
             app.launch()
@@ -22,7 +23,7 @@ import XCTest
 
         @MainActor func testSettingsOpenVoicesOnlyWithTheFlag() {
             let hidden = launch(voices: false, url: "tably://settings")
-            XCTAssertTrue(hidden.reveal(hidden.buttons["Reset Taste Profile"].firstMatch))
+            XCTAssertTrue(hidden.reveal(hidden.buttons["Hidden Posts"].firstMatch))
             XCTAssertFalse(hidden.buttons["Voices"].exists)
             hidden.terminate()
 

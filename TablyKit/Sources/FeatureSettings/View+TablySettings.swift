@@ -1,3 +1,4 @@
+import FeatureCore
 import SwiftUI
 import TablyDesignSystem
 
@@ -12,12 +13,18 @@ private struct AppearanceModifier: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .appTint(Color(hex: settings.effectiveTint))
+            .appTint(tint)
             .environment(\.readingTheme, settings.effectiveReadingTheme)
             .environment(\.locale, settings.locale)
             .onChange(of: settings.appearance, initial: true) { settings.appearance.apply() }
             .onChange(of: settings.effectiveTint, initial: true) {
-                Appearance.applyTint(Color(hex: settings.effectiveTint))
+                Appearance.applyTint(tint)
             }
+    }
+
+    private var tint: Color {
+        ProColor(hex: settings.effectiveTint)?.color ?? RetroColor(hex: settings.effectiveTint)?
+            .color
+            ?? Color(hex: settings.effectiveTint)
     }
 }

@@ -20,7 +20,10 @@ extension HomeModel {
     }
 
     public var shownSuggestions: [Suggestion] {
-        suggestions.filter { isVisible($0.publication.reference) }
+        suggestions.filter {
+            isVisible($0.publication.reference)
+                && library?.isMuted($0.publication.title ?? "", in: .home) != true
+        }
     }
 
     func isVisible(_ reference: PublicationReference) -> Bool {

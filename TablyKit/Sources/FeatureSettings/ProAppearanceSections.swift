@@ -93,6 +93,8 @@ private struct ProColorChoice: View {
             Circle()
                 .fill(color.color)
                 .frame(width: .badgeM, height: .badgeM)
+                .overlay { Circle().strokeBorder(Color.secondary.opacity(.opacitySoft)) }
+                .overlay(alignment: .topTrailing) { ProMark(isShown: true) }
                 .overlay {
                     if isSelected {
                         Image(systemName: "checkmark")
@@ -112,10 +114,16 @@ private struct ProColorChoice: View {
 
 struct ReadingThemeSection: View {
     @Environment(SettingsModel.self) private var settings
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         Section {
-            HStack(alignment: .top, spacing: .spaceM) {
+            LazyVGrid(
+                columns: Array(
+                    repeating: GridItem(.flexible(), spacing: .spaceM, alignment: .top),
+                    count: dynamicTypeSize.isAccessibilitySize ? 2 : 4),
+                spacing: .spaceM
+            ) {
                 ForEach(ReadingTheme.allCases) { ReadingThemeChoice(theme: $0) }
             }
             .padding(.vertical, .spaceS)
@@ -163,7 +171,8 @@ private struct ReadingThemeChoice: View {
                                 isSelected ? appTint : Color.secondary.opacity(.opacitySoft),
                                 lineWidth: isSelected ? .spaceHairline * 1.5 : 1)
                     }
-                Text(theme.title).font(.caption).lineLimit(1).minimumScaleFactor(0.8)
+                Text(theme.title).font(.caption).multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             .frame(maxWidth: .infinity)
             .contentShape(.rect)

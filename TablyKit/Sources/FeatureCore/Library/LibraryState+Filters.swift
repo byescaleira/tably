@@ -2,6 +2,8 @@ import Foundation
 import TablyDomain
 
 extension LibraryState {
+    public static let minimumMutedLength = 2
+
     var mutedKeys: Set<String> { Set(mutedTerms.map(\.key)) }
 
     public func filters(_ place: FilterPlace) -> Bool {
@@ -24,7 +26,9 @@ extension LibraryState {
     @discardableResult
     public func mute(_ term: String) async -> Bool {
         let muted = MutedTerm(term: term, addedAt: currentDate)
-        guard !muted.key.isEmpty, !mutedKeys.contains(muted.key) else { return false }
+        guard muted.key.count >= Self.minimumMutedLength, !mutedKeys.contains(muted.key) else {
+            return false
+        }
         mutedTerms.insert(muted, at: 0)
         await filters.saveMuted(muted)
         revision += 1

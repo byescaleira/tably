@@ -49,16 +49,19 @@ public struct SystemNotifications: NotificationScheduling {
             $0.hasPrefix(prefix)
         }
         center.removePendingNotificationRequests(withIdentifiers: stale)
-        for reminder in reminders {
-            let content = UNMutableNotificationContent()
-            content.title = reminder.title
-            content.body = reminder.body
-            content.sound = .default
-            let trigger = UNCalendarNotificationTrigger(
-                dateMatching: reminder.components, repeats: false)
-            try? await center.add(
-                UNNotificationRequest(identifier: reminder.id, content: content, trigger: trigger))
-        }
+        #if !os(tvOS)
+            for reminder in reminders {
+                let content = UNMutableNotificationContent()
+                content.title = reminder.title
+                content.body = reminder.body
+                content.sound = .default
+                let trigger = UNCalendarNotificationTrigger(
+                    dateMatching: reminder.components, repeats: false)
+                try? await center.add(
+                    UNNotificationRequest(
+                        identifier: reminder.id, content: content, trigger: trigger))
+            }
+        #endif
     }
 }
 

@@ -43,7 +43,7 @@ struct ProPresentation: ViewModifier {
             .onChange(of: scenePhase) { _, phase in
                 guard phase == .active else { return }
                 Task { await store.refresh() }
-                Task { await saved.load() }
+                Task { await saved.refresh() }
             }
             .task(id: ProStyleKey(isPro: isPro, isKnown: store.hasRefreshed)) {
                 guard store.hasRefreshed else { return }

@@ -1,3 +1,4 @@
+import CryptoKit
 import Foundation
 import Synchronization
 
@@ -47,25 +48,38 @@ public protocol OfflineStore: Sendable {
 }
 
 public enum SavedImages {
+    public static let limit = 50
+    public static let maxBytes = 10_000_000
+    public static let maxTotalBytes = 50_000_000
+
     public static func urls(in markdown: String) -> [String] {
         let pattern =
             /!\[[^\]]*\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)|<img[^>]+src\s*=\s*["']([^"']+)["']/
         var seen: Set<String> = []
-        return markdown.matches(of: pattern.ignoresCase()).compactMap { match in
+        let found = markdown.matches(of: pattern.ignoresCase()).compactMap { match -> String? in
             guard let url = (match.output.1 ?? match.output.2).map(String.init),
-                url.lowercased().hasPrefix("http"), seen.insert(url).inserted
+                isAllowed(url), seen.insert(url).inserted
             else { return nil }
             return url
         }
+        return Array(found.prefix(limit))
+    }
+
+    public static func isAllowed(_ source: String) -> Bool {
+        guard let url = URL(string: source), url.scheme?.lowercased() == "https",
+            let host = url.host()?.lowercased(), host.contains("."), !host.hasSuffix(".local"),
+            host != "localhost"
+        else { return false }
+        return !isAddressLiteral(host)
+    }
+
+    static func isAddressLiteral(_ host: String) -> Bool {
+        let last = host.split(separator: ".").last.map(String.init) ?? ""
+        return host.contains(":") || last.allSatisfy(\.isNumber) || last.hasPrefix("0x")
     }
 
     public static func name(of url: String) -> String {
-        var hash: UInt64 = 0xcbf2_9ce4_8422_2325
-        for byte in url.utf8 {
-            hash ^= UInt64(byte)
-            hash = hash &* 0x100_0000_01b3
-        }
-        return String(hash, radix: 16)
+        SHA256.hash(data: Data(url.utf8)).map { String(format: "%02x", $0) }.joined()
     }
 }
 

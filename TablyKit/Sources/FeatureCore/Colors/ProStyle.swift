@@ -16,7 +16,14 @@ public enum ProColor: String, CaseIterable, Identifiable, Sendable {
         }
     }
 
-    public var color: Color { Color(hex: hex) }
+    public var color: Color {
+        switch self {
+        case .gold: .proGold
+        case .midnight: .proMidnight
+        case .forest: .proForest
+        case .wine: .proWine
+        }
+    }
 
     public var name: String {
         switch self {
@@ -55,18 +62,27 @@ public enum ReadingTheme: String, CaseIterable, Identifiable, Sendable {
     public var background: Color? {
         switch self {
         case .standard: nil
-        case .sepia: Color(hex: "F3EAD7")
-        case .paper: Color(hex: "FBFAF6")
-        case .night: Color(hex: "121212")
+        case .sepia: .readingSepiaBackground
+        case .paper: .readingPaperBackground
+        case .night: .readingNightBackground
         }
     }
 
     public var text: Color? {
         switch self {
         case .standard: nil
-        case .sepia: Color(hex: "433422")
-        case .paper: Color(hex: "1F1F1F")
-        case .night: Color(hex: "DCD6CC")
+        case .sepia: .readingSepiaText
+        case .paper: .readingPaperText
+        case .night: .readingNightText
+        }
+    }
+
+    public var secondary: Color? {
+        switch self {
+        case .standard: nil
+        case .sepia: .readingSepiaSecondary
+        case .paper: .readingPaperSecondary
+        case .night: .readingNightSecondary
         }
     }
 
@@ -93,9 +109,11 @@ private struct ReadingSurface: ViewModifier {
     @Environment(\.readingTheme) private var theme
 
     func body(content: Content) -> some View {
-        if let background = theme.background, let text = theme.text, let scheme = theme.scheme {
+        if let background = theme.background, let text = theme.text,
+            let secondary = theme.secondary, let scheme = theme.scheme
+        {
             content
-                .foregroundStyle(text)
+                .foregroundStyle(text, secondary)
                 .background(background)
                 .environment(\.colorScheme, scheme)
         } else {

@@ -4,20 +4,29 @@ import TablyDesignSystem
 
 struct PaywallComparison: View {
     @Environment(\.featureFlags) private var flags
-    @ScaledMetric(relativeTo: .caption) private var column: CGFloat = .paywallColumn
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @ScaledMetric(relativeTo: .caption) private var scaledColumn: CGFloat = .paywallColumn
+
+    private var column: CGFloat { min(scaledColumn, .paywallColumn * 1.5) }
 
     var body: some View {
         VStack(spacing: .spaceM) {
             VStack(spacing: 0) {
-                header
+                if !dynamicTypeSize.isAccessibilitySize { header }
                 ForEach(PaywallFeature.shown(listens: flags?.isOn(.voices) == true)) { feature in
                     Divider()
-                    row(feature)
+                    if dynamicTypeSize.isAccessibilitySize {
+                        stackedRow(feature)
+                    } else {
+                        row(feature)
+                    }
                 }
             }
             .padding(.horizontal, .spaceM)
             .padding(.vertical, .spaceS)
-            .background(alignment: .trailing) { proColumn }
+            .background(alignment: .trailing) {
+                if !dynamicTypeSize.isAccessibilitySize { proColumn }
+            }
             .background(.sheetCard, in: .rect(cornerRadius: .radiusL))
             Text(
                 "Reading, voting, commenting and publishing are free forever. Tably Pro adds saved posts offline, iCloud, filters and themes."
@@ -37,7 +46,7 @@ struct PaywallComparison: View {
                 .frame(width: column)
             Text(verbatim: "Pro")
                 .font(.chipLabel)
-                .foregroundStyle(Color.retroMustard)
+                .foregroundStyle(.primary)
                 .frame(width: column)
         }
         .textCase(.uppercase)
@@ -51,6 +60,25 @@ struct PaywallComparison: View {
             .frame(width: column + .spaceS)
             .padding(.trailing, .spaceS)
             .padding(.vertical, .spaceS)
+    }
+
+    private func stackedRow(_ feature: PaywallFeature) -> some View {
+        VStack(alignment: .leading, spacing: .spaceS) {
+            Text(feature.title).font(.subheadline.weight(.semibold))
+            HStack(spacing: .spaceS) {
+                Text("Free").font(.chipLabel).foregroundStyle(.secondary)
+                PaywallCell(value: feature.free)
+            }
+            HStack(spacing: .spaceS) {
+                Text(verbatim: "Pro").font(.chipLabel)
+                PaywallCell(value: feature.pro)
+            }
+        }
+        .fixedSize(horizontal: false, vertical: true)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.vertical, .spaceM)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(feature.accessibilityLabel)
     }
 
     private func row(_ feature: PaywallFeature) -> some View {

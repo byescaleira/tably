@@ -5055,6 +5055,64 @@
         }
       }
     },
+    "By creating an account, you agree to the TabNews Terms of Use." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit dem Erstellen eines Accounts stimmst du den Nutzungsbedingungen von TabNews zu."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Al crear una cuenta, aceptas los Términos de uso de TabNews."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En créant un compte, vous acceptez les conditions d’utilisation de TabNews."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Creando un account, accetti i Termini d’uso di TabNews."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アカウントを作成すると、TabNewsの利用規約に同意したことになります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "계정을 만들면 TabNews 이용 약관에 동의하게 돼요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ao criar uma conta, você concorda com os Termos de Uso do TabNews."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Создавая аккаунт, вы соглашаетесь с условиями использования TabNews."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "创建账户即表示你同意 TabNews 使用条款。"
+          }
+        }
+      }
+    },
     "Cancel" : {
       "localizations" : {
         "de" : {
@@ -5747,6 +5805,64 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "选择一篇文章"
+          }
+        }
+      }
+    },
+    "Choose a username, email and password, and confirm you're human." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle Benutzername, E-Mail und Passwort und bestätige, dass du ein Mensch bist."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige un nombre de usuario, un correo y una contraseña, y confirma que eres humano."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisissez un nom d’utilisateur, un e-mail et un mot de passe, et confirmez que vous êtes humain."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scegli nome utente, email e password e conferma di essere umano."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ユーザー名、メールアドレス、パスワードを決めて、人間であることを確認します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "사용자 이름, 이메일, 비밀번호를 정하고 사람임을 확인해요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolha nome de usuário, e-mail e senha e confirme que você é humano."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберите имя пользователя, почту и пароль и подтвердите, что вы человек."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择用户名、电子邮件和密码，并确认你是真人。"
           }
         }
       }
@@ -6449,6 +6565,64 @@
         }
       }
     },
+    "Come back to Tably and use the same email and password." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Komm zu Tably zurück und nutze dieselbe E-Mail und dasselbe Passwort."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vuelve a Tably y usa el mismo correo y la misma contraseña."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revenez dans Tably et utilisez le même e-mail et le même mot de passe."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Torna su Tably e usa la stessa email e la stessa password."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tablyに戻り、同じメールアドレスとパスワードを使います。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tably로 돌아와 같은 이메일과 비밀번호를 사용해요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volte ao Tably e use o mesmo e-mail e a mesma senha."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вернитесь в Tably и используйте ту же почту и пароль."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "回到 Tably，使用相同的电子邮件和密码。"
+          }
+        }
+      }
+    },
     "Come back whenever you want a refresher." : {
       "localizations" : {
         "de" : {
@@ -6971,6 +7145,64 @@
         }
       }
     },
+    "Confirm Your Email" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E-Mail bestätigen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirma tu correo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirmez votre e-mail"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conferma l’email"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "メールアドレスを確認"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이메일 확인"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirme seu e-mail"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подтвердите почту"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "确认你的电子邮件"
+          }
+        }
+      }
+    },
     "Confirm Your New Email" : {
       "localizations" : {
         "de" : {
@@ -7377,6 +7609,64 @@
         }
       }
     },
+    "Continue on TabNews" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weiter auf TabNews"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuar en TabNews"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuer sur TabNews"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continua su TabNews"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TabNewsで続ける"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TabNews에서 계속"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuar no TabNews"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Продолжить на TabNews"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 TabNews 上继续"
+          }
+        }
+      }
+    },
     "Couldn't Create the Voice" : {
       "localizations" : {
         "de" : {
@@ -7663,64 +7953,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "无法连接到 iPhone。请让两台设备连接同一网络后重试。"
-          }
-        }
-      }
-    },
-    "Couldn't create the account. Try again." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Der Account konnte nicht erstellt werden. Versuch es noch einmal."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No se pudo crear la cuenta. Inténtalo de nuevo."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Impossible de créer le compte. Réessayez."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Impossibile creare l’account. Riprova."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "アカウントを作成できませんでした。もう一度お試しください。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "계정을 만들 수 없어요. 다시 시도하세요."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Não foi possível criar a conta. Tente de novo."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Не удалось создать аккаунт. Попробуйте ещё раз."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "无法创建账户。请重试。"
           }
         }
       }
@@ -9001,6 +9233,64 @@
         }
       }
     },
+    "Create Your Account on TabNews" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erstelle deinen Account auf TabNews"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crea tu cuenta en TabNews"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Créez votre compte sur TabNews"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crea il tuo account su TabNews"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TabNewsでアカウントを作成"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TabNews에서 계정 만들기"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crie sua conta no TabNews"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Создайте аккаунт на TabNews"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 TabNews 上创建账户"
+          }
+        }
+      }
+    },
     "Create Your Voice" : {
       "localizations" : {
         "de" : {
@@ -9055,64 +9345,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "创建你的声音"
-          }
-        }
-      }
-    },
-    "Creating Account" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Account wird erstellt"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Creando la cuenta"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Création du compte"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Creazione dell’account"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "アカウントを作成中"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "계정 만드는 중"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Criando a conta"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Создание аккаунта"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "正在创建账户"
           }
         }
       }
@@ -19111,64 +19343,6 @@
         }
       }
     },
-    "New TabNews Account" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Neuer TabNews-Account"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nueva cuenta de TabNews"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nouveau compte TabNews"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nuovo account TabNews"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "新しいTabNewsアカウント"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "새 TabNews 계정"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nova conta do TabNews"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Новый аккаунт TabNews"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "新的 TabNews 账户"
-          }
-        }
-      }
-    },
     "New Window" : {
       "localizations" : {
         "de" : {
@@ -21315,6 +21489,64 @@
         }
       }
     },
+    "Open the activation link TabNews sends to your inbox." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffne den Aktivierungslink, den TabNews dir per E-Mail schickt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre el enlace de activación que TabNews envía a tu correo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrez le lien d’activation que TabNews envoie dans votre boîte de réception."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apri il link di attivazione che TabNews invia alla tua casella email."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TabNewsから届く有効化リンクを開きます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TabNews가 받은편지함으로 보내는 활성화 링크를 열어요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abra o link de ativação que o TabNews envia para o seu e-mail."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Откройте ссылку активации, которую TabNews пришлёт на почту."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开 TabNews 发到你邮箱的激活链接。"
+          }
+        }
+      }
+    },
     "Open the password email, copy the link and paste it here." : {
       "localizations" : {
         "de" : {
@@ -21543,6 +21775,64 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "正在打开 Tably"
+          }
+        }
+      }
+    },
+    "Opens the TabNews sign-up page." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffnet die Registrierungsseite von TabNews."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre la página de registro de TabNews."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvre la page d’inscription de TabNews."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apre la pagina di registrazione di TabNews."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TabNewsの登録ページを開きます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TabNews 가입 페이지를 열어요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre a página de cadastro do TabNews."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открывает страницу регистрации TabNews."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开 TabNews 注册页面。"
           }
         }
       }
@@ -29151,6 +29441,64 @@
         }
       }
     },
+    "Sign In to Tably" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bei Tably anmelden"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inicia sesión en Tably"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connectez-vous à Tably"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accedi a Tably"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tablyにログイン"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tably에 로그인"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entre no Tably"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Войдите в Tably"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "登录 Tably"
+          }
+        }
+      }
+    },
     "Sign In with iPhone" : {
       "localizations" : {
         "de" : {
@@ -29321,6 +29669,64 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "退出 TabNews？"
+          }
+        }
+      }
+    },
+    "Sign Up on TabNews" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf TabNews registrieren"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regístrate en TabNews"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inscrivez-vous sur TabNews"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registrati su TabNews"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TabNewsで登録"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TabNews에서 가입"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cadastre-se no TabNews"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зарегистрируйтесь на TabNews"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 TabNews 注册"
           }
         }
       }
@@ -31817,6 +32223,64 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "TabNews 草稿"
+          }
+        }
+      }
+    },
+    "TabNews asks for a quick human check on its website, so your account is created there." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TabNews verlangt auf seiner Website eine kurze Prüfung, dass du ein Mensch bist. Darum erstellst du deinen Account dort."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TabNews pide una verificación rápida de que eres humano en su sitio web, así que tu cuenta se crea allí."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TabNews demande une rapide vérification humaine sur son site, votre compte se crée donc là-bas."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TabNews chiede una rapida verifica umana sul suo sito, quindi l’account si crea lì."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TabNewsはウェブサイトで人間であることの簡単な確認を求めるため、アカウントはそこで作成します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TabNews는 웹사이트에서 사람인지 간단히 확인하기 때문에 계정은 그곳에서 만들어요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O TabNews pede uma verificação rápida de que você é humano no site dele, então a conta é criada lá."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TabNews просит на своём сайте быстро подтвердить, что вы человек, поэтому аккаунт создаётся там."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TabNews 会在其网站上进行简单的真人验证，所以账户需要在那里创建。"
           }
         }
       }
@@ -43021,64 +43485,6 @@
         }
       }
     },
-    "Your password needs at least 8 characters. By creating an account, you agree to the [TabNews Terms of Use](https://www.tabnews.com.br/termos-de-uso)." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dein Passwort braucht mindestens 8 Zeichen. Mit dem Erstellen eines Accounts stimmst du den [Nutzungsbedingungen von TabNews](https://www.tabnews.com.br/termos-de-uso) zu."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tu contraseña necesita al menos 8 caracteres. Al crear una cuenta, aceptas los [Términos de uso de TabNews](https://www.tabnews.com.br/termos-de-uso)."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Votre mot de passe doit comporter au moins 8 caractères. En créant un compte, vous acceptez les [conditions d’utilisation de TabNews](https://www.tabnews.com.br/termos-de-uso)."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La password deve avere almeno 8 caratteri. Creando un account, accetti i [Termini d’uso di TabNews](https://www.tabnews.com.br/termos-de-uso)."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "パスワードは8文字以上が必要です。アカウントを作成すると、[TabNewsの利用規約](https://www.tabnews.com.br/termos-de-uso)に同意したことになります。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "비밀번호는 8자 이상이어야 해요. 계정을 만들면 [TabNews 이용 약관](https://www.tabnews.com.br/termos-de-uso)에 동의하게 돼요."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sua senha precisa de pelo menos 8 caracteres. Ao criar uma conta, você concorda com os [Termos de Uso do TabNews](https://www.tabnews.com.br/termos-de-uso)."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Пароль должен содержать не менее 8 символов. Создавая аккаунт, вы соглашаетесь с [условиями использования TabNews](https://www.tabnews.com.br/termos-de-uso)."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "密码至少需要 8 个字符。创建账户即表示你同意 [TabNews 使用条款](https://www.tabnews.com.br/termos-de-uso)。"
-          }
-        }
-      }
-    },
     "Your post goes to TabNews and opens right away." : {
       "localizations" : {
         "de" : {
@@ -43191,64 +43597,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "你的个人资料位于 tabnews.com.br/%@。"
-          }
-        }
-      }
-    },
-    "Your public name on TabNews: letters and numbers, 3 to 30 characters." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dein öffentlicher Name auf TabNews: Buchstaben und Zahlen, 3 bis 30 Zeichen."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tu nombre público en TabNews: letras y números, de 3 a 30 caracteres."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Votre nom public sur TabNews : lettres et chiffres, de 3 à 30 caractères."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Il tuo nome pubblico su TabNews: lettere e numeri, da 3 a 30 caratteri."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "TabNewsでの公開名です。英数字で3〜30文字。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "TabNews에서 보이는 이름이에요. 영문자와 숫자로 3~30자."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Seu nome público no TabNews: letras e números, de 3 a 30 caracteres."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ваше публичное имя в TabNews: латинские буквы и цифры, от 3 до 30 символов."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "你在 TabNews 上的公开名称：字母和数字，3 到 30 个字符。"
           }
         }
       }

@@ -1,11 +1,11 @@
 # Conta do TabNews (`FeatureAccount`)
 
-A fase 6 do [roadmap.md](roadmap.md): entrar, criar conta, ativar, recuperar a senha, editar o perfil, sair e lidar com a sessão que expira, na aba **Você**. Usa o `AccountRepository` da [data.md](data.md) (fase 3), que já fala com as rotas de sessão, cadastro, ativação e recuperação do TabNews ([research/tabnews-api.md](research/tabnews-api.md)). Qualificar, comentar e publicar ficam para a fase 7. As decisões estão em [decisions.md](decisions.md) e as pendências em [backlog.md](backlog.md).
+A fase 6 do [roadmap.md](roadmap.md): entrar, criar conta, ativar, recuperar a senha, editar o perfil, sair e lidar com a sessão que expira, na aba **Você**. Usa o `AccountRepository` da [data.md](data.md) (fase 3), que já fala com as rotas de sessão, ativação e recuperação do TabNews ([research/tabnews-api.md](research/tabnews-api.md)). Qualificar, comentar e publicar ficam para a fase 7. As decisões estão em [decisions.md](decisions.md) e as pendências em [backlog.md](backlog.md).
 
 ## Princípios
 
 - **Ler nunca pede conta.** O feed, os posts e os perfis continuam abertos para quem não entrou; a conta só aparece quando a pessoa vai à aba Você ou, na fase 7, tenta participar.
-- **Tudo o que o site faz com a conta, o app faz.** Entrar, criar conta, ativar, trocar a senha, editar nome, bio, e-mail e notificações. Nada disso é Pro.
+- **Tudo o que o site faz com a conta, o app faz.** Entrar, ativar, trocar a senha, editar nome, bio, e-mail e notificações. Criar a conta acontece na página de cadastro do TabNews, aberta dentro do app, porque o TabNews pede ali uma verificação humana (ver [decisions.md](decisions.md), 24/10/2026). Nada disso é Pro.
 - **O e-mail do TabNews termina no app.** Os links de ativação, de nova senha e de troca de e-mail apontam para `tabnews.com.br`, que o app não consegue capturar; a pessoa cola o link no app (botão **Colar**, sem alerta de permissão) e o app conclui pela API. Quem abrir o link no navegador conclui no site e volta para entrar (decisão do usuário).
 - **A sessão fica só no Keychain do aparelho.** O token do TabNews nunca vai para o iCloud nem para servidor nosso; na Apple TV ele chega do iPhone por uma conexão local cifrada.
 - **Falha não apaga o que foi digitado.** Erro de rede, senha errada ou nome em uso aparecem embaixo do campo certo, com o texto mantido.
@@ -52,10 +52,11 @@ A fase 6 do [roadmap.md](roadmap.md): entrar, criar conta, ativar, recuperar a s
 
 ### Criar conta
 
-- Campos: nome de usuário (letras e números, 3 a 30, sem espaço, com contador), e-mail e senha (8 a 72, `.newPassword`, que deixa o sistema sugerir uma senha forte), e o aviso com os links dos termos de uso do TabNews.
-- 201 leva ao passo de ativação: "Enviamos um link para <e-mail>. Ele vale por 15 minutos." Nome em uso mostra "Este nome já está em uso." embaixo do campo.
-- Por causa da proteção contra enumeração, um e-mail já cadastrado também recebe 201 e nenhum e-mail chega; o passo de ativação diz "Se o e-mail não chegar, ele pode já ter uma conta: tente entrar ou recuperar a senha."
-- O app guarda o e-mail e a senha só em memória enquanto a tela está aberta, para entrar sozinho depois de ativar.
+- O TabNews protege `POST /api/v1/users` com o desafio do Cloudflare (a caixa "verifique se você é humano"), que só um navegador passa. Por isso o app não tem formulário de cadastro: **Criar conta** abre um guia na folha global (`Route.signUp`).
+- O guia: título "Crie sua conta no TabNews", o motivo em uma frase, a animação da conta e três passos (`GuideSteps`): cadastrar-se no site e confirmar que é humano, abrir o link de ativação do e-mail, voltar e entrar com o mesmo e-mail e senha. Embaixo, o aviso de que criar a conta aceita os termos de uso do TabNews e o link **Ler os termos de uso** numa linha própria, com 44 pt de alvo (abre no mesmo navegador do app).
+- **Continuar no TabNews** (principal) abre `https://www.tabnews.com.br/cadastro` no navegador dentro do app (`onOpenURL(prefersInApp: true)`, o Safari do sistema em folha no iPhone, iPad e Vision Pro); no Mac, o navegador padrão. A folha continua aberta para a volta.
+- **Entrar** (secundário, 44 pt de alvo) troca a folha pela tela de entrar. No Mac e no iPad com teclado, Return abre o cadastro e Esc fecha a folha. Uma conta ainda não ativada cai no passo de ativação de lá (403 `USER_NOT_ACTIVATED`), que reenvia o link e aceita colá-lo.
+- Na Apple TV não há cadastro: o deep link `tably://account/sign-up` leva à aba de Ajustes, e a tela de entrar não mostra Criar conta.
 
 ### Colar o link do e-mail
 
@@ -91,12 +92,12 @@ A fase 6 do [roadmap.md](roadmap.md): entrar, criar conta, ativar, recuperar a s
 - **Tempos e desistências:** a TV espera a resposta por até 30 s; ao passar disso, ou se a conexão cair, ela cancela a conexão e mostra o erro. No iPhone, o guia fecha sozinho quando a TV desiste, quando passam 30 s ou quando o pedido é respondido em outra janela.
 - Sem conta no iPhone, ele responde "Entre no Tably neste iPhone primeiro." e a TV mostra o mesmo texto.
 - **A TV usa a mesma sessão do iPhone.** Sair na TV só apaga o token da TV (sem `DELETE /sessions`, que encerraria o iPhone junto); sair no iPhone encerra a sessão e a TV cai em sessão expirada.
-- Criar conta e recuperar a senha na TV mostram "Faça isso no iPhone, iPad ou Mac."
+- Criar conta e recuperar a senha na TV mostram "Faça isso no iPhone, iPad ou Mac." (a TV não tem navegador para o cadastro no site).
 - Requisitos da Apple: Apple TV 4K, compra universal com o mesmo bundle id (já é o caso) e só uma conexão por vez.
 
 ### Outras plataformas
 
-- **iPad e Mac:** as telas de entrar, criar conta e recuperar abrem em folha (`.sheet`) com `.formStyle(.grouped)` e largura de formulário; editar perfil abre ao lado, como o post.
+- **iPad e Mac:** as telas de entrar e recuperar abrem em folha (`.sheet`) com `.formStyle(.grouped)` e largura de formulário, e o guia de criar conta na mesma folha, com largura de leitura; editar perfil abre ao lado, como o post.
 - **Vision Pro:** igual ao iPad, com o teclado do sistema.
 
 ## Construção
@@ -106,7 +107,7 @@ A fase 6 do [roadmap.md](roadmap.md): entrar, criar conta, ativar, recuperar a s
 3. **Feature:** cada model com a lógica, os textos e os erros por campo; a view só desenha. Testes dos models com o `AccountRepository` falso (respostas de cada linha das tabelas acima).
 4. **Integrações:** `SessionModel` no `FeatureCore` passa a ser a fonte única do estado da conta para todas as abas; o `generation` continua recarregando o feed.
 5. **Textos:** chaves em inglês no `Localizable.xcstrings`, com as 9 traduções; terminologia do TabNews ("tabcoins", "tabcash", "publicação").
-6. **Testes de interface:** entrar com erro de senha (sem conta real), a navegação de criar conta e recuperar até o passo de colar o link, e o estado sem conta da aba Você. Entrar de verdade fica fora da suíte automática (não há ambiente de teste do TabNews nem conta de teste nossa).
+6. **Testes de interface:** entrar com erro de senha (sem conta real), o guia de criar conta até Entrar (sem abrir o site), recuperar até o passo de colar o link, e o estado sem conta da aba Você. Entrar de verdade fica fora da suíte automática (não há ambiente de teste do TabNews nem conta de teste nossa).
 
 ## O que fica com você
 
@@ -119,7 +120,7 @@ A fase 6 do [roadmap.md](roadmap.md): entrar, criar conta, ativar, recuperar a s
 | Etapa | Entrega |
 | --- | --- |
 | 6.1 | Aba Você sem conta, Entrar (validação, erros por campo, conta não ativada), `SessionModel` acompanhando a sessão, Sair e o alerta de sessão expirada — feita em 21/10/2026 |
-| 6.2 | Criar conta, o passo de colar o link (`EmailLink`, `PasteButton`), ativação com entrada automática e o caminho pelo site — feita em 22/10/2026 |
+| 6.2 | Criar conta, o passo de colar o link (`EmailLink`, `PasteButton`), ativação com entrada automática e o caminho pelo site — feita em 22/10/2026; em 24/10/2026 o formulário de cadastro virou o guia que abre o cadastro do site (desafio do Cloudflare) |
 | 6.3 | Recuperar a senha: pedir o link, colar, senha nova e entrar de novo — feita em 22/10/2026 |
 | 6.4 | Aba Você com conta: perfil próprio, Editar perfil (nome, bio com prévia, e-mail com confirmação, notificações) e Excluir conta por e-mail — feita em 22/10/2026 |
 | 6.5 | Apple TV: entrar pelo iPhone com o DeviceDiscoveryUI e sair só na TV; conferência no iPad, no Mac e no Vision Pro — feita em 22/10/2026 |

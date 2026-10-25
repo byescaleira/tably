@@ -15,14 +15,6 @@ extension TabNewsRoutes {
         Endpoint(.get, ["user"])
     }
 
-    public static func createUser(username: String, email: String, password: String) throws
-        -> Endpoint<UserPayload>
-    {
-        try Endpoint(
-            .post, ["users"],
-            body: NewUserBody(username: username, email: email, password: password))
-    }
-
     public static func user(username: String) -> Endpoint<UserPayload> {
         Endpoint(.get, ["users", username])
     }
@@ -55,12 +47,6 @@ extension TabNewsRoutes {
 }
 
 struct CredentialsBody: Encodable, Sendable {
-    let email: String
-    let password: String
-}
-
-struct NewUserBody: Encodable, Sendable {
-    let username: String
     let email: String
     let password: String
 }

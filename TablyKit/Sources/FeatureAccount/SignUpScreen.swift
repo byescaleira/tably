@@ -2,79 +2,102 @@ import FeatureCore
 import SwiftUI
 import TablyDesignSystem
 
-public struct SignUpScreen: View {
-    @Environment(SignUpModel.self) private var model
-    @Environment(\.close) private var close
-    @FocusState private var focus: SignUpModel.Field?
+#if !os(tvOS)
+    public struct SignUpScreen: View {
+        @Environment(SignUpModel.self) private var model
+        @Environment(\.close) private var close
 
-    public init() {}
+        public init() {}
 
-    public var body: some View {
-        @Bindable var model = model
-        Form {
-            Section {
-                LabeledContent {
-                    Text(model.usernameCounter)
+        public var body: some View {
+            ScrollView {
+                VStack(spacing: .spaceXL) {
+                    GuidePage(verbatim: model.title, message: model.message) {
+                        TablyAnimationView(.account)
+                    } content: {
+                        SignUpSteps()
+                    }
+                    SignUpActions()
+                }
+                .padding([.horizontal, .bottom], .spaceXL)
+                .padding(.top, .spaceL)
+            }
+            .scrollBounceBehavior(.basedOnSize)
+            .readableWidth()
+            .background(.sheetBackground)
+            .fontDesign(.rounded)
+            .onOpenURL(prefersInApp: true)
+            #if os(iOS)
+                .navigationBarTitleDisplayMode(.inline)
+            #endif
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel", systemImage: "xmark") { close() }
+                        .tint(Color.primary)
+                }
+            }
+        }
+    }
+
+    private struct SignUpSteps: View {
+        @Environment(SignUpModel.self) private var model
+
+        var body: some View {
+            VStack(spacing: .spaceM) {
+                GuideSteps([
+                    GuideStep(
+                        "safari", color: .retroTeal, verbatim: model.websiteStepTitle,
+                        detail: model.websiteStepDetail),
+                    GuideStep(
+                        "envelope", color: .retroDenim, verbatim: model.emailStepTitle,
+                        detail: model.emailStepDetail),
+                    GuideStep(
+                        "person.crop.circle", color: .retroOrange,
+                        verbatim: model.signInStepTitle, detail: model.signInStepDetail),
+                ])
+                VStack(spacing: .spaceHairline) {
+                    Text(model.termsNotice)
                         .font(.rowDetail)
                         .foregroundStyle(.secondary)
-                        .monospacedDigit()
-                        .accessibilityLabel(model.usernameCounterLabel)
-                } label: {
-                    TextField("Username", text: $model.username)
-                        .usernameField()
-                        .focused($focus, equals: .username)
-                        .submitLabel(.next)
-                        .onSubmit { focus = model.field(after: .username) }
-                }
-            } header: {
-                AccountHeader(title: model.heading)
-            } footer: {
-                FieldFooter(message: model.usernameFooter, error: model.usernameError)
-            }
-            Section {
-                TextField("Email", text: $model.email)
-                    .emailField()
-                    .focused($focus, equals: .email)
-                    .submitLabel(.next)
-                    .onSubmit { focus = model.field(after: .email) }
-                SecureField("Password", text: $model.password)
-                    .textContentType(.newPassword)
-                    .focused($focus, equals: .password)
-                    .submitLabel(.go)
-                    .onSubmit { Task { await model.signUp() } }
-            } footer: {
-                FieldFooter(message: model.credentialsFooter, error: model.credentialsError)
-            }
-        }
-        .disabled(model.isBusy)
-        .formStyle(.grouped)
-        .fontDesign(.rounded)
-        .readableWidth()
-        #if os(iOS)
-            .navigationBarTitleDisplayMode(.inline)
-        #endif
-        .dismissKeyboardOnScroll()
-        .toolbar {
-            ToolbarItem(placement: .cancellationAction) {
-                Button("Cancel", systemImage: "xmark") { close() }
-                    .tint(Color.primary)
-                    .disabled(model.isBusy)
-            }
-            ToolbarItem(placement: .confirmationAction) {
-                ProgressButton(
-                    model.title, workingLabel: model.workingLabel, isWorking: model.isBusy,
-                    isEnabled: model.canSubmit
-                ) {
-                    await model.signUp()
+                        .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
+                    if let url = model.termsURL {
+                        Link(destination: url) {
+                            Text(model.termsTitle)
+                                .font(.rowDetail.weight(.semibold))
+                                .frame(minHeight: .rowHeight)
+                                .contentShape(.rect)
+                        }
+                    }
                 }
             }
         }
-        .interactiveDismissDisabled(model.isBusy || model.isAwaitingActivation)
-        .navigationDestination(isPresented: $model.isShowingActivation) {
-            if let activation = model.activation {
-                ActivationScreen().environment(activation)
-            }
-        }
-        .defaultFocus($focus, .username)
     }
-}
+
+    private struct SignUpActions: View {
+        @Environment(SignUpModel.self) private var model
+        @Environment(TablyNavigation.self) private var navigation
+        @Environment(\.openURL) private var openURL
+
+        var body: some View {
+            VStack(spacing: .spaceM) {
+                Button(model.openTitle) {
+                    if let url = model.signUpURL { openURL(url) }
+                }
+                .primaryButton()
+                .keyboardShortcut(.defaultAction)
+                .disabled(!model.canOpenSignUp)
+                .accessibilityHint(model.openHint)
+                Button {
+                    navigation.present(.signIn)
+                } label: {
+                    Text(model.signInTitle)
+                        .font(.buttonLabel)
+                        .frame(maxWidth: .infinity, minHeight: .rowHeight)
+                        .contentShape(.rect)
+                }
+                .buttonStyle(.borderless)
+            }
+        }
+    }
+#endif

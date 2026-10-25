@@ -49,11 +49,6 @@ struct TabNewsAccountRepository: AccountRepository {
         #endif
     }
 
-    func signUp(username: String, email: String, password: String) async throws {
-        _ = try await gateway.write(
-            try TabNewsRoutes.createUser(username: username, email: email, password: password))
-    }
-
     func activate(token: String) async throws {
         _ = try await gateway.write(try TabNewsRoutes.activate(tokenId: token))
     }

@@ -57,16 +57,6 @@ struct UserPayloadTests {
         #expect(user.features?.count == 5)
     }
 
-    @Test func aNewSignupOnlyReadsItsActivationToken() async throws {
-        let user = try await send(
-            try TabNewsRoutes.createUser(
-                username: "novousuario", email: "n@b.com", password: "segredo123"),
-            fixture: "user-created", status: 201
-        ).value
-        #expect(user.features == [.readActivationToken])
-        #expect(user.tabcoins == 0)
-    }
-
     @Test func anActivationTokenHasItsIdAndUse() async throws {
         let token = try await send(
             try TabNewsRoutes.activate(tokenId: "tok"), fixture: "token-activation"

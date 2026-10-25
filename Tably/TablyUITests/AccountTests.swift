@@ -34,33 +34,21 @@ import XCTest
             XCTAssertTrue(app.staticTexts["Join TabNews"].waitForExistence(timeout: 10))
         }
 
-        @MainActor func testCreatingAnAccountChecksTheUsernameBeforeSending() {
+        @MainActor func testCreatingAnAccountGuidesToTheWebsiteAndBackToSignIn() {
             let app = XCUIApplication.tably()
             app.launchArguments += ["-tably.developer.openURL", "tably://account/sign-up"]
             app.launch()
-            let username = app.textFields["Username"]
-            XCTAssertTrue(username.waitForExistence(timeout: 30))
-            let submit = app.navigationBars.buttons["Create Account"]
-            XCTAssertFalse(submit.isEnabled)
-            username.tap()
-            username.typeText("fi lipe")
             XCTAssertTrue(
-                app.reveal(
-                    app.staticTexts["Use only letters and numbers, with no spaces or accents."]))
-            capture("sign-up-invalid-username")
-            username.typeText(XCUIKeyboardKey.delete.rawValue)
-            username.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 5))
-            username.typeText("lipe")
-            let email = app.textFields["Email"]
-            XCTAssertTrue(app.reveal(email))
-            email.tap()
-            email.typeText("tably.check@example.com")
-            let password = app.secureTextFields["Password"]
-            XCTAssertTrue(app.reveal(password))
-            password.tap()
-            password.typeText("wrongpass123")
-            XCTAssertTrue(submit.isEnabled)
-            capture("sign-up-ready")
+                app.staticTexts["Create Your Account on TabNews"].waitForExistence(timeout: 30))
+            XCTAssertFalse(app.textFields["Username"].exists)
+            let open = app.buttons["Continue on TabNews"]
+            XCTAssertTrue(app.reveal(open))
+            XCTAssertTrue(open.isEnabled)
+            capture("sign-up-guide")
+            let signIn = app.buttons["Sign In"].firstMatch
+            XCTAssertTrue(app.reveal(signIn))
+            signIn.tap()
+            XCTAssertTrue(app.textFields["Email"].waitForExistence(timeout: 10))
             app.navigationBars.buttons["Cancel"].tap()
             XCTAssertTrue(app.staticTexts["Join TabNews"].waitForExistence(timeout: 10))
         }

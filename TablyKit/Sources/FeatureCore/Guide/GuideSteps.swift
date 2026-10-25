@@ -5,16 +5,23 @@ public struct GuideStep: Identifiable {
     public let id = UUID()
     let symbol: String
     let color: Color
-    let title: LocalizedStringKey
-    let detail: LocalizedStringKey
+    let title: Text
+    let detail: Text
 
     public init(
         _ symbol: String, color: Color, title: LocalizedStringKey, detail: LocalizedStringKey
     ) {
         self.symbol = symbol
         self.color = color
-        self.title = title
-        self.detail = detail
+        self.title = Text(title)
+        self.detail = Text(detail)
+    }
+
+    public init(_ symbol: String, color: Color, verbatim title: String, detail: String) {
+        self.symbol = symbol
+        self.color = color
+        self.title = Text(verbatim: title)
+        self.detail = Text(verbatim: detail)
     }
 }
 
@@ -52,8 +59,8 @@ private struct GuideStepRow: View {
         HStack(alignment: .top, spacing: .spaceM) {
             SymbolBadge(step.symbol, color: step.color, size: .badgeM, style: .filled)
             VStack(alignment: .leading, spacing: .spaceHairline) {
-                Text(step.title).font(.rowTitle)
-                Text(step.detail).font(.rowDetail).foregroundStyle(.secondary)
+                step.title.font(.rowTitle)
+                step.detail.font(.rowDetail).foregroundStyle(.secondary)
             }
             .fixedSize(horizontal: false, vertical: true)
         }

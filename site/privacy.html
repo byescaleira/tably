@@ -4,71 +4,75 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-i18n="privacy.meta.title">Tably Privacy Policy</title>
-<meta name="description" data-i18n-content="privacy.meta.description" content="How Tably handles your data: it stays on your devices and in your own iCloud.">
+<meta name="description" data-i18n-content="privacy.meta.description" content="Tably collects no data about you. See every connection the app makes and what each one receives.">
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="apple-itunes-app" content="app-id=6826722117">
 <link rel="icon" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/icon.png">
 <script src="/i18n.js"></script>
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<nav class="nav">
+<a class="skip-link" href="#main" data-i18n="common.skip">Skip to content</a>
+<nav class="nav" aria-label="Main" data-i18n-aria-label="common.nav.label">
 <div class="page">
-<a class="brand" href="/"><img class="icon-light" src="/assets/icon.png" alt=""><img class="icon-dark" src="/assets/icon-dark.png" alt="">Tably</a>
+<a class="brand" href="/"><img class="icon-light" src="/assets/icon.png" alt=""><img class="icon-dark" src="/assets/icon-dark.png" alt=""><span class="brand-name">Tably</span></a>
 <div class="nav-links">
 <a class="optional" href="/#features" data-i18n="common.nav.features">Features</a>
 <a class="optional" href="/#pricing" data-i18n="common.nav.pricing">Pricing</a>
-<a href="/support" data-i18n="common.footer.support">Support</a>
+<a href="/docs" data-i18n="common.nav.docs">Docs</a>
+<a class="button small" href="https://apps.apple.com/app/id6826722117" data-app-store data-i18n="common.nav.get">Get Tably</a>
 </div>
 </div>
 </nav>
-<main class="doc">
-
+<main class="doc" id="main">
 <article>
+<h1 data-i18n="privacy.title">Privacy Policy</h1>
 <p class="notice footnote" data-i18n-html="common.legalNotice" hidden>This translation is provided for convenience. If it differs from the <a href="?locale=en-US">English version</a>, the English version prevails.</p>
-<h1 data-i18n="common.privacyPolicy">Privacy Policy</h1>
-<p class="updated footnote" data-i18n="common.effective">Effective <data data-slot="date" data-date="2026-10-20" data-format="long">2026-10-20</data></p>
-<p class="lead" data-i18n="privacy.lead">Tably is an app made by Rafael Escaleira (byescaleira). Your data belongs to you: it stays on your devices and in your own iCloud account. We do not run servers that receive it, and we never see it.</p>
+<p class="footnote updated" data-i18n="common.updated">Updated <data data-slot="date" data-date="2026-10-24" data-format="long">October 24, 2026</data></p>
+<p class="lead" data-i18n="privacy.lead">Tably is a reader for TabNews. We don't collect any data about you: there's no Tably account, no server of ours, no ads, no analytics and no tracking.</p>
+<div class="card" data-i18n="privacy.card">Data Not Collected</div>
 
-<h2 data-i18n="privacy.collect.title">Data we collect</h2>
-<p data-i18n="privacy.collect.text">None. Tably has no account sign-up, no advertising, no analytics or crash-reporting SDKs and no tracking across apps or websites.</p>
+<h2 id="device" data-i18n="privacy.device.title">What stays on your device</h2>
+<p data-i18n="privacy.device.1">Your Library (posts you liked, read and rated, and your daily balance), your drafts, hidden posts, blocked people, filters, list of sources, settings and a cache of what you've opened are stored on your device. Your TabNews session is kept in the Keychain and never leaves the device, except to your Apple TV when you sign in there with your iPhone.</p>
 
-<h2 data-i18n="privacy.where.title">Where your data lives</h2>
+<h2 id="network" data-i18n="privacy.network.title">Where Tably connects</h2>
+<p data-i18n="privacy.network.1">These are all the connections Tably makes, what each one receives and what it never receives.</p>
 <ul>
-<li data-i18n-html="privacy.where.device"><strong>On your device.</strong> Your items and settings are stored locally.</li>
-<li data-i18n-html="privacy.where.icloud"><strong>In your iCloud.</strong> If iCloud is on, Tably syncs that data through your private iCloud database. Apple stores it under your Apple Account; we cannot access it.</li>
+<li data-i18n-html="privacy.network.2"><b>TabNews (tabnews.com.br)</b>: to read the feed, posts, comments and profiles, and, when you're signed in, to rate, comment, publish, edit, delete and edit your profile with your own TabNews session. TabNews receives what it would receive from its website. It never receives your Library, hidden posts, blocks or filters. The TabNews terms and privacy policy apply to your account and what you publish.</li>
+<li data-i18n-html="privacy.network.3"><b>Images in posts and articles</b>: loaded from the sites where their authors host them. Like any web request, those sites see your IP address.</li>
+<li data-i18n-html="privacy.network.4"><b>RSS and Atom feeds you add</b>: fetched directly from each publisher. To find a feed, Tably reads the page whose address you pasted. An OPML file you import is read on your device.</li>
+<li data-i18n-html="privacy.network.5"><b>Saved posts (Tably Pro)</b>: the post, its comments and its images are downloaded from TabNews and from the sites hosting the images, over HTTPS only.</li>
+<li data-i18n-html="privacy.network.6"><b>Your private iCloud (Apple)</b>: with Tably Pro, your Library, sources, saved posts, hidden posts, blocks, filters and the voices you create (each with its short recording) sync between your devices through your own private iCloud database, which we can't read. With or without Pro, Tably also keeps there which in-app tips you've already seen.</li>
+<li data-i18n-html="privacy.network.7"><b>The public iCloud database (Apple)</b>: when it opens, Tably reads feature flags and the minimum supported version from a public database. It only reads; nothing about you is sent.</li>
+<li data-i18n-html="privacy.network.8"><b>App Store (Apple)</b>: Apple handles purchases and subscriptions. We never see your payment details.</li>
+<li data-i18n-html="privacy.network.9"><b>Translation (Apple)</b>: translation runs on your device and the text never leaves it. The system may download a language the first time you use it.</li>
+<li data-i18n-html="privacy.network.10"><b>Apple TV sign-in</b>: after you confirm on your iPhone, your TabNews session goes to your Apple TV over an encrypted local connection, never through a server of ours.</li>
+<li data-i18n-html="privacy.network.11"><b>Listen (coming soon, Tably Pro)</b>: only when you turn on Listen and pick a voice, Tably downloads that voice's model files from FluidAudio's public repository on Hugging Face. It only downloads: nothing is uploaded there. Posts are read aloud on your device, and a voice you create from your own recording stays on your device, or in your private iCloud with Tably Pro.</li>
 </ul>
 
-<h2 data-i18n="privacy.network.title">Network requests the app makes</h2>
-<ul>
-<li data-i18n-html="privacy.network.settings"><strong>App settings.</strong> Tably reads feature settings from a public iCloud database. Nothing about you is sent.</li>
-<li data-i18n-html="privacy.network.purchases"><strong>Purchases.</strong> Subscriptions and in-app purchases are handled by Apple through the App Store. We do not receive your payment details.</li>
-<li data-i18n-html="privacy.network.web"><strong>Tably on the Web (optional, Tably Pro).</strong> If you scan the QR code shown at tably.byescaleira.com/app, Tably sends a summary of your data, encrypted end to end for the browser whose QR code you scanned, through our bridge at tably.byescaleira.com. The bridge keeps it for at most 24 hours and cannot read it; only that browser can open it. Disconnect in Settings deletes it right away. The App Store label stays "Data Not Collected" because neither we nor any third party can access the content.</li>
-</ul>
+<h2 id="website" data-i18n="privacy.website.title">This website</h2>
+<p data-i18n="privacy.website.1">This website sets no cookies and has no analytics. Like any web server, ours keeps access logs (IP address, browser and the page requested) for up to 30 days, only for security and to keep the site running.</p>
 
-<h2 data-i18n="privacy.diagnostics.title">Diagnostics</h2>
-<p data-i18n="privacy.diagnostics.text">If you choose to share analytics with app developers in your device settings, Apple may provide us with aggregated, anonymous usage and crash data through App Store Connect.</p>
+<h2 id="never" data-i18n="privacy.never.title">What we never do</h2>
+<p data-i18n="privacy.never.1">Tably has no ads, no analytics, no tracking across apps or websites, and no third-party SDKs that collect data. We don't sell or share anything about you, because we don't have it.</p>
 
-<h2 data-i18n="privacy.delete.title">Deleting your data</h2>
-<p data-i18n="privacy.delete.text">You can manage storage for Tably in your device's iCloud settings. Deleting the app removes local data.</p>
+<h2 id="account" data-i18n="privacy.account.title">Your TabNews account</h2>
+<p data-i18n="privacy.account.1">What you publish on TabNews is public. TabNews doesn't let apps delete accounts: Delete Account, in Settings, opens an email to the TabNews team at contato@tabnews.com.br, who delete the account and its content.</p>
 
-<h2 data-i18n="privacy.children.title">Children</h2>
-<p data-i18n="privacy.children.text">Tably is not directed at children under 13 and collects no data from anyone.</p>
+<h2 id="changes" data-i18n="privacy.changes.title">Changes</h2>
+<p data-i18n="privacy.changes.1">Before any new feature that talks to the network reaches the App Store, it's added to this page, and the date above changes.</p>
 
-<h2 data-i18n="common.changes">Changes</h2>
-<p data-i18n="privacy.changes.text">If this policy changes, we will update this page and the date above.</p>
-
-<h2 data-i18n="common.contact">Contact</h2>
-<p><a href="mailto:support@byescaleira.com">support@byescaleira.com</a></p>
+<h2 id="contact" data-i18n="privacy.contact.title">Contact</h2>
+<p data-i18n-html="privacy.contact.1">Questions about privacy? Write to <a href="mailto:support@byescaleira.com">support@byescaleira.com</a>.</p>
 </article>
-
 </main>
 <footer class="site">
 <div class="page">
-<span>© Rafael Escaleira</span>
+<span data-i18n="common.footer.copyright">© 2026 Rafael Escaleira. Tably is an independent app, not affiliated with TabNews.</span>
 <div class="footer-end">
-<span><a href="/support" data-i18n="common.footer.support">Support</a><a href="/privacy" data-i18n="common.footer.privacy">Privacy</a><a href="/terms" data-i18n="common.footer.terms">Terms</a></span>
+<span class="footer-links"><a href="/docs" data-i18n="common.nav.docs">Docs</a><a href="/support" data-i18n="common.footer.support">Support</a><a href="/privacy" data-i18n="common.footer.privacy">Privacy</a><a href="/terms" data-i18n="common.footer.terms">Terms</a></span>
 <details class="locale-picker">
 <summary><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3c-2.5 2.6-3.8 5.6-3.8 9s1.3 6.4 3.8 9"/></svg><span class="label" data-i18n="common.language">Language</span><span data-locale-name>English</span></summary>
 <ul>

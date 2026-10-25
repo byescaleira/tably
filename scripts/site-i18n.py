@@ -6,6 +6,10 @@ from pathlib import Path
 
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr", "path", "rect", "circle"}
 PAGES = ["index.html", "privacy.html", "terms.html", "support.html"]
+
+
+def pages(site):
+    return PAGES + sorted(str(path.relative_to(site)) for path in (site / "docs").glob("*.html"))
 LANGS = ["en", "pt-BR", "es", "de", "fr", "it", "ja", "ko", "zh-Hans", "ru"]
 
 
@@ -70,14 +74,14 @@ def extract(site):
             sys.exit(f"conflict for {key} in {where}: {strings[key]!r} vs {value!r}")
         strings[key] = value
 
-    for page in PAGES:
+    for page in pages(site):
         source = (site / page).read_text()
         builder = Builder()
         builder.feed(source)
         for node in walk(builder.root):
             if "data-i18n" in node.attrs:
                 put(node.attrs["data-i18n"], text_value(node), page)
-            for attr in ("content", "aria-label", "alt"):
+            for attr in ("content", "aria-label", "alt", "placeholder"):
                 key = node.attrs.get("data-i18n-" + attr)
                 if key:
                     put(key, node.attrs[attr], page)
@@ -87,7 +91,11 @@ def extract(site):
 
 
 def tags(value):
-    return sorted(re.findall(r"<(/?\w+)", value))
+    """Every tag with its attributes, so a translation can't change a link or add one."""
+    return sorted(re.sub(r"\s+", " ", tag) for tag in re.findall(r"<[^>]*>", value))
+
+
+FORBIDDEN = re.compile(r"<\s*/?\s*(script|img|style|iframe|object|embed|svg|link|meta)\b|\son\w+\s*=|javascript:", re.I)
 
 
 def check(site):
@@ -120,6 +128,9 @@ def check(site):
                 problems += 1
             if tags(value) != tags(other):
                 print(lang, key, "markup differs:", other)
+                problems += 1
+            if FORBIDDEN.search(other):
+                print(lang, key, "forbidden markup:", other)
                 problems += 1
             if other == value:
                 same.append(key)

@@ -10,11 +10,13 @@ public enum RetroColor: String, CaseIterable, Identifiable, Sendable {
     case plum, lavender, eggplant
     case coffee, sand, slate
 
-    public static let `default` = RetroColor.burntOrange
+    public static let `default` = RetroColor.sky
 
     public var id: String { rawValue }
 
-    public var color: Color { Color(hex: hex) }
+    public var color: Color {
+        self == .sky ? .tablySky : Color(hex: hex)
+    }
 
     public init?(hex: String) {
         let digits = hex.trimmingCharacters(in: CharacterSet.alphanumerics.inverted).uppercased()
@@ -44,7 +46,7 @@ public enum RetroColor: String, CaseIterable, Identifiable, Sendable {
         case .teal: "2E7D74"
         case .turquoise: "3A9AA0"
         case .denim: "466A93"
-        case .sky: "6F9BC4"
+        case .sky: "2477B8"
         case .indigo: "5A5F9E"
         case .plum: "85506F"
         case .lavender: "9C88B8"

@@ -26,6 +26,9 @@
     ],
     "foreign-localization": [
       "/TablyDomain/Localization/"
+    ],
+    "circular-progress": [
+      "/TablyDesignSystem/Components/ProgressBar\\.swift$"
     ]
   }
 }

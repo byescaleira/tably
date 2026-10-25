@@ -54,6 +54,7 @@ private struct PaywallStep: View {
 
 struct PaywallPlans: View {
     @Environment(StoreModel.self) private var store
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         @Bindable var store = store
@@ -64,7 +65,7 @@ struct PaywallPlans: View {
                 }
             }
         }
-        .animation(.smooth, value: store.selectedPlan)
+        .animation(reduceMotion ? nil : .smooth, value: store.selectedPlan)
     }
 }
 
@@ -74,14 +75,19 @@ private struct PaywallPlanCard: View {
     let isSelected: Bool
     let select: () -> Void
 
+    @ViewBuilder private var title: some View {
+        Text(plan.title).font(.rowTitle)
+        if plan.isBestValue { Chip("Best value", color: .retroOlive).fixedSize() }
+    }
+
     var body: some View {
         Button(action: select) {
             HStack(spacing: .spaceM) {
                 SelectionMark(isSelected: isSelected)
                 VStack(alignment: .leading, spacing: .space2XS) {
-                    HStack(spacing: .spaceS) {
-                        Text(plan.title).font(.rowTitle)
-                        if plan.isBestValue { Chip("Best value", color: .retroOlive) }
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: .spaceS) { title }
+                        VStack(alignment: .leading, spacing: .space2XS) { title }
                     }
                     Text(plan.priceText).font(.rowDetail).foregroundStyle(.secondary)
                 }

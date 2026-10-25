@@ -37,6 +37,7 @@ public struct ManageSourcesScreen: View {
                     }
                     .tint(Color.primary)
                     .accessibilityHint(model.addHint)
+                    .accessibilityValue(model.canAdd ? "" : pro.requirement)
                 }
             }
             .sheet(isPresented: $model.isAdding) {

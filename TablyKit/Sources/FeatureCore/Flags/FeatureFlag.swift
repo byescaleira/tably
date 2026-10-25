@@ -3,7 +3,7 @@ import TablyDomain
 public enum FeatureFlag: String, CaseIterable, Identifiable, Sendable {
     case guides
     case translation
-    case pro
+    case pro = "proGate"
     case voices
 
     public var id: String { rawValue }

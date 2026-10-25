@@ -133,7 +133,7 @@ private struct VoiceStatus: View {
         switch row.state {
         case .downloading(let progress):
             VStack(alignment: .leading, spacing: .space2XS) {
-                ProgressView(value: progress).tint(appTint)
+                ProgressBar(value: progress, color: appTint)
                 Text(voices.status(of: row)).font(.rowDetail).foregroundStyle(.secondary)
                     .monospacedDigit()
                     .contentTransition(.numericText(value: progress))

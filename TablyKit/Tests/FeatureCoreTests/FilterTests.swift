@@ -44,6 +44,7 @@ struct FilterTests {
         #expect(await library.mute("Rust"))
         #expect(!(await library.mute(" rust ")))
         #expect(!(await library.mute("   ")))
+        #expect(!(await library.mute("a")))
         #expect(library.mutedTerms.map(\.term) == ["Rust"])
         await library.unmute(library.mutedTerms[0])
         #expect(library.mutedTerms.isEmpty)

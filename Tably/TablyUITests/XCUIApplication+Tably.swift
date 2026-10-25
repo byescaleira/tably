@@ -29,6 +29,10 @@ extension XCUIApplication {
         windows.firstMatch.frame.width
     }
 
+    var windowHeight: CGFloat {
+        windows.firstMatch.frame.height
+    }
+
     func waitForSections() -> Bool {
         buttons["Feed"].firstMatch.waitForExistence(timeout: 30)
     }

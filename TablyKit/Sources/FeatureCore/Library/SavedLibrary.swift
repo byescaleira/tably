@@ -33,17 +33,32 @@ public final class SavedLibrary {
         self.now = now
     }
 
+    nonisolated static let session: URLSession = {
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.timeoutIntervalForRequest = 20
+        configuration.timeoutIntervalForResource = 60
+        configuration.allowsExpensiveNetworkAccess = false
+        configuration.allowsConstrainedNetworkAccess = false
+        return URLSession(configuration: configuration)
+    }()
+
     public nonisolated static func download(_ url: URL) async throws -> Data {
-        let (data, response) = try await URLSession.shared.data(from: url)
-        if let http = response as? HTTPURLResponse, !(200..<300).contains(http.statusCode) {
-            throw TablyError.onFetch
+        let (bytes, response) = try await session.bytes(from: url)
+        guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode),
+            http.mimeType?.lowercased().hasPrefix("image/") == true,
+            response.expectedContentLength <= Int64(SavedImages.maxBytes)
+        else { throw TablyError.onFetch }
+        var data = Data()
+        for try await byte in bytes {
+            data.append(byte)
+            if data.count > SavedImages.maxBytes { throw TablyError.onFetch }
         }
         return data
     }
 
     public func load() async {
         records = await store.saved()
-        let downloaded = await offline.downloaded()
+        let downloaded = await removeOrphans()
         for record in records {
             let key = record.reference.key
             if statuses[key] != .downloading {
@@ -112,26 +127,65 @@ public final class SavedLibrary {
                 separator: "\n")
             var images: [String: Data] = [:]
             var names: [String: String] = [:]
+            var missesNetwork = false
+            var total = 0
             for source in SavedImages.urls(in: text) {
-                guard let url = URL(string: source), let data = try? await loader(url) else {
-                    continue
+                guard let url = URL(string: source) else { continue }
+                do {
+                    let data = try await loader(url)
+                    guard total + data.count <= SavedImages.maxTotalBytes else { break }
+                    total += data.count
+                    let name = SavedImages.name(of: source)
+                    images[name] = data
+                    names[source] = name
+                } catch {
+                    missesNetwork = missesNetwork || Self.isOffline(error)
                 }
-                let name = SavedImages.name(of: source)
-                images[name] = data
-                names[source] = name
             }
             let post = OfflinePost(
                 publication: publication, comments: comments, images: names,
                 downloadedAt: now())
             try await offline.write(post, images: images)
             guard isSaved(reference) else { return await offline.remove(reference) }
-            statuses[key] = .downloaded
+            statuses[key] = missesNetwork ? .waiting : .downloaded
         } catch TablyError.offline {
             statuses[key] = isSaved(reference) ? .waiting : nil
         } catch {
             statuses[key] = isSaved(reference) ? .failed : nil
         }
         await refreshFiles()
+    }
+
+    public func refresh() async {
+        guard isLoaded else { return await load() }
+        let stored = await store.saved()
+        records = stored
+        _ = await removeOrphans()
+        for record in stored where statuses[record.reference.key] == nil {
+            statuses[record.reference.key] = .waiting
+        }
+        await downloadMissing()
+    }
+
+    private func removeOrphans() async -> Set<String> {
+        var downloaded = await offline.downloaded()
+        let keys = Set(records.map(\.reference.key))
+        for key in downloaded.subtracting(keys) {
+            let parts = key.split(separator: "/", maxSplits: 1).map(String.init)
+            guard parts.count == 2 else { continue }
+            await offline.remove(PublicationReference(username: parts[0], slug: parts[1]))
+            downloaded.remove(key)
+        }
+        return downloaded
+    }
+
+    nonisolated static func isOffline(_ error: any Error) -> Bool {
+        if case TablyError.offline = error { return true }
+        guard let error = error as? URLError else { return false }
+        return [
+            .notConnectedToInternet, .networkConnectionLost, .timedOut, .cannotFindHost,
+            .cannotConnectToHost, .dataNotAllowed,
+        ].contains(error.code)
     }
 
     public func imageFile(for source: String) -> URL? {

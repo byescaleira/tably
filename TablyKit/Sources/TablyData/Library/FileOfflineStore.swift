@@ -7,6 +7,17 @@ actor FileOfflineStore: OfflineStore {
 
     init(root: URL) {
         self.root = root
+        try? FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        var excluded = root
+        var values = URLResourceValues()
+        values.isExcludedFromBackup = true
+        try? excluded.setResourceValues(values)
+        for leftover
+            in (try? FileManager.default.contentsOfDirectory(
+                at: root, includingPropertiesForKeys: nil)) ?? []
+        where leftover.lastPathComponent.hasPrefix(".staging-") {
+            try? FileManager.default.removeItem(at: leftover)
+        }
     }
 
     static func standard() -> FileOfflineStore {
@@ -31,10 +42,12 @@ actor FileOfflineStore: OfflineStore {
             at: staging.appending(path: "images"), withIntermediateDirectories: true)
         do {
             for (name, data) in images {
-                try data.write(to: staging.appending(path: "images").appending(path: name))
+                try data.write(
+                    to: staging.appending(path: "images").appending(path: name),
+                    options: .completeFileProtectionUntilFirstUserAuthentication)
             }
             try JSONEncoder().encode(post).write(to: staging.appending(path: "post.json"))
-            if fileManager.fileExists(atPath: folder.path()) {
+            if fileManager.fileExists(atPath: folder.path(percentEncoded: false)) {
                 try fileManager.removeItem(at: folder)
             }
             try fileManager.moveItem(at: staging, to: folder)

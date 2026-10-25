@@ -19,6 +19,11 @@ public struct FeedScreen: View {
                     #if os(tvOS)
                         FeedOrderSection()
                     #endif
+                    if let muted = feed.mutedText {
+                        Label(muted, systemImage: "line.3.horizontal.decrease.circle")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
                     FeedPublicationsSection()
                     FeedFooterSection()
                 }
@@ -166,14 +171,7 @@ private struct FeedFooterSection: View {
                 Text("You've seen every relevant post from the last days.")
             }
         }
-        if let muted = feed.mutedText {
-            Section {
-            } footer: {
-                Label(muted, systemImage: "line.3.horizontal.decrease.circle")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-            }
-        }
+
     }
 }
 

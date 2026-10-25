@@ -7,7 +7,7 @@
   },
   "locales": {
     "en-US": {
-      "name": "",
+      "name": "Tably: Tech News Reader",
       "subtitle": "",
       "promotionalText": "",
       "keywords": "",
@@ -15,7 +15,7 @@
       "description": ""
     },
     "pt-BR": {
-      "name": "",
+      "name": "Tably: Notícias de Tecnologia",
       "subtitle": "",
       "promotionalText": "",
       "keywords": "",
@@ -23,7 +23,7 @@
       "description": ""
     },
     "es-ES": {
-      "name": "",
+      "name": "Tably: Noticias de Tecnología",
       "subtitle": "",
       "promotionalText": "",
       "keywords": "",
@@ -31,7 +31,7 @@
       "description": ""
     },
     "de-DE": {
-      "name": "",
+      "name": "Tably: Tech-News lesen",
       "subtitle": "",
       "promotionalText": "",
       "keywords": "",
@@ -39,7 +39,7 @@
       "description": ""
     },
     "fr-FR": {
-      "name": "",
+      "name": "Tably : Actualités Tech",
       "subtitle": "",
       "promotionalText": "",
       "keywords": "",
@@ -47,7 +47,7 @@
       "description": ""
     },
     "it": {
-      "name": "",
+      "name": "Tably: Notizie di Tecnologia",
       "subtitle": "",
       "promotionalText": "",
       "keywords": "",
@@ -55,7 +55,7 @@
       "description": ""
     },
     "ja": {
-      "name": "",
+      "name": "Tably テックニュース",
       "subtitle": "",
       "promotionalText": "",
       "keywords": "",
@@ -63,7 +63,7 @@
       "description": ""
     },
     "ko": {
-      "name": "",
+      "name": "Tably 테크 뉴스 리더",
       "subtitle": "",
       "promotionalText": "",
       "keywords": "",
@@ -71,7 +71,7 @@
       "description": ""
     },
     "zh-Hans": {
-      "name": "",
+      "name": "Tably 科技新闻阅读",
       "subtitle": "",
       "promotionalText": "",
       "keywords": "",
@@ -79,7 +79,7 @@
       "description": ""
     },
     "ru": {
-      "name": "",
+      "name": "Tably: новости технологий",
       "subtitle": "",
       "promotionalText": "",
       "keywords": "",

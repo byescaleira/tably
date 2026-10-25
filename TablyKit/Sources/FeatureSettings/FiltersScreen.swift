@@ -15,7 +15,7 @@ final class FiltersModel {
     }
 
     var terms: [MutedTerm] { library.mutedTerms }
-    var canAdd: Bool { !TextFilter.key(draft).isEmpty }
+    var canAdd: Bool { TextFilter.key(draft).count >= LibraryState.minimumMutedLength }
 
     func add() async {
         guard canAdd else { return }
@@ -82,6 +82,7 @@ struct FiltersScreen: View {
                             .autocorrectionDisabled()
                             .onSubmit(add)
                         Button("Mute", action: add)
+                            .buttonStyle(.borderless)
                             .disabled(!model.canAdd)
                             .accessibilityValue(pro.requirement)
                     }
@@ -89,10 +90,13 @@ struct FiltersScreen: View {
                 ForEach(model.terms) { term in
                     HStack {
                         Text(verbatim: term.term).frame(maxWidth: .infinity, alignment: .leading)
-                        Button("Unmute", systemImage: "xmark.circle.fill") {
+                        Button {
                             Task { await model.remove(term) }
+                        } label: {
+                            Image(systemName: "xmark.circle.fill")
+                                .frame(minWidth: .rowHeight, minHeight: .rowHeight)
+                                .contentShape(.rect)
                         }
-                        .labelStyle(.iconOnly)
                         .foregroundStyle(.secondary)
                         .buttonStyle(.borderless)
                         .accessibilityLabel(Text("Unmute \(term.term)"))

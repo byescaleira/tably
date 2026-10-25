@@ -61,9 +61,9 @@ O Tably é freemium (brief, 20/10/2026). Tudo o que o site do TabNews faz contin
 
 - **Salvar** (`bookmark`) no post e no menu da linha, pelo `pro.perform`. Ele fica em `SavedEntity` no `LibraryDatabase`, com chave `username/slug`, e sincroniza pelo iCloud no Pro.
 - **Baixar:** o post completo, a árvore de comentários e as imagens do markdown vão para uma pasta própria de Application Support (`Saved/<chave>/`), que não é cache e não é apagada pelo sistema. Há um indicador de progresso e uma nova tentativa quando a rede voltar. Em outro aparelho, o salvo sincronizado baixa sozinho.
-- **Biblioteca › Salvos** é a primeira lista da Biblioteca, com o estado "Downloaded" ou "Waiting for network" em cada linha. Dá para remover, o que apaga os arquivos.
-- **Leitura:** sem rede, o post salvo abre do disco, com os comentários e as imagens. Com rede, ele abre da rede e atualiza o arquivo.
-- **Tamanho:** os Ajustes mostram quanto os salvos ocupam, com "Remove Downloads".
+- **Biblioteca › Salvos** é a primeira lista do menu da Biblioteca, com o estado "Downloaded", "Downloading…", "Waiting for a connection" ou "Couldn't download" em cada linha. Remover apaga os arquivos. Sem o Pro, a lista mostra o convite (`ProShowcaseSection(.library)`).
+- **Leitura:** sem rede, o post salvo abre do disco, com os comentários e as imagens. Com rede, ele abre da rede como qualquer post. O arquivo é baixado de novo quando a cópia falhou ou ficou sem imagens por falta de rede, ao voltar ao app.
+- **Tamanho:** o rodapé de Salvos diz quanto os downloads ocupam, e o menu da Biblioteca tem "Remove All Saved", que apaga os salvos e os arquivos (confirmado num guia).
 
 ### 11.4 Temas e ícones
 

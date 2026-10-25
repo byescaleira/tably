@@ -17,7 +17,9 @@ struct OfflinePublicationRepository: PublicationRepository {
         do {
             return try await base.publication(reference)
         } catch TablyError.offline {
-            guard let saved = await offline.post(reference) else { throw TablyError.offline }
+            guard let saved = await offline.post(reference),
+                saved.publication.reference.key == reference.key
+            else { throw TablyError.offline }
             return saved.publication
         }
     }
@@ -26,7 +28,9 @@ struct OfflinePublicationRepository: PublicationRepository {
         do {
             return try await base.comments(of: reference)
         } catch TablyError.offline {
-            guard let saved = await offline.post(reference) else { throw TablyError.offline }
+            guard let saved = await offline.post(reference),
+                saved.publication.reference.key == reference.key
+            else { throw TablyError.offline }
             return saved.comments
         }
     }

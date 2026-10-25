@@ -67,6 +67,13 @@ Explosão que sai do botão (pedido do usuário em 23/10/2026): o botão marca a
 - Semânticas: `.positive`, `.negative`, `.warning`, `.info`, `.companion`, `.disabled`.
 - Cor de destaque escolhida pela pessoa: `RetroColor` (26 cores) em `FeatureCore`, aplicada como `.tint` e `\.appTint`.
 
+## Barras de progresso
+
+- **Toda barra de progresso é um `Gauge` com `.gaugeStyle(.linearCapacity)`**, nunca `ProgressView(value:)` (regra do usuário, 24/10/2026). O componente é o `ProgressBar(value:color:)` do `TablyDesignSystem`, e as telas não montam o `Gauge` à mão.
+- **A Apple TV não tem `Gauge`**, e lá o mesmo componente usa `ProgressView(value:)`.
+- **`ProgressView()` sem valor** continua como indicador de carregamento (rodinha), e anéis de progresso continuam proibidos.
+- **A barra do player (`PlayerScreen`) fica para o redesenho dos controles**, que está com o usuário.
+
 ## Animações
 
 Lottie gerada por `scripts/animations.py` (sem fundo, camadas nomeadas pela paleta), embutida em `TablyResourceAnimation.swift` e tocada por `TablyAnimationView(_:loops:isStill:)`. `voices` (fone, onda e citação) é a do Ouvir. Prévia em `scripts/animations-preview.html`.

@@ -8,7 +8,7 @@ struct OfflineStoreTests {
     private func store() -> FileOfflineStore {
         FileOfflineStore(
             root: FileManager.default.temporaryDirectory.appending(
-                path: "saved-\(UUID().uuidString)", directoryHint: .isDirectory))
+                path: "Saved Posts \(UUID().uuidString)", directoryHint: .isDirectory))
     }
 
     @Test func aSavedPostIsWrittenReadAndRemoved() async throws {

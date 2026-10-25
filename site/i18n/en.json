@@ -625,7 +625,7 @@
   "privacy.meta.title": "Tably Privacy Policy",
   "privacy.network.1": "These are all the connections Tably makes, what each one receives and what it never receives.",
   "privacy.network.10": "<b>Apple TV sign-in</b>: after you confirm on your iPhone, your TabNews session goes to your Apple TV over an encrypted local connection, never through a server of ours.",
-  "privacy.network.11": "<b>Listen (coming soon)</b>: when it arrives in Tably Pro, voice models download on request from FluidAudio's public repository on Hugging Face. The text of posts and your voice stay on your device.",
+  "privacy.network.11": "<b>Listen (coming soon, Tably Pro)</b>: only when you turn on Listen and pick a voice, Tably downloads that voice's model files from FluidAudio's public repository on Hugging Face. It only downloads: nothing is uploaded, and the text of posts and your voice stay on your device.",
   "privacy.network.2": "<b>TabNews (tabnews.com.br)</b>: to read the feed, posts, comments and profiles, and, when you're signed in, to rate, comment, publish, edit, delete and edit your profile with your own TabNews session. TabNews receives what it would receive from its website. It never receives your Library, hidden posts, blocks or filters. The TabNews terms and privacy policy apply to your account and what you publish.",
   "privacy.network.3": "<b>Images in posts and articles</b>: loaded from the sites where their authors host them. Like any web request, those sites see your IP address.",
   "privacy.network.4": "<b>RSS and Atom feeds you add</b>: fetched directly from each publisher. To find a feed, Tably reads the page whose address you pasted. An OPML file you import is read on your device.",

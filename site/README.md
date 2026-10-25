@@ -9,7 +9,7 @@ node scripts/site-server.mjs          # http://127.0.0.1:4173
 PORT=4183 node scripts/site-server.mjs
 ```
 
-The server answers like production: `/privacy` serves `privacy.html` and `/docs` serves `docs/index.html`. Add `?locale=pt-BR` (or `es-ES`, `de-DE`, `fr-FR`, `it-IT`, `ja-JP`, `ko-KR`, `zh-CN`, `ru-RU`) to see a language.
+The server answers like production: `/privacy` serves `privacy.html`, `/docs` serves `docs/index.html`, and it sends the same CSP and security headers as the Caddy block. Add `?locale=pt-BR` (or `es-ES`, `de-DE`, `fr-FR`, `it-IT`, `ja-JP`, `ko-KR`, `zh-CN`, `ru-RU`) to see a language.
 
 ## Files
 
@@ -19,6 +19,7 @@ The server answers like production: `/privacy` serves `privacy.html` and `/docs`
 - `style.css`: tokens (light and dark, Tably sky blue as `--tint`) and every shared component.
 - `i18n.js`, `i18n/<lang>.json`: languages, number and date formatting, and the App Store link (`appStore` at the top).
 - `animations/`: the app's Lottie files from `scripts/animations`.
+- `vendor/lottie_light-5.12.2.min.js`: the Lottie player, served from the site itself (no third-party requests).
 - `assets/`: app icon (light and dark) and favicon.
 
 ## Text and translations
@@ -36,7 +37,7 @@ From the `development` branch only:
 
 ```sh
 rsync -a --delete --exclude '*.test.mjs' --exclude '.DS_Store' --exclude '_upload' --exclude 'README.md' site/ root@<vps>:/opt/tably-site/public/
-for u in / /docs /docs/feed /privacy /terms /support /.well-known/apple-app-site-association; do curl -s -o /dev/null -w "$u %{http_code}\n" https://tably.byescaleira.com$u; done
+for u in / /docs /docs/feed /privacy /terms /support; do curl -s -o /dev/null -w "$u %{http_code}\n" https://tably.byescaleira.com$u; done
 ```
 
 Caddy setup and the rest of the release checklist are in `docs/site.md`.

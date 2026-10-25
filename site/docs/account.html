@@ -7,6 +7,7 @@
 <meta name="description" data-i18n-content="docs.account.lead" content="Reading never needs an account. To rate, comment and publish, sign in with the same email and password you use on tabnews.com.br.">
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="apple-itunes-app" content="app-id=6826722117">
 <link rel="icon" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/icon.png">
 <script src="/i18n.js"></script>
@@ -17,10 +18,10 @@
 <a class="skip-link" href="#content" data-i18n="common.skip">Skip to content</a>
 <header class="docs-bar">
 <button class="menu-button" type="button" aria-controls="docs-nav" aria-expanded="false" aria-label="Menu" data-i18n-aria-label="docs.common.menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-<a class="brand" href="/"><img class="icon-light" src="/assets/icon.png" alt=""><img class="icon-dark" src="/assets/icon-dark.png" alt="">Tably</a>
+<a class="brand" href="/"><img class="icon-light" src="/assets/icon.png" alt=""><img class="icon-dark" src="/assets/icon-dark.png" alt=""><span class="brand-name">Tably</span></a>
 <a class="docs-label" href="/docs" data-i18n="common.nav.docs">Docs</a>
-<label class="docs-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><span class="visually-hidden" data-i18n="docs.common.searchLabel">Search the docs</span><input type="search" id="docs-search" placeholder="Search the docs" data-i18n-placeholder="docs.common.searchLabel" aria-controls="docs-nav" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd></label>
-<a class="button small" href="https://apps.apple.com/app/id0" data-app-store data-i18n="common.nav.get">Get Tably</a>
+<search class="docs-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><label class="visually-hidden" for="docs-search" data-i18n="docs.common.searchLabel">Search the docs</label><input type="search" id="docs-search" placeholder="Search the docs" data-i18n-placeholder="docs.common.searchLabel" aria-controls="docs-nav" aria-keyshortcuts="/ Control+K Meta+K" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd></search>
+<a class="button small" href="https://apps.apple.com/app/id6826722117" data-app-store data-i18n="common.nav.get">Get Tably</a>
 </header>
 <div class="docs-layout">
 <nav id="docs-nav" class="docs-nav" aria-label="Documentation" data-i18n-aria-label="docs.common.navLabel">
@@ -78,7 +79,7 @@
 <li><a href="/docs/troubleshooting" data-i18n="docs.nav.troubleshooting">Troubleshooting</a><span class="nav-terms" hidden><span data-i18n="docs.troubleshooting.feed.title">The feed doesn't load</span><span data-i18n="docs.troubleshooting.signin.title">I can't sign in</span><span data-i18n="docs.troubleshooting.rate.title">I can't rate</span><span data-i18n="docs.troubleshooting.translate.title">Translate doesn't show up</span><span data-i18n="docs.troubleshooting.sync.title">My Library isn't syncing</span><span data-i18n="docs.troubleshooting.restore.title">Tably Pro doesn't show up on a new device</span><span data-i18n="docs.troubleshooting.tv.title">Apple TV can't find my iPhone</span><span data-i18n="docs.troubleshooting.update.title">Tably asks me to update</span><span data-i18n="docs.troubleshooting.contact.title">Still stuck?</span></span></li>
 </ul>
 </div>
-<p class="nav-empty" hidden data-i18n="docs.common.noResults">No pages match your search.</p>
+<p class="nav-empty" role="status"><span hidden data-i18n="docs.common.noResults">No pages match your search.</span></p>
 </nav>
 <div class="docs-backdrop" hidden></div>
 <main id="content" class="docs-main">
@@ -86,37 +87,37 @@
 <p class="crumb" data-i18n="docs.group.joining">Joining in</p>
 <h1 data-i18n="docs.nav.account">Account and sign in</h1>
 <p class="lead" data-i18n="docs.account.lead">Reading never needs an account. To rate, comment and publish, sign in with the same email and password you use on tabnews.com.br.</p>
-<section aria-labelledby="signin">
+<section>
 <h2 id="signin" data-i18n="docs.account.signin.title">Signing in</h2>
 <p data-i18n="docs.account.signin.1">Go to Settings and tap Sign In. Tably also asks when you first try to rate, comment or publish, and carries on with what you were doing once you're in.</p>
 <p data-i18n="docs.account.signin.2">Your TabNews session is kept in the Keychain of your device. It never goes to iCloud or to any server of ours.</p>
 </section>
-<section aria-labelledby="create">
+<section>
 <h2 id="create" data-i18n="docs.account.create.title">Creating an account</h2>
 <p data-i18n="docs.account.create.1">Tap Create Account and choose a username (letters and numbers, 3 to 30 characters), your email and a password of at least 8 characters. TabNews emails you an activation link that's valid for 15 minutes.</p>
 <p data-i18n="docs.account.create.2">Tably can't open links from TabNews emails by itself, so copy the link from the email and paste it in Tably. If you open it in the browser instead, finish there and then sign in.</p>
 </section>
-<section aria-labelledby="recover">
+<section>
 <h2 id="recover" data-i18n="docs.account.recover.title">Forgot your password</h2>
 <p data-i18n="docs.account.recover.1">Tap Forgot Password?, enter your email and paste the link TabNews sends you. A new password signs you out on every other device, as on the website, and Tably signs you back in on this one.</p>
 </section>
-<section aria-labelledby="profile">
+<section>
 <h2 id="profile" data-i18n="docs.account.profile.title">Editing your profile</h2>
 <p data-i18n="docs.account.profile.1">Open your account card in Settings and choose Edit Profile to change your username, your bio (Markdown, up to 5,000 characters), your email and whether TabNews emails you when someone replies. A new email address is confirmed with a link, just like activation.</p>
 </section>
-<section aria-labelledby="terms">
+<section>
 <h2 id="terms" data-i18n="docs.account.terms.title">The TabNews terms</h2>
 <p data-i18n="docs.account.terms.1">The first time you rate, comment or publish, Tably shows the TabNews terms of use. TabNews has zero tolerance for abusive content, and when you take part you follow its terms. You agree once on each device.</p>
 </section>
-<section aria-labelledby="signout">
+<section>
 <h2 id="signout" data-i18n="docs.account.signout.title">Signing out</h2>
 <p data-i18n="docs.account.signout.1">Sign Out, in Settings, ends the session on this device. Your Library, drafts and settings stay.</p>
 </section>
-<section aria-labelledby="delete">
+<section>
 <h2 id="delete" data-i18n="docs.account.delete.title">Deleting your TabNews account</h2>
 <p data-i18n="docs.account.delete.1">TabNews doesn't let apps delete accounts. Delete Account, in Settings, opens an email to the TabNews team at contato@tabnews.com.br, who delete the account and its content.</p>
 </section>
-<section aria-labelledby="expired">
+<section>
 <h2 id="expired" data-i18n="docs.account.expired.title">When the session ends</h2>
 <p data-i18n="docs.account.expired.1">If TabNews ends your session, for example after a password change on another device, Tably lets you know and keeps working as a visitor until you sign in again.</p>
 </section>

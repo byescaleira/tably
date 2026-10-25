@@ -7,6 +7,7 @@
 <meta name="description" data-i18n-content="docs.safety.lead" content="Keep posts and people you don't want to see out of every list. Only Tably changes: TabNews isn't notified.">
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="apple-itunes-app" content="app-id=6826722117">
 <link rel="icon" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/icon.png">
 <script src="/i18n.js"></script>
@@ -17,10 +18,10 @@
 <a class="skip-link" href="#content" data-i18n="common.skip">Skip to content</a>
 <header class="docs-bar">
 <button class="menu-button" type="button" aria-controls="docs-nav" aria-expanded="false" aria-label="Menu" data-i18n-aria-label="docs.common.menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-<a class="brand" href="/"><img class="icon-light" src="/assets/icon.png" alt=""><img class="icon-dark" src="/assets/icon-dark.png" alt="">Tably</a>
+<a class="brand" href="/"><img class="icon-light" src="/assets/icon.png" alt=""><img class="icon-dark" src="/assets/icon-dark.png" alt=""><span class="brand-name">Tably</span></a>
 <a class="docs-label" href="/docs" data-i18n="common.nav.docs">Docs</a>
-<label class="docs-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><span class="visually-hidden" data-i18n="docs.common.searchLabel">Search the docs</span><input type="search" id="docs-search" placeholder="Search the docs" data-i18n-placeholder="docs.common.searchLabel" aria-controls="docs-nav" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd></label>
-<a class="button small" href="https://apps.apple.com/app/id0" data-app-store data-i18n="common.nav.get">Get Tably</a>
+<search class="docs-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><label class="visually-hidden" for="docs-search" data-i18n="docs.common.searchLabel">Search the docs</label><input type="search" id="docs-search" placeholder="Search the docs" data-i18n-placeholder="docs.common.searchLabel" aria-controls="docs-nav" aria-keyshortcuts="/ Control+K Meta+K" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd></search>
+<a class="button small" href="https://apps.apple.com/app/id6826722117" data-app-store data-i18n="common.nav.get">Get Tably</a>
 </header>
 <div class="docs-layout">
 <nav id="docs-nav" class="docs-nav" aria-label="Documentation" data-i18n-aria-label="docs.common.navLabel">
@@ -78,7 +79,7 @@
 <li><a href="/docs/troubleshooting" data-i18n="docs.nav.troubleshooting">Troubleshooting</a><span class="nav-terms" hidden><span data-i18n="docs.troubleshooting.feed.title">The feed doesn't load</span><span data-i18n="docs.troubleshooting.signin.title">I can't sign in</span><span data-i18n="docs.troubleshooting.rate.title">I can't rate</span><span data-i18n="docs.troubleshooting.translate.title">Translate doesn't show up</span><span data-i18n="docs.troubleshooting.sync.title">My Library isn't syncing</span><span data-i18n="docs.troubleshooting.restore.title">Tably Pro doesn't show up on a new device</span><span data-i18n="docs.troubleshooting.tv.title">Apple TV can't find my iPhone</span><span data-i18n="docs.troubleshooting.update.title">Tably asks me to update</span><span data-i18n="docs.troubleshooting.contact.title">Still stuck?</span></span></li>
 </ul>
 </div>
-<p class="nav-empty" hidden data-i18n="docs.common.noResults">No pages match your search.</p>
+<p class="nav-empty" role="status"><span hidden data-i18n="docs.common.noResults">No pages match your search.</span></p>
 </nav>
 <div class="docs-backdrop" hidden></div>
 <main id="content" class="docs-main">
@@ -86,11 +87,11 @@
 <p class="crumb" data-i18n="docs.group.yours">Your Tably</p>
 <h1 data-i18n="docs.nav.safety">Hiding and blocking</h1>
 <p class="lead" data-i18n="docs.safety.lead">Keep posts and people you don't want to see out of every list. Only Tably changes: TabNews isn't notified.</p>
-<section aria-labelledby="hide">
+<section>
 <h2 id="hide" data-i18n="docs.safety.hide.title">Hiding a post</h2>
 <p data-i18n="docs.safety.hide.1">Touch and hold a post in any list, or open More in the post, and choose Hide Post. It leaves the Feed, Home, Library and the author's profile right away. If you open it from a link, Tably says you hid it, with Show Again.</p>
 </section>
-<section aria-labelledby="block">
+<section>
 <h2 id="block" data-i18n="docs.safety.block.title">Blocking a person</h2>
 <p data-i18n="docs.safety.block.1">Choose Block from the menu of a post, a comment or a profile. Tably explains what happens before you confirm:</p>
 <ul>
@@ -99,16 +100,16 @@
 <li data-i18n="docs.safety.block.4">Their profile shows a notice with Unblock instead of their posts.</li>
 </ul>
 </section>
-<section aria-labelledby="undo">
+<section>
 <h2 id="undo" data-i18n="docs.safety.undo.title">Undoing</h2>
 <p data-i18n="docs.safety.undo.1">Settings › Content has Hidden Posts and Blocked People, with Show Again and Unblock.</p>
 </section>
-<section aria-labelledby="sync">
+<section>
 <h2 id="sync" data-i18n="docs.safety.sync.title">Across devices</h2>
 <p data-i18n="docs.safety.sync.1">Hiding and blocking are free and stay on your device.</p>
 <div class="callout pro"><span class="callout-label">Tably Pro</span><p data-i18n="docs.safety.sync.2">With Tably Pro, they sync through your iCloud and also apply on Apple TV.</p></div>
 </section>
-<section aria-labelledby="report">
+<section>
 <h2 id="report" data-i18n="docs.safety.report.title">Reporting content</h2>
 <p data-i18n="docs.safety.report.1">The TabNews API has no way to report content for people who don't moderate, so Tably has no report button. If you find abusive content, let the TabNews team know through tabnews.com.br.</p>
 </section>

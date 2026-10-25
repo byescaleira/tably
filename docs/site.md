@@ -11,7 +11,6 @@ O site público em `https://tably.byescaleira.com`: a página que vende o app, a
 | `/privacy` | `privacy.html` | "Data Not Collected" e todas as saídas de rede do app |
 | `/terms` | `terms.html` | EULA padrão da Apple mais as notas do Tably (cliente não oficial, conteúdo do TabNews, assinatura) |
 | `/support` | `support.html` | `support@byescaleira.com` e as dúvidas mais comuns |
-| `/.well-known/apple-app-site-association` | — | Fica no servidor (ver "Publicar") |
 
 O Tably não tem companheiro na Web: as páginas `/app` e `/link`, os `web-*.js`, `web.css`, `web-crypto*` e o `vendor/qrcode` do template saíram.
 
@@ -46,25 +45,24 @@ O conteúdo dos posts nos mockups fica em português, como no TabNews; só os te
 - **Contraste AA:** texto branco sobre o botão azul claro (4,8:1); no escuro, o botão `#5AB0EA` leva texto quase preto (`--on-tint`). Texto em cor de destaque usa `--tint-text` ou mistura a cor da paleta com `--label` (72%), para passar de 4,5:1 nos dois modos.
 - **Tokens** em `style.css` (`:root` e `prefers-color-scheme: dark`), fonte arredondada do sistema, foco visível, `prefers-reduced-motion` respeitado e layout que funciona a partir de 360 px.
 - **Aparelhos em CSS** com `container-type` e `cqw`; nada de imagem de tela.
-- **Lottie** do app (`site/animations`, cópia de `scripts/animations` mais a `pro.json` da `feature/pro`), recoloridas pelo nome da camada (`tint`, `ink`, `paper`, `mustard`, `olive`, `denim`…) e paradas no último quadro com "Reduzir movimento". `lottie_light` 5.12.2 do cdnjs é a única requisição externa.
+- **Lottie** do app (`site/animations`, cópia de `scripts/animations` mais a `pro.json` da `feature/pro`), recoloridas pelo nome da camada (`tint`, `ink`, `paper`, `mustard`, `olive`, `denim`…) e paradas no último quadro com "Reduzir movimento". O `lottie_light` 5.12.2 fica em `site/vendor/lottie_light-5.12.2.min.js` e é servido pelo próprio site (sha512 `Pe5arL9TnWlLgXT1VY0d50tfo6J9bh0qM7irYJuACQcGz7mbIahBXZmNeav+46mTQBtPY170Vi89KDa4kd4QVg==`). O site não faz nenhuma requisição a terceiros.
 - **Ícones** em `site/assets` (`icon.png`, `icon-dark.png`, `favicon.png`), trocados por esquema de cor.
 
 ## Idiomas
 
 - Os 10 do app: `en`, `pt-BR`, `es`, `de`, `fr`, `it`, `ja`, `ko`, `zh-Hans`, `ru`, um JSON por idioma em `site/i18n/` com as mesmas chaves (`home.*`, `mock.*`, `common.*`, `privacy.*`, `terms.*`, `support.*`, `docs.*`).
 - `?locale=` vence, depois o navegador, depois inglês (`i18n.js`). O HTML continua em inglês e funciona sem JS. `i18n.js` também traduz `placeholder`.
-- `python3 scripts/site-i18n.py extract` gera o `en.json` a partir de todas as páginas, inclusive `docs/*.html`; `python3 scripts/site-i18n.py check` confere os outros nove (chaves, `{placeholders}` e marcação).
+- `python3 scripts/site-i18n.py extract` gera o `en.json` a partir de todas as páginas, inclusive `docs/*.html`; `python3 scripts/site-i18n.py check` confere os outros nove: chaves, `{placeholders}` e as tags inteiras com atributos, recusando `script`, `img`, `style`, `on*=` e `javascript:` nas traduções.
+- `<html lang>`, números e datas ficam em inglês até a tradução chegar; se o JSON falhar, a página continua inteira em `en-US` (depois de 800 ms ela aparece em inglês e troca quando a tradução chega).
 - Termos fixos: TabNews, TabCoins, TabCash, Tably Pro. Os nomes de abas e botões seguem o `Localizable.xcstrings` de cada idioma. As páginas legais traduzidas mostram que a versão em inglês prevalece.
 
 ## Link da App Store
 
-Um lugar só: a constante `appStore` no topo de `site/i18n.js` (`https://apps.apple.com/app/id0` até o lançamento), aplicada a todo `a[data-app-store]`. Os `href` no HTML são o mesmo endereço, para quem abre sem JS; ao trocar o id, rode também:
+App "Tably: Tech News Reader", Apple ID `6826722117`: `https://apps.apple.com/app/id6826722117`, sem parâmetros. A constante `appStore` no topo de `site/i18n.js` é aplicada a todo `a[data-app-store]`; os `href` no HTML repetem o mesmo endereço para quem abre sem JS. Toda página tem `<meta name="apple-itunes-app" content="app-id=6826722117">` (o banner do Safari no iPhone e no iPad).
 
-```sh
-grep -rl 'apps.apple.com/app/id0' site | xargs sed -i '' 's#apps.apple.com/app/id0#apps.apple.com/app/id<AppStoreID>#'
-```
+Preços (`data-price`) saem do `Intl.NumberFormat` do idioma com a moeda BRL, como `R$ 14,90` em pt-BR e `R$14.90` em inglês.
 
-No `Info.plist`, `TablyWebsiteURL` = `https://tably.byescaleira.com`, `TablyHelpURL` = `…/docs`, `TablyPrivacyURL` = `…/privacy`, `TablyTermsURL` = `…/terms` e `TablySupportEmail` = `support@byescaleira.com` (decisão do usuário; hoje estão vazios).
+No `Info.plist`, `TablyWebsiteURL` = `https://tably.byescaleira.com`, `TablyHelpURL` = `…/docs`, `TablyPrivacyURL` = `…/privacy`, `TablyTermsURL` = `…/terms`, `TablyAppStoreID` = `6826722117` e `TablySupportEmail` = `support@byescaleira.com` (decisão do usuário; hoje estão vazios).
 
 ## Onde roda
 
@@ -73,40 +71,52 @@ No `Info.plist`, `TablyWebsiteURL` = `https://tably.byescaleira.com`, `TablyHelp
 
 ```sh
 rsync -a --delete --exclude '*.test.mjs' --exclude '.DS_Store' --exclude '_upload' --exclude 'README.md' site/ root@<vps>:/opt/tably-site/public/
-for u in / /docs /docs/feed /privacy /terms /support /.well-known/apple-app-site-association; do curl -s -o /dev/null -w "$u %{http_code}\n" https://tably.byescaleira.com$u; done
+for u in / /docs /docs/feed /privacy /terms /support; do curl -s -o /dev/null -w "$u %{http_code}\n" https://tably.byescaleira.com$u; done
 ```
 
-- `.well-known/apple-app-site-association` vai junto e fica. Hoje ele ainda é o do template (`/link`) e o app não tem `applinks:`; não faz mal, mas pode ser revisto quando houver links universais.
+- Sem `.well-known/apple-app-site-association`: o app não tem domínios associados. Se um dia tiver links universais, o arquivo volta junto com o `applinks:` no app.
 
 ## Bloco do Caddy
 
-Confira o bloco na VPS antes de editar (`vps-operations.md`). Sem `/bridge/*`, porque o Tably não tem ponte. O `handle /admin*` só entra quando o container `tably-admin` estiver no ar (`admin/README.md`: flags remotas e versões no CloudKit público); a tela "Ponte" do admin é herança do template e não tem serviço do outro lado.
+Confira o bloco na VPS antes de editar (`vps-operations.md`). Sem `/bridge/*`, porque o Tably não tem ponte. O site estático fica no próprio `handle`, para os cabeçalhos dele (CSP e companhia) não atingirem o `/admin`. O `handle /admin*` só serve quando o container `tably-admin` estiver no ar (`admin/README.md`: flags remotas e versões no CloudKit público); a tela "Ponte" do admin é herança do template. Mais adiante, o admin pode ir para um subdomínio próprio (por exemplo `admin.tably.byescaleira.com`), separando a origem dele da do site.
 
 ```
 tably.byescaleira.com {
-	handle /admin* {
-		reverse_proxy 127.0.0.1:3120
-	}
-	root * /opt/tably-site/public
-	try_files {path} {path}.html {path}/index.html
-	file_server
 	encode zstd gzip
-
 	header {
 		Strict-Transport-Security "max-age=31536000; includeSubDomains"
 		X-Content-Type-Options "nosniff"
-		?Cache-Control "public, max-age=300"
 		-Server
 	}
-
+	handle /admin* {
+		reverse_proxy 127.0.0.1:3120
+	}
+	handle {
+		root * /opt/tably-site/public
+		try_files {path} {path}.html {path}/index.html
+		file_server {
+			hide .DS_Store README.md *.test.mjs
+		}
+		header {
+			Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self'; worker-src blob:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'"
+			Referrer-Policy "strict-origin-when-cross-origin"
+			Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+			Cross-Origin-Opener-Policy "same-origin"
+			X-Frame-Options "DENY"
+			?Cache-Control "public, max-age=300"
+		}
+	}
 	log {
 		output file /var/log/tably-site-access.log {
 			roll_size 50mb
 			roll_keep 5
+			roll_keep_for 720h
 		}
 		format json
 	}
 }
 ```
 
-`{path}/index.html` faz `/docs` responder direto com `docs/index.html`, sem o redirecionamento para `/docs/` que o `file_server` faria. O `scripts/site-server.mjs` local segue a mesma regra.
+- `{path}/index.html` faz `/docs` responder direto com `docs/index.html`, sem o redirecionamento para `/docs/` do `file_server`.
+- Os logs ficam no máximo 30 dias (`roll_keep_for 720h`), como diz a política de privacidade.
+- O `scripts/site-server.mjs` local manda os mesmos cabeçalhos (CSP inclusive), esconde os mesmos arquivos e segue a mesma regra de URL, então uma violação de CSP aparece no console já no teste local.

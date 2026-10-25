@@ -7,6 +7,7 @@
 <meta name="description" data-i18n-content="docs.publishing.lead" content="Write posts, comments and replies in an editor that styles Markdown as you type. Nothing you write gets lost.">
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="apple-itunes-app" content="app-id=6826722117">
 <link rel="icon" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/icon.png">
 <script src="/i18n.js"></script>
@@ -17,10 +18,10 @@
 <a class="skip-link" href="#content" data-i18n="common.skip">Skip to content</a>
 <header class="docs-bar">
 <button class="menu-button" type="button" aria-controls="docs-nav" aria-expanded="false" aria-label="Menu" data-i18n-aria-label="docs.common.menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-<a class="brand" href="/"><img class="icon-light" src="/assets/icon.png" alt=""><img class="icon-dark" src="/assets/icon-dark.png" alt="">Tably</a>
+<a class="brand" href="/"><img class="icon-light" src="/assets/icon.png" alt=""><img class="icon-dark" src="/assets/icon-dark.png" alt=""><span class="brand-name">Tably</span></a>
 <a class="docs-label" href="/docs" data-i18n="common.nav.docs">Docs</a>
-<label class="docs-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><span class="visually-hidden" data-i18n="docs.common.searchLabel">Search the docs</span><input type="search" id="docs-search" placeholder="Search the docs" data-i18n-placeholder="docs.common.searchLabel" aria-controls="docs-nav" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd></label>
-<a class="button small" href="https://apps.apple.com/app/id0" data-app-store data-i18n="common.nav.get">Get Tably</a>
+<search class="docs-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><label class="visually-hidden" for="docs-search" data-i18n="docs.common.searchLabel">Search the docs</label><input type="search" id="docs-search" placeholder="Search the docs" data-i18n-placeholder="docs.common.searchLabel" aria-controls="docs-nav" aria-keyshortcuts="/ Control+K Meta+K" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd></search>
+<a class="button small" href="https://apps.apple.com/app/id6826722117" data-app-store data-i18n="common.nav.get">Get Tably</a>
 </header>
 <div class="docs-layout">
 <nav id="docs-nav" class="docs-nav" aria-label="Documentation" data-i18n-aria-label="docs.common.navLabel">
@@ -78,7 +79,7 @@
 <li><a href="/docs/troubleshooting" data-i18n="docs.nav.troubleshooting">Troubleshooting</a><span class="nav-terms" hidden><span data-i18n="docs.troubleshooting.feed.title">The feed doesn't load</span><span data-i18n="docs.troubleshooting.signin.title">I can't sign in</span><span data-i18n="docs.troubleshooting.rate.title">I can't rate</span><span data-i18n="docs.troubleshooting.translate.title">Translate doesn't show up</span><span data-i18n="docs.troubleshooting.sync.title">My Library isn't syncing</span><span data-i18n="docs.troubleshooting.restore.title">Tably Pro doesn't show up on a new device</span><span data-i18n="docs.troubleshooting.tv.title">Apple TV can't find my iPhone</span><span data-i18n="docs.troubleshooting.update.title">Tably asks me to update</span><span data-i18n="docs.troubleshooting.contact.title">Still stuck?</span></span></li>
 </ul>
 </div>
-<p class="nav-empty" hidden data-i18n="docs.common.noResults">No pages match your search.</p>
+<p class="nav-empty" role="status"><span hidden data-i18n="docs.common.noResults">No pages match your search.</span></p>
 </nav>
 <div class="docs-backdrop" hidden></div>
 <main id="content" class="docs-main">
@@ -86,16 +87,16 @@
 <p class="crumb" data-i18n="docs.group.joining">Joining in</p>
 <h1 data-i18n="docs.nav.publishing">Publishing and drafts</h1>
 <p class="lead" data-i18n="docs.publishing.lead">Write posts, comments and replies in an editor that styles Markdown as you type. Nothing you write gets lost.</p>
-<section aria-labelledby="new">
+<section>
 <h2 id="new" data-i18n="docs.publishing.new.title">Starting a post</h2>
 <p data-i18n="docs.publishing.new.1">Tap the pencil at the top of Home or Feed. A post has a title (up to 255 characters), an optional source link and the text in Markdown (up to 20,000 characters). Publish sends it to TabNews and opens it right away.</p>
 </section>
-<section aria-labelledby="editor">
+<section>
 <h2 id="editor" data-i18n="docs.publishing.editor.title">The editor</h2>
 <p data-i18n="docs.publishing.editor.1">The Markdown stays exactly as TabNews will receive it, while headings, bold, italics, code and quotes take shape as you type.</p>
 <p data-i18n="docs.publishing.editor.2">The Markdown Shortcuts at the end add a title, bold, italics, a link, a list, a quote or a code block where the cursor is, or around what you selected. A blank line starts a new paragraph, and TabNews keeps every line break.</p>
 </section>
-<section aria-labelledby="drafts">
+<section>
 <h2 id="drafts" data-i18n="docs.publishing.drafts.title">Drafts</h2>
 <ul>
 <li data-i18n-html="docs.publishing.drafts.1"><b>On this device</b>: what you type saves itself as you write, for each post, reply or edit, and comes back when you reopen it. It goes away when you send it or tap Discard Draft.</li>
@@ -104,15 +105,15 @@
 <p data-i18n="docs.publishing.drafts.3">Touch and hold the pencil to open Drafts.</p>
 <div class="callout note"><span class="callout-label" data-i18n="docs.common.note">Note</span><p data-i18n="docs.publishing.drafts.4">Drafts saved on the TabNews website don't show up in Tably, because TabNews doesn't share them with apps.</p></div>
 </section>
-<section aria-labelledby="comments">
+<section>
 <h2 id="comments" data-i18n="docs.publishing.comments.title">Comments and replies</h2>
 <p data-i18n="docs.publishing.comments.1">Tap Comment below a post, or touch and hold a comment and choose Reply. A comment can have up to 20,000 characters and shows up in the tree as soon as it's sent.</p>
 </section>
-<section aria-labelledby="edit">
+<section>
 <h2 id="edit" data-i18n="docs.publishing.edit.title">Editing and deleting</h2>
 <p data-i18n="docs.publishing.edit.1">Your posts have Edit and Delete in the More menu, and your comments have them when you touch and hold. Deleting removes the content from TabNews for everyone and can't be undone.</p>
 </section>
-<section aria-labelledby="refused">
+<section>
 <h2 id="refused" data-i18n="docs.publishing.refused.title">When TabNews says no</h2>
 <ul>
 <li data-i18n="docs.publishing.refused.1">If you already have a post whose title starts the same way, change the beginning of the title.</li>

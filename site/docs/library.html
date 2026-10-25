@@ -7,6 +7,7 @@
 <meta name="description" data-i18n-content="docs.library.lead" content="Home is your personal dashboard and Library keeps every post you care about. Both live on your device.">
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="apple-itunes-app" content="app-id=6826722117">
 <link rel="icon" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/icon.png">
 <script src="/i18n.js"></script>
@@ -17,10 +18,10 @@
 <a class="skip-link" href="#content" data-i18n="common.skip">Skip to content</a>
 <header class="docs-bar">
 <button class="menu-button" type="button" aria-controls="docs-nav" aria-expanded="false" aria-label="Menu" data-i18n-aria-label="docs.common.menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-<a class="brand" href="/"><img class="icon-light" src="/assets/icon.png" alt=""><img class="icon-dark" src="/assets/icon-dark.png" alt="">Tably</a>
+<a class="brand" href="/"><img class="icon-light" src="/assets/icon.png" alt=""><img class="icon-dark" src="/assets/icon-dark.png" alt=""><span class="brand-name">Tably</span></a>
 <a class="docs-label" href="/docs" data-i18n="common.nav.docs">Docs</a>
-<label class="docs-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><span class="visually-hidden" data-i18n="docs.common.searchLabel">Search the docs</span><input type="search" id="docs-search" placeholder="Search the docs" data-i18n-placeholder="docs.common.searchLabel" aria-controls="docs-nav" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd></label>
-<a class="button small" href="https://apps.apple.com/app/id0" data-app-store data-i18n="common.nav.get">Get Tably</a>
+<search class="docs-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><label class="visually-hidden" for="docs-search" data-i18n="docs.common.searchLabel">Search the docs</label><input type="search" id="docs-search" placeholder="Search the docs" data-i18n-placeholder="docs.common.searchLabel" aria-controls="docs-nav" aria-keyshortcuts="/ Control+K Meta+K" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd></search>
+<a class="button small" href="https://apps.apple.com/app/id6826722117" data-app-store data-i18n="common.nav.get">Get Tably</a>
 </header>
 <div class="docs-layout">
 <nav id="docs-nav" class="docs-nav" aria-label="Documentation" data-i18n-aria-label="docs.common.navLabel">
@@ -78,7 +79,7 @@
 <li><a href="/docs/troubleshooting" data-i18n="docs.nav.troubleshooting">Troubleshooting</a><span class="nav-terms" hidden><span data-i18n="docs.troubleshooting.feed.title">The feed doesn't load</span><span data-i18n="docs.troubleshooting.signin.title">I can't sign in</span><span data-i18n="docs.troubleshooting.rate.title">I can't rate</span><span data-i18n="docs.troubleshooting.translate.title">Translate doesn't show up</span><span data-i18n="docs.troubleshooting.sync.title">My Library isn't syncing</span><span data-i18n="docs.troubleshooting.restore.title">Tably Pro doesn't show up on a new device</span><span data-i18n="docs.troubleshooting.tv.title">Apple TV can't find my iPhone</span><span data-i18n="docs.troubleshooting.update.title">Tably asks me to update</span><span data-i18n="docs.troubleshooting.contact.title">Still stuck?</span></span></li>
 </ul>
 </div>
-<p class="nav-empty" hidden data-i18n="docs.common.noResults">No pages match your search.</p>
+<p class="nav-empty" role="status"><span hidden data-i18n="docs.common.noResults">No pages match your search.</span></p>
 </nav>
 <div class="docs-backdrop" hidden></div>
 <main id="content" class="docs-main">
@@ -86,7 +87,7 @@
 <p class="crumb" data-i18n="docs.group.yours">Your Tably</p>
 <h1 data-i18n="docs.nav.library">Library and Home</h1>
 <p class="lead" data-i18n="docs.library.lead">Home is your personal dashboard and Library keeps every post you care about. Both live on your device.</p>
-<section aria-labelledby="home">
+<section>
 <h2 id="home" data-i18n="docs.library.home.title">Home</h2>
 <p data-i18n="docs.library.home.1">Home only shows what has something in it, in this order:</p>
 <ul>
@@ -99,7 +100,7 @@
 </ul>
 <p data-i18n="docs.library.home.8">Pull down to refresh. Without an account, Home starts with Today's Highlights and an invitation to sign in.</p>
 </section>
-<section aria-labelledby="lists">
+<section>
 <h2 id="lists" data-i18n="docs.library.lists.title">Library</h2>
 <p data-i18n="docs.library.lists.1">Choose a list from the menu in the toolbar:</p>
 <ul>
@@ -110,11 +111,11 @@
 </ul>
 <p data-i18n="docs.library.lists.6">Swipe a row, or touch and hold it, to remove it from a list. Clear History, in the Read list, empties your reading history; liked posts stay.</p>
 </section>
-<section aria-labelledby="like">
+<section>
 <h2 id="like" data-i18n="docs.library.like.title">Liking isn't rating</h2>
 <p data-i18n="docs.library.like.1">A like is a private bookmark: it costs nothing and TabNews never hears about it. Rating is the TabNews action that moves tabcoins.</p>
 </section>
-<section aria-labelledby="where">
+<section>
 <h2 id="where" data-i18n="docs.library.where.title">Where it's kept</h2>
 <p data-i18n="docs.library.where.1">Your Library stays on your device and never goes to TabNews or to us. Signing out doesn't erase it.</p>
 <div class="callout pro"><span class="callout-label">Tably Pro</span><p data-i18n="docs.library.where.2">With Tably Pro, your Library syncs through your own iCloud to all your devices.</p></div>

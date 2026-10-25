@@ -4,7 +4,8 @@
   var search = document.getElementById("docs-search");
   var button = document.querySelector(".menu-button");
   var backdrop = document.querySelector(".docs-backdrop");
-  var empty = nav.querySelector(".nav-empty");
+  var empty = nav.querySelector(".nav-empty [data-i18n]");
+  var outside = [document.querySelector(".docs-main"), document.querySelector("footer.site")];
   var narrow = window.matchMedia("(max-width: 960px)");
 
   function plain(text) {
@@ -13,6 +14,7 @@
 
   function setOpen(open, restoreFocus) {
     body.classList.toggle("nav-open", open);
+    outside.forEach(function (element) { if (element) element.inert = open; });
     button.setAttribute("aria-expanded", String(open));
     backdrop.hidden = !open;
     if (!open && restoreFocus) button.focus();
@@ -86,9 +88,12 @@
       return;
     }
     var typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) || document.activeElement.isContentEditable;
-    if (event.key === "/" && !typing && !event.metaKey && !event.ctrlKey && !event.altKey) {
+    var slash = event.key === "/" && !typing && !event.metaKey && !event.ctrlKey && !event.altKey;
+    var commandK = event.key.toLowerCase() === "k" && (event.metaKey || event.ctrlKey) && !event.altKey && !event.shiftKey;
+    if (slash || commandK) {
       event.preventDefault();
       search.focus();
+      search.select();
     }
   });
 

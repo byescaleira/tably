@@ -33,7 +33,7 @@ tably/
 | `FeatureListen` | Ouvir posts: a tela de vozes (`VoicesModel`/`VoicesScreen`: baixar o modelo do idioma, prévia gerada no aparelho, escolher, remover o download); o player chega na 7c.4b | Domain, DesignSystem, FeatureCore |
 | `FeatureContent` | O post, com cabeçalho, corpo em markdown e a árvore de comentários (`ContentModel`), qualificar (`ContentModel+Votes`, `VoteControl`), responder, editar e excluir o que é seu (`+Replies`, `+Ownership`) e traduzir (`+Translation`) | Domain, DesignSystem, TablyMarkdown, FeatureCore |
 | `FeatureCompose` | A folha de escrever (`ComposeModel`/`ComposeScreen`: resposta, post novo, edição, markdown que se formata enquanto a pessoa digita, atalhos de Markdown, rascunho local por conta e rascunho no TabNews), a lista de rascunhos no TabNews (`DraftsModel`/`DraftsScreen`) e a tela Rascunhos (`PublishModel`/`PublishScreen`, rota `drafts`) | Domain, DesignSystem, TablyMarkdown, FeatureCore |
-| `FeatureAccount` | A conta do TabNews no topo da aba Ajustes: convite, entrar, sair, criar conta e ativar colando o link do e-mail, recuperar a senha, editar o perfil e pedir a exclusão (`AccountModel`, `SignInModel`, `SignUpModel`, `ActivationModel`, `RecoveryModel`, `ProfileEditorModel`); o perfil próprio é o `PersonScreen`, composto pelo `AppShell` | Domain, DesignSystem, TablyMarkdown, FeatureCore |
+| `FeatureAccount` | A conta do TabNews no topo da aba Ajustes: convite, entrar, sair, o guia de criar conta no site do TabNews, ativar colando o link do e-mail, recuperar a senha, editar o perfil e pedir a exclusão (`AccountModel`, `SignInModel`, `SignUpModel`, `ActivationModel`, `RecoveryModel`, `ProfileEditorModel`); o perfil próprio é o `PersonScreen`, composto pelo `AppShell` | Domain, DesignSystem, TablyMarkdown, FeatureCore |
 | `FeatureGuides` | `GuideScreen` e páginas dos tutoriais | Domain, DesignSystem, FeatureCore |
 | `FeatureSearch` | A aba Busca (`SearchScreen`), por enquanto o estado vazio "Search Is Coming" | Domain, DesignSystem, FeatureCore |
 | `FeatureSettings` | Ajustes: Aparência (tema, cor de destaque), Idioma, Guias, Sobre, Desenvolvedor (flags) | Domain, DesignSystem, Resource, FeatureCore |
@@ -67,7 +67,7 @@ iOS, iPadOS, macOS, tvOS e visionOS 27 com o mesmo código (`SUPPORTED_PLATFORMS
 | `tably://library` | Biblioteca |
 | `tably://account` | Aba Ajustes |
 | `tably://account/sign-in` | Folha de entrar |
-| `tably://account/sign-up` | Folha de criar conta |
+| `tably://account/sign-up` | Guia de criar conta no site do TabNews (na TV, Ajustes) |
 | `tably://account/recovery` | Folha de recuperar a senha |
 | `tably://<usuário>` | Perfil público |
 | `tably://<usuário>/<slug>` | Post ou comentário |

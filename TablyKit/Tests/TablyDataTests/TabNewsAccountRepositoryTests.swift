@@ -127,23 +127,18 @@ struct TabNewsAccountRepositoryTests {
         #expect(body == #"{"description":"Novo texto","notifications":false}"#)
     }
 
-    @Test func signsUpActivatesAndRecoversThroughTheirRoutes() async throws {
+    @Test func activatesConfirmsAndRecoversThroughTheirRoutes() async throws {
         let transport = ScriptedTransport([
-            "POST /api/v1/users": try .fixture("user-created", status: 201),
             "PATCH /api/v1/activation": try .fixture("token-activation"),
             "PATCH /api/v1/email-confirmation": try .fixture("token-activation"),
             "POST /api/v1/recovery": try .fixture("token-recovery", status: 201),
         ])
         let (repository, _) = account(transport)
-        try await repository.signUp(username: "novo", email: "n@b.com", password: "segredo123")
         try await repository.activate(token: "t1")
         try await repository.confirmEmail(token: "t2")
         try await repository.requestPasswordReset(email: "n@b.com")
         let paths = await transport.requests.compactMap { $0.url?.path() }
         #expect(
-            paths == [
-                "/api/v1/users", "/api/v1/activation", "/api/v1/email-confirmation",
-                "/api/v1/recovery",
-            ])
+            paths == ["/api/v1/activation", "/api/v1/email-confirmation", "/api/v1/recovery"])
     }
 }

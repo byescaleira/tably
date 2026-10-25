@@ -34,9 +34,11 @@ public struct SignInScreen: View {
                 Button(model.forgotPasswordTitle, systemImage: "key") {
                     navigation.present(model.recoveryRoute)
                 }
-                Button(model.signUpTitle, systemImage: "person.badge.plus") {
-                    navigation.present(.signUp)
-                }
+                #if !os(tvOS)
+                    Button(model.signUpTitle, systemImage: "person.badge.plus") {
+                        navigation.present(.signUp)
+                    }
+                #endif
                 Button(model.activationLinkTitle, systemImage: "link") { model.openActivation() }
             }
             .disabled(model.isBusy)

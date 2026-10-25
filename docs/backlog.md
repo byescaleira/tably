@@ -11,12 +11,16 @@ O que falta, por prioridade. Itens concluídos saem daqui; o motivo das decisõe
     - grátis em 174 países, sem a China continental, onde app de notícias exige licença;
     - textos da versão 1.0 nos 10 idiomas, copyright, contato e notas da revisão;
     - grupo de assinatura "Tably Pro" (22511723) com `tably.pro.yearly` (nível 1, R$ 99,90) e `tably.pro.monthly` (nível 2, R$ 14,90), os dois com 7 dias grátis e nome e descrição nos 10 idiomas.
+  - **Feito em 25/10/2026 (a pedido do usuário):**
+    - direitos de conteúdo: o app acessa conteúdo de terceiros e pode usá-lo. Os autores têm os direitos (termos do TabNews), e o Tably mostra o conteúdo público pela API oficial, com autor e link;
+    - classificação etária 13+ (16+ no Brasil, 15+ na Coreia): conteúdo de usuários e feed social sim, palavrão raro, o resto não;
+    - privacidade publicada como "Data Not Collected", com a URL e o texto da Apple TV nos 10 idiomas;
+    - capturas do iPhone (6) e do iPad 13" (4) e a captura de revisão das duas assinaturas, de `docs/app-store/media/`.
   - **Falta:**
-    1. a senha da conta de teste da revisão, que é o usuário quem digita;
-    2. direitos de conteúdo e "Publish" da privacidade ("Data Not Collected"), declarações do usuário;
-    3. classificação etária;
-    4. capturas, uma captura de revisão por assinatura e "Add for Review" das assinaturas junto com o build;
-    5. o build pelo Xcode Cloud.
+    1. a senha da conta de teste da revisão (iOS, macOS, visionOS), que é o usuário quem digita;
+    2. capturas de Mac, Apple TV e Vision Pro; sem elas, essas plataformas ficam em preparação e a 1.0 sai em iPhone e iPad;
+    3. os selos opcionais de acessibilidade, depois de conferir VoiceOver e texto grande no aparelho;
+    4. escolher o build do Xcode Cloud e "Add for Review" com as assinaturas, com o "sim" do usuário na hora.
 - **Nomes na loja.** "Tably" sozinho estava ocupado. Como no Cashly, o nome é `Tably` + benefício por idioma, em `docs/app-store/metadata.json`; o nome no ícone continua "Tably". Sem "TabNews" no nome, para não usar a marca de terceiro.
   - "Tably : Actualités Tech" (fr) e "Tably: Tech-News lesen" (de) deram "já usado" e viraram "Tably : Lecteur d'actus tech" e "Tably: Tech-Nachrichten".
   - Ao adicionar um idioma, o App Store Connect preenche o nome em inglês, que já é deste app, e acusa "já usado" no salvamento seguinte. Adicionar um idioma por vez e recarregar a página depois de cada um.

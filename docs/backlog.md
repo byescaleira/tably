@@ -4,7 +4,22 @@ O que falta, por prioridade. Itens concluídos saem daqui; o motivo das decisõe
 
 ## Antes de distribuir
 
-- **[P1] Nomes na loja.** Em 24/10/2026 o App Store Connect recusou "Tably" (já usado por outro app). Como no Cashly, o nome da loja é `Tably` + benefício por idioma, em `docs/app-store/metadata.json` (en "Tably: Tech News Reader", pt-BR "Tably: Notícias de Tecnologia"); o nome no ícone continua "Tably". Sem "TabNews" no nome, para não usar a marca de terceiro. Se algum idioma estiver ocupado, o aviso do App Store Connect chega um salvamento atrasado; conferir recarregando a página.
+- **[P1] App Store Connect, o que falta.** O app existe desde 24/10/2026 (Apple ID 6826722117, SKU `tably`, iOS, macOS, tvOS e visionOS).
+  - **Feito em 24/10/2026:**
+    - nome e subtítulo nos 10 idiomas;
+    - categorias News e Social Networking;
+    - grátis em 174 países, sem a China continental, onde app de notícias exige licença;
+    - textos da versão 1.0 nos 10 idiomas, copyright, contato e notas da revisão;
+    - grupo de assinatura "Tably Pro" (22511723) com `tably.pro.yearly` (nível 1, R$ 99,90) e `tably.pro.monthly` (nível 2, R$ 14,90), os dois com 7 dias grátis e nome e descrição nos 10 idiomas.
+  - **Falta:**
+    1. a senha da conta de teste da revisão, que é o usuário quem digita;
+    2. direitos de conteúdo e "Publish" da privacidade ("Data Not Collected"), declarações do usuário;
+    3. classificação etária;
+    4. capturas, uma captura de revisão por assinatura e "Add for Review" das assinaturas junto com o build;
+    5. o build pelo Xcode Cloud.
+- **Nomes na loja.** "Tably" sozinho estava ocupado. Como no Cashly, o nome é `Tably` + benefício por idioma, em `docs/app-store/metadata.json`; o nome no ícone continua "Tably". Sem "TabNews" no nome, para não usar a marca de terceiro.
+  - "Tably : Actualités Tech" (fr) e "Tably: Tech-News lesen" (de) deram "já usado" e viraram "Tably : Lecteur d'actus tech" e "Tably: Tech-Nachrichten".
+  - Ao adicionar um idioma, o App Store Connect preenche o nome em inglês, que já é deste app, e acusa "já usado" no salvamento seguinte. Adicionar um idioma por vez e recarregar a página depois de cada um.
 
 - **[P2] Post ao lado do feed no iPad.** No iPad o post abre no painel lateral (cerca de 390 pt) e o feed fica com o resto da tela, o contrário do que a leitura pede; na fase 10 o post deve ficar com a coluna larga (ou o feed como barra lateral).
 - **[P2] Post no Mac, no Vision Pro e na Apple TV.** Na etapa 5.2 o post foi visto no iPhone (em pé, deitado, claro, escuro e Dynamic Type grande) e no iPad; no Mac, no Vision Pro (onde a rota abre como folha, com Fechar e Compartilhar) e na Apple TV (fonte sem seta, em secundário) só compila, assim como o título da barra sempre visível nessas plataformas. Os comentários (5.3) e o perfil (5.4) também só foram vistos no iPhone; um link do TabNews dentro de um post abrindo no app foi coberto por teste de unidade (`TabNewsLinkTests`), mas não tocado no simulador, porque nenhum post à mão tinha esse link; na Apple TV o cabeçalho de cada comentário é um botão e recebe foco, mas o corpo não, então falta conferir a rolagem por comentários longos. Fase 10.

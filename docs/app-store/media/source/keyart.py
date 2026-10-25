@@ -22,17 +22,17 @@ OLIVE = "#8fa84e"
 TEAL = "#4f9a90"
 DENIM = "#5f86b3"
 PLUM = "#9a5f82"
-BACKGROUND = "radial-gradient(70% 80% at 50% 45%, #e0814a 0%, #c9642c 42%, #a8432a 100%)"
-SHADOW = "rgba(70, 20, 5, 0.45)"
-METAL = ("#33080f", "#8c3443", "#5c1a26")
+BACKGROUND = "radial-gradient(70% 80% at 50% 45%, #4a9ad6 0%, #2477b8 42%, #17507f 100%)"
+SHADOW = "rgba(8, 30, 60, 0.45)"
+METAL = ("#0b2238", "#4f86b4", "#1d4469")
 
 SCALE = 1320 / 414
 SCREEN_RATIO = 2868 / 1320
 
 SHOWCASE = [
-    ("home", 160, -4, (20, 200, 394, 420), 3),
-    ("editor", -20, 0, (20, 200, 394, 420), 0),
-    ("settings", 60, 4, (20, 200, 394, 420), -3),
+    ("feed", 160, -4, (8, 268, 406, 398), 3),
+    ("trending", -20, 0, (8, 340, 406, 505), 0),
+    ("pro", 60, 4, (8, 668, 406, 798), -3),
 ]
 
 
@@ -146,7 +146,7 @@ def iphone(x, y, width, screen, rotation):
         f"<div class='abs' style='left:{x}px;top:{y}px;width:{width}px;height:{height}px;transform:rotate({rotation}deg);transform-origin:50% 0'>{buttons}"
         f"<div class='abs' style='inset:0;border-radius:{radius}px;padding:{metal}px;box-sizing:border-box;background:{gradient};"
         f"box-shadow:inset 0 0 0 {width * 0.002}px rgba(255,255,255,0.2), inset 0 {width * 0.003}px {width * 0.004}px rgba(255,255,255,0.25), "
-        f"0 {width * 0.06}px {width * 0.16}px -{width * 0.04}px rgba(60,10,20,0.6)'>"
+        f"0 {width * 0.06}px {width * 0.16}px -{width * 0.04}px rgba(8,30,60,0.6)'>"
         f"<div style='height:100%;box-sizing:border-box;background:#050505;border-radius:{radius - metal}px;padding:{bezel}px;position:relative'>"
         f"<img src='{uri}' style='display:block;width:100%;border-radius:{radius - metal - bezel}px'>"
         f"<span class='abs' style='left:50%;top:{bezel + inner * 0.028}px;width:{inner * 0.27}px;height:{inner * 0.082}px;"
@@ -159,7 +159,7 @@ def lifted(x, y, width, screen, box, rotation):
     height = width / ratio
     return (
         f"<div class='abs' style='left:{x}px;top:{y}px;width:{width}px;height:{height}px;border-radius:{width * 0.055}px;overflow:hidden;"
-        f"transform:rotate({rotation}deg);box-shadow:0 {width * 0.05}px {width * 0.14}px -{width * 0.03}px rgba(60,15,5,0.6), "
+        f"transform:rotate({rotation}deg);box-shadow:0 {width * 0.05}px {width * 0.14}px -{width * 0.03}px rgba(8,30,60,0.6), "
         f"0 0 0 {width * 0.003}px rgba(255,255,255,0.6)'><img src='{uri}' style='display:block;width:100%;height:100%'></div>"
     )
 

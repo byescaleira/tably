@@ -190,12 +190,54 @@ struct Catalog {
     }
 }
 
+struct VisionCatalog {
+    let root: URL
+    let renderer: Renderer
+
+    func write() throws {
+        try? FileManager.default.removeItem(at: root)
+        let groups = renderer.document.groups
+        let contents: [(String, Content)] = [
+            ("Front", .group(groups.last ?? [])),
+            ("Middle", .group(Array(groups.dropLast().joined()))),
+            ("Back", .background),
+        ]
+        try json(["layers": contents.map { ["filename": "\($0.0).solidimagestacklayer"] }], at: root)
+        for (title, content) in contents {
+            let layer = root.appendingPathComponent("\(title).solidimagestacklayer")
+            try json([:], at: layer)
+            let images = layer.appendingPathComponent("Content.imageset")
+            try FileManager.default.createDirectory(at: images, withIntermediateDirectories: true)
+            let data = try renderer.png(width: 1024, height: 1024, content: content, artRatio: 0.85)
+            try data.write(to: images.appendingPathComponent("\(title).png"))
+            try json(
+                ["images": [["filename": "\(title).png", "idiom": "vision", "scale": "2x"]]],
+                at: images)
+        }
+    }
+
+    private func json(_ body: [String: Any], at folder: URL) throws {
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        var object = body
+        object["info"] = ["author": "xcode", "version": 1]
+        let data = try JSONSerialization.data(
+            withJSONObject: object, options: [.prettyPrinted, .sortedKeys])
+        try data.write(to: folder.appendingPathComponent("Contents.json"))
+    }
+}
+
 let arguments = CommandLine.arguments
-guard arguments.count == 4 else {
-    FileHandle.standardError.write(Data("usage: tv-icons.swift <icon> <catalog> <name>\n".utf8))
+guard arguments.count == 5 else {
+    FileHandle.standardError.write(
+        Data("usage: tv-icons.swift <icon> <catalog> <tv name> <vision name>\n".utf8))
     exit(1)
 }
 let document = try IconDocument(url: URL(fileURLWithPath: arguments[1]))
-let catalog = URL(fileURLWithPath: arguments[2]).appendingPathComponent("\(arguments[3]).brandassets")
-try Catalog(root: catalog, renderer: Renderer(document: document)).write()
+let assets = URL(fileURLWithPath: arguments[2])
+let renderer = Renderer(document: document)
+try Catalog(root: assets.appendingPathComponent("\(arguments[3]).brandassets"), renderer: renderer)
+    .write()
+try VisionCatalog(
+    root: assets.appendingPathComponent("\(arguments[4]).solidimagestack"), renderer: renderer
+).write()
 print(arguments[3])

@@ -54,7 +54,7 @@ iOS, iPadOS, macOS, tvOS e visionOS 27 com o mesmo código (`SUPPORTED_PLATFORMS
 | `MonthPicker` | Só os botões de ano, sem o gesto de arrastar |
 | `UpdateRequiredScreen`, Sobre | Sem compartilhar; "Rate Tably" só com o link da loja |
 | `AppPlatform` | Caso `tvos`, com política própria de versão no CloudKit e no admin |
-| Ícone | `TablyTVIcon.brandassets` (ícone em camadas e Top Shelf) gerado do `TablyIcon.icon` por `scripts/tv-icons.swift`, chamado no fim de `scripts/icons.sh`; `ASSETCATALOG_COMPILER_APPICON_NAME[sdk=appletv*] = TablyTVIcon` |
+| Ícone | `TablyTVIcon.brandassets` (ícone em camadas e Top Shelf) e `TablyVisionIcon.solidimagestack` (fundo, meio e frente) gerados do `TablyIcon.icon` por `scripts/tv-icons.swift`, chamado no fim de `scripts/icons.sh`; `ASSETCATALOG_COMPILER_APPICON_NAME[sdk=appletv*] = TablyTVIcon` e `[sdk=xros*]`/`[sdk=xrsimulator*] = TablyVisionIcon` |
 
 ## Links
 

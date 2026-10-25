@@ -21,7 +21,7 @@ let package = Package(
     targets: [
         .target(name: "TablyDomain"),
         .target(name: "TablyAPI"),
-        .target(name: "TablyMarkdown", resources: [.copy("Resources")]),
+        .target(name: "TablyMarkdown", resources: [.copy("Emoji")]),
         .target(
             name: "TablyData",
             dependencies: [
@@ -30,7 +30,7 @@ let package = Package(
                     name: "FluidAudio", package: "FluidAudio",
                     condition: .when(platforms: [.iOS, .macOS, .visionOS])),
             ],
-            resources: [.copy("Resources")]),
+            resources: [.copy("Voices")]),
         .target(name: "TablyDesignSystem"),
         .target(name: "TablyResource", resources: [.process("Assets")]),
         .target(

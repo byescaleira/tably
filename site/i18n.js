@@ -1,4 +1,7 @@
 (function () {
+  // The one place to set the App Store link: every a[data-app-store] gets it.
+  var appStore = "https://apps.apple.com/app/id6826722117";
+
   var locales = {
     "en-US": { language: "en", name: "English", currency: "USD", rate: 1 },
     "pt-BR": { language: "pt-BR", name: "Português (Brasil)", currency: "BRL", rate: 5 },
@@ -37,7 +40,9 @@
   }
 
   var explicit = resolve(new URLSearchParams(location.search).get("locale"));
-  var locale = explicit || fromBrowser() || "en-US";
+  var wanted = explicit || fromBrowser() || "en-US";
+  // The page stays English (lang, numbers and dates) until the translation is in place.
+  var locale = locales[wanted].language === "en" ? wanted : "en-US";
   var config = locales[locale];
   var root = document.documentElement;
   root.lang = locale;
@@ -51,10 +56,10 @@
   }
 
   var strings = null;
-  if (config.language !== "en") {
+  if (locales[wanted].language !== "en") {
     root.classList.add("i18n-pending");
     setTimeout(reveal, 800);
-    strings = fetch("/i18n/" + config.language + ".json").then(function (response) {
+    strings = fetch("/i18n/" + locales[wanted].language + ".json").then(function (response) {
       if (!response.ok) throw new Error(response.status);
       return response.json();
     });
@@ -109,7 +114,7 @@
       var value = dictionary[element.dataset.i18nHtml];
       if (typeof value === "string") element.innerHTML = value;
     });
-    ["content", "aria-label", "alt"].forEach(function (attribute) {
+    ["content", "aria-label", "alt", "placeholder"].forEach(function (attribute) {
       each("[data-i18n-" + attribute + "]", function (element) {
         var value = dictionary[element.getAttribute("data-i18n-" + attribute)];
         if (typeof value === "string") element.setAttribute(attribute, value);
@@ -164,6 +169,9 @@
   };
 
   function format() {
+    each("[data-price]", function (element) {
+      element.textContent = new Intl.NumberFormat(locale, { style: "currency", currency: "BRL" }).format(Number(element.dataset.price));
+    });
     each("[data-money]", function (element) { element.textContent = money(element.dataset.money); });
     each("[data-number]", function (element) {
       element.textContent = new Intl.NumberFormat(locale).format(Number(element.dataset.number));
@@ -194,13 +202,11 @@
   }
 
   function fit() {
-    each(".figures strong", function (element) { shrink(element, element); });
-    each(".budget-top", function (row) {
-      if (row.children.length === 2) shrink(row.children[1], row.children[0]);
-    });
+    each(".balance strong", function (element) { shrink(element, element); });
   }
 
   function link() {
+    each("a[data-app-store]", function (element) { element.setAttribute("href", appStore); });
     each("[data-locale-name]", function (element) { element.textContent = config.name; });
     each("[data-locale]", function (element) {
       if (element.dataset.locale === locale) element.setAttribute("aria-current", "true");
@@ -209,7 +215,7 @@
     if (!explicit) return;
     each('a[href^="/"]', function (element) {
       var url = new URL(element.getAttribute("href"), location.origin);
-      url.searchParams.set("locale", locale);
+      url.searchParams.set("locale", explicit);
       element.setAttribute("href", url.pathname + url.search + url.hash);
     });
   }
@@ -218,6 +224,13 @@
     document.addEventListener("click", function (event) {
       each(".locale-picker[open]", function (picker) {
         if (!picker.contains(event.target)) picker.removeAttribute("open");
+      });
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape") return;
+      each(".locale-picker[open]", function (picker) {
+        picker.removeAttribute("open");
+        picker.querySelector("summary").focus();
       });
     });
   }
@@ -239,6 +252,9 @@
   if (strings) {
     Promise.all([strings, ready]).then(function (results) {
       translate(results[0]);
+      locale = wanted;
+      config = locales[wanted];
+      root.lang = locale;
       format();
       link();
       fit();

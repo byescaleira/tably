@@ -880,3 +880,8 @@ Pedido do usuário: Publicar vira um botão da barra no Início e no Feed; as ab
 - **Imagens só por nome de domínio.** Endereços literais (IPv6, IPv4 em qualquer forma, como `127.1` ou `0x7f.0.0.1`) são recusados de vez; um TLD nunca é número.
 - **Órfãos também ao voltar ao app.** `refresh()` apaga os arquivos de um salvo removido em outro aparelho, como o `load()`.
 - **Unmute com 44 pt de toque.** O quadro e o `contentShape` foram para dentro do rótulo do botão, onde aumentam a área tocável.
+
+## 24/10/2026: archive no Xcode Cloud
+
+- **Pastas de recursos sem o nome `Resources`.** `TablyMarkdown` e `TablyData` copiavam uma pasta `Resources` para o bundle do pacote. No iOS, tvOS e visionOS o bundle é raso, e uma pasta `Resources` na raiz faz o `codesign` recusar o formato ("bundle format unrecognized"); no macOS o bundle é profundo e passava. As pastas viraram `Emoji` e `Voices`. Os builds locais não assinam (`CODE_SIGNING_ALLOWED=NO`), por isso o erro só apareceu no Xcode Cloud; para conferir, `codesign --sign -` no bundle gerado.
+- **`tablyWindow` vira `ViewModifier`.** Como função pública com `some View` e dois `.task {}`, o Release do macOS especializava o tipo no app e pedia o descritor opaco de `View.task(name:priority:file:line:_:)`, que o SwiftUI do SDK 27 beta não exporta; o archive falhava no link. Com `TablyWindowEnvironment`, o tipo opaco fica dentro do pacote.

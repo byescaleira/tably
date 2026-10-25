@@ -35,8 +35,17 @@ public struct TablyWindow {
 }
 
 extension View {
-    public func tablyWindow(_ window: TablyWindow) -> some View {
-        environment(window.session)
+    public func tablyWindow(_ window: TablyWindow) -> ModifiedContent<Self, TablyWindowEnvironment>
+    {
+        modifier(TablyWindowEnvironment(window: window))
+    }
+}
+
+public struct TablyWindowEnvironment: ViewModifier {
+    let window: TablyWindow
+
+    public func body(content: Content) -> some View {
+        content.environment(window.session)
             .environment(window.navigation)
             .environment(window.library)
             .environment(window.voices)

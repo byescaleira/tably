@@ -7,6 +7,7 @@
 <meta name="description" data-i18n-content="docs.feed.lead" content="The Feed tab shows TabNews posts in the same order as the website, so switching between the app and the site feels familiar.">
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="apple-itunes-app" content="app-id=6826722117">
 <link rel="icon" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/icon.png">
 <script src="/i18n.js"></script>
@@ -17,10 +18,10 @@
 <a class="skip-link" href="#content" data-i18n="common.skip">Skip to content</a>
 <header class="docs-bar">
 <button class="menu-button" type="button" aria-controls="docs-nav" aria-expanded="false" aria-label="Menu" data-i18n-aria-label="docs.common.menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-<a class="brand" href="/"><img class="icon-light" src="/assets/icon.png" alt=""><img class="icon-dark" src="/assets/icon-dark.png" alt="">Tably</a>
+<a class="brand" href="/"><img class="icon-light" src="/assets/icon.png" alt=""><img class="icon-dark" src="/assets/icon-dark.png" alt=""><span class="brand-name">Tably</span></a>
 <a class="docs-label" href="/docs" data-i18n="common.nav.docs">Docs</a>
-<label class="docs-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><span class="visually-hidden" data-i18n="docs.common.searchLabel">Search the docs</span><input type="search" id="docs-search" placeholder="Search the docs" data-i18n-placeholder="docs.common.searchLabel" aria-controls="docs-nav" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd></label>
-<a class="button small" href="https://apps.apple.com/app/id0" data-app-store data-i18n="common.nav.get">Get Tably</a>
+<search class="docs-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><label class="visually-hidden" for="docs-search" data-i18n="docs.common.searchLabel">Search the docs</label><input type="search" id="docs-search" placeholder="Search the docs" data-i18n-placeholder="docs.common.searchLabel" aria-controls="docs-nav" aria-keyshortcuts="/ Control+K Meta+K" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd></search>
+<a class="button small" href="https://apps.apple.com/app/id6826722117" data-app-store data-i18n="common.nav.get">Get Tably</a>
 </header>
 <div class="docs-layout">
 <nav id="docs-nav" class="docs-nav" aria-label="Documentation" data-i18n-aria-label="docs.common.navLabel">
@@ -78,7 +79,7 @@
 <li><a href="/docs/troubleshooting" data-i18n="docs.nav.troubleshooting">Troubleshooting</a><span class="nav-terms" hidden><span data-i18n="docs.troubleshooting.feed.title">The feed doesn't load</span><span data-i18n="docs.troubleshooting.signin.title">I can't sign in</span><span data-i18n="docs.troubleshooting.rate.title">I can't rate</span><span data-i18n="docs.troubleshooting.translate.title">Translate doesn't show up</span><span data-i18n="docs.troubleshooting.sync.title">My Library isn't syncing</span><span data-i18n="docs.troubleshooting.restore.title">Tably Pro doesn't show up on a new device</span><span data-i18n="docs.troubleshooting.tv.title">Apple TV can't find my iPhone</span><span data-i18n="docs.troubleshooting.update.title">Tably asks me to update</span><span data-i18n="docs.troubleshooting.contact.title">Still stuck?</span></span></li>
 </ul>
 </div>
-<p class="nav-empty" hidden data-i18n="docs.common.noResults">No pages match your search.</p>
+<p class="nav-empty" role="status"><span hidden data-i18n="docs.common.noResults">No pages match your search.</span></p>
 </nav>
 <div class="docs-backdrop" hidden></div>
 <main id="content" class="docs-main">
@@ -86,12 +87,12 @@
 <p class="crumb" data-i18n="docs.group.reading">Reading</p>
 <h1 data-i18n="docs.nav.feed">Reading the feed</h1>
 <p class="lead" data-i18n="docs.feed.lead">The Feed tab shows TabNews posts in the same order as the website, so switching between the app and the site feels familiar.</p>
-<section aria-labelledby="order">
+<section>
 <h2 id="order" data-i18n="docs.feed.order.title">Relevant and Recent</h2>
 <p data-i18n-html="docs.feed.order.1">Choose the order from the menu in the toolbar. <b>Relevant</b> is the front page of the website, ranked by TabNews. <b>Recent</b> shows every new post as it's published. Tably remembers your choice.</p>
 <p data-i18n="docs.feed.order.2">Relevant only holds posts that earned tabcoins in the last few days, so it has an end. When you get there, See Recent takes you to everything else.</p>
 </section>
-<section aria-labelledby="row">
+<section>
 <h2 id="row" data-i18n="docs.feed.row.title">What a row tells you</h2>
 <ul>
 <li data-i18n="docs.feed.row.1">The author and how long ago the post went up</li>
@@ -101,19 +102,19 @@
 </ul>
 <p data-i18n="docs.feed.row.5">Sponsored content from TabNews carries a Sponsored label.</p>
 </section>
-<section aria-labelledby="refresh">
+<section>
 <h2 id="refresh" data-i18n="docs.feed.refresh.title">Refreshing</h2>
 <p data-i18n-html="docs.feed.refresh.1">Pull down to refresh. On Mac, press <kbd>⌘R</kbd> or choose View › Refresh. Coming back to Tably after 10 minutes refreshes the feed too, and more posts load as you scroll.</p>
 </section>
-<section aria-labelledby="menu">
+<section>
 <h2 id="menu" data-i18n="docs.feed.menu.title">Row actions</h2>
 <p data-i18n="docs.feed.menu.1">Touch and hold a row, or Control-click it on Mac, to like the post, save it with Tably Pro, hide it or block its author.</p>
 </section>
-<section aria-labelledby="sources">
+<section>
 <h2 id="sources" data-i18n="docs.feed.sources.title">TabNews or your sources</h2>
 <p data-i18n-html="docs.feed.sources.1">The title menu at the top of the Feed switches between TabNews and your RSS and Atom sources. See <a href="/docs/sources">Sources</a>.</p>
 </section>
-<section aria-labelledby="offline">
+<section>
 <h2 id="offline" data-i18n="docs.feed.offline.title">Without a connection</h2>
 <p data-i18n="docs.feed.offline.1">Offline, the feed comes from the copy saved on your device, with a note saying when it was last updated. Posts you've already opened open from that copy too.</p>
 </section>

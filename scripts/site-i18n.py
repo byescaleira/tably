@@ -91,7 +91,11 @@ def extract(site):
 
 
 def tags(value):
-    return sorted(re.findall(r"<(/?\w+)", value))
+    """Every tag with its attributes, so a translation can't change a link or add one."""
+    return sorted(re.sub(r"\s+", " ", tag) for tag in re.findall(r"<[^>]*>", value))
+
+
+FORBIDDEN = re.compile(r"<\s*/?\s*(script|img|style|iframe|object|embed|svg|link|meta)\b|\son\w+\s*=|javascript:", re.I)
 
 
 def check(site):
@@ -124,6 +128,9 @@ def check(site):
                 problems += 1
             if tags(value) != tags(other):
                 print(lang, key, "markup differs:", other)
+                problems += 1
+            if FORBIDDEN.search(other):
+                print(lang, key, "forbidden markup:", other)
                 problems += 1
             if other == value:
                 same.append(key)

@@ -7,6 +7,7 @@
 <meta name="description" data-i18n-content="docs.offline.lead" content="Read TabNews on a plane or on the subway. Tably keeps what you open, and Tably Pro downloads the posts you save.">
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="apple-itunes-app" content="app-id=6826722117">
 <link rel="icon" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/icon.png">
 <script src="/i18n.js"></script>
@@ -17,10 +18,10 @@
 <a class="skip-link" href="#content" data-i18n="common.skip">Skip to content</a>
 <header class="docs-bar">
 <button class="menu-button" type="button" aria-controls="docs-nav" aria-expanded="false" aria-label="Menu" data-i18n-aria-label="docs.common.menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-<a class="brand" href="/"><img class="icon-light" src="/assets/icon.png" alt=""><img class="icon-dark" src="/assets/icon-dark.png" alt="">Tably</a>
+<a class="brand" href="/"><img class="icon-light" src="/assets/icon.png" alt=""><img class="icon-dark" src="/assets/icon-dark.png" alt=""><span class="brand-name">Tably</span></a>
 <a class="docs-label" href="/docs" data-i18n="common.nav.docs">Docs</a>
-<label class="docs-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><span class="visually-hidden" data-i18n="docs.common.searchLabel">Search the docs</span><input type="search" id="docs-search" placeholder="Search the docs" data-i18n-placeholder="docs.common.searchLabel" aria-controls="docs-nav" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd></label>
-<a class="button small" href="https://apps.apple.com/app/id0" data-app-store data-i18n="common.nav.get">Get Tably</a>
+<search class="docs-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><label class="visually-hidden" for="docs-search" data-i18n="docs.common.searchLabel">Search the docs</label><input type="search" id="docs-search" placeholder="Search the docs" data-i18n-placeholder="docs.common.searchLabel" aria-controls="docs-nav" aria-keyshortcuts="/ Control+K Meta+K" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd></search>
+<a class="button small" href="https://apps.apple.com/app/id6826722117" data-app-store data-i18n="common.nav.get">Get Tably</a>
 </header>
 <div class="docs-layout">
 <nav id="docs-nav" class="docs-nav" aria-label="Documentation" data-i18n-aria-label="docs.common.navLabel">
@@ -78,7 +79,7 @@
 <li><a href="/docs/troubleshooting" data-i18n="docs.nav.troubleshooting">Troubleshooting</a><span class="nav-terms" hidden><span data-i18n="docs.troubleshooting.feed.title">The feed doesn't load</span><span data-i18n="docs.troubleshooting.signin.title">I can't sign in</span><span data-i18n="docs.troubleshooting.rate.title">I can't rate</span><span data-i18n="docs.troubleshooting.translate.title">Translate doesn't show up</span><span data-i18n="docs.troubleshooting.sync.title">My Library isn't syncing</span><span data-i18n="docs.troubleshooting.restore.title">Tably Pro doesn't show up on a new device</span><span data-i18n="docs.troubleshooting.tv.title">Apple TV can't find my iPhone</span><span data-i18n="docs.troubleshooting.update.title">Tably asks me to update</span><span data-i18n="docs.troubleshooting.contact.title">Still stuck?</span></span></li>
 </ul>
 </div>
-<p class="nav-empty" hidden data-i18n="docs.common.noResults">No pages match your search.</p>
+<p class="nav-empty" role="status"><span hidden data-i18n="docs.common.noResults">No pages match your search.</span></p>
 </nav>
 <div class="docs-backdrop" hidden></div>
 <main id="content" class="docs-main">
@@ -86,11 +87,11 @@
 <p class="crumb" data-i18n="docs.group.pro">Tably Pro</p>
 <h1 data-i18n="docs.nav.offline">Saved posts and offline</h1>
 <p class="lead" data-i18n="docs.offline.lead">Read TabNews on a plane or on the subway. Tably keeps what you open, and Tably Pro downloads the posts you save.</p>
-<section aria-labelledby="cache">
+<section>
 <h2 id="cache" data-i18n="docs.offline.cache.title">Free: what you've opened</h2>
 <p data-i18n="docs.offline.cache.1">The feed and every post you open stay on your device, so they open without a connection. Offline, the feed says when it was last updated. This copy is a cache, kept apart from your Library: clearing it never touches what you liked, read or rated.</p>
 </section>
-<section aria-labelledby="save">
+<section>
 <h2 id="save" data-i18n="docs.offline.save.title">Pro: saved posts</h2>
 <p data-i18n="docs.offline.save.1">Tap Save in a post, or touch and hold a row in a list. The post downloads with its comment tree and the images in its text, into a folder the system doesn't clean up.</p>
 <ul>
@@ -99,15 +100,15 @@
 <li data-i18n="docs.offline.save.4">Saved posts sync through iCloud and download on their own on your other devices.</li>
 </ul>
 </section>
-<section aria-labelledby="space">
+<section>
 <h2 id="space" data-i18n="docs.offline.space.title">Storage</h2>
 <p data-i18n="docs.offline.space.1">Settings shows how much space saved posts take, with Remove All Saved. Removing a post from Saved also deletes its files.</p>
 </section>
-<section aria-labelledby="images">
+<section>
 <h2 id="images" data-i18n="docs.offline.images.title">Images</h2>
 <p data-i18n="docs.offline.images.1">Images download from the sites where their authors host them, over HTTPS only.</p>
 </section>
-<section aria-labelledby="ends">
+<section>
 <h2 id="ends" data-i18n="docs.offline.ends.title">If Pro ends</h2>
 <p data-i18n="docs.offline.ends.1">Posts you already downloaded stay readable. Saving new ones asks for Pro.</p>
 </section>

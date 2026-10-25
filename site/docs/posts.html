@@ -7,6 +7,7 @@
 <meta name="description" data-i18n-content="docs.posts.lead" content="Posts open in Tably's own Markdown reader, built for what TabNews publishes: code, tables and long discussions.">
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="apple-itunes-app" content="app-id=6826722117">
 <link rel="icon" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/icon.png">
 <script src="/i18n.js"></script>
@@ -17,10 +18,10 @@
 <a class="skip-link" href="#content" data-i18n="common.skip">Skip to content</a>
 <header class="docs-bar">
 <button class="menu-button" type="button" aria-controls="docs-nav" aria-expanded="false" aria-label="Menu" data-i18n-aria-label="docs.common.menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-<a class="brand" href="/"><img class="icon-light" src="/assets/icon.png" alt=""><img class="icon-dark" src="/assets/icon-dark.png" alt="">Tably</a>
+<a class="brand" href="/"><img class="icon-light" src="/assets/icon.png" alt=""><img class="icon-dark" src="/assets/icon-dark.png" alt=""><span class="brand-name">Tably</span></a>
 <a class="docs-label" href="/docs" data-i18n="common.nav.docs">Docs</a>
-<label class="docs-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><span class="visually-hidden" data-i18n="docs.common.searchLabel">Search the docs</span><input type="search" id="docs-search" placeholder="Search the docs" data-i18n-placeholder="docs.common.searchLabel" aria-controls="docs-nav" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd></label>
-<a class="button small" href="https://apps.apple.com/app/id0" data-app-store data-i18n="common.nav.get">Get Tably</a>
+<search class="docs-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><label class="visually-hidden" for="docs-search" data-i18n="docs.common.searchLabel">Search the docs</label><input type="search" id="docs-search" placeholder="Search the docs" data-i18n-placeholder="docs.common.searchLabel" aria-controls="docs-nav" aria-keyshortcuts="/ Control+K Meta+K" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd></search>
+<a class="button small" href="https://apps.apple.com/app/id6826722117" data-app-store data-i18n="common.nav.get">Get Tably</a>
 </header>
 <div class="docs-layout">
 <nav id="docs-nav" class="docs-nav" aria-label="Documentation" data-i18n-aria-label="docs.common.navLabel">
@@ -78,7 +79,7 @@
 <li><a href="/docs/troubleshooting" data-i18n="docs.nav.troubleshooting">Troubleshooting</a><span class="nav-terms" hidden><span data-i18n="docs.troubleshooting.feed.title">The feed doesn't load</span><span data-i18n="docs.troubleshooting.signin.title">I can't sign in</span><span data-i18n="docs.troubleshooting.rate.title">I can't rate</span><span data-i18n="docs.troubleshooting.translate.title">Translate doesn't show up</span><span data-i18n="docs.troubleshooting.sync.title">My Library isn't syncing</span><span data-i18n="docs.troubleshooting.restore.title">Tably Pro doesn't show up on a new device</span><span data-i18n="docs.troubleshooting.tv.title">Apple TV can't find my iPhone</span><span data-i18n="docs.troubleshooting.update.title">Tably asks me to update</span><span data-i18n="docs.troubleshooting.contact.title">Still stuck?</span></span></li>
 </ul>
 </div>
-<p class="nav-empty" hidden data-i18n="docs.common.noResults">No pages match your search.</p>
+<p class="nav-empty" role="status"><span hidden data-i18n="docs.common.noResults">No pages match your search.</span></p>
 </nav>
 <div class="docs-backdrop" hidden></div>
 <main id="content" class="docs-main">
@@ -86,16 +87,16 @@
 <p class="crumb" data-i18n="docs.group.reading">Reading</p>
 <h1 data-i18n="docs.nav.posts">Posts and comments</h1>
 <p class="lead" data-i18n="docs.posts.lead">Posts open in Tably's own Markdown reader, built for what TabNews publishes: code, tables and long discussions.</p>
-<section aria-labelledby="reader">
+<section>
 <h2 id="reader" data-i18n="docs.posts.reader.title">The reader</h2>
 <p data-i18n="docs.posts.reader.1">Tably reads the same Markdown as the TabNews website: headings, lists, quotes, code with syntax highlighting, tables, task lists, footnotes, emoji shortcodes and images. Wide code and tables scroll sideways instead of wrapping.</p>
 <p data-i18n="docs.posts.reader.2">Text follows your text size, all the way to the largest accessibility sizes.</p>
 </section>
-<section aria-labelledby="header">
+<section>
 <h2 id="header" data-i18n="docs.posts.header.title">The post header</h2>
 <p data-i18n="docs.posts.header.1">The header shows the title, the author (tap to open the profile), the date, the tabcoins and the number of comments. Edited posts say so. When a post links to a source, its domain appears as a link.</p>
 </section>
-<section aria-labelledby="actions">
+<section>
 <h2 id="actions" data-i18n="docs.posts.actions.title">Actions</h2>
 <ul>
 <li data-i18n-html="docs.posts.actions.1"><b>Like</b>: the heart keeps the post in your Library. It's private and doesn't spend tabcoins.</li>
@@ -104,7 +105,7 @@
 <li data-i18n-html="docs.posts.actions.4"><b>More</b>: hide the post or block its author, or edit and delete it when it's yours.</li>
 </ul>
 </section>
-<section aria-labelledby="comments">
+<section>
 <h2 id="comments" data-i18n="docs.posts.comments.title">Comments</h2>
 <p data-i18n="docs.posts.comments.1">Comments load after the post, as a tree in the order TabNews gives them. The indentation stops at a limit, so deep conversations stay readable even on iPhone.</p>
 <ul>
@@ -113,11 +114,11 @@
 <li data-i18n="docs.posts.comments.4">Each comment has compact rating arrows next to its tabcoins.</li>
 </ul>
 </section>
-<section aria-labelledby="profiles">
+<section>
 <h2 id="profiles" data-i18n="docs.posts.profiles.title">Profiles</h2>
 <p data-i18n="docs.posts.profiles.1">A profile shows the person's bio, their tabcoins and tabcash, how long they've been a member, and their posts and comments.</p>
 </section>
-<section aria-labelledby="links">
+<section>
 <h2 id="links" data-i18n="docs.posts.links.title">Links to a comment</h2>
 <p data-i18n="docs.posts.links.1">A link to a single comment opens that comment, with a button to see the whole discussion.</p>
 </section>

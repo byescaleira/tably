@@ -7,6 +7,7 @@
 <meta name="description" data-i18n-content="docs.sources.lead" content="Follow blogs, newsletters and sites with RSS or Atom right beside TabNews. TabNews stays the main feed.">
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="apple-itunes-app" content="app-id=6826722117">
 <link rel="icon" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/icon.png">
 <script src="/i18n.js"></script>
@@ -17,10 +18,10 @@
 <a class="skip-link" href="#content" data-i18n="common.skip">Skip to content</a>
 <header class="docs-bar">
 <button class="menu-button" type="button" aria-controls="docs-nav" aria-expanded="false" aria-label="Menu" data-i18n-aria-label="docs.common.menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-<a class="brand" href="/"><img class="icon-light" src="/assets/icon.png" alt=""><img class="icon-dark" src="/assets/icon-dark.png" alt="">Tably</a>
+<a class="brand" href="/"><img class="icon-light" src="/assets/icon.png" alt=""><img class="icon-dark" src="/assets/icon-dark.png" alt=""><span class="brand-name">Tably</span></a>
 <a class="docs-label" href="/docs" data-i18n="common.nav.docs">Docs</a>
-<label class="docs-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><span class="visually-hidden" data-i18n="docs.common.searchLabel">Search the docs</span><input type="search" id="docs-search" placeholder="Search the docs" data-i18n-placeholder="docs.common.searchLabel" aria-controls="docs-nav" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd></label>
-<a class="button small" href="https://apps.apple.com/app/id0" data-app-store data-i18n="common.nav.get">Get Tably</a>
+<search class="docs-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><label class="visually-hidden" for="docs-search" data-i18n="docs.common.searchLabel">Search the docs</label><input type="search" id="docs-search" placeholder="Search the docs" data-i18n-placeholder="docs.common.searchLabel" aria-controls="docs-nav" aria-keyshortcuts="/ Control+K Meta+K" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd></search>
+<a class="button small" href="https://apps.apple.com/app/id6826722117" data-app-store data-i18n="common.nav.get">Get Tably</a>
 </header>
 <div class="docs-layout">
 <nav id="docs-nav" class="docs-nav" aria-label="Documentation" data-i18n-aria-label="docs.common.navLabel">
@@ -78,7 +79,7 @@
 <li><a href="/docs/troubleshooting" data-i18n="docs.nav.troubleshooting">Troubleshooting</a><span class="nav-terms" hidden><span data-i18n="docs.troubleshooting.feed.title">The feed doesn't load</span><span data-i18n="docs.troubleshooting.signin.title">I can't sign in</span><span data-i18n="docs.troubleshooting.rate.title">I can't rate</span><span data-i18n="docs.troubleshooting.translate.title">Translate doesn't show up</span><span data-i18n="docs.troubleshooting.sync.title">My Library isn't syncing</span><span data-i18n="docs.troubleshooting.restore.title">Tably Pro doesn't show up on a new device</span><span data-i18n="docs.troubleshooting.tv.title">Apple TV can't find my iPhone</span><span data-i18n="docs.troubleshooting.update.title">Tably asks me to update</span><span data-i18n="docs.troubleshooting.contact.title">Still stuck?</span></span></li>
 </ul>
 </div>
-<p class="nav-empty" hidden data-i18n="docs.common.noResults">No pages match your search.</p>
+<p class="nav-empty" role="status"><span hidden data-i18n="docs.common.noResults">No pages match your search.</span></p>
 </nav>
 <div class="docs-backdrop" hidden></div>
 <main id="content" class="docs-main">
@@ -86,12 +87,12 @@
 <p class="crumb" data-i18n="docs.group.yours">Your Tably</p>
 <h1 data-i18n="docs.nav.sources">Sources (RSS and Atom)</h1>
 <p class="lead" data-i18n="docs.sources.lead">Follow blogs, newsletters and sites with RSS or Atom right beside TabNews. TabNews stays the main feed.</p>
-<section aria-labelledby="open">
+<section>
 <h2 id="open" data-i18n="docs.sources.open.title">Where they are</h2>
 <p data-i18n="docs.sources.open.1">In the Feed tab, tap the title and choose Sources. The articles of all your sources appear together, newest first, with the name of the source, the time, the title and a two-line summary. Tably remembers your choice.</p>
 <p data-i18n="docs.sources.open.2">Home also shows the three newest articles in From Your Sources.</p>
 </section>
-<section aria-labelledby="add">
+<section>
 <h2 id="add" data-i18n="docs.sources.add.title">Adding a source</h2>
 <p data-i18n="docs.sources.add.1">Tap + in the toolbar, or Add Source when the list is empty:</p>
 <ul>
@@ -100,24 +101,24 @@
 <li data-i18n-html="docs.sources.add.4"><b>Import OPML</b>: bring the sources you follow in another RSS reader.</li>
 </ul>
 </section>
-<section aria-labelledby="read">
+<section>
 <h2 id="read" data-i18n="docs.sources.read.title">Reading an article</h2>
 <p data-i18n="docs.sources.read.1">Articles open in Tably's reader, with the same look as posts, and Open Website takes you to the original. When a feed shares only a summary, Tably shows the summary and the button.</p>
 </section>
-<section aria-labelledby="manage">
+<section>
 <h2 id="manage" data-i18n="docs.sources.manage.title">Managing sources</h2>
 <p data-i18n="docs.sources.manage.1">Manage Sources lists each source with its address and number of articles. Swipe or use the menu to remove one.</p>
 </section>
-<section aria-labelledby="limit">
+<section>
 <h2 id="limit" data-i18n="docs.sources.limit.title">How many</h2>
 <p data-i18n="docs.sources.limit.1">Tably includes 3 sources for free.</p>
 <div class="callout pro"><span class="callout-label">Tably Pro</span><p data-i18n="docs.sources.limit.2">Tably Pro has no limit and syncs your sources through iCloud. If Pro ends, every source you added keeps updating; adding one past the third asks for Pro again.</p></div>
 </section>
-<section aria-labelledby="suggestions">
+<section>
 <h2 id="suggestions" data-i18n="docs.sources.suggestions.title">Suggestions</h2>
 <p data-i18n="docs.sources.suggestions.1">The suggestions are public feeds such as the Swift.org Blog, The GitHub Blog, Apple Developer News, Hacker News, Tecnoblog, Canaltech, Diolinux and InfoQ Brasil. Tably has no partnership with any of them.</p>
 </section>
-<section aria-labelledby="tv">
+<section>
 <h2 id="tv" data-i18n="docs.sources.tv.title">On Apple TV</h2>
 <p data-i18n="docs.sources.tv.1">Apple TV reads sources and their articles but doesn't add or remove them. With Tably Pro, the sources you add on your other devices arrive through iCloud.</p>
 </section>

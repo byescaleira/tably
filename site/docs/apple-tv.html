@@ -7,6 +7,7 @@
 <meta name="description" data-i18n-content="docs.appleTv.lead" content="On Apple TV, Tably is for reading from the couch. Rating, commenting and publishing happen on iPhone, iPad and Mac.">
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="apple-itunes-app" content="app-id=6826722117">
 <link rel="icon" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/icon.png">
 <script src="/i18n.js"></script>
@@ -17,10 +18,10 @@
 <a class="skip-link" href="#content" data-i18n="common.skip">Skip to content</a>
 <header class="docs-bar">
 <button class="menu-button" type="button" aria-controls="docs-nav" aria-expanded="false" aria-label="Menu" data-i18n-aria-label="docs.common.menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-<a class="brand" href="/"><img class="icon-light" src="/assets/icon.png" alt=""><img class="icon-dark" src="/assets/icon-dark.png" alt="">Tably</a>
+<a class="brand" href="/"><img class="icon-light" src="/assets/icon.png" alt=""><img class="icon-dark" src="/assets/icon-dark.png" alt=""><span class="brand-name">Tably</span></a>
 <a class="docs-label" href="/docs" data-i18n="common.nav.docs">Docs</a>
-<label class="docs-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><span class="visually-hidden" data-i18n="docs.common.searchLabel">Search the docs</span><input type="search" id="docs-search" placeholder="Search the docs" data-i18n-placeholder="docs.common.searchLabel" aria-controls="docs-nav" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd></label>
-<a class="button small" href="https://apps.apple.com/app/id0" data-app-store data-i18n="common.nav.get">Get Tably</a>
+<search class="docs-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><label class="visually-hidden" for="docs-search" data-i18n="docs.common.searchLabel">Search the docs</label><input type="search" id="docs-search" placeholder="Search the docs" data-i18n-placeholder="docs.common.searchLabel" aria-controls="docs-nav" aria-keyshortcuts="/ Control+K Meta+K" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd></search>
+<a class="button small" href="https://apps.apple.com/app/id6826722117" data-app-store data-i18n="common.nav.get">Get Tably</a>
 </header>
 <div class="docs-layout">
 <nav id="docs-nav" class="docs-nav" aria-label="Documentation" data-i18n-aria-label="docs.common.navLabel">
@@ -78,7 +79,7 @@
 <li><a href="/docs/troubleshooting" data-i18n="docs.nav.troubleshooting">Troubleshooting</a><span class="nav-terms" hidden><span data-i18n="docs.troubleshooting.feed.title">The feed doesn't load</span><span data-i18n="docs.troubleshooting.signin.title">I can't sign in</span><span data-i18n="docs.troubleshooting.rate.title">I can't rate</span><span data-i18n="docs.troubleshooting.translate.title">Translate doesn't show up</span><span data-i18n="docs.troubleshooting.sync.title">My Library isn't syncing</span><span data-i18n="docs.troubleshooting.restore.title">Tably Pro doesn't show up on a new device</span><span data-i18n="docs.troubleshooting.tv.title">Apple TV can't find my iPhone</span><span data-i18n="docs.troubleshooting.update.title">Tably asks me to update</span><span data-i18n="docs.troubleshooting.contact.title">Still stuck?</span></span></li>
 </ul>
 </div>
-<p class="nav-empty" hidden data-i18n="docs.common.noResults">No pages match your search.</p>
+<p class="nav-empty" role="status"><span hidden data-i18n="docs.common.noResults">No pages match your search.</span></p>
 </nav>
 <div class="docs-backdrop" hidden></div>
 <main id="content" class="docs-main">
@@ -86,24 +87,24 @@
 <p class="crumb" data-i18n="docs.group.devices">Devices</p>
 <h1 data-i18n="docs.nav.appleTv">Apple TV</h1>
 <p class="lead" data-i18n="docs.appleTv.lead">On Apple TV, Tably is for reading from the couch. Rating, commenting and publishing happen on iPhone, iPad and Mac.</p>
-<section aria-labelledby="tabs">
+<section>
 <h2 id="tabs" data-i18n="docs.appleTv.tabs.title">What's there</h2>
 <p data-i18n="docs.appleTv.tabs.1">The same five tabs, Home, Feed, Library, Settings and Search, without the pencil. Like is in the post menu. The Feed has a Refresh button next to the order picker.</p>
 </section>
-<section aria-labelledby="reader">
+<section>
 <h2 id="reader" data-i18n="docs.appleTv.reader.title">Reading in two pages</h2>
 <p data-i18n="docs.appleTv.reader.1">Posts open like a book, with two pages side by side. Press left or right on the remote to turn the pages, and the indicator shows where you are, such as Pages 3–4 of 12. Text is never shrunk, so it reads well from across the room.</p>
 <p data-i18n="docs.appleTv.reader.2">Tably remembers the page you stopped on and opens there next time.</p>
 </section>
-<section aria-labelledby="comments">
+<section>
 <h2 id="comments" data-i18n="docs.appleTv.comments.title">Comments</h2>
 <p data-i18n="docs.appleTv.comments.1">On the last page, press select to open the comments, and Back to return to the same page.</p>
 </section>
-<section aria-labelledby="voiceover">
+<section>
 <h2 id="voiceover" data-i18n="docs.appleTv.voiceover.title">With VoiceOver</h2>
 <p data-i18n="docs.appleTv.voiceover.1">With VoiceOver on, the post shows as one continuous page, because turning pages depends on the remote.</p>
 </section>
-<section aria-labelledby="signin">
+<section>
 <h2 id="signin" data-i18n="docs.appleTv.signin.title">Signing in with iPhone</h2>
 <ol>
 <li data-i18n="docs.appleTv.signin.1">On Apple TV, open Settings and choose Sign In with iPhone.</li>
@@ -112,7 +113,7 @@
 </ol>
 <p data-i18n="docs.appleTv.signin.4">This needs an Apple TV 4K and your iPhone signed in to Tably, on the same network. Signing out on Apple TV keeps you signed in on iPhone. Creating an account and resetting the password happen on iPhone, iPad or Mac.</p>
 </section>
-<section aria-labelledby="sync">
+<section>
 <h2 id="sync" data-i18n="docs.appleTv.sync.title">Your Library on TV</h2>
 <div class="callout pro"><span class="callout-label">Tably Pro</span><p data-i18n="docs.appleTv.sync.1">With Tably Pro, your Library, sources, hidden posts and blocks arrive on Apple TV through iCloud.</p></div>
 </section>

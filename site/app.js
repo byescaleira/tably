@@ -46,12 +46,15 @@
       var player = window.lottie.loadAnimation({
         container: stage,
         renderer: "svg",
-        loop: !reduceMotion.matches,
+        // A few cycles, then it rests on the last frame; Reduce Motion shows only the last frame.
+        loop: reduceMotion.matches ? false : 2,
         autoplay: !reduceMotion.matches,
         animationData: data
       });
       if (reduceMotion.matches) {
         player.addEventListener("DOMLoaded", function () { player.goToAndStop(player.totalFrames - 1, true); });
+      } else {
+        player.addEventListener("complete", function () { player.goToAndStop(player.totalFrames - 1, true); });
       }
       players.set(stage, player);
     });

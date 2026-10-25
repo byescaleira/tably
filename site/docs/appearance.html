@@ -7,6 +7,7 @@
 <meta name="description" data-i18n-content="docs.appearance.lead" content="Make Tably yours in Settings › Appearance.">
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="apple-itunes-app" content="app-id=6826722117">
 <link rel="icon" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/icon.png">
 <script src="/i18n.js"></script>
@@ -17,10 +18,10 @@
 <a class="skip-link" href="#content" data-i18n="common.skip">Skip to content</a>
 <header class="docs-bar">
 <button class="menu-button" type="button" aria-controls="docs-nav" aria-expanded="false" aria-label="Menu" data-i18n-aria-label="docs.common.menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-<a class="brand" href="/"><img class="icon-light" src="/assets/icon.png" alt=""><img class="icon-dark" src="/assets/icon-dark.png" alt="">Tably</a>
+<a class="brand" href="/"><img class="icon-light" src="/assets/icon.png" alt=""><img class="icon-dark" src="/assets/icon-dark.png" alt=""><span class="brand-name">Tably</span></a>
 <a class="docs-label" href="/docs" data-i18n="common.nav.docs">Docs</a>
-<label class="docs-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><span class="visually-hidden" data-i18n="docs.common.searchLabel">Search the docs</span><input type="search" id="docs-search" placeholder="Search the docs" data-i18n-placeholder="docs.common.searchLabel" aria-controls="docs-nav" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd></label>
-<a class="button small" href="https://apps.apple.com/app/id0" data-app-store data-i18n="common.nav.get">Get Tably</a>
+<search class="docs-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><label class="visually-hidden" for="docs-search" data-i18n="docs.common.searchLabel">Search the docs</label><input type="search" id="docs-search" placeholder="Search the docs" data-i18n-placeholder="docs.common.searchLabel" aria-controls="docs-nav" aria-keyshortcuts="/ Control+K Meta+K" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd></search>
+<a class="button small" href="https://apps.apple.com/app/id6826722117" data-app-store data-i18n="common.nav.get">Get Tably</a>
 </header>
 <div class="docs-layout">
 <nav id="docs-nav" class="docs-nav" aria-label="Documentation" data-i18n-aria-label="docs.common.navLabel">
@@ -78,7 +79,7 @@
 <li><a href="/docs/troubleshooting" data-i18n="docs.nav.troubleshooting">Troubleshooting</a><span class="nav-terms" hidden><span data-i18n="docs.troubleshooting.feed.title">The feed doesn't load</span><span data-i18n="docs.troubleshooting.signin.title">I can't sign in</span><span data-i18n="docs.troubleshooting.rate.title">I can't rate</span><span data-i18n="docs.troubleshooting.translate.title">Translate doesn't show up</span><span data-i18n="docs.troubleshooting.sync.title">My Library isn't syncing</span><span data-i18n="docs.troubleshooting.restore.title">Tably Pro doesn't show up on a new device</span><span data-i18n="docs.troubleshooting.tv.title">Apple TV can't find my iPhone</span><span data-i18n="docs.troubleshooting.update.title">Tably asks me to update</span><span data-i18n="docs.troubleshooting.contact.title">Still stuck?</span></span></li>
 </ul>
 </div>
-<p class="nav-empty" hidden data-i18n="docs.common.noResults">No pages match your search.</p>
+<p class="nav-empty" role="status"><span hidden data-i18n="docs.common.noResults">No pages match your search.</span></p>
 </nav>
 <div class="docs-backdrop" hidden></div>
 <main id="content" class="docs-main">
@@ -86,15 +87,15 @@
 <p class="crumb" data-i18n="docs.group.pro">Tably Pro</p>
 <h1 data-i18n="docs.nav.appearance">Themes and icons</h1>
 <p class="lead" data-i18n="docs.appearance.lead">Make Tably yours in Settings › Appearance.</p>
-<section aria-labelledby="mode">
+<section>
 <h2 id="mode" data-i18n="docs.appearance.mode.title">Light, dark or automatic</h2>
 <p data-i18n="docs.appearance.mode.1">Tably follows the light and dark setting of your device, or keeps the look you pick: Automatic, Light or Dark.</p>
 </section>
-<section aria-labelledby="accent">
+<section>
 <h2 id="accent" data-i18n="docs.appearance.accent.title">Accent color</h2>
 <p data-i18n="docs.appearance.accent.1">The accent color appears on buttons, tabs, selections and charts. Pick one from Tably's retro palette, for free.</p>
 </section>
-<section aria-labelledby="pro">
+<section>
 <h2 id="pro" data-i18n="docs.appearance.pro.title">With Tably Pro</h2>
 <ul>
 <li data-i18n-html="docs.appearance.pro.1"><b>Pro accent colors</b>: Gold, Midnight, Forest and Wine.</li>
@@ -103,11 +104,11 @@
 </ul>
 <p data-i18n="docs.appearance.pro.4">If Pro ends, the icon and the reading theme go back to the standard ones.</p>
 </section>
-<section aria-labelledby="language">
+<section>
 <h2 id="language" data-i18n="docs.appearance.language.title">Language</h2>
 <p data-i18n="docs.appearance.language.1">Tably speaks 10 languages and follows your device. To pick another one, open Settings › Language. Tably changes right away; system texts such as the keyboard follow the next time the app opens.</p>
 </section>
-<section aria-labelledby="size">
+<section>
 <h2 id="size" data-i18n="docs.appearance.size.title">Text size</h2>
 <p data-i18n="docs.appearance.size.1">Every screen follows your text size, including the largest accessibility sizes.</p>
 </section>

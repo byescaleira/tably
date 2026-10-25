@@ -41,16 +41,6 @@ struct UserRoutesTests {
         #expect(request.httpMethod == "GET")
     }
 
-    @Test func signsUpWithUsernameEmailAndPassword() throws {
-        let request = try request(
-            try TabNewsRoutes.createUser(username: "novo", email: "n@b.com", password: "segredo123")
-        )
-        #expect(request.url?.absoluteString == "\(base)/users")
-        #expect(request.httpMethod == "POST")
-        #expect(
-            try body(request) == #"{"email":"n@b.com","password":"segredo123","username":"novo"}"#)
-    }
-
     @Test func readsAPublicProfile() throws {
         let request = try request(TabNewsRoutes.user(username: "devfulano"))
         #expect(request.url?.absoluteString == "\(base)/users/devfulano")

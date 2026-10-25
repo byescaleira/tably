@@ -1,7 +1,7 @@
 (function () {
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   var darkMode = window.matchMedia("(prefers-color-scheme: dark)");
-  var names = ["tint", "ink", "mustard", "orange", "rust", "olive", "teal", "denim", "plum", "brown", "cream"];
+  var names = ["tint", "sky", "ink", "paper", "mustard", "orange", "rust", "olive", "teal", "denim", "plum", "brown", "cream"];
   var cache = {};
   var players = new Map();
 
@@ -46,12 +46,15 @@
       var player = window.lottie.loadAnimation({
         container: stage,
         renderer: "svg",
-        loop: !reduceMotion.matches,
+        // A few cycles, then it rests on the last frame; Reduce Motion shows only the last frame.
+        loop: reduceMotion.matches ? false : 2,
         autoplay: !reduceMotion.matches,
         animationData: data
       });
       if (reduceMotion.matches) {
         player.addEventListener("DOMLoaded", function () { player.goToAndStop(player.totalFrames - 1, true); });
+      } else {
+        player.addEventListener("complete", function () { player.goToAndStop(player.totalFrames - 1, true); });
       }
       players.set(stage, player);
     });
@@ -100,10 +103,10 @@
     tabs.forEach(function (tab, index) {
       tab.addEventListener("click", function () { select(tab); });
       tab.addEventListener("keydown", function (event) {
-        var step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
-        if (!step) return;
+        var target = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: tabs.length - 1 }[event.key];
+        if (target === undefined) return;
         event.preventDefault();
-        var next = tabs[(index + step + tabs.length) % tabs.length];
+        var next = tabs[(target + tabs.length) % tabs.length];
         next.focus();
         select(next);
       });

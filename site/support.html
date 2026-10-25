@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-i18n="support.meta.title">Tably Support</title>
-<meta name="description" data-i18n-content="support.meta.description" content="Help with Tably: contact, iCloud sync and subscriptions.">
+<meta name="description" data-i18n-content="support.meta.description" content="Help with Tably: contact, sign-in, Tably Pro, sync and Apple TV.">
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/favicon.png">
@@ -13,44 +13,55 @@
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<nav class="nav">
+<a class="skip-link" href="#main" data-i18n="common.skip">Skip to content</a>
+<nav class="nav" aria-label="Main" data-i18n-aria-label="common.nav.label">
 <div class="page">
 <a class="brand" href="/"><img class="icon-light" src="/assets/icon.png" alt=""><img class="icon-dark" src="/assets/icon-dark.png" alt="">Tably</a>
 <div class="nav-links">
 <a class="optional" href="/#features" data-i18n="common.nav.features">Features</a>
 <a class="optional" href="/#pricing" data-i18n="common.nav.pricing">Pricing</a>
-<a href="/support" data-i18n="common.footer.support">Support</a>
+<a href="/docs" data-i18n="common.nav.docs">Docs</a>
+<a class="button small" href="https://apps.apple.com/app/id0" data-app-store data-i18n="common.nav.get">Get Tably</a>
 </div>
 </div>
 </nav>
-<main class="doc">
-
+<main class="doc" id="main">
 <article>
+<p class="notice footnote" data-i18n-html="common.legalNotice" hidden>This translation is provided for convenience. If it differs from the <a href="?locale=en-US">English version</a>, the English version prevails.</p>
 <h1 data-i18n="support.title">Support</h1>
-<p class="lead" data-i18n="support.lead">Questions, bugs or ideas? Write to us and include your device and Tably version (Settings › About Tably).</p>
+<p class="lead" data-i18n="support.lead">Questions, bugs or ideas? Write to us and include your device and Tably version, from Settings › About Tably.</p>
 <div class="card"><a href="mailto:support@byescaleira.com">support@byescaleira.com</a></div>
 
-<h2 data-i18n="support.sync.title">My data isn't syncing</h2>
-<p data-i18n="support.sync.text">Check that you are signed in to the same Apple Account with iCloud on in every device, and that iCloud is on for Tably.</p>
+<h2 id="docs" data-i18n="support.docs.title">Documentation</h2>
+<p data-i18n-html="support.docs.1">The <a href="/docs">Tably docs</a> explain every part of the app, from the feed to Tably Pro.</p>
 
-<h2 data-i18n="support.language.title">How do I change the language?</h2>
-<p data-i18n="support.language.text">Tably follows the language of your device. To pick another one, open Settings › Language in Tably.</p>
+<h2 id="signin" data-i18n="support.signin.title">I can't sign in</h2>
+<p data-i18n="support.signin.1">Use the same email and password as on tabnews.com.br. If your account isn't active yet, copy the link from the activation email and paste it in Tably.</p>
 
-<h2 data-i18n="support.cancel.title">How do I cancel Tably Pro?</h2>
-<p data-i18n="support.cancel.text">Open the subscriptions of your Apple Account in the Settings app and cancel Tably Pro there. Your data stays readable after the subscription ends.</p>
+<h2 id="restore" data-i18n="support.restore.title">How do I restore Tably Pro?</h2>
+<p data-i18n="support.restore.1">Open Settings › Tably Pro and tap Restore Purchases, signed in to the Apple Account you subscribed with.</p>
 
-<h2 data-i18n="support.restore.title">I bought something but don't see it</h2>
-<p data-i18n="support.restore.text">Check that you are signed in with the Apple Account that made the purchase, then open Tably again. Purchases are tied to that Apple Account.</p>
+<h2 id="cancel" data-i18n="support.cancel.title">How do I cancel Tably Pro?</h2>
+<p data-i18n="support.cancel.1">In Tably, go to Settings › Tably Pro › Manage Subscription, or open the subscriptions of your Apple Account in the Settings app. Nothing you saved disappears when Pro ends.</p>
 
-<p><a href="/privacy" data-i18n="common.privacyPolicy">Privacy Policy</a> · <a href="/terms" data-i18n="common.termsOfUse">Terms of Use</a></p>
+<h2 id="sync" data-i18n="support.sync.title">My Library isn't syncing</h2>
+<p data-i18n="support.sync.1">Sync needs Tably Pro. Check that every device uses the same Apple Account, with iCloud on.</p>
+
+<h2 id="tv" data-i18n="support.tv.title">Signing in on Apple TV</h2>
+<p data-i18n="support.tv.1">On an Apple TV 4K, open Settings › Sign In with iPhone and confirm on your iPhone, with Tably signed in on it and both on the same network.</p>
+
+<h2 id="delete" data-i18n="support.delete.title">How do I delete my TabNews account?</h2>
+<p data-i18n="support.delete.1">TabNews doesn't let apps delete accounts. In Settings, Delete Account opens an email to the TabNews team, who delete the account and its content.</p>
+
+<h2 id="report" data-i18n="support.report.title">Reporting content</h2>
+<p data-i18n="support.report.1">Tably is an independent app and doesn't moderate TabNews. Hide posts or block people from the More menu, and report abusive content to the TabNews team through tabnews.com.br.</p>
 </article>
-
 </main>
 <footer class="site">
 <div class="page">
-<span>© Rafael Escaleira</span>
+<span data-i18n="common.footer.copyright">© 2026 Rafael Escaleira. Tably is an independent app, not affiliated with TabNews.</span>
 <div class="footer-end">
-<span><a href="/support" data-i18n="common.footer.support">Support</a><a href="/privacy" data-i18n="common.footer.privacy">Privacy</a><a href="/terms" data-i18n="common.footer.terms">Terms</a></span>
+<span class="footer-links"><a href="/docs" data-i18n="common.nav.docs">Docs</a><a href="/support" data-i18n="common.footer.support">Support</a><a href="/privacy" data-i18n="common.footer.privacy">Privacy</a><a href="/terms" data-i18n="common.footer.terms">Terms</a></span>
 <details class="locale-picker">
 <summary><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3c-2.5 2.6-3.8 5.6-3.8 9s1.3 6.4 3.8 9"/></svg><span class="label" data-i18n="common.language">Language</span><span data-locale-name>English</span></summary>
 <ul>

@@ -1,7 +1,7 @@
 (function () {
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   var darkMode = window.matchMedia("(prefers-color-scheme: dark)");
-  var names = ["tint", "ink", "mustard", "orange", "rust", "olive", "teal", "denim", "plum", "brown", "cream"];
+  var names = ["tint", "sky", "ink", "paper", "mustard", "orange", "rust", "olive", "teal", "denim", "plum", "brown", "cream"];
   var cache = {};
   var players = new Map();
 
@@ -100,10 +100,10 @@
     tabs.forEach(function (tab, index) {
       tab.addEventListener("click", function () { select(tab); });
       tab.addEventListener("keydown", function (event) {
-        var step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
-        if (!step) return;
+        var target = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: tabs.length - 1 }[event.key];
+        if (target === undefined) return;
         event.preventDefault();
-        var next = tabs[(index + step + tabs.length) % tabs.length];
+        var next = tabs[(target + tabs.length) % tabs.length];
         next.focus();
         select(next);
       });

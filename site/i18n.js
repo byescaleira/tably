@@ -1,4 +1,7 @@
 (function () {
+  // The one place to set the App Store link: every a[data-app-store] gets it.
+  var appStore = "https://apps.apple.com/app/id0";
+
   var locales = {
     "en-US": { language: "en", name: "English", currency: "USD", rate: 1 },
     "pt-BR": { language: "pt-BR", name: "Português (Brasil)", currency: "BRL", rate: 5 },
@@ -109,7 +112,7 @@
       var value = dictionary[element.dataset.i18nHtml];
       if (typeof value === "string") element.innerHTML = value;
     });
-    ["content", "aria-label", "alt"].forEach(function (attribute) {
+    ["content", "aria-label", "alt", "placeholder"].forEach(function (attribute) {
       each("[data-i18n-" + attribute + "]", function (element) {
         var value = dictionary[element.getAttribute("data-i18n-" + attribute)];
         if (typeof value === "string") element.setAttribute(attribute, value);
@@ -194,13 +197,11 @@
   }
 
   function fit() {
-    each(".figures strong", function (element) { shrink(element, element); });
-    each(".budget-top", function (row) {
-      if (row.children.length === 2) shrink(row.children[1], row.children[0]);
-    });
+    each(".balance strong", function (element) { shrink(element, element); });
   }
 
   function link() {
+    each("a[data-app-store]", function (element) { element.setAttribute("href", appStore); });
     each("[data-locale-name]", function (element) { element.textContent = config.name; });
     each("[data-locale]", function (element) {
       if (element.dataset.locale === locale) element.setAttribute("aria-current", "true");

@@ -16,6 +16,7 @@
             @Bindable var model = model
             NavigationStack {
                 Form {
+                    if !model.canAddMore { ProShowcaseSection(.sources) }
                     AddressSection()
                     SuggestionsSection()
                     ImportSection(isImporting: $isImporting)

@@ -1,12 +1,15 @@
 import SwiftUI
 import TablyDesignSystem
+import TablyDomain
 
 struct MarkdownImage: View {
+    @Environment(\.savedImageFiles) private var savedImageFiles
     let source: String
     let alt: String
 
     var body: some View {
-        if let url = MarkdownText.imageURL(source) {
+        if let url = savedImageFiles[SavedImages.name(of: source)] ?? MarkdownText.imageURL(source)
+        {
             AsyncImage(url: url) { phase in
                 switch phase {
                 case .success(let image):

@@ -47,6 +47,7 @@ private struct SettingsSections<Top: View, Bottom: View>: View {
     let bottom: Bottom
 
     var body: some View {
+        ProSettingsSection()
         top
         Section {
             SettingsRow(
@@ -82,10 +83,7 @@ private struct SettingsSections<Top: View, Bottom: View>: View {
         } footer: {
             Text("Tably is an independent app and isn't affiliated with TabNews.")
         }
-        if flags?.isOn(.pro) == true {
-            ProPreviewSection()
-            VoicesSection()
-        }
+        VoicesSection()
         bottom
         DevelopmentRow()
     }
@@ -100,6 +98,7 @@ private struct DevelopmentRow: View {
                 Section {
                     SettingsRow("Developer", symbol: "hammer", color: RetroColor.coffee.color) {
                         SettingsPage("Developer") {
+                            StoreDeveloperSection()
                             FlagsSection()
                             WelcomeDebugSection()
                             MarkdownPreviewRow()
@@ -132,30 +131,7 @@ private struct VoicesSection: View {
     }
 }
 
-private struct ProPreviewSection: View {
-    @Environment(SettingsModel.self) private var settings
-
-    var body: some View {
-        @Bindable var settings = settings
-        Section {
-            Button {
-                settings.confirmTasteReset()
-            } label: {
-                IconRow(
-                    "Reset Taste Profile", symbol: "arrow.counterclockwise",
-                    color: RetroColor.plum.color)
-            }
-            .buttonStyle(.plain)
-        } header: {
-            Text("Tably Pro Preview")
-        } footer: {
-            Text("For You learns from what you like, read and rate on this device.")
-        }
-        .sheet(isPresented: $settings.isConfirmingTasteReset) { TasteResetGuide() }
-    }
-}
-
-private struct TasteResetGuide: View {
+struct TasteResetGuide: View {
     @Environment(SettingsModel.self) private var settings
 
     var body: some View {

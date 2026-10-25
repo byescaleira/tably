@@ -74,6 +74,7 @@ private struct SourcesArticlesSection: View {
         @Environment(SourcesModel.self) private var sources
         @Environment(\.open) private var open
         @Environment(\.navigationSection) private var section
+        @Environment(\.pro) private var pro
 
         var body: some ToolbarContent {
             if sources.showsManage {
@@ -86,8 +87,11 @@ private struct SourcesArticlesSection: View {
                 FixedToolbarSpacer(placement: .primaryAction)
             }
             ToolbarItem(placement: .primaryAction) {
-                Button(sources.addTitle, systemImage: "plus") { sources.add() }
-                    .tint(Color.primary)
+                Button(sources.addTitle, systemImage: "plus") {
+                    if sources.canAdd { sources.add() } else { pro.present() }
+                }
+                .accessibilityValue(sources.canAdd ? "" : pro.requirement)
+                .tint(Color.primary)
             }
         }
     }

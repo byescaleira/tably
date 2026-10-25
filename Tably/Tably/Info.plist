@@ -3,19 +3,19 @@
 <plist version="1.0">
 <dict>
 	<key>TablyAppStoreID</key>
-	<string></string>
+	<string>6826722117</string>
 	<key>TablyHelpURL</key>
-	<string></string>
+	<string>https://tably.byescaleira.com/docs</string>
 	<key>TablyPrivacyURL</key>
-	<string></string>
+	<string>https://tably.byescaleira.com/privacy</string>
 	<key>TablySupportEmail</key>
-	<string></string>
+	<string>support@byescaleira.com</string>
 	<key>TablyTermsURL</key>
-	<string></string>
+	<string>https://tably.byescaleira.com/terms</string>
 	<key>TablyWebBridgeURL</key>
 	<string></string>
 	<key>TablyWebsiteURL</key>
-	<string></string>
+	<string>https://tably.byescaleira.com</string>
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>

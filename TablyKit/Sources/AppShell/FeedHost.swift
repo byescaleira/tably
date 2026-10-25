@@ -1,6 +1,7 @@
 import FeatureCore
 import FeatureFeed
 import FeatureSources
+import FeatureStore
 import SwiftUI
 import TablyDesignSystem
 import TablyDomain
@@ -10,11 +11,14 @@ struct FeedHost: View {
     @Environment(LibraryState.self) private var library
     @Environment(SourceLibrary.self) private var sources
     @Environment(\.featureFlags) private var flags
+    @Environment(StoreModel.self) private var store
 
     var body: some View {
         ModelHost(FeedModel(repositories: session.repositories, library: library)) {
             ModelHost(
-                SourcesModel(library: sources, isPro: { [flags] in flags?.isOn(.pro) == true })
+                SourcesModel(
+                    library: sources, filters: library,
+                    isPro: { [store, flags] in ProGate.isPro(store: store, flags: flags) })
             ) {
                 FeedSwitch()
             }

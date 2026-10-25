@@ -19,6 +19,7 @@ public struct LibraryScreen: View {
                         LibraryScopeSection()
                     #endif
                     LibraryItemsSection()
+                    if library.shownScope == .saved { ProShowcaseSection(.library) }
                 }
                 .listStyle(.plain)
                 .readableWidth()
@@ -29,10 +30,15 @@ public struct LibraryScreen: View {
         #if !os(tvOS)
             .toolbar { LibraryToolbar() }
         #endif
-        .task(id: LibraryLoadKey(scope: library.shownScope, revision: library.revision)) {
+        .task(
+            id: LibraryLoadKey(
+                scope: library.shownScope, revision: library.revision,
+                saved: library.savedRevision)
+        ) {
             await library.load()
         }
         .sheet(isPresented: $library.isConfirmingClear) { ClearHistoryGuide() }
+        .sheet(isPresented: $library.isConfirmingRemoveSaved) { RemoveSavedGuide() }
         .onChange(of: library.requestedScope, initial: true) { library.applyRequestedScope() }
     }
 }
@@ -40,6 +46,7 @@ public struct LibraryScreen: View {
 private struct LibraryLoadKey: Hashable {
     let scope: LibraryModel.Scope
     let revision: Int
+    let saved: Int
 }
 
 private struct LibraryItemsSection: View {
@@ -96,6 +103,12 @@ private struct LibraryItemsSection: View {
                             library.confirmClear()
                         }
                     }
+                    if library.shownScope == .saved, !library.isEmpty {
+                        Divider()
+                        Button(library.removeSavedTitle, systemImage: "trash", role: .destructive) {
+                            library.confirmRemoveSaved()
+                        }
+                    }
                 } label: {
                     Label(
                         LibraryModel.title(of: library.shownScope),
@@ -131,14 +144,19 @@ private struct LibraryItemsSection: View {
 
 private struct LibraryEmptyState: View {
     @Environment(LibraryModel.self) private var library
+    @Environment(\.pro) private var pro
 
     var body: some View {
         VStack(spacing: .spaceL) {
             #if os(tvOS)
                 List { LibraryScopeSection() }.frame(maxHeight: .rowHeight * 2)
             #endif
-            EmptyStateView(title: library.emptyTitle, description: library.emptyMessage) {
-                PublicationRow(summary: library.example)
+            if library.shownScope == .saved, !pro.isPro {
+                List { ProShowcaseSection(.library) }
+            } else {
+                EmptyStateView(title: library.emptyTitle, description: library.emptyMessage) {
+                    PublicationRow(summary: library.example)
+                }
             }
         }
         .frame(maxWidth: .readableColumn)
@@ -158,6 +176,26 @@ private struct ClearHistoryGuide: View {
         ) {
             GuidePage(verbatim: library.clearGuideTitle, message: library.clearGuideMessage) {
                 TablyAnimationView(.posts)
+            }
+        }
+    }
+}
+
+private struct RemoveSavedGuide: View {
+    @Environment(LibraryModel.self) private var library
+
+    var body: some View {
+        GuideSheet(
+            index: 0, count: 1,
+            primary: GuideAction("Remove All") {
+                Task { await library.removeAllSaved() }
+            },
+            secondary: GuideAction("Cancel") { library.isConfirmingRemoveSaved = false }
+        ) {
+            GuidePage(
+                verbatim: library.removeSavedGuideTitle, message: library.removeSavedGuideMessage
+            ) {
+                TablyAnimationView(.offline)
             }
         }
     }

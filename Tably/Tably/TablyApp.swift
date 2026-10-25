@@ -1,6 +1,7 @@
 import AppShell
 import FeatureCore
 import FeatureSettings
+import FeatureStore
 import Observation
 import SwiftUI
 import TablyData
@@ -26,6 +27,7 @@ struct TablyApp: App {
             TablyRootView()
                 .environment(bootstrap)
                 .environment(bootstrap.update)
+                .environment(bootstrap.store)
                 .featureFlags(bootstrap.flags)
                 .tablySettings(settings)
         }
@@ -40,6 +42,7 @@ struct TablyApp: App {
             Settings {
                 TablySettingsWindow()
                     .environment(bootstrap.update)
+                    .environment(bootstrap.store)
                     .featureFlags(bootstrap.flags)
                     .tablySettings(settings)
             }
@@ -51,7 +54,9 @@ struct TablyApp: App {
 private final class TablyBootstrap {
     private(set) var database: TablyDatabase?
     private(set) var error: String?
+    @ObservationIgnored private var isStoreStarted = false
     let flags: FeatureFlags
+    let store = StoreModel()
     let update: AppUpdateModel
     let hold: UpdateHoldModel
 
@@ -66,24 +71,28 @@ private final class TablyBootstrap {
         hold = UpdateHoldModel(update: update)
     }
 
-    private var syncsLibrary: Bool {
+    private func syncsLibrary() async -> Bool {
         #if targetEnvironment(simulator)
             false
         #else
-            flags.isOn(.pro)
+            await ProRule.isPro(isEnforced: flags.isOn(.pro))
         #endif
     }
 
     func prepare() async {
         guard database == nil else { return }
         error = nil
+        if !isStoreStarted {
+            isStoreStarted = true
+            Task { [store] in await store.start() }
+        }
         if update.isRequired {
             await update.refresh(force: true)
         } else {
             Task { await update.refresh() }
         }
         do {
-            database = try await TablyServices.shared.database(syncsLibrary: syncsLibrary)
+            database = try await TablyServices.shared.database(syncsLibrary: await syncsLibrary())
             Task { await flags.refresh() }
             await hold.attach([])
         } catch {
@@ -100,7 +109,7 @@ private final class TablyBootstrap {
             if update.isRequired {
                 UpdateRequiredScreen()
             } else {
-                NavigationStack { SettingsScreen() }
+                NavigationStack { SettingsScreen() }.modifier(StandaloneProAccess())
             }
         }
     }

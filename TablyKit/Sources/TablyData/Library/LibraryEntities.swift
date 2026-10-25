@@ -113,3 +113,29 @@ final class SourceEntity {
         self.addedAt = addedAt
     }
 }
+
+@Model
+final class SavedEntity {
+    var key: String = ""
+    var payload: Data = Data()
+    var savedAt: Date = Date.distantPast
+
+    init(key: String, payload: Data, savedAt: Date) {
+        self.key = key
+        self.payload = payload
+        self.savedAt = savedAt
+    }
+}
+
+@Model
+final class MutedEntity {
+    var key: String = ""
+    var term: String = ""
+    var addedAt: Date = Date.distantPast
+
+    init(key: String, term: String, addedAt: Date) {
+        self.key = key
+        self.term = term
+        self.addedAt = addedAt
+    }
+}

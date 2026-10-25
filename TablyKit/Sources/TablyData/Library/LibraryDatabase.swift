@@ -7,7 +7,8 @@ actor LibraryDatabase: LibraryStore {
     static func open(inMemory: Bool, syncs: Bool = false) throws -> LibraryDatabase {
         let schema = Schema([
             ReadEntity.self, LikeEntity.self, VoteEntity.self, BalanceEntity.self, VoiceEntity.self,
-            HiddenEntity.self, BlockEntity.self, SourceEntity.self,
+            HiddenEntity.self, BlockEntity.self, SourceEntity.self, SavedEntity.self,
+            MutedEntity.self,
         ])
         if syncs, !inMemory {
             let cloud = ModelConfiguration(
@@ -185,7 +186,7 @@ actor LibraryDatabase: LibraryStore {
         return found.first
     }
 
-    private static func newestPerKey<Entity>(
+    static func newestPerKey<Entity>(
         _ entities: [Entity], key: KeyPath<Entity, String>
     ) -> [Entity] {
         var seen: Set<String> = []
@@ -198,11 +199,11 @@ actor LibraryDatabase: LibraryStore {
         }
     }
 
-    private static func encode(_ publication: Publication) -> Data? {
+    static func encode(_ publication: Publication) -> Data? {
         try? JSONEncoder().encode(publication)
     }
 
-    private static func decode(_ payload: Data) -> Publication? {
+    static func decode(_ payload: Data) -> Publication? {
         try? JSONDecoder().decode(Publication.self, from: payload)
     }
 }

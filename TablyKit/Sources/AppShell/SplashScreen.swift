@@ -64,8 +64,7 @@ public struct SplashScreen<Footer: View>: View {
                 .fontDesign(.rounded)
             VStack(spacing: .spaceS) {
                 if let progress {
-                    ProgressView(value: progress)
-                        .tint(appTint)
+                    ProgressBar(value: progress, color: appTint)
                         .frame(maxWidth: .ring * 2)
                 }
                 if let status {

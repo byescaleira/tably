@@ -1,4 +1,6 @@
-# Traduzir posts e comentários (etapa 6.6)
+# Traduzir posts e comentários (etapa 6.6) (histórico)
+
+Congelada em 29/10/2026; a verdade atual está em [`spdd/prompt/TBL-004-202610291903-[Codify]-feed-and-reading-posts-comments-translation.md`](../spdd/prompt/TBL-004-202610291903-[Codify]-feed-and-reading-posts-comments-translation.md).
 
 O TabNews escreve quase tudo em português e o Tably mira o mercado internacional, com o inglês como língua primária. A etapa 6.6 deixa ler um post ou comentário no idioma do app com o framework **Translation** da Apple, sem servidor e sem custo. As decisões estão em [decisions.md](decisions.md); o que falta fazer, em [backlog.md](backlog.md).
 

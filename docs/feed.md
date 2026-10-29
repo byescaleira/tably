@@ -1,4 +1,6 @@
-# Ler o TabNews (`FeatureFeed`, `FeatureContent`)
+# Ler o TabNews (`FeatureFeed`, `FeatureContent`) (histórico)
+
+Congelada em 29/10/2026; a verdade atual está em [`spdd/prompt/TBL-004-202610291903-[Codify]-feed-and-reading-posts-comments-translation.md`](../spdd/prompt/TBL-004-202610291903-[Codify]-feed-and-reading-posts-comments-translation.md).
 
 A fase 5 do [roadmap.md](roadmap.md): o feed com Relevantes e Recentes, a leitura do post com o leitor de [markdown.md](markdown.md), a árvore de comentários e o perfil público. Tudo usa só os repositórios da [data.md](data.md) e nada depende de conta; qualificar, comentar e publicar ficam para as fases 6 e 7. As decisões estão em [decisions.md](decisions.md) e as pendências em [backlog.md](backlog.md).
 

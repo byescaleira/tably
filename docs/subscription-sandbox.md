@@ -93,3 +93,5 @@ O testador pode ser o ID ou o e-mail da conta; `clear` aceita vários. `--dry-ru
 | `clear <testador>...` | `POST /v2/sandboxTestersClearPurchaseHistoryRequest` com `relationships.sandboxTesters` |
 | `renewal <testador> <taxa>` | `PATCH /v2/sandboxTesters/{id}` com `subscriptionRenewalRate`: `1h`, `30m`, `15m`, `5m`, `3m` (ou o valor `MONTHLY_RENEWAL_EVERY_...` da API) |
 | `interrupt <testador> on\|off` | `PATCH /v2/sandboxTesters/{id}` com `interruptPurchases` |
+
+Canvas da capacidade: [`spdd/prompt/TBL-013-202610291906-[Codify]-pro-subscription-and-paywall.md`](../spdd/prompt/TBL-013-202610291906-[Codify]-pro-subscription-and-paywall.md).

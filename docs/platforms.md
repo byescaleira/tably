@@ -1,4 +1,6 @@
-# Layout por plataforma
+# Layout por plataforma (histórico)
+
+Congelada em 29/10/2026; a verdade atual está em [`spdd/prompt/TBL-016-202610291904-[Codify]-platforms-and-shell-navigation-widgets-intents.md`](../spdd/prompt/TBL-016-202610291904-[Codify]-platforms-and-shell-navigation-widgets-intents.md).
 
 A fase 10 do [roadmap.md](roadmap.md). Cada plataforma ganha o desenho próprio:
 - iPad, Mac e Vision Pro leem em duas colunas;

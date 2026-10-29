@@ -1,4 +1,6 @@
-# Segurança da comunidade (fase 8)
+# Segurança da comunidade (fase 8) (histórico)
+
+Congelada em 29/10/2026; a verdade atual está em [`spdd/prompt/TBL-009-202610291908-[Codify]-safety-hide-block-terms.md`](../spdd/prompt/TBL-009-202610291908-[Codify]-safety-hide-block-terms.md).
 
 A fase 8 do [roadmap.md](roadmap.md) dá à pessoa controle sobre o que vê do TabNews: ocultar um post, bloquear uma pessoa e aceitar os termos antes de participar. Também corrige o Sobre, que ainda tem textos do template e falta o aviso de cliente não oficial. As decisões estão em [decisions.md](decisions.md).
 

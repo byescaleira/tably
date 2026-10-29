@@ -43,6 +43,18 @@ O TabNews não tem tags, e a API não tem busca. Então o app monta os temas no 
 - **Tema** (rota `.topic(Topic)`):
   - **Lista:** posts (`PublicationLink`) e artigos (`SourceArticleLink`) juntos, por peso e depois por data.
   - **Título e cabeçalho:** o título é o termo; o cabeçalho diz quantos itens e o período.
+- **Ícones dos temas (29/10/2026):** os temas conhecidos ganham um SF Symbol antes da palavra, na mesma cor e no mesmo tamanho dela, na nuvem e no cabeçalho da lista do tema. Um dicionário curado agrupa as chaves por categoria:
+  - IA (`sparkles`), aprendizado de máquina (`brain`);
+  - empresas (`building.2`), com a Apple em `apple.logo` (o único logotipo que os SF Symbols oferecem);
+  - git (`arrow.triangle.branch`);
+  - linguagens, código e open source (`chevron.left.forwardslash.chevron.right`), com o Swift em `swift`;
+  - web (`globe`);
+  - bancos de dados (`cylinder.split.1x2`);
+  - segurança (`lock.shield`);
+  - nuvem (`cloud`), containers (`shippingbox`), servidores (`server.rack`), Linux e terminal (`terminal`);
+  - mobile (`iphone`).
+
+  Um tema fora do dicionário fica sem ícone. Palavras ambíguas ficam de fora para não errar, como "meta" (que em português é objetivo) e "app" (que pode ser web ou celular). O ícone é decorativo: o VoiceOver continua lendo "IA, 23 posts".
 - **Apple TV:** lê a nuvem e o tema, com foco nos botões.
 - **VoiceOver:** cada termo é um botão "IA, 23 posts", na ordem da relevância. Existe também o rotor de cabeçalho.
 - **Reduzir movimento:** sem cascata na entrada da nuvem.
@@ -57,12 +69,14 @@ O TabNews não tem tags, e a API não tem busca. Então o app monta os temas no 
 - **`FeatureSearch`:**
   - `TrendingModel`: coleta, extrai, ordena e guarda por período durante a sessão, com atualização após 15 minutos;
   - `TopicModel` e as telas.
+- **`FeatureCore/Topics/TopicSymbol`:** o dicionário de chave para SF Symbol, que normaliza a chave (sem maiúsculas, acentos, espaços, hífens e pontos) antes de procurar.
 - **`Route.topic(Topic)`:** abre ao lado na coluna larga, como os posts.
 - **Coleta do TabNews:** usa `PublicationRepository.feed(FeedQuery)`, que já existe, sem rota nova.
 
 ## Testes
 
 - `TopicTests` (extração e ranking): stopwords, siglas, acentos, expressões só em palavra inteira, plural simples, pesos, corte de 2 itens, top 40, escala de tamanho.
+- `TopicSymbolTests`: categorias, normalização da chave, tema sem ícone e todos os símbolos existentes no sistema.
 - `TrendingTests` (estado e modelo):
   - coleta até o começo do período e o limite de páginas;
   - junta as Fontes;

@@ -29,6 +29,9 @@
     ],
     "circular-progress": [
       "/TablyDesignSystem/Components/ProgressBar\\.swift$"
+    ],
+    "display-font": [
+      "^TablyKit/Sources/"
     ]
   }
 }

@@ -32,6 +32,9 @@
     ],
     "display-font": [
       "^TablyKit/Sources/"
+    ],
+    "progress-bar": [
+      "/FeatureListen/PlayerScreen\\.swift$"
     ]
   }
 }

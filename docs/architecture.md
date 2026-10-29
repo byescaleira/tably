@@ -1,6 +1,6 @@
 # Arquitetura
 
-O Tably segue a arquitetura padrão dos apps do Rafael (skill `apple-sdd`, `references/architecture.md`): um projeto Xcode fino que abre o banco e entrega a janela ao pacote `TablyKit`, com um target por feature. As features não se importam; navegam pedindo uma `Route` ao `AppShell`. Models `@MainActor @Observable` chegam às telas pelo `Environment`.
+O Tably segue a arquitetura padrão dos apps do Rafael (skill `byescaleira-sdd`, `references/architecture.md`): um projeto Xcode fino que abre o banco e entrega a janela ao pacote `TablyKit`, com um target por feature. As features não se importam; navegam pedindo uma `Route` ao `AppShell`. Models `@MainActor @Observable` chegam às telas pelo `Environment`.
 
 ## Repositório
 
@@ -75,4 +75,4 @@ iOS, iPadOS, macOS, tvOS e visionOS 27 com o mesmo código (`SUPPORTED_PLATFORMS
 
 ## Receita: nova feature
 
-Siga `references/architecture.md › Receita: adicionar uma feature` da skill `apple-sdd`: domínio, dados, target `Feature<Nome>` com model e telas, `Package.swift`, `Route`/`AppSection`, flag se não estiver pronta, testes e `TestableReference` no scheme `TablyKitTests`, textos nos 10 idiomas, `docs/decisions.md`.
+Siga `references/architecture.md › Receita: adicionar uma feature` da skill `byescaleira-sdd`: domínio, dados, target `Feature<Nome>` com model e telas, `Package.swift`, `Route`/`AppSection`, flag se não estiver pronta, testes e `TestableReference` no scheme `TablyKitTests`, textos nos 10 idiomas, `docs/decisions.md`.

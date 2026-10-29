@@ -1,4 +1,6 @@
-# Painel e cinco abas (fase 7b)
+# Painel e cinco abas (fase 7b) (histórico)
+
+Congelada em 29/10/2026; a verdade atual está em [`spdd/prompt/TBL-007-202610291901-[Codify]-home-and-library-dashboard.md`](../spdd/prompt/TBL-007-202610291901-[Codify]-home-and-library-dashboard.md).
 
 A fase 7b do [roadmap.md](roadmap.md): o Início vira um painel pessoal, o feed ganha aba própria, e as abas passam a ser **Início · Feed · Publicar · Biblioteca · Você**, com Você em destaque e os Ajustes dentro dela. Em 24/10/2026, a pedido do usuário, as abas viraram **Início · Feed · Biblioteca · Ajustes · Busca**: Publicar saiu da barra para um botão nas barras do Início e do Feed, Você passou a se chamar Ajustes e a Busca entrou no papel de busca do sistema (seção "Abas"). O app passa a lembrar o que a pessoa leu, curtiu e qualificou, tudo no aparelho. Os extras Pro (perfil de gosto, iCloud e resumos) entram na última etapa, atrás de flag. Usa o feed da [feed.md](feed.md), a conta da [account.md](account.md) e a participação da [participate.md](participate.md). As decisões estão em [decisions.md](decisions.md); o que falta fazer, em [backlog.md](backlog.md).
 

@@ -1,4 +1,6 @@
-# Guias e primeira abertura
+# Guias e primeira abertura (histórico)
+
+Congelada em 29/10/2026; a verdade atual está em [`spdd/prompt/TBL-010-202610291859-[Codify]-onboarding-and-guides-first-launch.md`](../spdd/prompt/TBL-010-202610291859-[Codify]-onboarding-and-guides-first-launch.md).
 
 A fase 9 do [roadmap.md](roadmap.md): a abertura com carregamento real, o onboarding que explica o TabNews, os tabcoins e o tabcash para quem chega, os guias do Tably no hub de Ajustes, os estados vazios e de erro com Lottie e as dicas do TipKit. Segue `onboarding-and-guides.md` do apple-sdd. As decisões ficam em [decisions.md](decisions.md); o que sobrar, em [backlog.md](backlog.md).
 

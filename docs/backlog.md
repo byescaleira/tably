@@ -1,6 +1,6 @@
 # Backlog
 
-O que falta, por prioridade. Itens concluídos saem daqui; o motivo das decisões fica em [decisions.md](decisions.md).
+O que falta, por prioridade. Itens concluídos saem daqui; o motivo das decisões fica nos [ADRs](adr/README.md) (histórico em [decisions.md](decisions.md)).
 
 ## Antes de distribuir
 
@@ -88,3 +88,24 @@ O que falta, por prioridade. Itens concluídos saem daqui; o motivo das decisõe
 - **[P2] Curtir e ouvir artigos de fontes.** O leitor de artigos ainda não curte, não guarda progresso e não lê em voz; ligar à Biblioteca e ao Ouvir (Fontes).
 - **[P2] Atualização das fontes em segundo plano.** Hoje as fontes atualizam ao abrir o Feed ou o Início (a cada 15 minutos); a fase 12 pode buscar em segundo plano e avisar de artigos novos (Fontes).
 
+
+## Divergências dos canvases `[Codify]` (29/10/2026)
+
+Achadas na migração para o SPDD ([TBL-001](../spdd/README.md)); cada item está em "Known divergences" do canvas citado. Os de fonte arredondada, cópias do template e sistema mínimo saem na fase B; os de Ajustes, Developer, `LiteMode` e `Picker` segmentado, na fase C.
+
+- **[P1] Ponte do Tably na Web sem produto (TBL-017).** `bridge/`, a tela "Ponte" do admin, o vetor e `docs/web.md` sustentam um Tably na Web que não existe; decidir construir (com ADR e rótulo de privacidade) ou remover.
+- **[P1] Catálogo de flags do admin (TBL-015).** O admin só conhece `guides`; `translation`, `proGate` e `voices` não são controláveis pelo painel, e os documentos citam uma flag `web` que não existe.
+- **[P1] Widgets e App Intents (TBL-016).** Não existem: o produto `TablyWidgetKit` não tem consumidor, `TablyServices.pendingURL` nada preenche e o catálogo `TablyWidgets` do `.byescaleira-sdd.json` não existe (fase 12).
+- **[P2] `FeatureSettings` depende de `FeatureStore` (TBL-013).** Fere a regra 3 da constituição; mover o necessário para o `FeatureCore`.
+- **[P2] Pro: textos e Apple TV (TBL-013).** "Up to 3" literal no paywall em vez de `SourceLibrary.freeLimit`; "Included" lista "Listen to posts" com a flag `voices` desligada; "Manage Subscription", "Turn On Renewal" e "Update Payment Method" sem ação na Apple TV; `SubscriptionTests.monthlyUpgradesToAnnualRightAway` só afirma dentro de um `if let`.
+- **[P2] Tour da primeira abertura (TBL-010).** Diz "Search: Coming soon" e a aba mostra o Em alta.
+- **[P2] Fontes no Início (TBL-011).** "From Your Sources" não aplica os termos silenciados do lugar Fontes.
+- **[P2] Em alta (TBL-012).** `TrendingModel.examples` com palavras em português fora do catálogo.
+- **[P2] Lógica em views.** `GuidesHubScreen` sem model (TBL-010); `PublicationLink.canModerate` e `canLike` (TBL-004, TBL-009); `TopicWord` (TBL-012); `VoteButtons` (TBL-006); `PlayerLine` (TBL-008); `DeepLinks.handle` e atrasos da splash e da oferta (TBL-016).
+- **[P2] Models largos.** `ContentModel` (13 arquivos), `SessionModel` (sessão, conta, saldo, pareamento, publicação), `LibraryState` (histórico, segurança, filtros, navegação), `ListenPlayer` com `NowPlaying` (TBL-004, TBL-005, TBL-007, TBL-008).
+- **[P2] Ouvir (TBL-008).** O consentimento da voz própria só vale na sessão (decidir se fica registrado); só `pt-BR` e `en` têm voz.
+- **[P2] API (TBL-002).** 12 rotas sem chamador em `TabNewsRoutes`; `SessionStore.currentToken` muda estado dentro de um getter; mensagens do servidor em português sem tradução.
+- **[P2] Testes que faltam.** `KeychainCredentialStore`, `URLSessionTransport`, `TablyDatabase.open` (TBL-002); autossalvamento de 0,6 s e o limite de 18.000 (TBL-006); `SourcesModel`, `ManageSourcesModel`, `ArticleModel` (TBL-011); `TopicModel` (TBL-012); `ProAccess` e `ProGate` (TBL-013); Developer inteiro (TBL-014); fontes remotas do CloudKit (TBL-015); `DeepLinks` e `DeepLinkTests` no tvOS (TBL-016); `OPTIONS`, 405 e limite de 16 KiB da ponte (TBL-017).
+- **[P2] Salvos (TBL-007).** O `post.json` dos salvos não pede proteção de arquivo explícita (as imagens pedem); o gráfico de saldo usa Swift Charts direto, sem o `ByescaleiraCharts`.
+- **[P3] `clientIP` (TBL-015, TBL-017).** A ponte usa o primeiro `X-Forwarded-For` e o admin o último; conferir atrás do Caddy.
+- **[P3] Markdown (TBL-003).** Caso `.html` morto no `MarkdownBlockView`; Mermaid e TeX aparecem como código.

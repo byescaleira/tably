@@ -1,4 +1,6 @@
-# Em alta: nuvem de temas
+# Em alta: nuvem de temas (histórico)
+
+Congelada em 29/10/2026; a verdade atual está em [`spdd/prompt/TBL-012-202610291903-[Codify]-topics-and-search-trending.md`](../spdd/prompt/TBL-012-202610291903-[Codify]-topics-and-search-trending.md).
 
 Pedido do usuário em 24/10/2026: "um pool de palavras sobre os temas mais relevantes com tamanhos proporcionais à relevância".
 

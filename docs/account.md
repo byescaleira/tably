@@ -1,4 +1,6 @@
-# Conta do TabNews (`FeatureAccount`)
+# Conta do TabNews (`FeatureAccount`) (histórico)
+
+Congelada em 29/10/2026; a verdade atual está em [`spdd/prompt/TBL-005-202610291906-[Codify]-account-sign-in-and-profile.md`](../spdd/prompt/TBL-005-202610291906-[Codify]-account-sign-in-and-profile.md).
 
 A fase 6 do [roadmap.md](roadmap.md): entrar, criar conta, ativar, recuperar a senha, editar o perfil, sair e lidar com a sessão que expira, na aba **Você**. Usa o `AccountRepository` da [data.md](data.md) (fase 3), que já fala com as rotas de sessão, ativação e recuperação do TabNews ([research/tabnews-api.md](research/tabnews-api.md)). Qualificar, comentar e publicar ficam para a fase 7. As decisões estão em [decisions.md](decisions.md) e as pendências em [backlog.md](backlog.md).
 

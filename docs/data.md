@@ -1,4 +1,6 @@
-# Domínio e dados do TabNews
+# Domínio e dados do TabNews (histórico)
+
+Congelada em 29/10/2026; a verdade atual está em [`spdd/prompt/TBL-002-202610291856-[Codify]-api-and-data-tabnews-client-and-repositories.md`](../spdd/prompt/TBL-002-202610291856-[Codify]-api-and-data-tabnews-client-and-repositories.md).
 
 O que o app sabe sobre o TabNews: conteúdos, comentários, pessoas, a conta de quem está logado e os erros, já no formato do app. O `TablyDomain` define as entidades e os protocolos; o `TablyData` os implementa com o cliente da API ([api.md](api.md)), guarda o login no Keychain e um cache para ler sem internet. As decisões ficam em [decisions.md](decisions.md) e o plano geral em [roadmap.md](roadmap.md).
 

@@ -14,8 +14,7 @@
   "catalogs": [
     "Tably/Tably/Localizable.xcstrings",
     "Tably/Tably/InfoPlist.xcstrings",
-    "Tably/Tably/AppShortcuts.xcstrings",
-    "Tably/TablyWidgets/Localizable.xcstrings"
+    "Tably/Tably/AppShortcuts.xcstrings"
   ],
   "swiftlintConfig": ".swiftlint.yml",
   "swiftlintResolver": "scripts/install-swiftlint.sh",
@@ -32,6 +31,9 @@
     ],
     "display-font": [
       "^TablyKit/Sources/"
+    ],
+    "progress-bar": [
+      "/FeatureListen/PlayerScreen\\.swift$"
     ]
   }
 }

@@ -1,4 +1,6 @@
-# Ouvir (fase 7c)
+# Ouvir (fase 7c) (histórico)
+
+Congelada em 29/10/2026; a verdade atual está em [`spdd/prompt/TBL-008-202610291904-[Codify]-listen-on-device-voices.md`](../spdd/prompt/TBL-008-202610291904-[Codify]-listen-on-device-voices.md).
 
 A fase 7c do [roadmap.md](roadmap.md) faz o Tably ler o post e os comentários em voz alta, como um podcast. A voz é gerada no próprio aparelho pelo Pocket TTS, da Kyutai, que clona uma voz a partir de 5 a 20 segundos de áudio, sem treino. O Tably vem com uma voz padrão, a Tabby, um personagem original com a voz do Rafael (clonada com autorização dele), e quem usa pode criar a própria voz dentro do app, gravando ou escolhendo um arquivo de áudio. Tudo é de graça: nenhum serviço pago na nuvem. Tudo é Pro e fica atrás da flag remota `voices`. As decisões estão em [decisions.md](decisions.md); o que falta, em [backlog.md](backlog.md).
 

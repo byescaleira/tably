@@ -1,4 +1,6 @@
-# Cliente da API do TabNews
+# Cliente da API do TabNews (histórico)
+
+Congelada em 29/10/2026; a verdade atual está em [`spdd/prompt/TBL-002-202610291856-[Codify]-api-and-data-tabnews-client-and-repositories.md`](../spdd/prompt/TBL-002-202610291856-[Codify]-api-and-data-tabnews-client-and-repositories.md).
 
 O `TablyAPI` é o motor que fala com a API pública do TabNews: monta cada pedido, manda pela rede, entende a resposta e os erros. Ele não tem interface, não conhece SwiftData nem o domínio do app, e é a única peça que importa `URLSession`. O contrato que ele implementa está em [research/tabnews-api.md](research/tabnews-api.md) (código oficial no commit `11aa57b`); as decisões ficam em [decisions.md](decisions.md) e o plano geral em [roadmap.md](roadmap.md).
 

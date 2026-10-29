@@ -1,4 +1,6 @@
-# Fase 11: Tably Pro
+# Fase 11: Tably Pro (histórico)
+
+Congelada em 29/10/2026; a verdade atual está em [`spdd/prompt/TBL-013-202610291906-[Codify]-pro-subscription-and-paywall.md`](../spdd/prompt/TBL-013-202610291906-[Codify]-pro-subscription-and-paywall.md).
 
 O Tably é freemium (brief, 20/10/2026). Tudo o que o site do TabNews faz continua grátis no app: ler, qualificar, comentar, publicar, editar, o perfil, ocultar e bloquear, traduzir, as Fontes até 3, a nuvem Em alta, widgets e Atalhos. O Pro fica com o que só o app oferece. Esta fase troca a flag de prévia (`pro`, "Tably Pro Preview") por uma assinatura de verdade, seguindo `monetization.md` do byescaleira-sdd e o código do Cashly.
 

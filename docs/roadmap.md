@@ -1,10 +1,10 @@
 # Roadmap
 
-O plano do Tably em fases numeradas, a partir do [brief.md](brief.md). Cada fase termina com build das cinco plataformas sem warnings, lint e testes verdes, e um commit próprio (`Phase N.M: ...`). O contrato da API está em [research/tabnews-api.md](research/tabnews-api.md), as decisões em [decisions.md](decisions.md) e as pendências em [backlog.md](backlog.md).
+O plano do Tably em fases numeradas, a partir do [brief.md](brief.md). Cada fase termina com build das cinco plataformas sem warnings, lint e testes verdes, e um commit próprio (`Phase N.M: ...`). O contrato da API está em [research/tabnews-api.md](research/tabnews-api.md), as decisões em [adr/](adr/README.md) (histórico em [decisions.md](decisions.md)) e as pendências em [backlog.md](backlog.md). Desde 29/10/2026 cada mudança passa pelo SPDD ([spdd/README.md](../spdd/README.md)).
 
 ## Onde o app está
 
-- **Já faz:** iPhone, iPad, Mac, Apple TV e Vision Pro com o mesmo código, e a base do template apple-sdd: estrutura por feature, design system, Ajustes (Aparência, Idioma, Guias, Sobre), guias com Lottie, flags, deep links, dez idiomas, atualização obrigatória, catálogo da loja preparado, lint, scripts e CI.
+- **Já faz:** iPhone, iPad, Mac, Apple TV e Vision Pro com o mesmo código, e a base do template apple-sdd (hoje `byescaleira-sdd`): estrutura por feature, design system, Ajustes (Aparência, Idioma, Guias, Sobre), guias com Lottie, flags, deep links, dez idiomas, atualização obrigatória, catálogo da loja preparado, lint, scripts e CI.
 - **Já lê o TabNews (fase 5, 21/10/2026):** feed Relevantes e Recentes, post com o leitor de markdown próprio, comentários em árvore, perfil público e links do TabNews abrindo no app, com cache para ler sem rede. O exemplo `Item` do template saiu.
 - **Ainda não tem:** conta (entrar, publicar, qualificar) e o desenho próprio de iPad, Mac, Apple TV e Vision Pro.
 - **Restrição:** não há servidor do TabNews para teste. O contrato vem do código oficial (commit `11aa57b`), e os testes de rede usam respostas gravadas a partir dele.
@@ -34,6 +34,17 @@ O plano do Tably em fases numeradas, a partir do [brief.md](brief.md). Cada fase
 | 14 | **Lançamento:** site e suporte, textos da loja nos 10 idiomas, privacidade, capturas, TestFlight | `app-store-release.md` |
 
 Fases grandes viram etapas `N.1`, `N.2`, e o plano de cada uma é commitado antes da execução, na spec da área (`docs/feed.md`, `docs/account.md` e assim por diante).
+
+## Adequação ao byescaleira-workspace e ao byescaleira-kit (29/10/2026)
+
+Pedido do usuário: "terminei o workspace, pode adequar o projeto, junto com o byescaleira-kit spm". Análise: [TBL-001](../spdd/analysis/TBL-001-202610291841-[Analysis]-workspace-and-kit-adoption.md). Decisões do usuário: peças genéricas do Developer no kit, a 1.0 vai para a loja depois da adequação, Cashly fica para depois. Todas as fases aprovadas de uma vez ("pode gerar tudo").
+
+| Fase | ID | Entrega | Estado |
+| --- | --- | --- | --- |
+| A | TBL-001, TBL-002 a TBL-017 | **Processo SPDD:** `AGENTS.md`, constituição, ADRs, `.byescaleira-sdd.json`, plugin, specs congeladas e um canvas `[Codify]` por capacidade | feita em 29/10/2026 |
+| B | TBL-018 | **byescaleira-kit:** dependência do pacote `byescaleira`, cópias do template fora, Bricolage na ênfase, mínimo 26, `1.0.0` | |
+| C | TBL-019 | **Alinhamento ao playbook:** Developer completo com as peças do kit, `LiteMode`, `Picker` segmentados, Ajustes e o que a varredura achar | |
+| D | TBL-020 | **Loja:** capturas e keyart com a Bricolage | |
 
 ## O que fica com você
 

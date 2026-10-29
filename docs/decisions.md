@@ -1,5 +1,7 @@
 # Decisões
 
+Histórico congelado em 29/10/2026; decisões novas vão para [docs/adr/](adr/README.md).
+
 Registro das decisões que moldam o código, em ordem. Cada entrada diz o que foi decidido e por quê; o detalhe de implementação está no código e no histórico do git.
 
 ## 20/10/2026: criação do Tably

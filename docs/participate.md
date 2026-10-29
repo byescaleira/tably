@@ -1,4 +1,6 @@
-# Participar do TabNews (fase 7)
+# Participar do TabNews (fase 7) (histórico)
+
+Congelada em 29/10/2026; a verdade atual está em [`spdd/prompt/TBL-006-202610291857-[Codify]-participate-qualify-comment-publish.md`](../spdd/prompt/TBL-006-202610291857-[Codify]-participate-qualify-comment-publish.md).
 
 A fase 7 do [roadmap.md](roadmap.md): qualificar com TabCoins, comentar e responder, publicar, editar e excluir o que é seu, e ver o saldo de TabCoins e TabCash. Usa o `PublicationRepository` da [data.md](data.md) (votar, publicar, editar e excluir já existem desde a fase 3) e a conta da [account.md](account.md). As decisões estão em [decisions.md](decisions.md); o que falta fazer, em [backlog.md](backlog.md).
 

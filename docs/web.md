@@ -1,6 +1,6 @@
 # Site e Tably na Web
 
-O site público de `tably.byescaleira.com` (landing, privacidade, termos, suporte) e o Tably na Web em `/app`: uma versão **somente leitura** do app num computador, pareada com o iPhone por QR code. O iPhone monta um resumo, cifra para aquele navegador e envia por uma ponte mínima na VPS que guarda um pacote que não consegue abrir. Receita completa na skill `apple-sdd` (`launch-site-and-support.md` e `web-companion.md`); o painel que pausa a ponte e grava as flags está em `docs/admin.md`.
+O site público de `tably.byescaleira.com` (landing, privacidade, termos, suporte) e o Tably na Web em `/app`: uma versão **somente leitura** do app num computador, pareada com o iPhone por QR code. O iPhone monta um resumo, cifra para aquele navegador e envia por uma ponte mínima na VPS que guarda um pacote que não consegue abrir. Receita completa na skill `byescaleira-sdd` (`launch-site-and-support.md` e `web-companion.md`); o painel que pausa a ponte e grava as flags está em `docs/admin.md`.
 
 ## Onde está cada peça
 
@@ -108,3 +108,5 @@ A `apple-app-site-association` responde `200`, sem redirecionamento, enquanto ho
 ## Privacidade
 
 Com o recurso ligado, um resumo sai do aparelho cifrado de ponta a ponta para o navegador cujo QR o iPhone leu, fica até 24 horas na ponte e só abre naquele navegador. O rótulo da App Store continua "Dados não coletados".
+
+Canvas da capacidade: [`spdd/prompt/TBL-017-202610291907-[Codify]-web-companion-bridge.md`](../spdd/prompt/TBL-017-202610291907-[Codify]-web-companion-bridge.md).

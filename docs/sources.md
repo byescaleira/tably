@@ -1,4 +1,6 @@
-# Fontes
+# Fontes (histórico)
+
+Congelada em 29/10/2026; a verdade atual está em [`spdd/prompt/TBL-011-202610291901-[Codify]-sources-rss-and-atom.md`](../spdd/prompt/TBL-011-202610291901-[Codify]-sources-rss-and-atom.md).
 
 As outras fontes de informação do Tably: feeds RSS e Atom que a pessoa adiciona, separados do TabNews e complementares a ele. O TabNews continua sendo a parte principal; as fontes são a base de apoio. As decisões ficam em [decisions.md](decisions.md); o que sobrar, em [backlog.md](backlog.md).
 

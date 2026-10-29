@@ -110,17 +110,22 @@ private struct TopicWord: View {
         Button {
             open(.topic(model.reference(of: topic)), in: section)
         } label: {
-            Text(verbatim: topic.title)
-                .font(.system(size: baseSize * scale, weight: weight(scale), design: .rounded))
-                .foregroundStyle(color)
-                .lineLimit(1)
-                .minimumScaleFactor(0.5)
-                .padding(.vertical, .space2XS)
-                .frame(minWidth: .rowHeight, minHeight: .rowHeight)
-                .contentShape(.rect)
+            TopicLabel(
+                title: topic.title,
+                symbol: model.symbol(
+                    of: topic, isAccessibilitySize: dynamicTypeSize.isAccessibilitySize)
+            )
+            .font(.system(size: baseSize * scale, weight: weight(scale), design: .rounded))
+            .foregroundStyle(color)
+            .lineLimit(1)
+            .minimumScaleFactor(0.5)
+            .padding(.vertical, .space2XS)
+            .frame(minWidth: .rowHeight, minHeight: .rowHeight)
+            .contentShape(.rect)
         }
         .buttonStyle(.plain)
         .accessibilityLabel(model.label(of: topic))
+        .accessibilityInputLabels([topic.title])
         .disabled(model.isLoading)
         #if !os(tvOS)
             .contextMenu {
@@ -140,6 +145,26 @@ private struct TopicWord: View {
         case 3: .bold
         case 2: .semibold
         default: .regular
+        }
+    }
+}
+
+struct TopicLabel: View {
+    let title: String
+    let symbol: String?
+
+    var body: some View {
+        if let symbol {
+            Label {
+                Text(verbatim: title)
+            } icon: {
+                Image(systemName: symbol)
+                    .imageScale(.small)
+                    .accessibilityHidden(true)
+            }
+            .labelStyle(.titleAndIcon)
+        } else {
+            Text(verbatim: title)
         }
     }
 }

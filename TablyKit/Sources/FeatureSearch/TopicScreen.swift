@@ -25,7 +25,7 @@ public struct TopicScreen: View {
                             TopicItemRow(item: item)
                         }
                     } header: {
-                        Text(model.header).textCase(nil)
+                        TopicHeader()
                     }
                 }
                 .listStyle(.plain)
@@ -38,6 +38,15 @@ public struct TopicScreen: View {
         #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
         #endif
+    }
+}
+
+private struct TopicHeader: View {
+    @Environment(TopicModel.self) private var model
+
+    var body: some View {
+        TopicLabel(title: model.header, symbol: model.symbol)
+            .textCase(nil)
     }
 }
 

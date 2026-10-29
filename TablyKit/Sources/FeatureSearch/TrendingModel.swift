@@ -90,6 +90,10 @@ public final class TrendingModel {
         return arranged
     }
 
+    public func symbol(of topic: Topic, isAccessibilitySize: Bool) -> String? {
+        isAccessibilitySize ? nil : TopicSymbol.symbol(for: topic.key)
+    }
+
     public func rank(of topic: Topic) -> Int {
         let shown = isLoading ? examples : topics
         return shown.firstIndex(of: topic) ?? shown.count

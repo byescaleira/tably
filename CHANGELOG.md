@@ -13,6 +13,7 @@ Todas as mudanças relevantes do Tably. O formato segue o [Keep a Changelog](htt
 
 ### Changed
 
+- As legendas da mídia da loja usam a Bricolage Grotesque nos títulos e a SF Pro no subtítulo.
 - Na Apple TV, a ordem do Feed e os escopos do Perfil e da Biblioteca aparecem como pílulas, no lugar do seletor segmentado; o modo econômico é lido na raiz; o tour descreve o Em alta; o admin controla as quatro flags do app.
 - Design, componentes, guias, idioma e animação vêm do byescaleira-kit; as cópias do template saíram ([ADR 0011](docs/adr/0011-byescaleira-kit.md)).
 - Sistema mínimo 26 em iOS, macOS, tvOS e visionOS, com o que é do 27 atrás de `#available` ([ADR 0013](docs/adr/0013-os-26-minimum.md)); versão `1.0.0`.

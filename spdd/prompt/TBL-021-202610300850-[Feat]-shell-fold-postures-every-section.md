@@ -15,7 +15,7 @@ Definição de pronto:
 - **Given** o tamanho de acessibilidade (AX1 em diante) **When** a tela está dobrada **Then** cada seção fica numa coluna só, como hoje nas colunas (`FoldNavigationTests.accessibilitySizeNeverFolds`).
 - **Given** os Ajustes dobrados com "Appearance" aberta do outro lado **When** a lista aparece **Then** a linha "Appearance" tem o traço `.isSelected` e o fundo de linha na cor do app (kit 0.7.2; usuário em 30/10/2026: "mata esse 3 pontos do backlog").
 - **Given** a tela dobrada deitada **When** a página de cima rola **Then** o texto some na borda antes do vinco, sem passar sob ele (kit 0.7.2).
-- **Given** o Início carregado **When** a pessoa dobra, desdobra ou gira dobrado **Then** o `HomeModel` é o mesmo e a lista não recarrega: os models das seções ficam no `SectionModels`, acima da forma.
+- **Given** o Início carregado **When** a pessoa dobra, desdobra ou gira dobrado **Then** o `HomeModel` é o mesmo e a lista não recarrega: os models das seções ficam no `SectionModels`, acima da forma. Prova: roteiro manual no simulador do Duo, conferido pelo usuário em 30/10/2026 junto com a linha selecionada e o vinco ("pronto, pode soltar o kit 0.7.2").
 - **Given** a tela plana **When** a largura passa de 960 pt **Then** só Feed e Biblioteca abrem em colunas, como hoje; abaixo disso, pilha (`NavigationTests` atuais, com o `LayoutContext` plano no lugar da largura).
 
 ## Entities

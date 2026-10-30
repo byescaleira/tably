@@ -117,4 +117,3 @@ Achadas na migração para o SPDD ([TBL-001](../spdd/README.md)); cada item est�
 - **[P2] Pílulas do kit (TBL-019).** A pílula selecionada do `ChoicePills` se distingue só pela cor; pôr um segundo sinal no kit (símbolo ou peso). Conferir na Apple TV a altura das pílulas na Biblioteca vazia (`maxHeight: .rowHeight * 2`).
 - **[P3] Cabeçalhos do Developer (TBL-019).** As seções do kit usam `sectionTitle()` (Bricolage, preto) e as do Tably (Store) o cabeçalho cinza do sistema; alinhar quando o Developer ganhar a próxima mudança.
 - **[P2] Cabeçalho e arte da busca no App Store Connect (TBL-020).** As capturas de iPhone 6,9", 6,3" e iPad 13" foram trocadas pela API em 30/10/2026; o cabeçalho e a arte da busca não têm rota na API e vão pelo Claude in Chrome, se o App Store Connect pedir.
-- **[P2] Site com a SF arredondada (TBL-020).** `site/style.css` usa `ui-rounded`; trocar pela Bricolage nos títulos e SF Pro no corpo, e publicar com o seu ok.

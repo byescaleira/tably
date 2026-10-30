@@ -1,0 +1,44 @@
+# Tably
+
+> Tably brings TabNews (tabnews.com.br) to every Apple screen. Read the feed, rate with TabCoins, comment and publish in a native app for iPhone, iPad, Mac, Apple TV and Apple Vision Pro. Everything the TabNews website does is free.
+
+- Independent app: not made by or affiliated with TabNews. It talks only to the public TabNews API.
+- Free: Relevant, New and Old feeds, posts and comment threads, rating with TabCoins, comments, replies and publishing with a Markdown editor, editing and deleting your content and profile, hiding posts and blocking people, on-device translation, Trending topics and up to 3 RSS or Atom Sources.
+- Tably Pro (monthly or yearly, 7-day free trial): saved posts with comments and images for offline reading, muted words and topics, unlimited Sources, the Library in iCloud on all devices, exclusive app icons, accent colors and the Sepia, Paper and Night reading themes.
+- Apple TV only reads; signing in, rating, commenting and publishing happen on iPhone, iPad, Mac or Apple Vision Pro.
+- Languages: English, Portuguese, Spanish, German, French, Italian, Japanese, Korean, Chinese and Russian.
+- Privacy: Data Not Collected. No Tably account, no ads, no tracking; the TabNews session stays in the Keychain.
+- Made by Rafael Escaleira (byescaleira). Support: support@byescaleira.com.
+
+## Pages
+
+- [Home](https://tably.byescaleira.com/): what Tably does on each device, Free and Pro, and frequently asked questions
+- [Docs](https://tably.byescaleira.com/docs): how every part of the app works
+- [Support](https://tably.byescaleira.com/support): contact and common questions
+- [Privacy Policy](https://tably.byescaleira.com/privacy): every connection Tably makes and what each one receives
+- [Terms of Use](https://tably.byescaleira.com/terms): the terms, on top of Apple's standard EULA
+
+## Docs
+
+- [Feed](https://tably.byescaleira.com/docs/feed)
+- [Posts and comments](https://tably.byescaleira.com/docs/posts)
+- [TabCoins](https://tably.byescaleira.com/docs/tabcoins)
+- [Publishing](https://tably.byescaleira.com/docs/publishing)
+- [Account](https://tably.byescaleira.com/docs/account)
+- [Trending](https://tably.byescaleira.com/docs/trending)
+- [Sources](https://tably.byescaleira.com/docs/sources)
+- [Translation](https://tably.byescaleira.com/docs/translation)
+- [Library](https://tably.byescaleira.com/docs/library)
+- [Offline reading](https://tably.byescaleira.com/docs/offline)
+- [Filters](https://tably.byescaleira.com/docs/filters)
+- [Safety](https://tably.byescaleira.com/docs/safety)
+- [Appearance](https://tably.byescaleira.com/docs/appearance)
+- [Tably Pro](https://tably.byescaleira.com/docs/pro)
+- [Mac and iPad](https://tably.byescaleira.com/docs/mac-ipad)
+- [Apple TV](https://tably.byescaleira.com/docs/apple-tv)
+- [Privacy](https://tably.byescaleira.com/docs/privacy)
+- [Troubleshooting](https://tably.byescaleira.com/docs/troubleshooting)
+
+## Optional
+
+- [App Store](https://apps.apple.com/app/id6826722117): download Tably

@@ -10,9 +10,7 @@ struct ListenAccessory: ViewModifier {
         @Bindable var player = player
         content
             #if os(iOS)
-                .tabViewBottomAccessory(isEnabled: player.script != nil) {
-                    MiniPlayer()
-                }
+                .modifier(MiniPlayerAccessory(isEnabled: player.script != nil))
             #elseif os(macOS) || os(visionOS)
                 .tabViewSidebarBottomBar {
                     if player.script != nil {
@@ -26,3 +24,19 @@ struct ListenAccessory: ViewModifier {
             }
     }
 }
+
+#if os(iOS)
+    private struct MiniPlayerAccessory: ViewModifier {
+        let isEnabled: Bool
+
+        func body(content: Content) -> some View {
+            if #available(iOS 26.1, *) {
+                content.tabViewBottomAccessory(isEnabled: isEnabled) { MiniPlayer() }
+            } else {
+                content.tabViewBottomAccessory {
+                    if isEnabled { MiniPlayer() }
+                }
+            }
+        }
+    }
+#endif

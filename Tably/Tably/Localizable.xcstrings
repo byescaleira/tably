@@ -415,16 +415,16 @@
     },
     "%@: Free, %@; Pro, %@" : {
       "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@: Free, %2$@; Pro, %3$@"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@: Kostenlos, %@; Pro, %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: Free, %2$@; Pro, %3$@"
           }
         },
         "es" : {
@@ -841,24 +841,6 @@
     },
     "%lld days free, cancel anytime" : {
       "localizations" : {
-        "en" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld day free, cancel anytime"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld days free, cancel anytime"
-                }
-              }
-            }
-          }
-        },
         "de" : {
           "variations" : {
             "plural" : {
@@ -872,6 +854,24 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld Tage kostenlos, jederzeit kündbar"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld day free, cancel anytime"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld days free, cancel anytime"
                 }
               }
             }
@@ -976,12 +976,6 @@
         "ru" : {
           "variations" : {
             "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld день бесплатно, отмена в любое время"
-                }
-              },
               "few" : {
                 "stringUnit" : {
                   "state" : "translated",
@@ -992,6 +986,12 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld дней бесплатно, отмена в любое время"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld день бесплатно, отмена в любое время"
                 }
               },
               "other" : {
@@ -1785,24 +1785,6 @@
     },
     "%lld posts hidden by your filters" : {
       "localizations" : {
-        "en" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld post hidden by your filters"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld posts hidden by your filters"
-                }
-              }
-            }
-          }
-        },
         "de" : {
           "variations" : {
             "plural" : {
@@ -1816,6 +1798,24 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld Beiträge durch deine Filter ausgeblendet"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld post hidden by your filters"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld posts hidden by your filters"
                 }
               }
             }
@@ -1920,12 +1920,6 @@
         "ru" : {
           "variations" : {
             "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld публикация скрыта вашими фильтрами"
-                }
-              },
               "few" : {
                 "stringUnit" : {
                   "state" : "translated",
@@ -1936,6 +1930,12 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld публикаций скрыто вашими фильтрами"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld публикация скрыта вашими фильтрами"
                 }
               },
               "other" : {
@@ -5360,6 +5360,7 @@
       }
     },
     "Avocado" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -6172,6 +6173,7 @@
       }
     },
     "Burnt Orange" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -6346,6 +6348,7 @@
       }
     },
     "Caramel" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -6810,6 +6813,7 @@
       }
     },
     "Cherry" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -7566,6 +7570,7 @@
       }
     },
     "Coffee" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -7682,6 +7687,7 @@
       }
     },
     "Color" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -9016,6 +9022,7 @@
       }
     },
     "Couldn't complete" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -10756,6 +10763,7 @@
       }
     },
     "Current month" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -10814,6 +10822,7 @@
       }
     },
     "Custom" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -11568,6 +11577,7 @@
       }
     },
     "Denim" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -12960,6 +12970,7 @@
       }
     },
     "Dusty Rose" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -13424,6 +13435,7 @@
       }
     },
     "Eggplant" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -15936,6 +15948,7 @@
       }
     },
     "Graphite" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -18024,6 +18037,7 @@
       }
     },
     "Indigo" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -19300,6 +19314,7 @@
       }
     },
     "Lavender" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -21678,6 +21693,7 @@
       }
     },
     "Mint" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -21852,6 +21868,7 @@
       }
     },
     "Moss" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -21910,6 +21927,7 @@
       }
     },
     "Mustard" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -22664,6 +22682,7 @@
       }
     },
     "Next Year" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -24172,6 +24191,7 @@
       }
     },
     "Olive" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -26434,6 +26454,7 @@
       }
     },
     "Plum" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -27710,6 +27731,7 @@
       }
     },
     "Previous Year" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -32408,6 +32430,7 @@
       }
     },
     "Rust" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -32466,6 +32489,7 @@
       }
     },
     "Sage" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -32524,6 +32548,7 @@
       }
     },
     "Salmon" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -32582,6 +32607,7 @@
       }
     },
     "Sand" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -36592,6 +36618,7 @@
       }
     },
     "Sky" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -37520,6 +37547,7 @@
       }
     },
     "Step %lld of %lld" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -38274,6 +38302,7 @@
       }
     },
     "Sunflower" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -38680,6 +38709,7 @@
       }
     },
     "System" : {
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -40597,6 +40627,7 @@
       }
     },
     "Tangerine" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -41294,6 +41325,7 @@
       }
     },
     "Teal" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -41526,6 +41558,7 @@
       }
     },
     "Terracotta" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -43150,6 +43183,7 @@
       }
     },
     "This Month" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -45934,6 +45968,7 @@
       }
     },
     "Turquoise" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -46277,64 +46312,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "不限数量的来源"
-          }
-        }
-      }
-    },
-    "Unmute" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stummschaltung aufheben"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dejar de silenciar"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ne plus masquer"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Riattiva"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ミュート解除"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "뮤트 해제"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Deixar de silenciar"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Не скрывать"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "取消过滤"
           }
         }
       }

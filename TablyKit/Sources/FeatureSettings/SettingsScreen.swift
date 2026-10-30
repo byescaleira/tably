@@ -24,8 +24,7 @@ public struct SettingsScreen<Top: View, Bottom: View>: View {
                 AdaptiveList { SettingsSections(top: top, bottom: bottom) }
             #endif
         }
-        .fontDesign(.rounded)
-        .navigationTitle(title)
+        .emphasisTitle(title)
     }
 }
 

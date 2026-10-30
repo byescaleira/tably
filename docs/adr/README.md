@@ -30,4 +30,8 @@ Cada decisão que molda o Tably além de uma única mudança ganha um registro c
 | [0007](0007-translation-framework.md) | Tradução pelo framework Translation da Apple | Aceito |
 | [0008](0008-sign-up-on-tabnews-site.md) | Criar conta pelo site do TabNews | Aceito |
 | [0009](0009-sky-blue-identity.md) | Azul céu como cor do Tably | Aceito |
-| [0010](0010-audit-exceptions.md) | Exceções da auditoria | Aceito |
+| [0010](0010-audit-exceptions.md) | Exceções da auditoria | Substituído por 0014 |
+| [0011](0011-byescaleira-kit.md) | Design, componentes e idioma vêm do byescaleira-kit | Aceito |
+| [0012](0012-bricolage-emphasis-font.md) | Bricolage Grotesque na ênfase, SF Pro no corpo | Aceito |
+| [0013](0013-os-26-minimum.md) | Sistema mínimo 26 com o que é do 27 atrás de `#available` | Aceito |
+| [0014](0014-audit-exceptions-after-the-kit.md) | Exceções da auditoria depois do kit | Aceito |

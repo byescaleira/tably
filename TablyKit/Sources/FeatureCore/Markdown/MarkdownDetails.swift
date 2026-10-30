@@ -22,7 +22,6 @@ struct MarkdownDetails: View {
                         .accessibilityHidden(true)
                     title
                         .font(.rowTitle)
-                        .fontDesign(nil)
                         .foregroundStyle(Color.primary)
                         .multilineTextAlignment(.leading)
                 }

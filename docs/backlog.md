@@ -109,3 +109,5 @@ Achadas na migração para o SPDD ([TBL-001](../spdd/README.md)); cada item est�
 - **[P2] Salvos (TBL-007).** O `post.json` dos salvos não pede proteção de arquivo explícita (as imagens pedem); o gráfico de saldo usa Swift Charts direto, sem o `ByescaleiraCharts`.
 - **[P3] `clientIP` (TBL-015, TBL-017).** A ponte usa o primeiro `X-Forwarded-For` e o admin o último; conferir atrás do Caddy.
 - **[P3] Markdown (TBL-003).** Caso `.html` morto no `MarkdownBlockView`; Mermaid e TeX aparecem como código.
+- **[P2] Contraste do azul céu (TBL-018).** `#2477B8` dá 4,77:1 sobre branco e 4,27:1 sobre o cinza agrupado claro; onde o destaque vira texto sobre o fundo agrupado (palavra em destaque do Em alta), conferir no aparelho e, se precisar, escurecer o claro no kit.
+- **[P2] Caminhos do iOS 26 sem runtime (TBL-018).** Rodar a suíte e gravar uma voz num simulador 26 quando houver o runtime; no 26.0 o mini player pode deixar a cápsula vazia na barra das abas.

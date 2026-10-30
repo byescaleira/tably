@@ -89,7 +89,8 @@ public enum MarkdownSource {
             if isCode || isBlock { return .system(style, design: .monospaced) }
             let weight: Font.Weight = isBold || heading != nil ? headingWeight : .regular
             if isItalic { return .system(style, design: .default, weight: weight).italic() }
-            return .system(style, design: .rounded, weight: weight)
+            if style.isTitle { return .emphasis(style, weight: weight) }
+            return .system(style, weight: weight)
         }
 
         private var textStyle: Font.TextStyle {

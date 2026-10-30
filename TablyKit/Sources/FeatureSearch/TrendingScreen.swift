@@ -42,11 +42,10 @@ public struct TrendingScreen: View {
                 .background(.groupedBackground)
             }
         }
-        .fontDesign(.rounded)
         .refreshable { await model.refresh() }
         .refreshCommand { await model.refresh() }
         .task(id: model.period) { await model.start() }
-        .navigationTitle(model.title)
+        .emphasisTitle(model.title)
         #if !os(tvOS)
             .toolbar {
                 ToolbarItem(placement: .primaryAction) { PeriodMenu() }
@@ -115,7 +114,7 @@ private struct TopicWord: View {
                 symbol: model.symbol(
                     of: topic, isAccessibilitySize: dynamicTypeSize.isAccessibilitySize)
             )
-            .font(.system(size: baseSize * scale, weight: weight(scale), design: .rounded))
+            .font(.emphasis(fixed: baseSize * scale, weight: weight(scale)))
             .foregroundStyle(color)
             .lineLimit(1)
             .minimumScaleFactor(0.5)

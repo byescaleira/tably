@@ -33,12 +33,19 @@ import TablyDomain
                 guard let resampler = Resampler(from: format) else { throw TablyError.onFetch }
                 collected.reset()
                 let buffer = collected
-                try input.installAudioTap(onBus: 0, bufferSize: 2_048, format: format) {
-                    chunk, _ in
-                    let samples = resampler.convert(AVAudioPCMBuffer(copying: chunk))
+                let collect: @Sendable (AVAudioPCMBuffer) -> Void = { chunk in
+                    let samples = resampler.convert(chunk)
                     buffer.append(samples)
                     let value = VoiceAudio.level(of: samples)
                     Task { @MainActor in level(value) }
+                }
+                if #available(iOS 27, macOS 27, visionOS 27, *) {
+                    try input.installAudioTap(onBus: 0, bufferSize: 2_048, format: format) {
+                        chunk, _ in collect(AVAudioPCMBuffer(copying: chunk))
+                    }
+                } else {
+                    input.installTap(
+                        onBus: 0, bufferSize: 2_048, format: format, block: VoiceAudio.tap(collect))
                 }
                 engine.prepare()
                 try engine.start()
@@ -116,6 +123,12 @@ import TablyDomain
     }
 
     enum VoiceAudio {
+        nonisolated static func tap(
+            _ collect: @escaping @Sendable (AVAudioPCMBuffer) -> Void
+        ) -> AVAudioNodeTapBlock {
+            { chunk, _ in collect(chunk) }
+        }
+
         static func level(of samples: [Float]) -> Float {
             guard !samples.isEmpty else { return 0 }
             return (samples.reduce(0) { $0 + $1 * $1 } / Float(samples.count)).squareRoot()

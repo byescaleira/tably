@@ -14,7 +14,6 @@ import TablyMarkdown
             }
             .readableWidth()
             .background(.groupedBackground)
-            .fontDesign(.rounded)
             .navigationTitle("Markdown Preview")
             #if os(iOS)
                 .navigationBarTitleDisplayMode(.inline)

@@ -167,7 +167,7 @@ Targets e arquivos reais (dependências: `FeatureSearch` → `TablyDomain`, `Tab
 - **`TablyKit/Sources/TablyData/Cache`:** `CachedTopicCache.swift`, `CacheStore.swift` (tipo `topics`, limite 3).
 - **`TablyKit/Sources/FeatureCore`:** `Topics/TrendingState.swift` (`TrendingItem`, `TrendingSnapshot`, `TrendingState`), `Topics/TopicSymbol.swift`, `Navigation/Route.swift` (`.topic`), `Navigation/AppSection.swift` (`search`, papel `.prominent`), `Sources/SourceLibrary.swift` (os artigos).
 - **`TablyKit/Sources/FeatureSearch`:** `TrendingModel.swift`, `TrendingScreen.swift` (`TrendingScreen`, `PeriodMenu`, `TopicCloud`, `TopicWord`, `TopicLabel`), `TopicModel.swift`, `TopicScreen.swift`.
-- **`TablyKit/Sources/AppShell`:** `TrendingHost.swift`, `RouteScreen.swift` (`.topic`), `TablyWindow.swift` (`TrendingState`).
+- **`TablyKit/Sources/AppShell`:** `SectionScreen.swift` (`SectionModels` cria o `TrendingModel`, desde a TBL-021), `RouteScreen.swift` (`.topic`), `TablyWindow.swift` (`TrendingState`).
 - **`TablyKit/Sources/TablyDesignSystem/Layout`:** `FlowLayout.swift`.
 - **Testes:** `Tests/TablyDomainTests/TopicTests.swift`, `Tests/FeatureSearchTests/TrendingTests.swift`, `Tests/FeatureCoreTests/TopicSymbolTests.swift`; interface em `Tably/TablyUITests/TrendingTests.swift`.
 
@@ -182,7 +182,7 @@ Das folhas para cima. O código já existe; cada passo descreve o que o arquivo 
 5. **Símbolos (`TopicSymbol`):** normaliza a chave (sem caixa, acento, espaço, hífen e ponto; mantém `#` e `+`) e procura no dicionário de 15 categorias. Verificação: `TopicSymbolTests`.
 6. **Models (`TrendingModel`, `TopicModel`):** o primeiro guarda o período em `tably.trending.period`, aplica os silenciados do lugar Em alta, calcula escala (1 a 2,8; 1 a 1,6 em acessibilidade), camada de cor (5 primeiros), peso de fonte, ordem da nuvem, rótulo "<tema>, in N posts", textos de rodapé, vazio e falha, e silencia um tema; o segundo lista os itens do tema (posts e artigos, por peso e depois por data), esconde ocultos, bloqueados e silenciados, e monta o cabeçalho. Depende de: 4, 5. Verificação: `TrendingTests`.
 7. **Telas:** `TrendingScreen` (nuvem em `FlowLayout` centralizado, carregando com `.loading`, vazio, falha, rodapé, atualizar ao puxar e com ⌘R, menu "Period"), `TopicWord` (botão de no mínimo 44 pt, menu de contexto "Mute" fora da TV, rótulo e entrada de voz com o título), `TopicScreen` (lista de `PublicationLink` e `SourceArticleLink` com o cabeçalho), `TopicLabel` (símbolo decorativo antes da palavra). Depende de: 6. Verificação: `TrendingTests` (interface) e `scripts/build.sh Debug ios`.
-8. **Integração:** `TrendingHost` cria o `TrendingModel`; `RouteScreen` abre `.topic`; a aba Search usa o papel `.prominent`; `tably://search` abre a aba. Depende de: 7. Verificação: `DeepLinkTests` e `scripts/build.sh Debug ios`.
+8. **Integração:** `SectionModels` cria o `TrendingModel`; `RouteScreen` abre `.topic`; a aba Search usa o papel `.prominent`; `tably://search` abre a aba. Depende de: 7. Verificação: `DeepLinkTests` e `scripts/build.sh Debug ios`.
 9. **Textos:** chaves no `Localizable.xcstrings`, nos 10 idiomas `translated`. Verificação: `scripts/strings.sh`.
 
 ## Norms

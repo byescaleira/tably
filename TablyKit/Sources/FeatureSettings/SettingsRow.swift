@@ -20,7 +20,7 @@ public struct SettingsRow<Destination: View>: View {
     }
 
     public var body: some View {
-        DisclosureLink {
+        DisclosureLink(id: symbol) {
             destination
         } label: {
             IconRow(title, symbol: symbol, color: color, value: value)

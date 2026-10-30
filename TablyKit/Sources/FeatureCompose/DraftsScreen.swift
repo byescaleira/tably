@@ -19,8 +19,7 @@ public struct DraftsScreen: View {
             }
         }
         .background(.groupedBackground)
-        .fontDesign(.rounded)
-        .navigationTitle(model.screenTitle)
+        .emphasisTitle(model.screenTitle)
         .disabled(model.isDeleting)
         .task { await model.load() }
         .onChange(of: navigation.sheet == nil) { Task { await model.load() } }

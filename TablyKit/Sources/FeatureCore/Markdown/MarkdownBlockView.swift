@@ -52,7 +52,6 @@ private struct MarkdownHeading: View {
     var body: some View {
         Text(MarkdownText.attributed(content, style: style, bold: true, footnotes: footnotes))
             .font(font)
-            .fontDesign(nil)
             .foregroundStyle(level == 6 ? .secondary : .primary)
             .padding(.top, level <= 2 ? .spaceS : 0)
             .accessibilityAddTraits(.isHeader)
@@ -96,7 +95,6 @@ struct MarkdownParagraph: View {
         } else {
             Text(MarkdownText.attributed(content, footnotes: footnotes))
                 .font(.body)
-                .fontDesign(nil)
                 .fixedSize(horizontal: false, vertical: true)
                 .markdownSelectable()
         }

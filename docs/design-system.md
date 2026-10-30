@@ -1,17 +1,25 @@
 # Design system
 
-O `TablyDesignSystem` é o único lugar com valores visuais. As features usam só os tokens; número solto de espaçamento, raio, opacidade ou fonte nas features, no `AppShell` e no target do app é erro de lint (`design_token_*` em `.swiftlint.yml`). Os valores, componentes e regras completos estão na skill `byescaleira-sdd`, salvo onde esta tabela diz outra coisa (como a coluna de leitura da Apple TV) (`references/design-tokens.md`, `design-components.md`, `motion-and-lottie.md`, `adaptive-layout.md`).
+Desde 29/10/2026 o design system do Tably vem do pacote `byescaleira` (byescaleira-kit, [ADR 0011](adr/0011-byescaleira-kit.md)): tokens, paleta retrô, Bricolage Grotesque na ênfase, componentes, guias, estado vazio e animação tingida. O `TablyDesignSystem` reexporta `ByescaleiraDesign`, `ByescaleiraAccessibility` e `ByescaleiraPlatform`; o `FeatureCore` reexporta `ByescaleiraUI`; o `TablyDomain` reexporta `ByescaleiraFoundation`. As features usam só os tokens; número solto de espaçamento, raio, opacidade ou fonte nas features, no `AppShell` e no target do app é erro de lint (`design_token_*` em `.swiftlint.yml`). Os valores, componentes e regras completos estão no kit (`docs/components.md` e os canvases `KIT-*` dele) e na skill `byescaleira-sdd`, salvo onde esta página diz outra coisa.
 
-## Tokens
+Peça genérica nova ou correção numa peça do kit vai para o kit, num PR de lá, e não numa cópia aqui.
 
-| Grupo | Arquivo | Tokens |
+## Só do Tably
+
+| Grupo | Arquivo | O quê |
 | --- | --- | --- |
-| Espaçamento | `Tokens/Spacing.swift` | `.spaceHairline` 2, `.space2XS` 4, `.spaceXS` 6, `.spaceS` 8, `.spaceM` 12, `.spaceL` 16, `.spaceInset` 20, `.spaceXL` 24, `.space2XL` 32 |
-| Raio | `Tokens/Radius.swift` | `.radiusS` 8, `.radiusM` 16, `.radiusL` 22, `.radiusGroup` 26 |
-| Opacidade | `Tokens/Opacity.swift` | `.opacityHidden` 0,02, `.opacityFill` 0,12, `.opacityTint` 0,2, `.opacitySoft` 0,35, `.opacityStrong` 0,8 |
-| Tamanho | `Tokens/Size.swift` | `.badgeS` 28, `.badgeM` 36, `.badgeL` 44, `.badgeXL` 56, `.ring` 76, `.medallion` 112, `.barHeight` 10, `.chartHeight` 180, `.editorHeight` 220 e `.editorMaxHeight` 480 (alturas mínima e máxima do campo de texto do editor, que rola por dentro depois disso), `.rowHeight` 44, `.emptyAnimationWidth` 260, `.readableColumn` 560 (1100 na Apple TV, decisão de 21/10/2026 em `decisions.md`), `.inspectorMin` 320, `.inspectorIdeal` 400, `.inspectorMax` 480 |
-| Ícone | `Tokens/IconSize.swift` | `.icon(.xs/.s/.m/.l/.xl/.hero, weight:)` |
-| Tipografia | `Tokens/Typography.swift` | `.amountHero`, `.amountTitle`, `.amountRow`, `.amountInput`, `.chipLabel`, `.rowTitle`, `.buttonLabel`, `.titleLarge`, `.titleMedium`, `.rowDetail` |
+| Cor | `TablyDesignSystem/Tokens/TablyTokens.swift` | `Color.tablySky` (`#2477B8` no claro, `#5AB0EA` no escuro), a cor do Tably ([ADR 0009](adr/0009-sky-blue-identity.md)); o `RetroColor.sky` do kit tem o mesmo valor |
+| Cor | `TablyDesignSystem/Styles/Color+Reading.swift` | Cores dos temas de leitura Sépia, Papel e Noite (Pro) |
+| Tamanho | `TablyDesignSystem/Tokens/TablyTokens.swift` | `.playControl` 72, `.chartHeight` 180, `.editorHeight` 220, `.editorMaxHeight` 480, `.topicBase` 17 (palavra da nuvem do Em alta), `.paywallColumn` 72, `.iconChoice` 60, `.emptyAnimationWidth` 260, `.listColumn` 380, `.groupedColumn` 320 (560 na Apple TV) |
+| Tipografia | `TablyDesignSystem/Tokens/TablyTokens.swift` | `.sectionAction` (subheadline semibold) |
+| Tipografia | `TablyDesignSystem/Styles/Font+Title.swift` | `Font.TextStyle.isTitle`: no markdown, títulos de `.largeTitle` a `.title3` vão na Bricolage e o resto na SF Pro |
+| Componente | `TablyDesignSystem/Components/Confetti.swift` | Confete da qualificação |
+| Animação | `FeatureCore/Components/TablyAnimation.swift` | `TablyAnimationView`, os nomes das animações do Tably sobre o `PaletteAnimationView` do kit |
+
+## Fonte
+
+- **Ênfase em Bricolage Grotesque, corpo em SF Pro** ([ADR 0012](adr/0012-bricolage-emphasis-font.md)). Títulos grandes das telas por `emphasisTitle(_:)`, títulos de seção por `sectionTitle()`, botões principais por `primaryButton()`, a nuvem do Em alta por `.emphasis(fixed:weight:)` e os títulos do markdown por `.emphasis(_:weight:)`. A fonte é registrada uma vez, na abertura, por `TablyAppearance.install()`.
+- **Exceções:** a aba Feed mantém `navigationTitle`, porque o título abre o menu de troca entre TabNews e Fontes (`toolbarTitleMenu`); a prévia de markdown do Desenvolvedor também. Código e sintaxe de markdown usam fonte monoespaçada ([ADR 0014](adr/0014-audit-exceptions-after-the-kit.md)).
 
 ## Exceções às receitas
 

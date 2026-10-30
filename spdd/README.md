@@ -3,7 +3,7 @@
 Análises, canvases e revisões deste projeto no método SPDD (open-spdd). Processo: skill `sdd`, `references/process.md`.
 
 - **Código do projeto:** `TBL`
-- **Próxima sequência:** `TBL-018`
+- **Próxima sequência:** `TBL-019`
 
 | ID | Canvas | Estado | Branch | PR |
 | --- | --- | --- | --- | --- |
@@ -24,3 +24,4 @@ Análises, canvases e revisões deste projeto no método SPDD (open-spdd). Proce
 | `TBL-015` | [Atualização obrigatória, flags remotas e painel de admin (como está hoje)](<prompt/TBL-015-202610291901-[Codify]-force-update-and-feature-flags.md>) | entregue | `feature/workspace-adoption` | [#15](https://github.com/byescaleira/tably/pull/15) |
 | `TBL-016` | [Plataformas, casca do app e navegação (como está hoje)](<prompt/TBL-016-202610291904-[Codify]-platforms-and-shell-navigation-widgets-intents.md>) | entregue | `feature/workspace-adoption` | [#15](https://github.com/byescaleira/tably/pull/15) |
 | `TBL-017` | [Ponte do Tably na Web (como está hoje)](<prompt/TBL-017-202610291907-[Codify]-web-companion-bridge.md>) | entregue | `feature/workspace-adoption` | [#15](https://github.com/byescaleira/tably/pull/15) |
+| `TBL-018` | [Tably no byescaleira-kit, com a Bricolage e o mínimo 26](<prompt/TBL-018-202610292000-[Refactor]-design-kit-adoption-bricolage-os26.md>) | em andamento | `feature/kit-adoption` | |

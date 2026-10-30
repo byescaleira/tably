@@ -25,8 +25,7 @@ public struct ArticleScreen: View {
         }
         .readableWidth()
         .readingSurface()
-        .fontDesign(.rounded)
-        .navigationTitle(model.sourceTitle)
+        .emphasisTitle(model.sourceTitle)
         #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
         #endif

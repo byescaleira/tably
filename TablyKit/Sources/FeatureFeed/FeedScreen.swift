@@ -31,7 +31,6 @@ public struct FeedScreen: View {
                 .readableWidth()
             }
         }
-        .fontDesign(.rounded)
         .refreshable { await feed.load() }
         .refreshCommand { await feed.load() }
         .task(id: FeedLoadKey(order: feed.order, generation: session.generation)) {

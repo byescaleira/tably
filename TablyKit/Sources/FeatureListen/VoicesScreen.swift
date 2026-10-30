@@ -21,8 +21,7 @@ public struct VoicesScreen: View {
                 ForEach(voices.shelves) { VoicesShelf(shelf: $0) }
             }
         }
-        .fontDesign(.rounded)
-        .navigationTitle(voices.title)
+        .emphasisTitle(voices.title)
         #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
         #endif

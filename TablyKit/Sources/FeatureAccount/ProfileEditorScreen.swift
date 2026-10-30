@@ -68,9 +68,8 @@ public struct ProfileEditorScreen: View {
         }
         .disabled(model.isBusy)
         .formStyle(.grouped)
-        .fontDesign(.rounded)
         .readableWidth()
-        .navigationTitle(model.title)
+        .emphasisTitle(model.title)
         #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
         #endif
@@ -156,7 +155,6 @@ private struct EmailConfirmationScreen: View {
         }
         .disabled(model.isBusy)
         .formStyle(.grouped)
-        .fontDesign(.rounded)
         .readableWidth()
         #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)

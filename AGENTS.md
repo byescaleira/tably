@@ -15,6 +15,7 @@ Cliente nativo do TabNews (`tabnews.com.br`) para iPhone, iPad, Mac, Apple TV e 
 - **Simulador:** só pelo sim-monitor ou por `scripts/simulator.sh acquire/release <udid>`, no máximo dois ligados na máquina; verificação visual no iPhone físico quando houver.
 - **Cache de build:** `~/Library/Developer/TablyBuild`, ou `TABLY_BUILD_ROOT` próprio por agente em paralelo; um build pesado por vez.
 - **GitHub:** o `~/.netrc` desta máquina é de outra conta; use `git -c url."https://byescaleira@github.com/".insteadOf="https://github.com/" fetch|push` e não mexa no arquivo.
+- **byescaleira-kit:** design, componentes, guias, idioma e animação vêm do pacote privado `byescaleira` ([ADR 0011](docs/adr/0011-byescaleira-kit.md)); os scripts carregam `scripts/kit-access.sh` para baixá-lo pela conta `byescaleira` do `gh`. Peça genérica nova vai para o kit, num PR de lá.
 
 ## Fluxo de trabalho (SPDD)
 
@@ -39,6 +40,8 @@ O repositório segue o SPDD (Structured-Prompt-Driven Development, do [open-spdd
 
 | Comando | Para quê |
 | --- | --- |
+| `scripts/verify.sh --quick [ios\|macos\|tvos\|visionos]` | Durante o trabalho: build da plataforma (iOS por padrão) e os testes dos alvos afetados |
+| `scripts/verify.sh --full` | Uma vez, antes do merge da fase: lint, build das quatro plataformas, suíte inteira, ponte, site, admin e auditoria |
 | `scripts/format.sh` | Formata o Swift (`--check` só confere) |
 | `scripts/lint.sh` | Formatação e SwiftLint estrito (`.swiftlint.yml`) |
 | `scripts/build.sh Debug [ios\|macos\|tvos\|visionos]` | Build das plataformas, ou de uma |
@@ -54,7 +57,7 @@ O repositório segue o SPDD (Structured-Prompt-Driven Development, do [open-spdd
 | `node scripts/site-server.mjs` | Site e ponte em `http://127.0.0.1:4173` |
 | `python3 scripts/site-i18n.py extract\|check` | Textos do site nos 10 idiomas |
 
-Durante o trabalho e antes de cada commit, o build da plataforma afetada e `scripts/test.sh --affected`; uma vez antes do merge da fase, o build das plataformas, `scripts/lint.sh` e a suíte inteira (`scripts/store-test.sh` e `scripts/ui-test.sh` quando a mudança tocar compras ou fluxos de interface). Nunca diga que verificou o que não verificou.
+Durante o trabalho e antes de cada commit, `scripts/verify.sh --quick`; uma vez antes do merge da fase, `scripts/verify.sh --full` (`scripts/store-test.sh` e `scripts/ui-test.sh` quando a mudança tocar compras ou fluxos de interface). Nunca diga que verificou o que não verificou.
 
 ## Estrutura
 

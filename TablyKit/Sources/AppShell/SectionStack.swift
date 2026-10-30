@@ -93,6 +93,5 @@ private struct ReadingPlaceholder: View {
         ) {
             EmptyView()
         }
-        .fontDesign(.rounded)
     }
 }

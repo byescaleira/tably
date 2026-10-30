@@ -26,13 +26,26 @@ final class NowPlaying {
         register(center.previousTrackCommand, actions.previous)
         #if os(iOS) || os(visionOS) || os(tvOS)
             let notifications = NotificationCenter.default
-            observers.append(
-                notifications.addObserver(
-                    forName: AVAudioSession.didBecomeInactiveNotification, object: nil,
-                    queue: .main
-                ) { _ in
-                    MainActor.assumeIsolated { actions.pause() }
-                })
+            if #available(iOS 27, tvOS 27, visionOS 27, *) {
+                observers.append(
+                    notifications.addObserver(
+                        forName: AVAudioSession.didBecomeInactiveNotification, object: nil,
+                        queue: .main
+                    ) { _ in
+                        MainActor.assumeIsolated { actions.pause() }
+                    })
+            } else {
+                observers.append(
+                    notifications.addObserver(
+                        forName: AVAudioSession.interruptionNotification, object: nil,
+                        queue: .main
+                    ) { note in
+                        let began =
+                            (note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt)
+                            == AVAudioSession.InterruptionType.began.rawValue
+                        if began { MainActor.assumeIsolated { actions.pause() } }
+                    })
+            }
             observers.append(
                 notifications.addObserver(
                     forName: AVAudioSession.routeChangeNotification, object: nil, queue: .main

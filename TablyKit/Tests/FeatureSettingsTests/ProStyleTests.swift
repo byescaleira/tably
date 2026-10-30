@@ -17,7 +17,7 @@ struct ProStyleTests {
         #expect(settings.effectiveTint == ProColor.midnight.hex)
         #expect(settings.effectiveReadingTheme == .sepia)
         settings.isProActive = false
-        #expect(settings.effectiveTint == RetroColor.default.hex)
+        #expect(settings.effectiveTint == "2477B8")
         #expect(settings.effectiveReadingTheme == .standard)
         #expect(settings.readingTheme == .sepia)
         settings.isProActive = true

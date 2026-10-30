@@ -24,8 +24,7 @@ public struct GuidesHubScreen: View {
         }
         .readableWidth()
         .background(.groupedBackground)
-        .fontDesign(.rounded)
-        .navigationTitle("Guides")
+        .emphasisTitle("Guides")
         #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
         #endif

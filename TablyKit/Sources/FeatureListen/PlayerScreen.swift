@@ -18,7 +18,6 @@ public struct PlayerScreen: View {
                     .scrollEdgeEffectStyle(.soft, for: .all)
                 #endif
                 .background(.groupedBackground)
-                .fontDesign(.rounded)
                 #if os(macOS)
                     .frame(minWidth: .inspectorMax, minHeight: .readableColumn)
                 #endif

@@ -33,12 +33,20 @@ def copy(title, subtitle, left, top, width, size, align="center"):
     )
 
 
+def status_color(shot):
+    image = Image.open(raw(shot)).convert("RGB")
+    red, green, blue = image.getpixel((12, int(image.height * 0.066)))
+    return f"rgb({red},{green},{blue})"
+
+
 def iphone(shot, left, top, width):
     return (
         f"<div class='iphone' style='--d:{width}px;left:{left}px;top:{top}px'>"
         "<span class='button action'></span><span class='button up'></span>"
         "<span class='button down'></span><span class='button power'></span>"
-        f"<div class='bezel'><div class='screen'><img class='shot' src='{uri(raw(shot))}'><span class='island'></span></div></div></div>"
+        f"<div class='bezel'><div class='screen'><img class='shot' src='{uri(raw(shot))}'>"
+        f"<span class='status' style='background:{status_color(shot)}'></span>"
+        "<span class='island'></span></div></div></div>"
     )
 
 
@@ -121,9 +129,12 @@ def iphone_slide(spec):
 
 def ipad_slide(spec):
     name, background, light, title, subtitle, shot = spec
-    width = 1600
+    image = Image.open(raw(shot))
+    landscape = image.width > image.height
+    width = 1840 if landscape else 1600
+    top = 900 if landscape else 720
     body = copy(title, subtitle, 132, 170, 1800, 132)
-    body += ipad(shot, (2064 - width * 1.068) / 2, 720, width)
+    body += ipad(shot, (2064 - width * 1.068) / 2, top, width)
     return name, page(SIZES["ipad"], background, body, light)
 
 

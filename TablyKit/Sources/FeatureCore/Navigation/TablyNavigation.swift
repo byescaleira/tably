@@ -8,9 +8,7 @@ public final class TablyNavigation {
     public var paths: [AppSection: [Route]] = [:]
     public private(set) var reading: [AppSection: Reading] = [:]
     public var readingPaths: [AppSection: [Route]] = [:]
-    public private(set) var readsBeside = false
-    @ObservationIgnored private var width: CGFloat = 0
-    @ObservationIgnored private var isAccessibilitySize = false
+    public private(set) var layout = ReadingLayout.stack
     public private(set) var refreshes: [AppSection: Int] = [:]
     public var feedKind: FeedKind {
         didSet { defaults.set(feedKind.rawValue, forKey: Self.feedKindKey) }
@@ -96,26 +94,21 @@ public final class TablyNavigation {
     }
 
     public func splitsReading(_ section: AppSection) -> Bool {
-        readsBeside && section.readsBeside
+        layout.splits(section)
     }
 
-    public func fit(width: CGFloat) {
-        self.width = width
-        refit()
-    }
-
-    public func fit(isAccessibilitySize: Bool) {
-        self.isAccessibilitySize = isAccessibilitySize
-        refit()
-    }
-
-    private func refit() {
-        let wide =
-            Self.opensRoutesBeside && !isAccessibilitySize
-            && width >= .readableColumn + .inspectorIdeal
-        guard wide != readsBeside else { return }
-        readsBeside = wide
-        if wide { moveStacksToReading() } else { moveReadingToStacks() }
+    public func fit(_ context: LayoutContext) {
+        let next = ReadingLayout(context, opensRoutesBeside: Self.opensRoutesBeside)
+        guard next != layout else { return }
+        let previous = layout
+        layout = next
+        for section in AppSection.allCases {
+            switch (previous.splits(section), next.splits(section)) {
+            case (false, true): moveStackToReading(in: section)
+            case (true, false): moveReadingToStack(in: section)
+            default: break
+            }
+        }
     }
 
     public func open(_ route: Route, in section: AppSection) {
@@ -185,21 +178,18 @@ public final class TablyNavigation {
         readingPaths = [:]
     }
 
-    private func moveStacksToReading() {
-        for section in AppSection.allCases where section.readsBeside {
-            guard let first = paths[section]?.first else { continue }
-            reading[section] = Reading(route: first)
-            readingPaths[section] = Array(paths[section, default: []].dropFirst())
-            paths[section] = []
-        }
+    private func moveStackToReading(in section: AppSection) {
+        guard let first = paths[section]?.first else { return }
+        reading[section] = Reading(route: first)
+        readingPaths[section] = Array(paths[section, default: []].dropFirst())
+        paths[section] = []
     }
 
-    private func moveReadingToStacks() {
-        for (section, opened) in reading {
-            paths[section, default: []] += [opened.route] + readingPaths[section, default: []]
-        }
-        reading = [:]
-        readingPaths = [:]
+    private func moveReadingToStack(in section: AppSection) {
+        guard let opened = reading[section] else { return }
+        paths[section, default: []] += [opened.route] + readingPaths[section, default: []]
+        reading[section] = nil
+        readingPaths[section] = nil
     }
 
     static var opensRoutesBeside: Bool {

@@ -6,6 +6,7 @@ Todas as mudanças relevantes do Tably. O formato segue o [Keep a Changelog](htt
 
 ### Added
 
+- iPhone Duo meio aberto: com a tela dobrada, toda aba põe a lista num lado da dobra e o que se abre no outro. Em pé, a lista fica à esquerda; deitado, o post fica em cima e a lista embaixo. As páginas dos Ajustes abrem do outro lado, o fundo das telas cobre o vinco, e nada atravessa a dobra ([TBL-021](spdd/README.md)).
 - Developer completo (só em Debug): flags com padrão, ligado ou desligado e "Restore Defaults", registro de eventos, diagnóstico para copiar e compartilhar e "Delete Preferences", com as peças do byescaleira-kit ([TBL-019](spdd/README.md)).
 - Fonte Bricolage Grotesque nos títulos grandes, títulos de seção, botões principais, títulos do markdown e na nuvem do Em alta; SF Pro no resto ([TBL-018](spdd/README.md)).
 - `scripts/verify.sh` (`--quick` e `--full`) e `scripts/kit-access.sh`.
@@ -13,7 +14,7 @@ Todas as mudanças relevantes do Tably. O formato segue o [Keep a Changelog](htt
 
 ### Changed
 
-- O byescaleira-kit entra pela versão `0.6.0` (`from: "0.6.0"`), não mais por commit.
+- O byescaleira-kit entra pela versão `0.7.1` (`from: "0.7.1"`), não mais por commit.
 - As legendas da mídia da loja usam a Bricolage Grotesque nos títulos e a SF Pro no subtítulo.
 - Na Apple TV, a ordem do Feed e os escopos do Perfil e da Biblioteca aparecem como pílulas, no lugar do seletor segmentado; o modo econômico é lido na raiz; o tour descreve o Em alta; o admin controla as quatro flags do app.
 - Design, componentes, guias, idioma e animação vêm do byescaleira-kit; as cópias do template saíram ([ADR 0011](docs/adr/0011-byescaleira-kit.md)).

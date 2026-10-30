@@ -30,8 +30,8 @@ SCALE = 1320 / 414
 SCREEN_RATIO = 2868 / 1320
 
 SHOWCASE = [
-    ("feed", 160, -4, (8, 268, 406, 398), 3),
-    ("trending", -20, 0, (8, 340, 406, 505), 0),
+    ("feed", 160, -4, (8, 128, 406, 226), 3),
+    ("trending", -20, 0, (8, 378, 406, 500), 0),
     ("pro", 60, 4, (8, 668, 406, 798), -3),
 ]
 
@@ -119,8 +119,14 @@ def header(width, height):
     return page(width, height, body, rays=(cx, cy, u * 1.2))
 
 
+def clean_status(image):
+    color = image.getpixel((12, int(image.height * 0.066)))
+    image.paste(color, (0, 0, image.width, int(image.height * 0.062)))
+    return image
+
+
 def crop_uri(screen, box):
-    image = Image.open(SCREENS / f"{screen}.png").convert("RGB")
+    image = clean_status(Image.open(SCREENS / f"{screen}.png").convert("RGB"))
     crop = image.crop(tuple(round(v * SCALE) for v in box))
     buffer = BytesIO()
     crop.save(buffer, "PNG")

@@ -1,10 +1,4 @@
-@font-face { font-family: "Tably Rounded"; font-weight: 400; src: local("SF Pro Rounded Regular"), url("file:///Library/Fonts/SF-Pro-Rounded-Regular.otf"); }
-@font-face { font-family: "Tably Rounded"; font-weight: 500; src: local("SF Pro Rounded Medium"), url("file:///Library/Fonts/SF-Pro-Rounded-Medium.otf"); }
-@font-face { font-family: "Tably Rounded"; font-weight: 600; src: local("SF Pro Rounded Semibold"), url("file:///Library/Fonts/SF-Pro-Rounded-Semibold.otf"); }
-@font-face { font-family: "Tably Rounded"; font-weight: 700; src: local("SF Pro Rounded Bold"), url("file:///Library/Fonts/SF-Pro-Rounded-Bold.otf"); }
-@font-face { font-family: "Tably Rounded"; font-weight: 800; src: local("SF Pro Rounded Heavy"), url("file:///Library/Fonts/SF-Pro-Rounded-Heavy.otf"); }
-@font-face { font-family: "Tably Rounded"; font-weight: 900; src: local("SF Pro Rounded Black"), url("file:///Library/Fonts/SF-Pro-Rounded-Black.otf"); }
-
+@font-face { font-family: "Bricolage Grotesque"; font-weight: 200 800; src: url("fonts/BricolageGrotesque.ttf") format("truetype"); }
 :root {
   --sky: #2477b8;
   --mustard: #b8841c;
@@ -29,7 +23,7 @@ html, body { width: var(--w); height: var(--h); overflow: hidden; }
 
 body {
   position: relative;
-  font-family: "Tably Rounded", ui-rounded, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
   -webkit-font-smoothing: antialiased;
   color: var(--paper);
   background:
@@ -41,7 +35,7 @@ body {
 body.light { color: var(--ink); }
 
 .copy { position: absolute; text-align: center; }
-.copy h1 { font-weight: 800; letter-spacing: -0.02em; line-height: 1.02; text-wrap: balance; }
+.copy h1 { font-family: "Bricolage Grotesque", -apple-system, sans-serif; font-weight: 800; letter-spacing: -0.02em; line-height: 1.02; text-wrap: balance; }
 .copy p { font-weight: 600; line-height: 1.22; opacity: 0.86; text-wrap: balance; margin-top: 0.55em; }
 
 .shot { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }

@@ -62,3 +62,7 @@ Requisitos: Google Chrome em `/Applications`, Python 3 com Pillow e as fontes SF
 - [ ] Barra de status 9:41 em todas; nenhuma dica do TipKit ou alerta do sistema na frente.
 - [ ] Tamanhos conferidos (`sips -g pixelWidth -g pixelHeight <arquivo>`) e PNG sem transparência.
 - [ ] Captura de revisão em cada compra e plano no App Store Connect.
+
+## Fonte (29/10/2026)
+
+Os títulos das legendas usam a Bricolage Grotesque (`source/fonts/BricolageGrotesque.ttf`, licença SIL OFL 1.1 em `source/fonts/OFL.txt`, a mesma do byescaleira-kit) e o subtítulo a SF Pro, como o app ([ADR 0012](../../adr/0012-bricolage-emphasis-font.md)). As capturas e o keyart de antes de 29/10/2026 ainda mostram a SF arredondada e precisam ser refeitos antes do envio da 1.0: faltam os simuladores de iPhone 6,9" e iPad 13" nesta máquina e as capturas cruas em `source/raw/`.

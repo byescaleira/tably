@@ -1,11 +1,11 @@
 # Admin do Tably
 
-Painel em `https://tably.byescaleira.com/admin` para controlar o app sem publicar versão: flags remotas, política de versões e a ponte do Tably na Web. Receita completa na skill `apple-sdd` (`admin-and-remote-config.md`); código e runbook em `admin/` e `admin/README.md`.
+Painel em `https://tably.byescaleira.com/admin` para controlar o app sem publicar versão: flags remotas, política de versões e a ponte do Tably na Web. Receita completa na skill `byescaleira-sdd` (`admin-and-remote-config.md`); código e runbook em `admin/` e `admin/README.md`.
 
 ## Por que assim
 
 - **Flags e versões ficam no CloudKit público** do container `iCloud.tably`. O app lê sem login na abertura (`CloudKitFlagSource`); a carga é da Apple. O admin só **escreve** nesses registros.
-- **A VPS só atende o que não tem outro jeito** (a ponte do Tably na Web). Sob carga, a primeira alavanca é o rollout da flag `web`, depois a pausa da ponte.
+- **A VPS só atende o que não tem outro jeito** (a ponte do Tably na Web). Sob carga, a alavanca é a pausa da ponte; a flag `web` só existe quando o Tably na Web existir (backlog, TBL-017).
 
 ## Serviço
 
@@ -70,4 +70,6 @@ A chave server-to-server **não cria schema**. O usuário cria em **Development*
 
 - Pacote médio do resumo de 20 a 80 KB; com o limite padrão de 5.000 sessões, a ponte fica abaixo de ~400 MB (`mem_limit` 768 MB).
 - A página espera o QR com uma busca a cada 2 s (até 10 minutos) e depois a cada 30 s; o app só envia quando os dados mudam.
-- Sob carga: 1) baixar o rollout da flag `web` em Produção; 2) pausar a ponte; 3) só então mexer em limites ou máquina.
+- Sob carga: 1) pausar a ponte; 2) só então mexer em limites ou máquina.
+
+Canvas da capacidade: [`spdd/prompt/TBL-015-202610291901-[Codify]-force-update-and-feature-flags.md`](../spdd/prompt/TBL-015-202610291901-[Codify]-force-update-and-feature-flags.md).

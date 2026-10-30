@@ -1,5 +1,7 @@
 # Decisões
 
+Histórico congelado em 29/10/2026; decisões novas vão para [docs/adr/](adr/README.md).
+
 Registro das decisões que moldam o código, em ordem. Cada entrada diz o que foi decidido e por quê; o detalhe de implementação está no código e no histórico do git.
 
 ## 20/10/2026: criação do Tably
@@ -894,3 +896,9 @@ Pedido do usuário: Publicar vira um botão da barra no Início e no Feed; as ab
 - **Sem cadastro na Apple TV:** a TV não tem navegador; o deep link de criar conta leva a Ajustes e a tela de entrar não oferece Criar conta.
 - **Saiu o caminho nativo:** `TabNewsRoutes.createUser`, `NewUserBody`, `AccountRepository.signUp`, as fixtures `user-created` e os testes delas. A ativação continua: quem entra com uma conta ainda não ativada cai no passo de colar o link, e o `EmailLink` reconhece `/cadastro/ativar/`.
 - **O `GuideStep` ganhou um init `verbatim`** para os passos com texto vindo do model (`String(appLocalized:)`).
+
+## Fonte arredondada até a adequação ao workspace (29/10/2026)
+
+- **Contexto:** a auditoria nova do byescaleira-workspace (`display-font`) pede a Bricolage Grotesque nos destaques e proíbe a SF arredondada. O Tably inteiro usa `.fontDesign(.rounded)` desde a fase 1, e a nuvem do Em alta usa `design: .rounded` no tamanho proporcional.
+- **Decisão:** exceção temporária em `.apple-sdd.json › allow › display-font` para `TablyKit/Sources/`. O usuário pediu para adequar o projeto ao workspace novo só depois que terminar o workspace; trocar a fonte numa tela só deixaria o app com dois tipos.
+- **Saída:** na adequação ao workspace, a fonte do app troca de uma vez e esta exceção sai.

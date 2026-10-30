@@ -25,10 +25,9 @@ public struct PersonScreen: View {
                 .readableWidth()
             }
         }
-        .fontDesign(.rounded)
         .refreshable { await person.reload() }
         .task(id: person.scope) { await person.start() }
-        .navigationTitle(person.username)
+        .emphasisTitle(person.username)
         #if !os(tvOS)
             .toolbar { PersonToolbar() }
         #endif
@@ -163,14 +162,11 @@ private struct PersonHero: View {
             @Bindable var person = person
             Section {
             } header: {
-                Picker(person.scopeTitle, selection: $person.scope) {
-                    ForEach(PersonModel.scopes, id: \.self) { scope in
-                        Text(PersonModel.title(of: scope)).tag(scope)
-                    }
+                ChoicePills(
+                    person.scopeTitle, choices: PersonModel.scopes, selection: $person.scope
+                ) {
+                    PersonModel.title(of: $0)
                 }
-                .pickerStyle(.segmented)
-                .controlSize(.large)
-                .labelsHidden()
                 .textCase(nil)
             }
         }

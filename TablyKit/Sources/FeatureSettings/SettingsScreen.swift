@@ -24,8 +24,7 @@ public struct SettingsScreen<Top: View, Bottom: View>: View {
                 AdaptiveList { SettingsSections(top: top, bottom: bottom) }
             #endif
         }
-        .fontDesign(.rounded)
-        .navigationTitle(title)
+        .emphasisTitle(title)
     }
 }
 
@@ -94,15 +93,10 @@ private struct DevelopmentRow: View {
 
     var body: some View {
         #if DEBUG
-            if flags != nil {
+            if let flags {
                 Section {
                     SettingsRow("Developer", symbol: "hammer", color: RetroColor.coffee.color) {
-                        SettingsPage("Developer") {
-                            StoreDeveloperSection()
-                            FlagsSection()
-                            WelcomeDebugSection()
-                            MarkdownPreviewRow()
-                        }
+                        DeveloperPage(flags: flags)
                     }
                 }
             }

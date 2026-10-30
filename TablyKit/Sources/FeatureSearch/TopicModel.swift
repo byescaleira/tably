@@ -30,6 +30,7 @@ public final class TopicModel {
 
     public var now: Date { state.currentDate }
     public var title: String { topic.title }
+    public var symbol: String? { TopicSymbol.symbol(for: topic.key) }
     public var isLoading: Bool { state.snapshots[topic.period] == nil }
 
     public func start() async {

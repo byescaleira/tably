@@ -25,7 +25,6 @@ import TablyDesignSystem
             .scrollBounceBehavior(.basedOnSize)
             .readableWidth()
             .background(.sheetBackground)
-            .fontDesign(.rounded)
             .onOpenURL(prefersInApp: true)
             #if os(iOS)
                 .navigationBarTitleDisplayMode(.inline)

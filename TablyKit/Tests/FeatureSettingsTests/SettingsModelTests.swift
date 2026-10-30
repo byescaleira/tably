@@ -15,7 +15,8 @@ struct SettingsModelTests {
         let settings = SettingsModel(defaults: try defaults(), languageSetting: LanguageSetting())
         #expect(settings.appearance == .system)
         #expect(settings.language == .system)
-        #expect(settings.tintName == RetroColor.default.name)
+        #expect(settings.tintName == RetroColor.sky.name)
+        #expect(settings.tint == "2477B8")
     }
 
     @Test func persistsTheChoices() throws {

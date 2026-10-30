@@ -20,7 +20,7 @@ public struct SettingsRow<Destination: View>: View {
     }
 
     public var body: some View {
-        DisclosureLink {
+        DisclosureLink(id: symbol) {
             destination
         } label: {
             IconRow(title, symbol: symbol, color: color, value: value)
@@ -45,7 +45,7 @@ public struct SettingsPage<Content: View>: View {
                 AdaptiveList { content }
             #endif
         }
-        .navigationTitle(title)
+        .emphasisTitle(title)
         #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
         #endif

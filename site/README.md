@@ -16,7 +16,9 @@ The server answers like production: `/privacy` serves `privacy.html`, `/docs` se
 - `index.html`, `app.js`: the landing page, its feature tabs, tip filters and Lottie animations.
 - `docs/*.html`, `docs.css`, `docs.js`: the docs, with sidebar search, drawer and "On this page".
 - `privacy.html`, `terms.html`, `support.html`: legal pages and support.
-- `style.css`: tokens (light and dark, Tably sky blue as `--tint`) and every shared component.
+- `style.css`: tokens (light and dark, Tably sky blue as `--tint`, Bricolage Grotesque as `--font-emphasis` and the system font as `--font-body`) and every shared component.
+- `fonts/`: Bricolage Grotesque (`BricolageGrotesque.woff2`, SIL OFL 1.1 in `OFL.txt`), the same file as the byescaleira-workspace app template.
+- `llms.txt`: a plain summary of Tably and its pages for AI assistants, written only from the store copy, the privacy page and the docs.
 - `i18n.js`, `i18n/<lang>.json`: languages, number and date formatting, and the App Store link (`appStore` at the top).
 - `animations/`: the app's Lottie files from `scripts/animations`.
 - `vendor/lottie_light-5.12.2.min.js`: the Lottie player, served from the site itself (no third-party requests).

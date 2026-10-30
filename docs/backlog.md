@@ -1,6 +1,6 @@
 # Backlog
 
-O que falta, por prioridade. Itens concluídos saem daqui; o motivo das decisões fica em [decisions.md](decisions.md).
+O que falta, por prioridade. Itens concluídos saem daqui; o motivo das decisões fica nos [ADRs](adr/README.md) (histórico em [decisions.md](decisions.md)).
 
 ## Antes de distribuir
 
@@ -11,12 +11,16 @@ O que falta, por prioridade. Itens concluídos saem daqui; o motivo das decisõe
     - grátis em 174 países, sem a China continental, onde app de notícias exige licença;
     - textos da versão 1.0 nos 10 idiomas, copyright, contato e notas da revisão;
     - grupo de assinatura "Tably Pro" (22511723) com `tably.pro.yearly` (nível 1, R$ 99,90) e `tably.pro.monthly` (nível 2, R$ 14,90), os dois com 7 dias grátis e nome e descrição nos 10 idiomas.
+  - **Feito em 25/10/2026 (a pedido do usuário):**
+    - direitos de conteúdo: o app acessa conteúdo de terceiros e pode usá-lo. Os autores têm os direitos (termos do TabNews), e o Tably mostra o conteúdo público pela API oficial, com autor e link;
+    - classificação etária 13+ (16+ no Brasil, 15+ na Coreia): conteúdo de usuários e feed social sim, palavrão raro, o resto não;
+    - privacidade publicada como "Data Not Collected", com a URL e o texto da Apple TV nos 10 idiomas;
+    - capturas do iPhone (6) e do iPad 13" (4) e a captura de revisão das duas assinaturas, de `docs/app-store/media/`.
   - **Falta:**
-    1. a senha da conta de teste da revisão, que é o usuário quem digita;
-    2. direitos de conteúdo e "Publish" da privacidade ("Data Not Collected"), declarações do usuário;
-    3. classificação etária;
-    4. capturas, uma captura de revisão por assinatura e "Add for Review" das assinaturas junto com o build;
-    5. o build pelo Xcode Cloud.
+    1. a senha da conta de teste da revisão (iOS, macOS, visionOS), que é o usuário quem digita;
+    2. capturas de Mac, Apple TV e Vision Pro; sem elas, essas plataformas ficam em preparação e a 1.0 sai em iPhone e iPad;
+    3. os selos opcionais de acessibilidade, depois de conferir VoiceOver e texto grande no aparelho;
+    4. escolher o build do Xcode Cloud e "Add for Review" com as assinaturas, com o "sim" do usuário na hora.
 - **Nomes na loja.** "Tably" sozinho estava ocupado. Como no Cashly, o nome é `Tably` + benefício por idioma, em `docs/app-store/metadata.json`; o nome no ícone continua "Tably". Sem "TabNews" no nome, para não usar a marca de terceiro.
   - "Tably : Actualités Tech" (fr) e "Tably: Tech-News lesen" (de) deram "já usado" e viraram "Tably : Lecteur d'actus tech" e "Tably: Tech-Nachrichten".
   - Ao adicionar um idioma, o App Store Connect preenche o nome em inglês, que já é deste app, e acusa "já usado" no salvamento seguinte. Adicionar um idioma por vez e recarregar a página depois de cada um.
@@ -84,3 +88,30 @@ O que falta, por prioridade. Itens concluídos saem daqui; o motivo das decisõe
 - **[P2] Curtir e ouvir artigos de fontes.** O leitor de artigos ainda não curte, não guarda progresso e não lê em voz; ligar à Biblioteca e ao Ouvir (Fontes).
 - **[P2] Atualização das fontes em segundo plano.** Hoje as fontes atualizam ao abrir o Feed ou o Início (a cada 15 minutos); a fase 12 pode buscar em segundo plano e avisar de artigos novos (Fontes).
 
+
+## Divergências dos canvases `[Codify]` (29/10/2026)
+
+Achadas na migração para o SPDD ([TBL-001](../spdd/README.md)); cada item está em "Known divergences" do canvas citado. Os de fonte arredondada, cópias do template e sistema mínimo saem na fase B; os de Ajustes, Developer, `LiteMode` e `Picker` segmentado, na fase C.
+
+- **[P1] Ponte do Tably na Web sem produto (TBL-017).** `bridge/`, a tela "Ponte" do admin, o vetor e `docs/web.md` sustentam um Tably na Web que não existe; decidir construir (com ADR e rótulo de privacidade) ou remover.
+- **[P1] Widgets e App Intents (TBL-016).** Não existem: o produto `TablyWidgetKit` não tem consumidor, `TablyServices.pendingURL` nada preenche e o catálogo `TablyWidgets` do `.byescaleira-sdd.json` não existe (fase 12).
+- **[P2] `FeatureSettings` depende de `FeatureStore` (TBL-013).** Fere a regra 3 da constituição; mover o necessário para o `FeatureCore`.
+- **[P2] Pro: textos e Apple TV (TBL-013).** "Included" lista "Listen to posts" com a flag `voices` desligada; "Manage Subscription", "Turn On Renewal" e "Update Payment Method" sem ação na Apple TV; `SubscriptionTests.monthlyUpgradesToAnnualRightAway` só afirma dentro de um `if let`.
+- **[P2] Fontes no Início (TBL-011).** "From Your Sources" não aplica os termos silenciados do lugar Fontes.
+- **[P2] Em alta (TBL-012).** `TrendingModel.examples` com palavras em português fora do catálogo.
+- **[P2] Lógica em views.** `GuidesHubScreen` sem model (TBL-010); `PublicationLink.canModerate` e `canLike` (TBL-004, TBL-009); `TopicWord` (TBL-012); `VoteButtons` (TBL-006); `PlayerLine` (TBL-008); `DeepLinks.handle` e atrasos da splash e da oferta (TBL-016).
+- **[P2] Models largos.** `ContentModel` (12 arquivos), `SessionModel` (sessão, conta, saldo, pareamento, publicação), `LibraryState` (histórico, segurança, filtros, navegação), `ListenPlayer` com `NowPlaying` (TBL-004, TBL-005, TBL-007, TBL-008).
+- **[P2] Ouvir (TBL-008).** O consentimento da voz própria só vale na sessão (decidir se fica registrado); só `pt-BR` e `en` têm voz.
+- **[P2] API (TBL-002).** 12 rotas sem chamador em `TabNewsRoutes`; `SessionStore.currentToken` muda estado dentro de um getter; mensagens do servidor em português sem tradução.
+- **[P2] Testes que faltam.** `KeychainCredentialStore`, `URLSessionTransport`, `TablyDatabase.open` (TBL-002); autossalvamento de 0,6 s e o limite de 18.000 (TBL-006); `SourcesModel`, `ManageSourcesModel`, `ArticleModel` (TBL-011); `TopicModel` (TBL-012); `ProAccess` e `ProGate` (TBL-013); Developer inteiro (TBL-014); fontes remotas do CloudKit (TBL-015); `DeepLinks` e `DeepLinkTests` no tvOS (TBL-016); `OPTIONS`, 405 e limite de 16 KiB da ponte (TBL-017).
+- **[P2] Salvos (TBL-007).** O `post.json` dos salvos não pede proteção de arquivo explícita (as imagens pedem); o gráfico de saldo usa Swift Charts direto, sem o `ByescaleiraCharts`.
+- **[P3] `clientIP` (TBL-015, TBL-017).** A ponte usa o primeiro `X-Forwarded-For` e o admin o último; conferir atrás do Caddy.
+- **[P3] Markdown (TBL-003).** Caso `.html` morto no `MarkdownBlockView`; Mermaid e TeX aparecem como código.
+- **[P2] Contraste do azul céu (TBL-018).** `#2477B8` dá 4,77:1 sobre branco e 4,27:1 sobre o cinza agrupado claro; onde o destaque vira texto sobre o fundo agrupado (palavra em destaque do Em alta), conferir no aparelho e, se precisar, escurecer o claro no kit.
+- **[P2] Caminhos do iOS 26 sem runtime (TBL-018).** Rodar a suíte e gravar uma voz num simulador 26 quando houver o runtime; no 26.0 o mini player pode deixar a cápsula vazia na barra das abas.
+- **[P2] Ajustes na ordem do playbook (TBL-014).** Faltam Notifications e iCloud/Dados e Backup, e Content e Voices ficam fora dos grupos do `settings-structure.md` (decisão do usuário); rever quando entrarem as notificações.
+- **[P3] Rolagem ao trocar de forma (TBL-021).** Dobrar, desdobrar ou girar dobrado mantém o model da seção, mas a rolagem da raiz volta ao topo, porque o contêiner muda; guardar a posição por seção.
+- **[P3] Página dos Ajustes ao desdobrar (TBL-021).** A página aberta do outro lado fecha ao desdobrar a tela (limitação aceita no canvas).
+- **[P2] Pílulas do kit (TBL-019).** A pílula selecionada do `ChoicePills` se distingue só pela cor; pôr um segundo sinal no kit (símbolo ou peso). Conferir na Apple TV a altura das pílulas na Biblioteca vazia (`maxHeight: .rowHeight * 2`).
+- **[P3] Cabeçalhos do Developer (TBL-019).** As seções do kit usam `sectionTitle()` (Bricolage, preto) e as do Tably (Store) o cabeçalho cinza do sistema; alinhar quando o Developer ganhar a próxima mudança.
+- **[P2] Cabeçalho e arte da busca no App Store Connect (TBL-020).** As capturas de iPhone 6,9", 6,3" e iPad 13" foram trocadas pela API em 30/10/2026; o cabeçalho e a arte da busca não têm rota na API e vão pelo Claude in Chrome, se o App Store Connect pedir.

@@ -1,10 +1,11 @@
 # Tably
 
-Cliente nativo do TabNews para iOS, iPadOS, macOS, tvOS e visionOS 27: feed, posts em markdown, comentários e perfis, com cache local para ler sem rede. Criado com o template do plugin `apple-sdd`.
+Cliente nativo do TabNews para iOS, iPadOS, macOS, tvOS e visionOS: feed, posts em markdown, comentários e perfis, com cache local para ler sem rede. Segue o processo SPDD e a skill `byescaleira-sdd` do plugin `byescaleira-workspace`: regras em [AGENTS.md](AGENTS.md) e na [constituição](docs/constitution.md), mudanças em [spdd/](spdd/README.md) e decisões em [docs/adr/](docs/adr/README.md).
 
 - [Arquitetura](docs/architecture.md)
 - [Design system](docs/design-system.md)
-- [Decisões](docs/decisions.md)
+- [Decisões (ADRs)](docs/adr/README.md) e o [histórico](docs/decisions.md)
+- [Changelog](CHANGELOG.md)
 - [Backlog](docs/backlog.md)
 - [Roadmap](docs/roadmap.md)
 - [Atualização obrigatória](docs/force-update.md)

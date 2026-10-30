@@ -1,0 +1,34 @@
+{
+  "app": "Tably",
+  "include": [
+    "^TablyKit/Sources/",
+    "^TablyKit/Tests/",
+    "^Tably/"
+  ],
+  "exclude": [
+    "/TablyResource/TablyResourceAnimation\\.swift$",
+    "Package\\.swift$",
+    "/TablyMock/",
+    "/TablyPreview/"
+  ],
+  "catalogs": [
+    "Tably/Tably/Localizable.xcstrings",
+    "Tably/Tably/InfoPlist.xcstrings",
+    "Tably/Tably/AppShortcuts.xcstrings"
+  ],
+  "swiftlintConfig": ".swiftlint.yml",
+  "swiftlintResolver": "scripts/install-swiftlint.sh",
+  "allow": {
+    "display-font": [
+      "/FeatureCore/Markdown/Markdown(Style|Text|Source)\\.swift$",
+      "/FeatureCompose/ComposeEditor\\.swift$",
+      "/FeatureCoreTests/MarkdownEditorStateTests\\.swift$"
+    ],
+    "literal-color": [
+      "/TablyDesignSystem/"
+    ],
+    "progress-bar": [
+      "/FeatureListen/PlayerScreen\\.swift$"
+    ]
+  }
+}

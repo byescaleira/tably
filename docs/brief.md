@@ -33,7 +33,7 @@ Aprovado pelo usuário em 20/10/2026. Continua sujeito ao registro no App Store 
 | Site tabnews.com.br no Safari | Completo, oficial, sempre atualizado | Login guardado no Keychain, leitura offline, widgets, Atalhos, Mac, Apple TV e Vision Pro nativos |
 | Leitor de RSS (feed `/api/v1/contents/rss`) | Simples, junto das outras fontes | Comentários em árvore, TabCoins, publicação e perfil |
 | TabNews Reader (App Store) | App nativo de leitura | Participação completa (votar, comentar, publicar) e todas as plataformas Apple |
-| Axolote (cliente da comunidade) | Nativo, já passou pela revisão da Apple | Mac, Apple TV e Vision Pro, além do padrão de design e acessibilidade do apple-sdd |
+| Axolote (cliente da comunidade) | Nativo, já passou pela revisão da Apple | Mac, Apple TV e Vision Pro, além do padrão de design e acessibilidade do byescaleira-sdd |
 
 ## Negócio e plataformas
 
@@ -44,7 +44,7 @@ Freemium com Tably Pro, por decisão do usuário (20/10/2026). O grátis inclui 
 - filtros e alertas de respostas;
 - inteligência no aparelho com Foundation Models (resumo de posts e de discussões, por exemplo), sem mandar o texto para nenhum servidor.
 
-Widgets, App Intents, Siri e Atalhos ficam inteiros no grátis (decisão do usuário em 20/10/2026), como manda a regra do apple-sdd.
+Widgets, App Intents, Siri e Atalhos ficam inteiros no grátis (decisão do usuário em 20/10/2026), como manda a regra do byescaleira-sdd.
 
 Os preços e planos ficam para a fase da loja. A 1.0 sai em iPhone, iPad, Mac, Apple TV e Apple Vision Pro, também por decisão do usuário.
 

@@ -1,5 +1,15 @@
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light dark;
+  --font-body: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-emphasis: "Bricolage Grotesque", var(--font-body);
   --space-hairline: 2px;
   --space-2xs: 4px;
   --space-xs: 6px;
@@ -80,9 +90,14 @@ body {
   margin: 0;
   background: var(--background);
   color: var(--label);
-  font: 1.0625rem/1.47 ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  font: 1.0625rem/1.47 var(--font-body);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .brand, .button, .screen-title, .d-title, .stat strong, .value strong, .plan strong,
+.price, .balance strong, .cloud span {
+  font-family: var(--font-emphasis);
 }
 
 a { color: var(--tint-text); }
@@ -213,7 +228,7 @@ img { display: block; max-width: 100%; }
   color: var(--label);
 }
 
-.button.small { min-height: 34px; padding: 0 var(--space-l); font-size: 0.9375rem; }
+.button.small { min-height: 34px; padding: 0 var(--space-l); font-size: 0.9375rem; white-space: nowrap; }
 .nav-links a.button.small, .nav-links a.button.small:hover { color: var(--on-tint); }
 
 .footnote { font-size: 0.8125rem; color: var(--secondary); }

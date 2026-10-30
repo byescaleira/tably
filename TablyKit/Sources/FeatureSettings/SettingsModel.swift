@@ -45,7 +45,7 @@ public final class SettingsModel {
         self.language = language
         appearance =
             defaults.string(forKey: Key.appearance).flatMap(Appearance.init(rawValue:)) ?? .system
-        tint = defaults.string(forKey: Key.tint) ?? RetroColor.default.hex
+        tint = defaults.string(forKey: Key.tint) ?? RetroColor.tably.hex
         readingTheme =
             defaults.string(forKey: Key.readingTheme).flatMap(ReadingTheme.init(rawValue:))
             ?? .standard
@@ -53,7 +53,7 @@ public final class SettingsModel {
     }
 
     public var effectiveTint: String {
-        ProColor(hex: tint) != nil && !isProActive ? RetroColor.default.hex : tint
+        ProColor(hex: tint) != nil && !isProActive ? RetroColor.tably.hex : tint
     }
 
     public var effectiveReadingTheme: ReadingTheme {

@@ -25,8 +25,7 @@ public struct LibraryScreen: View {
                 .readableWidth()
             }
         }
-        .fontDesign(.rounded)
-        .navigationTitle(library.title)
+        .emphasisTitle(library.title)
         #if !os(tvOS)
             .toolbar { LibraryToolbar() }
         #endif
@@ -129,13 +128,10 @@ private struct LibraryItemsSection: View {
             @Bindable var library = library
             Section {
             } header: {
-                Picker(library.scopeTitle, selection: $library.scope) {
-                    ForEach(library.scopes) { scope in
-                        Text(LibraryModel.title(of: scope)).tag(scope)
-                    }
+                ChoicePills(library.scopeTitle, choices: library.scopes, selection: $library.scope)
+                {
+                    LibraryModel.title(of: $0)
                 }
-                .pickerStyle(.segmented)
-                .labelsHidden()
                 .textCase(nil)
             }
         }

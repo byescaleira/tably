@@ -11,6 +11,7 @@ while IFS= read -r -d '' file; do
   strings+=("$file")
 done < <(find "$objects" -path '*Debug-iphonesimulator*' -name '*.stringsdata' \
   -not -path '*/TablyAudit*' -not -path '*/TablyMock*' -not -path '*/TablyPreview*' \
+  -not -path '*/byescaleira.build/*' \
   -not -path '*/TablyMCP-t.build/*' -not -path '*/TablyWidgets.build/*' -not -path '*Tests*' -print0)
 
 if [[ ${#strings[@]} -eq 0 ]]; then

@@ -33,12 +33,20 @@ def copy(title, subtitle, left, top, width, size, align="center"):
     )
 
 
+def status_color(shot):
+    image = Image.open(raw(shot)).convert("RGB")
+    red, green, blue = image.getpixel((12, int(image.height * 0.066)))
+    return f"rgb({red},{green},{blue})"
+
+
 def iphone(shot, left, top, width):
     return (
         f"<div class='iphone' style='--d:{width}px;left:{left}px;top:{top}px'>"
         "<span class='button action'></span><span class='button up'></span>"
         "<span class='button down'></span><span class='button power'></span>"
-        f"<div class='bezel'><div class='screen'><img class='shot' src='{uri(raw(shot))}'><span class='island'></span></div></div></div>"
+        f"<div class='bezel'><div class='screen'><img class='shot' src='{uri(raw(shot))}'>"
+        f"<span class='status' style='background:{status_color(shot)}'></span>"
+        "<span class='island'></span></div></div></div>"
     )
 
 
@@ -74,27 +82,39 @@ def page(size, background, body, light=False):
 
 
 IPHONE = [
-    ("01-home", "var(--orange)", False, "Everything in one place",
-     "Open Tably and what matters is already on the first screen.",
-     "home.png", []),
-    ("02-editor", "var(--teal)", False, "Add in seconds",
-     "A focused editor with only the fields you need.",
-     "editor.png", []),
-    ("03-sync", "var(--denim)", False, "On all your devices",
-     "Synced with your own iCloud. No account, no ads, no tracking.",
-     "settings.png", []),
-    ("04-appearance", "var(--mustard)", True, "Make it yours",
-     "Light or dark, with the accent color you like best.",
-     "appearance.png", []),
+    ("01-feed", "var(--sky)", False, "TabNews, native on iPhone",
+     "Read, rate and post with the speed of an app.",
+     "feed.png", []),
+    ("02-post", "var(--denim)", False, "Made for reading",
+     "Clean typography for posts, links and comments.",
+     "post.png", []),
+    ("03-code", "var(--teal)", False, "Code that reads well",
+     "Highlighted code blocks in every post.",
+     "code.png", []),
+    ("04-trending", "var(--orange)", False, "See what's trending",
+     "A cloud of the topics everyone is talking about.",
+     "trending.png", []),
+    ("05-sepia", "var(--brown)", False, "Read your way",
+     "Sepia, Paper and Night reading themes with Tably Pro.",
+     "sepia.png", []),
+    ("06-pro", "var(--mustard)", True, "Make it yours",
+     "Exclusive icons, colors and themes with Tably Pro.",
+     "pro.png", []),
 ]
 
 IPAD = [
-    ("01-home", "var(--orange)", False, "Everything in one place",
-     "Open Tably and what matters is already on the first screen.",
-     "ipad/home.png"),
-    ("02-editor", "var(--teal)", False, "Details beside the list",
-     "Edit any item next to the list, with room to spare.",
-     "ipad/editor.png"),
+    ("01-feed", "var(--sky)", False, "TabNews, native on iPad",
+     "The feed and the post side by side.",
+     "ipad/feed-post.png"),
+    ("02-comments", "var(--brown)", False, "Join the conversation",
+     "Threaded comments in a calm Sepia reading theme.",
+     "ipad/comments.png"),
+    ("03-trending", "var(--orange)", False, "See what's trending",
+     "A cloud of the topics everyone is talking about.",
+     "ipad/trending.png"),
+    ("04-appearance", "var(--mustard)", True, "Make it yours",
+     "Accent colors, reading themes and exclusive icons.",
+     "ipad/appearance.png"),
 ]
 
 
@@ -109,9 +129,12 @@ def iphone_slide(spec):
 
 def ipad_slide(spec):
     name, background, light, title, subtitle, shot = spec
-    width = 1600
+    image = Image.open(raw(shot))
+    landscape = image.width > image.height
+    width = 1840 if landscape else 1600
+    top = 900 if landscape else 720
     body = copy(title, subtitle, 132, 170, 1800, 132)
-    body += ipad(shot, (2064 - width * 1.068) / 2, 720, width)
+    body += ipad(shot, (2064 - width * 1.068) / 2, top, width)
     return name, page(SIZES["ipad"], background, body, light)
 
 

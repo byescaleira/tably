@@ -25,8 +25,13 @@ public final class StreamAudioOutput: SpeechAudioOutput {
     public init() {
         engine.attach(node)
         engine.attach(pitch)
-        try? engine.connectNode(node, to: pitch, format: format)
-        try? engine.connectNode(pitch, to: engine.mainMixerNode, format: format)
+        if #available(iOS 27, macOS 27, tvOS 27, visionOS 27, *) {
+            try? engine.connectNode(node, to: pitch, format: format)
+            try? engine.connectNode(pitch, to: engine.mainMixerNode, format: format)
+        } else {
+            engine.connect(node, to: pitch, format: format)
+            engine.connect(pitch, to: engine.mainMixerNode, format: format)
+        }
     }
 
     public func schedule(_ frame: SpeechFrame, played: @escaping @MainActor () -> Void) {
@@ -55,7 +60,11 @@ public final class StreamAudioOutput: SpeechAudioOutput {
     public func start() {
         activateSession()
         if !engine.isRunning { try? engine.start() }
-        try? node.playAudio()
+        if #available(iOS 27, macOS 27, tvOS 27, visionOS 27, *) {
+            try? node.playAudio()
+        } else {
+            node.play()
+        }
     }
 
     public func pause() {

@@ -4,7 +4,7 @@ import TablyDomain
 
 @MainActor @Observable
 public final class SourceLibrary {
-    public static let freeLimit = 3
+    nonisolated public static let freeLimit = 3
     public static let staleInterval: TimeInterval = 900
     public static let articleLimit = 200
 

@@ -23,8 +23,7 @@
                 }
                 .formStyle(.grouped)
                 .readableWidth()
-                .fontDesign(.rounded)
-                .navigationTitle(model.title)
+                .emphasisTitle(model.title)
                 #if os(iOS)
                     .navigationBarTitleDisplayMode(.inline)
                 #endif

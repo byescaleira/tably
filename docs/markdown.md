@@ -1,4 +1,6 @@
-# Leitor de markdown (`TablyMarkdown`)
+# Leitor de markdown (`TablyMarkdown`) (histórico)
+
+Congelada em 29/10/2026; a verdade atual está em [`spdd/prompt/TBL-003-202610291859-[Codify]-markdown-reader-and-editor.md`](../spdd/prompt/TBL-003-202610291859-[Codify]-markdown-reader-and-editor.md).
 
 O leitor de markdown próprio do Tably: transforma o texto de um post ou comentário do TabNews em uma árvore de blocos e trechos, e desenha essa árvore em SwiftUI. É decisão do usuário não ter dependência externa ([decisions.md](decisions.md), 20/10/2026); o resto do plano está em [roadmap.md](roadmap.md).
 

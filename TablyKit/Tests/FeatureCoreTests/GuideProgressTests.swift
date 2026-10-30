@@ -11,7 +11,10 @@ struct GuideProgressTests {
     }
 
     private func flags(pro: Bool = false, voices: Bool = false) throws -> FeatureFlags {
-        let flags = FeatureFlags(defaults: try freshDefaults())
+        let suite = "guides-\(UUID().uuidString)"
+        let flags = FeatureFlags(
+            defaults: try #require(UserDefaults(suiteName: suite)),
+            overrides: FlagOverrides(prefix: "tably", suiteName: suite))
         flags.override(.pro, pro)
         flags.override(.voices, voices)
         return flags

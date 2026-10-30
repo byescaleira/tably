@@ -29,7 +29,6 @@ public struct SourcesScreen: View {
                 .readableWidth()
             }
         }
-        .fontDesign(.rounded)
         .refreshable { await sources.refresh() }
         .refreshCommand { await sources.refresh() }
         .task { await sources.start() }

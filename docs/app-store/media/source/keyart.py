@@ -13,7 +13,9 @@ from render import chrome
 SOURCE = pathlib.Path(__file__).resolve().parent
 MEDIA = SOURCE.parent
 ICON = SOURCE / "raw" / "keyart" / "icon.png"
-SCREENS = SOURCE / "raw" / "iphone"
+DUO = SOURCE / "raw" / "duo"
+BEZEL = SOURCE / "raw" / "bezel" / "iPhone Duo - Night Sky - Inner Open Landscape.png"
+BEZEL_INSET = 120
 
 PAPER = "#fbf5ea"
 CREAM = "#f3e7cf"
@@ -22,17 +24,17 @@ OLIVE = "#8fa84e"
 TEAL = "#4f9a90"
 DENIM = "#5f86b3"
 PLUM = "#9a5f82"
-BACKGROUND = "radial-gradient(70% 80% at 50% 45%, #e0814a 0%, #c9642c 42%, #a8432a 100%)"
-SHADOW = "rgba(70, 20, 5, 0.45)"
-METAL = ("#33080f", "#8c3443", "#5c1a26")
+BACKGROUND = "radial-gradient(70% 80% at 50% 45%, #4a9ad6 0%, #2477b8 42%, #17507f 100%)"
+SHADOW = "rgba(8, 30, 60, 0.45)"
+METAL = ("#0b2238", "#4f86b4", "#1d4469")
 
-SCALE = 1320 / 414
-SCREEN_RATIO = 2868 / 1320
+DUO_SCALE = 3
+DUO_POINTS = 951
 
 SHOWCASE = [
-    ("home", 160, -4, (20, 200, 394, 420), 3),
-    ("editor", -20, 0, (20, 200, 394, 420), 0),
-    ("settings", 60, 4, (20, 200, 394, 420), -3),
+    ("fold-feed-post", (4, 170, 392, 352), 1.42, -3),
+    ("fold-feed-post", (494, 36, 852, 232), 1.32, 2),
+    ("fold-feed-post", (494, 300, 852, 410), 1.38, -2),
 ]
 
 
@@ -109,77 +111,74 @@ def confetti(width, height, blocked, count, scale, seed, center=None, spread=Non
     return out
 
 
+def duo_uri(screen, box=None):
+    image = Image.open(DUO / f"{screen}.png").convert("RGB")
+    if box:
+        image = image.crop(tuple(round(v * DUO_SCALE) for v in box))
+    buffer = BytesIO()
+    image.save(buffer, "PNG")
+    return "data:image/png;base64," + base64.b64encode(buffer.getvalue()).decode(), image.width / image.height
+
+
+def duo(cx, top, width, screen):
+    bezel = Image.open(BEZEL).convert("RGBA")
+    shot = Image.open(DUO / f"{screen}.png").convert("RGBA")
+    device = Image.new("RGBA", bezel.size, (0, 0, 0, 0))
+    device.paste(shot, (BEZEL_INSET, BEZEL_INSET))
+    device.alpha_composite(bezel)
+    buffer = BytesIO()
+    device.save(buffer, "PNG")
+    uri = "data:image/png;base64," + base64.b64encode(buffer.getvalue()).decode()
+    height = width * bezel.height / bezel.width
+    inset = width * BEZEL_INSET / bezel.width
+    points = width * shot.width / bezel.width / DUO_POINTS
+    html = (
+        f"<img class='abs' src='{uri}' style='left:{cx - width / 2}px;top:{top}px;width:{width}px;height:{height}px;"
+        f"filter:drop-shadow(0 {width * 0.035}px {width * 0.05}px rgba(8,30,60,0.55))'>"
+    )
+    return html, height, inset, points
+
+
 def header(width, height):
     u = height
-    size = u * 0.62
-    cx, cy = width / 2, u * 0.5
-    blocked = [(cx - size * 0.56, cy - size * 0.56, size * 1.12, size * 1.12)]
-    body = confetti(width, height, blocked, 110, u * 0.1, 7, center=(cx, cy), spread=(size * 0.6, u * 1.0))
-    body += icon(cx, cy, size)
-    return page(width, height, body, rays=(cx, cy, u * 1.2))
-
-
-def crop_uri(screen, box):
-    image = Image.open(SCREENS / f"{screen}.png").convert("RGB")
-    crop = image.crop(tuple(round(v * SCALE) for v in box))
-    buffer = BytesIO()
-    crop.save(buffer, "PNG")
-    return "data:image/png;base64," + base64.b64encode(buffer.getvalue()).decode(), crop.width / crop.height
-
-
-def iphone(x, y, width, screen, rotation):
-    uri, _ = crop_uri(screen, (0, 0, 414, 899))
-    dark, light, mid = METAL
-    metal = width * 0.016
-    bezel = width * 0.022
-    inner = width - 2 * (metal + bezel)
-    height = inner * SCREEN_RATIO + 2 * (metal + bezel)
-    radius = width * 0.18
-    gradient = f"linear-gradient(90deg,{dark},{light} 3%,{mid} 9%,{mid} 91%,{light} 97%,{dark})"
-    buttons = ""
-    for side, top, length in (("left", 0.17, 0.045), ("left", 0.245, 0.08), ("left", 0.34, 0.08), ("right", 0.27, 0.12), ("right", 0.58, 0.07)):
-        buttons += (
-            f"<span class='abs' style='{side}:-{width * 0.011}px;top:{height * top}px;width:{width * 0.014}px;height:{height * length}px;"
-            f"border-radius:{width * 0.006}px;background:linear-gradient(90deg,{dark},{light},{mid})'></span>"
-        )
-    return (
-        f"<div class='abs' style='left:{x}px;top:{y}px;width:{width}px;height:{height}px;transform:rotate({rotation}deg);transform-origin:50% 0'>{buttons}"
-        f"<div class='abs' style='inset:0;border-radius:{radius}px;padding:{metal}px;box-sizing:border-box;background:{gradient};"
-        f"box-shadow:inset 0 0 0 {width * 0.002}px rgba(255,255,255,0.2), inset 0 {width * 0.003}px {width * 0.004}px rgba(255,255,255,0.25), "
-        f"0 {width * 0.06}px {width * 0.16}px -{width * 0.04}px rgba(60,10,20,0.6)'>"
-        f"<div style='height:100%;box-sizing:border-box;background:#050505;border-radius:{radius - metal}px;padding:{bezel}px;position:relative'>"
-        f"<img src='{uri}' style='display:block;width:100%;border-radius:{radius - metal - bezel}px'>"
-        f"<span class='abs' style='left:50%;top:{bezel + inner * 0.028}px;width:{inner * 0.27}px;height:{inner * 0.082}px;"
-        f"transform:translateX(-50%);border-radius:999px;background:#000'></span></div></div></div>"
-    ), metal + bezel, inner / 414
+    device = min(u * 1.12, width * 0.5)
+    cx = width / 2
+    html, device_h, _, _ = duo(cx, 0, device, "fold-feed-post")
+    top = (height - device_h) / 2
+    html, device_h, _, _ = duo(cx, top, device, "fold-feed-post")
+    size = device * 0.2
+    badge_x, badge_y = cx - device / 2 - size * 1.25, top + device_h * 0.08
+    blocked = [(badge_x - size * 0.1, top - size * 0.2, device + size * 1.5, device_h + size * 0.4)]
+    body = confetti(width, height, blocked, 120, u * 0.09, 7, center=(cx, height / 2), spread=(device * 0.58, width * 0.62))
+    body += html + icon(badge_x + size / 2, badge_y + size / 2, size)
+    return page(width, height, body, rays=(cx, height * 0.5, width * 0.62))
 
 
 def lifted(x, y, width, screen, box, rotation):
-    uri, ratio = crop_uri(screen, box)
+    uri, ratio = duo_uri(screen, box)
     height = width / ratio
     return (
-        f"<div class='abs' style='left:{x}px;top:{y}px;width:{width}px;height:{height}px;border-radius:{width * 0.055}px;overflow:hidden;"
-        f"transform:rotate({rotation}deg);box-shadow:0 {width * 0.05}px {width * 0.14}px -{width * 0.03}px rgba(60,15,5,0.6), "
-        f"0 0 0 {width * 0.003}px rgba(255,255,255,0.6)'><img src='{uri}' style='display:block;width:100%;height:100%'></div>"
+        f"<div class='abs' style='left:{x}px;top:{y}px;width:{width}px;height:{height}px;border-radius:{width * 0.04}px;overflow:hidden;"
+        f"transform:rotate({rotation}deg);box-shadow:0 {width * 0.04}px {width * 0.1}px -{width * 0.02}px rgba(8,30,60,0.6), "
+        f"0 0 0 {width * 0.002}px rgba(255,255,255,0.6)'><img src='{uri}' style='display:block;width:100%;height:100%'></div>"
     )
 
 
 def search(width, height):
     k = width / 3840
-    phone_w = 1100 * k
-    gap = 150 * k
-    left = (width - 3 * phone_w - 2 * gap) / 2
-    body = confetti(width, height, [(left - 60 * k, 120 * k, 3 * phone_w + 2 * gap + 120 * k, height)], 24, 220 * k, 3)
+    device = 2650 * k
+    cx = width / 2
+    top = 560 * k
+    html, device_h, inset, points = duo(cx, top, device, "fold-feed-post")
+    body = confetti(width, height, [(cx - device * 0.56, top - 120 * k, device * 1.12, height)], 26, 220 * k, 3)
     heroes = ""
-    for index, (screen, top, rotation, box, tilt) in enumerate(SHOWCASE):
-        x = left + index * (phone_w + gap)
-        y = 480 * k + top * k
-        html, inset, points = iphone(x, y, phone_w, screen, rotation)
-        body += html
-        hero_w = phone_w * 1.06
-        center = x + phone_w / 2 + math.sin(math.radians(-rotation)) * (inset + box[1] * points)
-        heroes += lifted(center - hero_w / 2, y + inset + box[1] * points - 30 * k, hero_w, screen, box, tilt)
-    return page(width, height, body + heroes, rays=(width / 2, height * 0.5, 2600 * k))
+    for screen, box, grow, tilt in SHOWCASE:
+        source_x = cx - device / 2 + inset + (box[0] + box[2]) / 2 * points
+        source_y = top + inset + (box[1] + box[3]) / 2 * points
+        card_w = (box[2] - box[0]) * points * grow
+        card_h = (box[3] - box[1]) * points * grow
+        heroes += lifted(source_x - card_w / 2, source_y - card_h / 2, card_w, screen, box, tilt)
+    return page(width, height, body + html + heroes, rays=(cx, height * 0.5, 2600 * k))
 
 
 TARGETS = {

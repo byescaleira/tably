@@ -1,6 +1,15 @@
 {
-  "originHash" : "0a612135a01ec6abee245c497acfd7f89a327458110443ae697de2070df54dbc",
+  "originHash" : "447cf971f29401d99fce3da60f9882fb59eb28e782d0e1374bce0524b6f706cb",
   "pins" : [
+    {
+      "identity" : "byescaleira-kit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/byescaleira/byescaleira-kit.git",
+      "state" : {
+        "revision" : "310fa2dc2e50b31118cec55e1682f105cba96c95",
+        "version" : "0.7.2"
+      }
+    },
     {
       "identity" : "fluidaudio",
       "kind" : "remoteSourceControl",

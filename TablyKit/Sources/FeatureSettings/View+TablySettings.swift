@@ -14,6 +14,7 @@ private struct AppearanceModifier: ViewModifier {
     func body(content: Content) -> some View {
         content
             .appTint(tint)
+            .readsLiteMode()
             .environment(\.readingTheme, settings.effectiveReadingTheme)
             .environment(\.locale, settings.locale)
             .onChange(of: settings.appearance, initial: true) { settings.appearance.apply() }

@@ -94,11 +94,9 @@ O que falta, por prioridade. Itens concluídos saem daqui; o motivo das decisõe
 Achadas na migração para o SPDD ([TBL-001](../spdd/README.md)); cada item está em "Known divergences" do canvas citado. Os de fonte arredondada, cópias do template e sistema mínimo saem na fase B; os de Ajustes, Developer, `LiteMode` e `Picker` segmentado, na fase C.
 
 - **[P1] Ponte do Tably na Web sem produto (TBL-017).** `bridge/`, a tela "Ponte" do admin, o vetor e `docs/web.md` sustentam um Tably na Web que não existe; decidir construir (com ADR e rótulo de privacidade) ou remover.
-- **[P1] Catálogo de flags do admin (TBL-015).** O admin só conhece `guides`; `translation`, `proGate` e `voices` não são controláveis pelo painel, e os documentos citam uma flag `web` que não existe.
 - **[P1] Widgets e App Intents (TBL-016).** Não existem: o produto `TablyWidgetKit` não tem consumidor, `TablyServices.pendingURL` nada preenche e o catálogo `TablyWidgets` do `.byescaleira-sdd.json` não existe (fase 12).
 - **[P2] `FeatureSettings` depende de `FeatureStore` (TBL-013).** Fere a regra 3 da constituição; mover o necessário para o `FeatureCore`.
-- **[P2] Pro: textos e Apple TV (TBL-013).** "Up to 3" literal no paywall em vez de `SourceLibrary.freeLimit`; "Included" lista "Listen to posts" com a flag `voices` desligada; "Manage Subscription", "Turn On Renewal" e "Update Payment Method" sem ação na Apple TV; `SubscriptionTests.monthlyUpgradesToAnnualRightAway` só afirma dentro de um `if let`.
-- **[P2] Tour da primeira abertura (TBL-010).** Diz "Search: Coming soon" e a aba mostra o Em alta.
+- **[P2] Pro: textos e Apple TV (TBL-013).** "Included" lista "Listen to posts" com a flag `voices` desligada; "Manage Subscription", "Turn On Renewal" e "Update Payment Method" sem ação na Apple TV; `SubscriptionTests.monthlyUpgradesToAnnualRightAway` só afirma dentro de um `if let`.
 - **[P2] Fontes no Início (TBL-011).** "From Your Sources" não aplica os termos silenciados do lugar Fontes.
 - **[P2] Em alta (TBL-012).** `TrendingModel.examples` com palavras em português fora do catálogo.
 - **[P2] Lógica em views.** `GuidesHubScreen` sem model (TBL-010); `PublicationLink.canModerate` e `canLike` (TBL-004, TBL-009); `TopicWord` (TBL-012); `VoteButtons` (TBL-006); `PlayerLine` (TBL-008); `DeepLinks.handle` e atrasos da splash e da oferta (TBL-016).
@@ -111,3 +109,5 @@ Achadas na migração para o SPDD ([TBL-001](../spdd/README.md)); cada item est�
 - **[P3] Markdown (TBL-003).** Caso `.html` morto no `MarkdownBlockView`; Mermaid e TeX aparecem como código.
 - **[P2] Contraste do azul céu (TBL-018).** `#2477B8` dá 4,77:1 sobre branco e 4,27:1 sobre o cinza agrupado claro; onde o destaque vira texto sobre o fundo agrupado (palavra em destaque do Em alta), conferir no aparelho e, se precisar, escurecer o claro no kit.
 - **[P2] Caminhos do iOS 26 sem runtime (TBL-018).** Rodar a suíte e gravar uma voz num simulador 26 quando houver o runtime; no 26.0 o mini player pode deixar a cápsula vazia na barra das abas.
+- **[P2] Ajustes na ordem do playbook (TBL-014).** Faltam Notifications e iCloud/Dados e Backup, e Content e Voices ficam fora dos grupos do `settings-structure.md` (decisão do usuário); rever quando entrarem as notificações.
+- **[P2] iPhone Duo aberto e meio aberto (TBL-018, TBL-019).** As capturas da adequação foram só no Duo fechado; o Device Hub do Xcode 27 não aceita a ferramenta de controle da tela para trocar a postura.

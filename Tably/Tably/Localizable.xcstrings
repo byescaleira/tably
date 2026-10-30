@@ -1961,6 +1961,184 @@
         }
       }
     },
+    "%lld preferences deleted. Quit and open Tably again to start fresh." : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Einstellung gelöscht. Beende Tably und öffne es erneut, um neu zu beginnen."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Einstellungen gelöscht. Beende Tably und öffne es erneut, um neu zu beginnen."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld preference deleted. Quit and open Tably again to start fresh."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld preferences deleted. Quit and open Tably again to start fresh."
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld preferencia borrada. Cierra y abre Tably otra vez para empezar de cero."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld preferencias borradas. Cierra y abre Tably otra vez para empezar de cero."
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld préférence supprimée. Quittez et rouvrez Tably pour repartir de zéro."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld préférences supprimées. Quittez et rouvrez Tably pour repartir de zéro."
+                }
+              }
+            }
+          }
+        },
+        "it" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld preferenza eliminata. Chiudi e riapri Tably per ripartire da zero."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld preferenze eliminate. Chiudi e riapri Tably per ripartire da zero."
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld件の設定を削除しました。Tablyを終了してもう一度開くと、最初からやり直せます。"
+                }
+              }
+            }
+          }
+        },
+        "ko" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "환경설정 %lld개를 삭제했습니다. Tably를 종료하고 다시 열면 처음부터 시작합니다."
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld preferência apagada. Feche e abra o Tably de novo para começar do zero."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld preferências apagadas. Feche e abra o Tably de novo para começar do zero."
+                }
+              }
+            }
+          }
+        },
+        "ru" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Удалена %lld настройка. Закройте и снова откройте Tably, чтобы начать заново."
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Удалены %lld настройки. Закройте и снова откройте Tably, чтобы начать заново."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Удалено %lld настроек. Закройте и снова откройте Tably, чтобы начать заново."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Удалено %lld настройки. Закройте и снова откройте Tably, чтобы начать заново."
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "已删除 %lld 项偏好设置。退出并重新打开 Tably 即可从头开始。"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld replies hidden" : {
       "localizations" : {
         "de" : {
@@ -5127,6 +5305,70 @@
         }
       }
     },
+    "Appearance, language, feed order, guides and tips go back to how they were on the first launch. Posts, drafts and the account stay." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erscheinungsbild, Sprache, Feed-Reihenfolge, Anleitungen und Tipps werden wie beim ersten Start. Beiträge, Entwürfe und das Konto bleiben."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appearance, language, feed order, guides and tips go back to how they were on the first launch. Posts, drafts and the account stay."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La apariencia, el idioma, el orden del feed, las guías y los consejos vuelven a como estaban la primera vez. Los posts, los borradores y la cuenta se quedan."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'apparence, la langue, l'ordre du fil, les guides et les astuces reviennent à leur état du premier lancement. Les posts, les brouillons et le compte restent."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aspetto, lingua, ordine del feed, guide e suggerimenti tornano come al primo avvio. Post, bozze e account restano."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "外観、言語、フィードの並び順、ガイド、ヒントが初回起動時の状態に戻ります。投稿、下書き、アカウントはそのままです。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "모양, 언어, 피드 순서, 가이드와 팁이 처음 실행했을 때로 돌아갑니다. 게시물, 초안, 계정은 그대로입니다."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aparência, idioma, ordem do feed, guias e dicas voltam a ser como na primeira abertura. Posts, rascunhos e a conta continuam."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оформление, язык, порядок ленты, руководства и подсказки вернутся к состоянию первого запуска. Посты, черновики и аккаунт останутся."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "外观、语言、信息流顺序、指南和提示会恢复到首次打开时的样子。帖子、草稿和账户会保留。"
+          }
+        }
+      }
+    },
     "Apple TV will use your TabNews account %@. Signing out on Apple TV keeps you signed in here." : {
       "localizations" : {
         "de" : {
@@ -7857,64 +8099,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "想复习时随时回来。"
-          }
-        }
-      }
-    },
-    "Coming soon: posts and people from TabNews." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bald: Beiträge und Personen von TabNews."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Próximamente: publicaciones y personas de TabNews."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bientôt : publications et personnes de TabNews."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "In arrivo: post e persone di TabNews."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "近日登場：TabNewsの投稿と人。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "곧 출시: TabNews의 게시물과 사람."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Em breve: publicações e pessoas do TabNews."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Скоро: публикации и люди TabNews."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "即将推出：TabNews 的帖子和用户。"
           }
         }
       }
@@ -11286,6 +11470,70 @@
         }
       }
     },
+    "Delete Preferences" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einstellungen löschen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete Preferences"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Borrar preferencias"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer les préférences"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elimina preferenze"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定を削除"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "환경설정 삭제"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apagar preferências"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить настройки"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "删除偏好设置"
+          }
+        }
+      }
+    },
     "Delete This Comment?" : {
       "localizations" : {
         "de" : {
@@ -11572,6 +11820,134 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "删除你的账户？"
+          }
+        }
+      }
+    },
+    "Delete every Tably preference?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle Tably-Einstellungen löschen?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete every Tably preference?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Borrar todas las preferencias de Tably?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer toutes les préférences de Tably ?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eliminare tutte le preferenze di Tably?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tablyの設定をすべて削除しますか？"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tably 환경설정을 모두 삭제할까요?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apagar todas as preferências do Tably?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить все настройки Tably?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要删除 Tably 的所有偏好设置吗？"
+          }
+        }
+      }
+    },
+    "Deletes every Tably preference on this device except the rollout group. Posts, drafts and the account stay." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Löscht alle Tably-Einstellungen auf diesem Gerät außer der Rollout-Gruppe. Beiträge, Entwürfe und das Konto bleiben."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deletes every Tably preference on this device except the rollout group. Posts, drafts and the account stay."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Borra todas las preferencias de Tably en este dispositivo, salvo el grupo de despliegue. Los posts, los borradores y la cuenta se quedan."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprime toutes les préférences de Tably sur cet appareil, sauf le groupe de déploiement. Les posts, les brouillons et le compte restent."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elimina tutte le preferenze di Tably su questo dispositivo tranne il gruppo di rilascio. Post, bozze e account restano."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ロールアウトグループ以外の、このデバイスにあるTablyの設定をすべて削除します。投稿、下書き、アカウントはそのままです。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "배포 그룹을 제외한 이 기기의 Tably 환경설정을 모두 삭제합니다. 게시물, 초안, 계정은 그대로입니다."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apaga todas as preferências do Tably neste aparelho, menos o grupo de liberação. Posts, rascunhos e a conta continuam."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удаляет все настройки Tably на этом устройстве, кроме группы раскатки. Посты, черновики и аккаунт останутся."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "删除此设备上除发布分组外的所有 Tably 偏好设置。帖子、草稿和账户会保留。"
           }
         }
       }
@@ -24597,6 +24973,70 @@
         }
       }
     },
+    "Only shown in development builds." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur in Entwicklungsversionen sichtbar."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only shown in development builds."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo aparece en las versiones de desarrollo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visible uniquement dans les versions de développement."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visibile solo nelle versioni di sviluppo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開発ビルドでのみ表示されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "개발 빌드에서만 표시됩니다."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Só aparece nas versões de desenvolvimento."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Видно только в сборках для разработки."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "仅在开发版本中显示。"
+          }
+        }
+      }
+    },
     "Only use your own voice, or the voice of someone who agreed to it. Tably keeps it private to you." : {
       "localizations" : {
         "de" : {
@@ -32309,64 +32749,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "恢复"
-          }
-        }
-      }
-    },
-    "Restore Defaults" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Standardwerte wiederherstellen"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Restablecer valores predeterminados"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rétablir les valeurs par défaut"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ripristina valori predefiniti"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "初期設定に戻す"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "기본값으로 복원"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Voltar aos valores padrão"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Восстановить значения по умолчанию"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "恢复默认设置"
           }
         }
       }
@@ -42718,6 +43100,70 @@
         }
       }
     },
+    "The topics trending on TabNews and in your sources." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Trendthemen auf TabNews und in deinen Quellen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The topics trending on TabNews and in your sources."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los temas del momento en TabNews y en tus fuentes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les sujets tendance sur TabNews et dans vos sources."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gli argomenti di tendenza su TabNews e nelle tue fonti."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TabNewsとあなたのソースで話題のトピック。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TabNews와 내 소스에서 인기 있는 주제."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os temas em alta no TabNews e nas suas fontes."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Популярные темы на TabNews и в ваших источниках."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TabNews 和你的订阅源中的热门话题。"
+          }
+        }
+      }
+    },
     "The week in tech" : {
       "localizations" : {
         "de" : {
@@ -43411,64 +43857,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "此设备"
-          }
-        }
-      }
-    },
-    "This device's rollout group: %lld. Only shown in development builds." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rollout-Gruppe dieses Geräts: %lld. Nur in Entwicklungsversionen sichtbar."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Grupo de lanzamiento de este dispositivo: %lld. Solo aparece en versiones de desarrollo."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Groupe de déploiement de cet appareil : %lld. Visible uniquement dans les versions de développement."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gruppo di rilascio di questo dispositivo: %lld. Visibile solo nelle versioni di sviluppo."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "このデバイスの配信グループ：%lld。開発版でのみ表示されます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "이 기기의 배포 그룹: %lld. 개발 빌드에서만 표시됩니다."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Grupo de lançamento deste aparelho: %lld. Só aparece em versões de desenvolvimento."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Группа развёртывания этого устройства: %lld. Отображается только в сборках для разработки."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "此设备的发布分组：%lld。仅在开发版本中显示。"
           }
         }
       }

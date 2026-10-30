@@ -110,6 +110,7 @@ Achadas na migração para o SPDD ([TBL-001](../spdd/README.md)); cada item est�
 - **[P2] Contraste do azul céu (TBL-018).** `#2477B8` dá 4,77:1 sobre branco e 4,27:1 sobre o cinza agrupado claro; onde o destaque vira texto sobre o fundo agrupado (palavra em destaque do Em alta), conferir no aparelho e, se precisar, escurecer o claro no kit.
 - **[P2] Caminhos do iOS 26 sem runtime (TBL-018).** Rodar a suíte e gravar uma voz num simulador 26 quando houver o runtime; no 26.0 o mini player pode deixar a cápsula vazia na barra das abas.
 - **[P2] Ajustes na ordem do playbook (TBL-014).** Faltam Notifications e iCloud/Dados e Backup, e Content e Voices ficam fora dos grupos do `settings-structure.md` (decisão do usuário); rever quando entrarem as notificações.
+- **[P3] Rolagem ao trocar de forma (TBL-021).** Dobrar, desdobrar ou girar dobrado mantém o model da seção, mas a rolagem da raiz volta ao topo, porque o contêiner muda; guardar a posição por seção.
 - **[P3] Página dos Ajustes ao desdobrar (TBL-021).** A página aberta do outro lado fecha ao desdobrar a tela (limitação aceita no canvas).
 - **[P2] Pílulas do kit (TBL-019).** A pílula selecionada do `ChoicePills` se distingue só pela cor; pôr um segundo sinal no kit (símbolo ou peso). Conferir na Apple TV a altura das pílulas na Biblioteca vazia (`maxHeight: .rowHeight * 2`).
 - **[P3] Cabeçalhos do Developer (TBL-019).** As seções do kit usam `sectionTitle()` (Bricolage, preto) e as do Tably (Store) o cabeçalho cinza do sistema; alinhar quando o Developer ganhar a próxima mudança.

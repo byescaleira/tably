@@ -6,13 +6,18 @@ import TablyDomain
 @MainActor @Observable
 public final class FeatureFlags {
     public private(set) var remote: [String: RemoteFlag]
-    public private(set) var overrides: [String: Bool]
+    public let overrides: FlagOverrides
     public let bucket: Int
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private let source: (any RemoteFlagSource)?
 
-    public init(defaults: UserDefaults = .standard, source: (any RemoteFlagSource)? = nil) {
+    public init(
+        defaults: UserDefaults = .standard,
+        overrides: FlagOverrides = FlagOverrides(prefix: "tably"),
+        source: (any RemoteFlagSource)? = nil
+    ) {
         self.defaults = defaults
+        self.overrides = overrides
         self.source = source
         let installID = defaults.string(forKey: Key.installID) ?? UUID().uuidString
         defaults.set(installID, forKey: Key.installID)
@@ -21,32 +26,45 @@ public final class FeatureFlags {
             (defaults.data(forKey: Key.remote)).flatMap {
                 try? JSONDecoder().decode([String: RemoteFlag].self, from: $0)
             } ?? [:]
-        #if DEBUG
-            overrides = defaults.dictionary(forKey: Key.overrides) as? [String: Bool] ?? [:]
-        #else
-            overrides = [:]
-        #endif
     }
 
     public func isOn(_ flag: FeatureFlag) -> Bool {
         #if !DEBUG
             if flag == .pro { return true }
         #endif
-        if let value = overrides[flag.rawValue] { return value }
-        if let value = remote[flag.rawValue] { return value.isOn && bucket < value.rollout }
-        return flag.defaultValue
+        #if DEBUG
+            if let value = overrides.value(for: flag.rawValue) { return value }
+        #endif
+        return remoteValue(flag.rawValue) ?? flag.defaultValue
+    }
+
+    public func remoteValue(_ key: String) -> Bool? {
+        remote[key].map { $0.isOn && bucket < $0.rollout }
+    }
+
+    public var definitions: [FlagDefinition] {
+        FeatureFlag.allCases.map {
+            FlagDefinition(key: $0.rawValue, title: $0.title, defaultValue: $0.defaultValue)
+        }
     }
 
     public func override(_ flag: FeatureFlag, _ value: Bool?) {
         #if DEBUG
-            overrides[flag.rawValue] = value
-            defaults.set(overrides, forKey: Key.overrides)
+            overrides.set(value, for: flag.rawValue)
         #endif
     }
 
     public func refresh() async {
-        guard let source, let values = try? await source.fetch() else { return }
+        guard let source else { return }
+        let values: [String: RemoteFlag]
+        do {
+            values = try await source.fetch()
+        } catch {
+            EventLog.shared.error("Remote flags failed \(error: error)", category: "flags")
+            return
+        }
         remote = values
+        EventLog.shared.info("Remote flags loaded \(count: values.count)", category: "flags")
         if let data = try? JSONEncoder().encode(values) { defaults.set(data, forKey: Key.remote) }
     }
 
@@ -62,7 +80,6 @@ public final class FeatureFlags {
     private enum Key {
         static let installID = "tably.flags.installID"
         static let remote = "tably.flags.remote"
-        static let overrides = "tably.flags.overrides"
     }
 }
 

@@ -150,7 +150,7 @@ enum PaywallFeature: CaseIterable, Identifiable {
     var free: Value {
         switch self {
         case .participate, .safety, .trending: .yes
-        case .sources: .text(String(appLocalized: "Up to \(3)"))
+        case .sources: .text(String(appLocalized: "Up to \(SourceLibrary.freeLimit)"))
         case .sync: .text(String(appLocalized: "This device"))
         case .saved, .filters, .themes, .listen: .no
         }

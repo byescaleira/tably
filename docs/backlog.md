@@ -111,3 +111,5 @@ Achadas na migração para o SPDD ([TBL-001](../spdd/README.md)); cada item est�
 - **[P2] Caminhos do iOS 26 sem runtime (TBL-018).** Rodar a suíte e gravar uma voz num simulador 26 quando houver o runtime; no 26.0 o mini player pode deixar a cápsula vazia na barra das abas.
 - **[P2] Ajustes na ordem do playbook (TBL-014).** Faltam Notifications e iCloud/Dados e Backup, e Content e Voices ficam fora dos grupos do `settings-structure.md` (decisão do usuário); rever quando entrarem as notificações.
 - **[P2] iPhone Duo aberto e meio aberto (TBL-018, TBL-019).** As capturas da adequação foram só no Duo fechado; o Device Hub do Xcode 27 não aceita a ferramenta de controle da tela para trocar a postura.
+- **[P2] Pílulas do kit (TBL-019).** A pílula selecionada do `ChoicePills` se distingue só pela cor; pôr um segundo sinal no kit (símbolo ou peso). Conferir na Apple TV a altura das pílulas na Biblioteca vazia (`maxHeight: .rowHeight * 2`).
+- **[P3] Cabeçalhos do Developer (TBL-019).** As seções do kit usam `sectionTitle()` (Bricolage, preto) e as do Tably (Store) o cabeçalho cinza do sistema; alinhar quando o Developer ganhar a próxima mudança.

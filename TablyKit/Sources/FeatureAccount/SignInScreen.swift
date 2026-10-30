@@ -44,7 +44,6 @@ public struct SignInScreen: View {
             .disabled(model.isBusy)
         }
         .formStyle(.grouped)
-        .fontDesign(.rounded)
         .readableWidth()
         #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)

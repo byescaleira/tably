@@ -12,6 +12,7 @@ struct TablyApp: App {
     @State private var bootstrap: TablyBootstrap
 
     init() {
+        TablyAppearance.install()
         let settings = SettingsModel()
         _settings = State(initialValue: settings)
         _bootstrap = State(initialValue: TablyBootstrap())

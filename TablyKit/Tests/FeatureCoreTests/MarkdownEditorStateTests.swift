@@ -16,10 +16,10 @@ struct MarkdownEditorStateTests {
         let editor = MarkdownEditorState()
         editor.load("# Título\nTexto **forte**")
         #expect(editor.plain == "# Título\nTexto **forte**")
-        #expect(font(of: editor.text, at: 2) == .system(.title, design: .rounded, weight: .bold))
+        #expect(font(of: editor.text, at: 2) == .emphasis(.title, weight: .bold))
         let strong = editor.plain.utf8.count - 3
         #expect(
-            font(of: editor.text, at: strong) == .system(.body, design: .rounded, weight: .bold))
+            font(of: editor.text, at: strong) == .system(.body, weight: .bold))
         #expect(!editor.hasCursor)
     }
 
@@ -33,7 +33,7 @@ struct MarkdownEditorStateTests {
         #expect(editor.plain == "Olá `código`")
         let code = editor.plain.utf8.count - 3
         #expect(font(of: editor.text, at: code) == .system(.body, design: .monospaced))
-        #expect(font(of: editor.text, at: 0) == .system(.body, design: .rounded, weight: .regular))
+        #expect(font(of: editor.text, at: 0) == .system(.body, weight: .regular))
     }
 
     @Test func aShortcutGoesToTheEndUntilThereIsACursor() {

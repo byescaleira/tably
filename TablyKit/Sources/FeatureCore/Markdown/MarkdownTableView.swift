@@ -53,11 +53,10 @@ struct MarkdownTableView: View {
 
 extension View {
     fileprivate func cellWidth(_ alignment: HorizontalAlignment) -> some View {
-        fontDesign(nil)
-            .frame(
-                maxWidth: .readableColumn / 3,
-                alignment: Alignment(horizontal: alignment, vertical: .center)
-            )
-            .fixedSize(horizontal: false, vertical: true)
+        frame(
+            maxWidth: .readableColumn / 3,
+            alignment: Alignment(horizontal: alignment, vertical: .center)
+        )
+        .fixedSize(horizontal: false, vertical: true)
     }
 }

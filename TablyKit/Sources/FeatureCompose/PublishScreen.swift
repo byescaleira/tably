@@ -21,8 +21,7 @@ public struct PublishScreen: View {
                 PublishTabNewsSection()
             }
         }
-        .fontDesign(.rounded)
-        .navigationTitle(publish.title)
+        .emphasisTitle(publish.title)
         .disabled(publish.tabNews.isDeleting)
         .task { await publish.load() }
         .onChange(of: navigation.sheet == nil) { Task { await publish.load() } }

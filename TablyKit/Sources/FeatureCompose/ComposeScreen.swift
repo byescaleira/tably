@@ -42,9 +42,8 @@ public struct ComposeScreen: View {
         .disabled(model.isLocked)
         .loading(model.isLoadingOriginal)
         .formStyle(.grouped)
-        .fontDesign(.rounded)
         .readableWidth()
-        .navigationTitle(model.screenTitle)
+        .emphasisTitle(model.screenTitle)
         #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
         #endif

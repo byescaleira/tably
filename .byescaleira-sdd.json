@@ -19,18 +19,13 @@
   "swiftlintConfig": ".swiftlint.yml",
   "swiftlintResolver": "scripts/install-swiftlint.sh",
   "allow": {
-    "literal-color": [
-      "/TablyDesignSystem/",
-      "/TablyDesignSystemTests/"
-    ],
-    "foreign-localization": [
-      "/TablyDomain/Localization/"
-    ],
-    "circular-progress": [
-      "/TablyDesignSystem/Components/ProgressBar\\.swift$"
-    ],
     "display-font": [
-      "^TablyKit/Sources/"
+      "/FeatureCore/Markdown/Markdown(Style|Text|Source)\\.swift$",
+      "/FeatureCompose/ComposeEditor\\.swift$",
+      "/FeatureCoreTests/MarkdownEditorStateTests\\.swift$"
+    ],
+    "literal-color": [
+      "/TablyDesignSystem/"
     ],
     "progress-bar": [
       "/FeatureListen/PlayerScreen\\.swift$"

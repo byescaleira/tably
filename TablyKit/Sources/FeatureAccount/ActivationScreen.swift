@@ -24,7 +24,6 @@ struct ActivationScreen: View {
             ActivationActions()
         }
         .formStyle(.grouped)
-        .fontDesign(.rounded)
         .readableWidth()
         #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)

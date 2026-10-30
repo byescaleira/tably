@@ -25,10 +25,9 @@ public struct PersonScreen: View {
                 .readableWidth()
             }
         }
-        .fontDesign(.rounded)
         .refreshable { await person.reload() }
         .task(id: person.scope) { await person.start() }
-        .navigationTitle(person.username)
+        .emphasisTitle(person.username)
         #if !os(tvOS)
             .toolbar { PersonToolbar() }
         #endif

@@ -38,7 +38,6 @@ public struct HomeScreen: View {
                 HomeLikesSection()
             }
         }
-        .fontDesign(.rounded)
         .refreshable {
             async let posts: Void = home.refresh()
             async let articles: Void? = sources?.refresh()
@@ -58,7 +57,7 @@ public struct HomeScreen: View {
             guard phase == .active else { return }
             Task { await home.start() }
         }
-        .navigationTitle(home.title)
+        .emphasisTitle(home.title)
         #if !os(tvOS)
             .toolbar { WriteMenu() }
         #endif

@@ -29,7 +29,6 @@ public struct RecoveryScreen: View {
         }
         .disabled(model.isBusy)
         .formStyle(.grouped)
-        .fontDesign(.rounded)
         .readableWidth()
         #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
@@ -90,7 +89,6 @@ private struct RecoveryLinkScreen: View {
         }
         .disabled(model.isBusy)
         .formStyle(.grouped)
-        .fontDesign(.rounded)
         .readableWidth()
         #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
@@ -144,7 +142,6 @@ private struct NewPasswordScreen: View {
         }
         .disabled(model.isBusy)
         .formStyle(.grouped)
-        .fontDesign(.rounded)
         .readableWidth()
         #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)

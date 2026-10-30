@@ -32,9 +32,8 @@ public struct TopicScreen: View {
                 .readableWidth()
             }
         }
-        .fontDesign(.rounded)
         .task { await model.start() }
-        .navigationTitle(model.title)
+        .emphasisTitle(model.title)
         #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
         #endif

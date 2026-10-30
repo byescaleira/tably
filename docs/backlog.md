@@ -116,5 +116,5 @@ Achadas na migração para o SPDD ([TBL-001](../spdd/README.md)); cada item est�
 - **[P3] Rolagem sob o vinco deitado (kit 0.7.1).** Com a dobra horizontal, o texto que rola passa sob a metade da faixa do lado dele (cerca de 10 pt), como sob uma barra; parado, nada fica na dobra.
 - **[P2] Pílulas do kit (TBL-019).** A pílula selecionada do `ChoicePills` se distingue só pela cor; pôr um segundo sinal no kit (símbolo ou peso). Conferir na Apple TV a altura das pílulas na Biblioteca vazia (`maxHeight: .rowHeight * 2`).
 - **[P3] Cabeçalhos do Developer (TBL-019).** As seções do kit usam `sectionTitle()` (Bricolage, preto) e as do Tably (Store) o cabeçalho cinza do sistema; alinhar quando o Developer ganhar a próxima mudança.
-- **[P1] Enviar a mídia nova (TBL-020).** Capturas do iPhone (físico), do iPad (Duo aberto) e keyart refeitos com a Bricolage em 30/10/2026; falta trocar as do App Store Connect antes do envio da 1.0.
+- **[P2] Cabeçalho e arte da busca no App Store Connect (TBL-020).** As capturas de iPhone 6,9", 6,3" e iPad 13" foram trocadas pela API em 30/10/2026; o cabeçalho e a arte da busca não têm rota na API e vão pelo Claude in Chrome, se o App Store Connect pedir.
 - **[P2] Site com a SF arredondada (TBL-020).** `site/style.css` usa `ui-rounded`; trocar pela Bricolage nos títulos e SF Pro no corpo, e publicar com o seu ok.

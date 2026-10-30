@@ -1,15 +1,12 @@
 #!/usr/bin/env python3
 import argparse
-import base64
 import json
-import os
-import subprocess
 import sys
-import time
 import urllib.error
 import urllib.request
 
-API = "https://api.appstoreconnect.apple.com"
+from asc import API, token
+
 RATES = {
     "1h": "MONTHLY_RENEWAL_EVERY_ONE_HOUR",
     "30m": "MONTHLY_RENEWAL_EVERY_THIRTY_MINUTES",
@@ -18,38 +15,6 @@ RATES = {
     "3m": "MONTHLY_RENEWAL_EVERY_THREE_MINUTES",
 }
 FIELDS = "acAccountName,firstName,lastName,territory,interruptPurchases,subscriptionRenewalRate"
-
-
-def b64(data):
-    return base64.urlsafe_b64encode(data).rstrip(b"=").decode()
-
-
-def der_to_raw(der):
-    def integer(at):
-        assert der[at] == 0x02
-        size = der[at + 1]
-        value = der[at + 2 : at + 2 + size].lstrip(b"\x00")
-        return value.rjust(32, b"\x00"), at + 2 + size
-
-    assert der[0] == 0x30
-    start = 3 if der[1] & 0x80 else 2
-    r, at = integer(start)
-    s, _ = integer(at)
-    return r + s
-
-
-def token():
-    missing = [name for name in ("ASC_KEY_ID", "ASC_ISSUER_ID", "ASC_KEY_PATH") if not os.environ.get(name)]
-    if missing:
-        sys.exit(f"Missing environment variables: {', '.join(missing)}")
-    header = {"alg": "ES256", "kid": os.environ["ASC_KEY_ID"], "typ": "JWT"}
-    now = int(time.time())
-    claims = {"iss": os.environ["ASC_ISSUER_ID"], "iat": now, "exp": now + 900, "aud": "appstoreconnect-v1"}
-    signing = f"{b64(json.dumps(header).encode())}.{b64(json.dumps(claims).encode())}"
-    der = subprocess.run(
-        ["openssl", "dgst", "-sha256", "-sign", os.path.expanduser(os.environ["ASC_KEY_PATH"])],
-        input=signing.encode(), capture_output=True, check=True).stdout
-    return f"{signing}.{b64(der_to_raw(der))}"
 
 
 class Client:

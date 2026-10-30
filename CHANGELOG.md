@@ -15,6 +15,7 @@ Todas as mudanças relevantes do Tably. O formato segue o [Keep a Changelog](htt
 
 ### Changed
 
+- O site usa a Bricolage Grotesque nos títulos, botões, preços e números e a fonte do sistema no corpo, como o template do byescaleira-workspace; a SF arredondada saiu. Ganhou o `llms.txt`, e a CSP libera `font-src 'self'` no servidor local e no bloco do Caddy.
 - O byescaleira-kit entra pela versão `0.7.1` (`from: "0.7.1"`), não mais por commit.
 - As legendas da mídia da loja usam a Bricolage Grotesque nos títulos e a SF Pro no subtítulo.
 - Na Apple TV, a ordem do Feed e os escopos do Perfil e da Biblioteca aparecem como pílulas, no lugar do seletor segmentado; o modo econômico é lido na raiz; o tour descreve o Em alta; o admin controla as quatro flags do app.

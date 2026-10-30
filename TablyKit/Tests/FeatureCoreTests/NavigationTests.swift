@@ -28,7 +28,7 @@ struct NavigationTests {
 
     @Test func pushesInCompactWidth() {
         let navigation = TablyNavigation(terms: Self.acceptedTerms())
-        navigation.fit(width: 800)
+        navigation.fit(.flat(width: 800))
         navigation.open(.person(username: "filipe"), in: .feed)
         #expect(navigation.paths[.feed] == [.person(username: "filipe")])
         #expect(navigation.reading[.feed] == nil)
@@ -38,7 +38,7 @@ struct NavigationTests {
 
     @Test func listsReadInTheWideColumnAndOpeningAgainSwapsThePost() {
         let navigation = TablyNavigation(terms: Self.acceptedTerms())
-        navigation.fit(width: 1200)
+        navigation.fit(.flat(width: 1200))
         #expect(navigation.splitsReading(.feed) == Self.readsBesideHere)
         guard Self.readsBesideHere else { return }
         navigation.open(Self.post, in: .feed)
@@ -55,12 +55,12 @@ struct NavigationTests {
 
     @Test func draftsOpenOnceInTheCurrentTab() {
         let navigation = TablyNavigation(terms: Self.acceptedTerms())
-        navigation.fit(width: 800)
+        navigation.fit(.flat(width: 800))
         navigation.selectedSection = .feed
         navigation.openDrafts()
         navigation.openDrafts()
         #expect(navigation.paths[.feed] == [.drafts])
-        navigation.fit(width: 1200)
+        navigation.fit(.flat(width: 1200))
         guard Self.readsBesideHere else { return }
         navigation.selectedSection = .library
         navigation.openDrafts()
@@ -71,7 +71,7 @@ struct NavigationTests {
 
     @Test func closingTheReadingColumnStepsBackThenEmpties() {
         let navigation = TablyNavigation(terms: Self.acceptedTerms())
-        navigation.fit(width: 1200)
+        navigation.fit(.flat(width: 1200))
         guard Self.readsBesideHere else { return }
         navigation.open(Self.post, in: .library)
         navigation.open(.person(username: "a"), in: .library, fromReading: true)
@@ -84,11 +84,11 @@ struct NavigationTests {
 
     @Test func wideningTheWindowMovesTheStackIntoTheReading() {
         let navigation = TablyNavigation(terms: Self.acceptedTerms())
-        navigation.fit(width: 800)
+        navigation.fit(.flat(width: 800))
         navigation.open(Self.post, in: .feed)
         navigation.open(.person(username: "a"), in: .feed)
         navigation.open(Self.other, in: .home)
-        navigation.fit(width: 1200)
+        navigation.fit(.flat(width: 1200))
         guard Self.readsBesideHere else { return }
         #expect(navigation.reading[.feed]?.route == Self.post)
         #expect(navigation.readingPaths[.feed] == [.person(username: "a")])
@@ -98,19 +98,19 @@ struct NavigationTests {
 
     @Test func accessibilitySizesKeepOneColumn() {
         let navigation = TablyNavigation(terms: Self.acceptedTerms())
-        navigation.fit(width: 1200)
+        navigation.fit(.flat(width: 1200))
         guard Self.readsBesideHere else { return }
         navigation.open(Self.post, in: .feed)
-        navigation.fit(isAccessibilitySize: true)
+        navigation.fit(.flat(width: 1200, isAccessibilitySize: true))
         #expect(!navigation.splitsReading(.feed))
         #expect(navigation.paths[.feed] == [Self.post])
-        navigation.fit(isAccessibilitySize: false)
+        navigation.fit(.flat(width: 1200))
         #expect(navigation.splitsReading(.feed))
     }
 
     @Test func dashboardsPushEvenWhenWide() {
         let navigation = TablyNavigation(terms: Self.acceptedTerms())
-        navigation.fit(width: 1200)
+        navigation.fit(.flat(width: 1200))
         navigation.open(Self.post, in: .home)
         #expect(navigation.paths[.home] == [Self.post])
         #expect(navigation.reading[.home] == nil)
@@ -118,20 +118,20 @@ struct NavigationTests {
 
     @Test func narrowingTheWindowMovesTheReadingIntoTheStack() {
         let navigation = TablyNavigation(terms: Self.acceptedTerms())
-        navigation.fit(width: 1200)
+        navigation.fit(.flat(width: 1200))
         guard Self.readsBesideHere else { return }
         navigation.open(Self.post, in: .feed)
         navigation.open(.person(username: "a"), in: .feed, fromReading: true)
         navigation.selectedSection = .home
         #expect(navigation.reading[.feed] != nil)
-        navigation.fit(width: 700)
+        navigation.fit(.flat(width: 700))
         #expect(navigation.reading.isEmpty)
         #expect(navigation.paths[.feed] == [Self.post, .person(username: "a")])
     }
 
     @Test func anArticleFromASourceReadsBesideTheList() {
         let navigation = TablyNavigation(terms: Self.acceptedTerms())
-        navigation.fit(width: 1200)
+        navigation.fit(.flat(width: 1200))
         guard Self.readsBesideHere else { return }
         let article = SourceArticle(
             id: "1", sourceID: "blog.example.com/feed", sourceTitle: "Blog", title: "Hello")

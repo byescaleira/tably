@@ -51,6 +51,7 @@ private struct VoteButtons: View {
                 .font(isCompact ? .rowDetail.weight(.semibold) : .subheadline.weight(.bold))
                 .monospacedDigit()
                 .lineLimit(1)
+                .fixedSize()
                 .contentTransition(.numericText(value: Double(content.tabcoins(of: id))))
                 .foregroundStyle(isCompact ? AnyShapeStyle(.secondary) : AnyShapeStyle(.primary))
                 .padding(.horizontal, isCompact || content.canVote(on: id) ? 0 : .spaceL)

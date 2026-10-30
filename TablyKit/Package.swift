@@ -17,7 +17,7 @@ let package = Package(
     dependencies: [
         .package(
             url: "https://github.com/byescaleira/byescaleira-kit.git",
-            from: "0.6.0"),
+            from: "0.7.1"),
         .package(url: "https://github.com/FluidInference/FluidAudio.git", exact: "0.17.7"),
     ],
     targets: [

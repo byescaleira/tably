@@ -11,7 +11,6 @@ public struct MainScreen: View {
     @Environment(LibraryState.self) private var library
     @Environment(\.featureFlags) private var flags
     @Environment(\.locale) private var locale
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     public init() {}
 
     @ViewBuilder
@@ -41,14 +40,7 @@ public struct MainScreen: View {
         .animation(.easeOut(duration: 0.4), value: launch.isDismissed)
         .sheet(item: $navigation.guide) { GuideScreen($0) }
         .environment(\.showGuide, ShowGuideAction { navigation.guide = $0 })
-        .onGeometryChange(for: CGFloat.self) {
-            $0.size.width
-        } action: {
-            navigation.fit(width: $0)
-        }
-        .onChange(of: dynamicTypeSize.isAccessibilitySize, initial: true) { _, isLarge in
-            navigation.fit(isAccessibilitySize: isLarge)
-        }
+        .modifier(ReadingLayoutFit())
         .environment(
             \.open,
             TablyDestination { route, section in
@@ -83,5 +75,17 @@ public struct MainScreen: View {
         .modifier(OnboardingPresentation())
         .modifier(ProPresentation())
         .modifier(UpdateRecommendation())
+        .readsLayoutContext()
+    }
+}
+
+private struct ReadingLayoutFit: ViewModifier {
+    @Environment(TablyNavigation.self) private var navigation
+    @Environment(\.layoutContext) private var context
+
+    func body(content: Content) -> some View {
+        content.onChange(of: context, initial: true) { _, context in
+            navigation.fit(context)
+        }
     }
 }

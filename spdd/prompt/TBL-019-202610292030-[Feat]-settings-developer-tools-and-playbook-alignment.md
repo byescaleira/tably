@@ -14,8 +14,8 @@ A seção Developer do Tably tinha só flags com interruptor de duas vias, a loj
 Definição de pronto:
 
 - **Given** um build Debug **When** a pessoa abre Settings › "Developer" **Then** a página mostra, nesta ordem: as flags (`guides`, `translation`, `proGate`, `voices`) com padrão, ligado ou desligado e "Restore Defaults"; "Store"; as boas-vindas e as dicas; "Markdown Preview"; o registro de eventos; o diagnóstico; "Delete Preferences".
-- **Given** a flag `voices` com escolha "On" no Developer **When** o app consulta `FeatureFlags.isOn(.voices)` **Then** o valor é `true` e a chave `tably.flags.overrides` guarda `["voices": true]` (`FeatureFlagsTests.overridesLiveInTheSharedTablyKey`, `DeveloperModelTests.listsEveryFlagForTheDeveloperPage`).
-- **Given** a flag remota carregada **When** o `refresh()` termina **Then** o registro ganha "Remote flags loaded" com a contagem na categoria `flags`; numa falha, "Remote flags failed" com o domínio e o código do erro, sem texto livre.
+- **Given** a flag `voices` com escolha "On" no Developer **When** o app consulta `FeatureFlags.isOn(.voices)` **Then** o valor é `true` e a chave `tably.flags.overrides` guarda `["voices": true]` (`FeatureFlagsTests.overridesLiveInTheSharedTablyKey`, `DeveloperModelTests.choosingOnTurnsTheFlagOnForTheApp`).
+- **Given** a flag remota carregada **When** o `refresh()` termina **Then** o registro ganha "Remote flags loaded 1" na categoria `flags`; numa falha, "Remote flags failed Test 7" (domínio e código) como erro, com os valores salvos mantidos; um cancelamento não registra nada (`FeatureFlagsTests.logsTheRemoteFlagsItLoaded`, `logsAFailureAndKeepsTheSavedValues`, `aCancelledRefreshLogsNothing`).
 - **Given** as chaves `tably.feed.order` e `tably.flags.installID` gravadas **When** a pessoa confirma "Delete Preferences" no guia **Then** a primeira some, a segunda fica, e o rodapé diz "1 preference deleted. Quit and open Tably again to start fresh." (`DeveloperModelTests.deletesTheTablyPreferences`).
 - **Given** a Apple TV no Feed, no Perfil ou na Biblioteca **When** a tela abre **Then** a ordem ou o escopo aparecem como pílulas `ChoicePills`, e a auditoria `bin/audit --all` passa sem `segmented-picker`.
 - **Given** o app aberto **When** Reduzir movimento ou o modo econômico do sistema estão ligados **Then** o ambiente `\.liteMode` chega a todas as telas pela raiz (`.readsLiteMode()` no `AppearanceModifier`).
@@ -48,13 +48,13 @@ classDiagram
 ```
 
 - **`FeatureFlags`:** os overrides passam a ser um `FlagOverrides(prefix: "tably")`, na mesma chave `tably.flags.overrides` de antes. Assim os argumentos dos testes de interface (`-tably.flags.overrides`) continuam valendo.
-- **`DeveloperModel`:** é novo, no `FeatureSettings`, e guarda as ações da página. A prévia, as boas-vindas e a loja simulada continuam do Tably.
+- **`DeveloperModel`:** é novo, interno e só em `#if DEBUG`, no `FeatureSettings`, e guarda as ações da página. Lê as chaves do domínio persistente do app (`persistentDomain(forName:)`), para contar só o que some de verdade, e recebe o `EventLog` injetado, como o `FeatureFlags`. A prévia, as boas-vindas e a loja simulada continuam do Tably.
 
 ## Approach
 
 1. **Estratégia da solução:** a página monta as seções genéricas do kit, conforme o "Como um app monta a página Developer" do KIT-011. A regra de produto fica no Tably: os overrides só valem em Debug, e `proGate` nunca desliga na loja.
 2. **Decisões:**
-   - **Delete Preferences:** apaga as chaves `tably.*`, menos `tably.flags.installID`, para o grupo de liberação não mudar. A confirmação é um `GuideSheet`, como pedem as confirmações do playbook.
+   - **Delete Preferences:** apaga as chaves `tably.*` do domínio persistente, menos `tably.flags.installID`, para o grupo de liberação não mudar, e limpa os overrides pelo `FlagOverrides` para a tela atualizar. O rodapé das flags volta a mostrar o grupo de liberação. A confirmação é um `GuideSheet`, como pedem as confirmações do playbook.
    - **Pílulas no kit:** `ChoicePills` (PR #20 do kit), porque a peça é genérica (ADR 0011).
    - **Registro de eventos:** só no carregamento das flags, nesta fase; outros eventos entram quando houver uso. Isso evita texto livre e dado pessoal no registro.
    - **Admin:** o catálogo espelha o `FeatureFlag`. A menção à flag `web` sai do `docs/admin.md`, porque o Tably na Web não existe (backlog P1, TBL-017).

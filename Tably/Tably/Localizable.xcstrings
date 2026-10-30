@@ -2098,12 +2098,6 @@
         "ru" : {
           "variations" : {
             "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Удалена %lld настройка. Закройте и снова откройте Tably, чтобы начать заново."
-                }
-              },
               "few" : {
                 "stringUnit" : {
                   "state" : "translated",
@@ -2114,6 +2108,12 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "Удалено %lld настроек. Закройте и снова откройте Tably, чтобы начать заново."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Удалена %lld настройка. Закройте и снова откройте Tably, чтобы начать заново."
                 }
               },
               "other" : {
@@ -24973,70 +24973,6 @@
         }
       }
     },
-    "Only shown in development builds." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nur in Entwicklungsversionen sichtbar."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Only shown in development builds."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Solo aparece en las versiones de desarrollo."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Visible uniquement dans les versions de développement."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Visibile solo nelle versioni di sviluppo."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "開発ビルドでのみ表示されます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "개발 빌드에서만 표시됩니다."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Só aparece nas versões de desenvolvimento."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Видно только в сборках для разработки."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "仅在开发版本中显示。"
-          }
-        }
-      }
-    },
     "Only use your own voice, or the voice of someone who agreed to it. Tably keeps it private to you." : {
       "localizations" : {
         "de" : {
@@ -43857,6 +43793,64 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "此设备"
+          }
+        }
+      }
+    },
+    "This device's rollout group: %lld. Only shown in development builds." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rollout-Gruppe dieses Geräts: %lld. Nur in Entwicklungsversionen sichtbar."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grupo de lanzamiento de este dispositivo: %lld. Solo aparece en versiones de desarrollo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Groupe de déploiement de cet appareil : %lld. Visible uniquement dans les versions de développement."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gruppo di rilascio di questo dispositivo: %lld. Visibile solo nelle versioni di sviluppo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このデバイスの配信グループ：%lld。開発版でのみ表示されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 기기의 배포 그룹: %lld. 개발 빌드에서만 표시됩니다."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grupo de lançamento deste aparelho: %lld. Só aparece em versões de desenvolvimento."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Группа развёртывания этого устройства: %lld. Отображается только в сборках для разработки."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此设备的发布分组：%lld。仅在开发版本中显示。"
           }
         }
       }

@@ -1,13 +1,13 @@
 {
-  "originHash" : "b9f0d0431b4398e14782f34ba210c58e5d2bbcd56b3e296d792d124204fe6005",
+  "originHash" : "cdbef6d20dcff20bd2c3650961407d9c588a98c534b63dbd6a546c5684f87ba1",
   "pins" : [
     {
       "identity" : "byescaleira-kit",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/byescaleira/byescaleira-kit.git",
       "state" : {
-        "revision" : "a300a46156b78dd54e7e8c874dfb254df36b825f",
-        "version" : "0.7.1"
+        "revision" : "310fa2dc2e50b31118cec55e1682f105cba96c95",
+        "version" : "0.7.2"
       }
     },
     {

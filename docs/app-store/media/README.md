@@ -15,7 +15,7 @@ Capturas de marketing, cabeçalho da página do produto, arte da busca e captura
 | `search/` | Arte dos resultados de busca | sim |
 | `review/` | Capturas de revisão das compras no app, cruas | sim |
 | `source/` | `launch.sh`, `compose.py`, `keyart.py`, `render.py` e `style.css` | sim |
-| `source/raw/` | Capturas cruas (`iphone/`, `ipad/`) e o ícone exportado (`keyart/icon.png`) | não (`.gitignore`) |
+| `source/raw/` | Capturas cruas (`iphone/`, `ipad/`, `duo/`), o ícone exportado (`keyart/icon.png`) e a moldura oficial do iPhone Duo (`bezel/`) | não (`.gitignore`) |
 
 As pastas de saída são criadas pelos scripts; `source/raw/` é criada à mão na primeira captura. Acrescente `docs/app-store/media/source/raw/` ao `.gitignore` do app.
 
@@ -58,7 +58,11 @@ Envie em en-US; os outros idiomas usam as do inglês até existirem capturas loc
 4. Navegar pelos deep links (`xcrun simctl openurl <udid> tably://...`) e capturar com `xcrun simctl io <udid> screenshot docs/app-store/media/source/raw/iphone/<tela>.png` (ou `raw/ipad/`).
 5. `python3 docs/app-store/media/source/compose.py [iphone] [ipad]` monta as capturas finais com o Chrome headless: layout e legendas em `IPHONE` e `IPAD` no `compose.py`, estilo em `style.css` (paleta retrô do design system, Bricolage Grotesque de `source/fonts/` nos títulos e SF Pro no subtítulo). Cada slide diz nome, cor de fundo (`var(--orange)` etc.), se o texto é escuro, título, subtítulo, captura e recortes opcionais em cartões. O `iphone` também grava `iphone-6.3/`.
 6. Exportar o ícone para `source/raw/keyart/icon.png` com o `ictool` do Icon Composer (`--export-image --platform iOS --rendition Default --width 1024 --height 1024 --scale 1`) a partir de `Tably/Tably/TablyIcon.icon`.
-7. `python3 docs/app-store/media/source/keyart.py` gera `header/header-3840x1646.png`, `header/header-5244x2950.png`, `search/search-3840x2560.png` e `search/search-1920x1280.png` (prévia). O cabeçalho é o ícone grande com raios e confete de semente fixa, sem texto (nada a traduzir). A busca mostra três iPhones com telas reais e o componente principal de cada uma ampliado por cima: telas e recortes ficam em `SHOWCASE`, em pontos de uma tela de 414 de largura.
+7. `python3 docs/app-store/media/source/keyart.py` gera `header/header-3840x1646.png`, `header/header-5244x2950.png`, `search/search-3840x2560.png` e `search/search-1920x1280.png` (prévia). Desde 30/10/2026 o herói das duas é o **iPhone Duo** aberto em paisagem (pedido do usuário: "vamos usar o iphone duo como principal imagem"), com a moldura oficial da Apple e uma captura real por baixo:
+   - **Moldura:** `Bezel-iPhone-Duo.dmg` do [Apple Design Resources](https://developer.apple.com/design/resources/#product-bezels) (453 MB; a licença permite mostrar a moldura em imagens da interface do app). O PNG `iPhone Duo - Night Sky - Inner Open Landscape.png` vai para `source/raw/bezel/`; a tela dele tem 2853×2007 a 120 px da borda, o tamanho exato da captura do Duo aberto.
+   - **Captura:** `source/raw/duo/fold-feed-post.png`, o Duo no simulador com a lista do Feed de um lado e o post do outro, barra de status em 9:41 (`xcrun simctl status_bar … override`) e `xcrun simctl io <udid> screenshot`.
+   - **Cabeçalho:** o Duo no centro, com o ícone ao lado e raios e confete de semente fixa, sem texto.
+   - **Busca:** o mesmo Duo, com três trechos reais ampliados sobre o lugar deles na tela (`SHOWCASE`, em pontos da tela de 951 de largura).
 8. `scripts/simulator.sh release <udid>` e `xcrun simctl status_bar <udid> clear`.
 
 Requisitos: Google Chrome em `/Applications` e Python 3 com Pillow.

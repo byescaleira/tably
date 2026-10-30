@@ -4,7 +4,7 @@ import { extname, join, normalize } from 'node:path';
 
 const root = new URL('../site/', import.meta.url).pathname;
 const port = Number(process.env.PORT ?? 4173);
-const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml' };
+const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8' };
 const hidden = new Set(['.DS_Store', 'README.md']);
 
 // The same headers the Caddy block in docs/site.md sends for the static site.

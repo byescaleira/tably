@@ -13,6 +13,9 @@ Definição de pronto:
 - **Given** um painel de leitura vazio **When** a seção é dobrada sem nada aberto **Then** ele mostra o estado vazio da seção: "Choose a Post" (Início, Feed, Biblioteca), "Choose a Topic" (Busca) ou "Choose a Setting" (Ajustes), nos 10 idiomas (`AppSectionTests.readingPlaceholderPerSection`).
 - **Given** um post aberto numa pilha **When** a pessoa dobra a tela **Then** ele passa para o painel de leitura; ao desdobrar, volta para a pilha da seção, sem perder o caminho (`FoldNavigationTests.foldingMovesStacksToReadingAndBack`, `FoldNavigationTests.foldingFromColumnsKeepsTheFeedReading`).
 - **Given** o tamanho de acessibilidade (AX1 em diante) **When** a tela está dobrada **Then** cada seção fica numa coluna só, como hoje nas colunas (`FoldNavigationTests.accessibilitySizeNeverFolds`).
+- **Given** os Ajustes dobrados com "Appearance" aberta do outro lado **When** a lista aparece **Then** a linha "Appearance" tem o traço `.isSelected` e o fundo de linha na cor do app (kit 0.7.2; usuário em 30/10/2026: "mata esse 3 pontos do backlog").
+- **Given** a tela dobrada deitada **When** a página de cima rola **Then** o texto some na borda antes do vinco, sem passar sob ele (kit 0.7.2).
+- **Given** o Início carregado **When** a pessoa dobra, desdobra ou gira dobrado **Then** o `HomeModel` é o mesmo e a lista não recarrega: os models das seções ficam no `SectionModels`, acima da forma.
 - **Given** a tela plana **When** a largura passa de 960 pt **Then** só Feed e Biblioteca abrem em colunas, como hoje; abaixo disso, pilha (`NavigationTests` atuais, com o `LayoutContext` plano no lugar da largura).
 
 ## Entities
@@ -69,6 +72,8 @@ classDiagram
    - **Medida:** `.readsLayoutContext()` no fim do `MainScreen`, que mede a janela inteira; um modificador dentro dele passa o `LayoutContext` ao `TablyNavigation` a cada mudança, no lugar do `onGeometryChange` e do `dynamicTypeSize`.
    - **VoiceOver no painel dos Ajustes:** o painel avisa a troca de tela (`AccessibilityNotification.ScreenChanged`) quando a página muda, como a `ReadingColumn` já faz com o post. O kit deixou o aviso com quem fornece a ação, porque só ele sabe quando a página aparece (revisão de acessibilidade do kit, PR #23).
    - **Fechar:** o botão "Close" da leitura vira `ReadingCloseItem`, usado pela coluna e pela página dos Ajustes.
+   - **Models acima da forma:** `SectionModels` cria o model de cada seção (`HomeModel`, `FeedModel` e `SourcesModel`, `LibraryModel`, `AccountModel`, `TrendingModel`) por fora da troca entre pilha, colunas e dobra; o `SectionScreen` só desenha. Sai o `FeedHost` (vira `FeedSwitch`) e o `TrendingHost`. A rolagem ainda volta ao topo ao trocar de forma, porque o contêiner muda.
+   - **Linha aberta nos Ajustes:** o `SettingsRow` passa o símbolo como `id` do `DisclosureLink`, e a `SectionFold` guarda o `id` da página aberta para o `PaneDestinationAction(selectedID:)` (kit 0.7.2).
 3. **Referências:** [Preparing your app for iPhone Duo](https://developer.apple.com/documentation/technologyoverviews/preparing-your-app-for-iphone-duo), a interface do `ArrangementView` e do `reservedRegions(kind: .division)` no SDK do iOS 27.1, e o `docs/platforms.md` do kit ("nada sobre a dobra", "Palco e detalhe"). O par lista e detalhe na dobra segue o Ajustes e o Mail do iPad, mas dividido pela dobra.
 
 ## Structure
@@ -80,11 +85,11 @@ byescaleira-kit/
   Tests/ByescaleiraDesignTests/PaneDestinationTests.swift   (novo)
   docs/platforms.md, CHANGELOG.md                           0.7.0
 TablyKit/
-  Package.swift                                             byescaleira from: "0.7.1"
+  Package.swift                                             byescaleira from: "0.7.2"
   Sources/FeatureCore/Navigation/ReadingLayout.swift        (novo)
   Sources/FeatureCore/Navigation/TablyNavigation.swift      layout, fit(_:), splitsReading
   Sources/FeatureCore/Navigation/AppSection.swift           textos do painel vazio
-  Package.resolved                                          byescaleira-kit 0.7.1
+  Package.resolved                                          byescaleira-kit 0.7.2
   Sources/AppShell/MainScreen.swift                         .readsLayoutContext() e fit pelo LayoutContext
   Sources/AppShell/SectionStack.swift                       SectionPath, SectionFold, ReadingCloseItem e placeholder por seção
   Sources/FeatureContent/VoteControl.swift                  contador de votos sem corte em meia tela
@@ -92,7 +97,7 @@ TablyKit/
   Tests/FeatureCoreTests/FoldNavigationTests.swift          dobra, e os auxiliares LayoutContext.flat e .folded (arquivo próprio pelo limite de tamanho do lint)
   Tests/FeatureCoreTests/AppSectionTests.swift              placeholder
 Tably/Tably/Localizable.xcstrings                           4 textos novos × 10 idiomas
-Tably.xcworkspace/xcshareddata/swiftpm/Package.resolved     byescaleira-kit 0.7.1
+Tably.xcworkspace/xcshareddata/swiftpm/Package.resolved     byescaleira-kit 0.7.2
 docs/constitution.md                                        regra 5 com o dobrável
 docs/backlog.md, CHANGELOG.md, spdd/README.md               registro da mudança
 docs/evidence/TBL-021/                                      capturas em pé e deitado
@@ -104,6 +109,7 @@ docs/evidence/TBL-021/                                      capturas em pé e de
    - `PaneDestinationAction` e o `DisclosureLink` que a usa, com testes e o `docs/platforms.md`.
    - PR no byescaleira-kit (#23); release 0.7.0 com o ok do usuário de 30/10/2026 (#24, tag `v0.7.0`).
    - Fundo dos painéis sob a dobra no `FoldAwareArrangement` (#26); release 0.7.1 com o ok do usuário (#27, tag `v0.7.1`).
+   - Linha aberta marcada (`.isSelected`, fundo e chevron cheio) e conteúdo que some antes do vinco (#29); release 0.7.2 com o ok do usuário (#30, tag `v0.7.2`).
    - Verificação: `scripts/verify.sh --quick ios tvos macos` no kit.
 2. **Navegação:**
    - `ReadingLayout`, `TablyNavigation.fit(_:)` e `splitsReading`.
@@ -139,7 +145,7 @@ docs/evidence/TBL-021/                                      capturas em pé e de
   - Fora do iOS 27.1 (iOS 26, iPadOS, macOS, visionOS, tvOS) não há divisão; `posture == .flat` e nada muda.
   - Deep links, `openURL` e "Open in Tably" passam pelo `open(_:in:)` e caem no painel certo.
   - O VoiceOver avisa a troca de tela no painel de leitura (`AccessibilityNotification.ScreenChanged`), como na coluna.
-- **Limitação aceita:** a página dos Ajustes aberta no painel de leitura fecha ao desdobrar a tela.
+- **Limitação aceita:** a página dos Ajustes aberta no painel de leitura fecha ao desdobrar a tela, e a rolagem da raiz volta ao topo ao trocar de forma (o model fica).
 - **Desempenho:** a postura só muda quando o `LayoutContext` muda; nenhuma medida por quadro.
 - **Integração e compatibilidade:**
   - Nenhuma `Route`, chave salva, schema ou ID da loja muda.

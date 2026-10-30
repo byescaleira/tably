@@ -8,7 +8,7 @@ struct SectionStack: View {
     let section: AppSection
 
     var body: some View {
-        Group {
+        SectionModels(section: section) {
             switch navigation.layout {
             case .folded where navigation.splitsReading(section):
                 SectionFold(section: section)
@@ -79,15 +79,16 @@ private struct SectionFold: View {
 
     private var paneDestination: PaneDestinationAction? {
         guard section == .settings else { return nil }
-        return PaneDestinationAction { view in
+        return PaneDestinationAction(selectedID: page?.rowID) { view, rowID in
             navigation.closeReading(in: section)
-            page = PanePage(view: view)
+            page = PanePage(rowID: rowID, view: view)
         }
     }
 }
 
 private struct PanePage {
     let id = UUID()
+    let rowID: String?
     let view: AnyView
 }
 

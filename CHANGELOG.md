@@ -16,6 +16,7 @@ Todas as mudanças relevantes do Tably. O formato segue o [Keep a Changelog](htt
 
 ### Changed
 
+- O cabeçalho e a arte da busca da loja mostram o iPhone Duo aberto, com a moldura oficial da Apple, o Feed e o post.
 - O site usa a Bricolage Grotesque nos títulos, botões, preços e números e a fonte do sistema no corpo, como o template do byescaleira-workspace; a SF arredondada saiu. Ganhou o `llms.txt`, e a CSP libera `font-src 'self'` no servidor local e no bloco do Caddy.
 - O byescaleira-kit entra pela versão `0.7.2` (`from: "0.7.2"`), não mais por commit.
 - As legendas da mídia da loja usam a Bricolage Grotesque nos títulos e a SF Pro no subtítulo.

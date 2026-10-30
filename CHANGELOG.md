@@ -4,6 +4,8 @@ Todas as mudanças relevantes do Tably. O formato segue o [Keep a Changelog](htt
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-10-30
+
 ### Added
 
 - Ajustes dobrados marcam a linha da página aberta do outro lado; o texto que rola some antes do vinco; dobrar ou girar não recarrega a seção ([TBL-021](spdd/README.md)).

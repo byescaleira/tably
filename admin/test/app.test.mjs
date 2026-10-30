@@ -292,3 +292,8 @@ test('a wrong bridge token shows the bridge as unreachable', async () => {
   await assert.rejects(bridge.stats(), { code: 'unauthorized' });
   await assert.rejects(createBridge({ url: 'http://127.0.0.1:9', token: BRIDGE_TOKEN }).stats(), { code: 'unreachable' });
 });
+
+test('the flag catalog mirrors every FeatureFlag of the app', async () => {
+  const { FLAG_NAMES } = await import('../src/flags.mjs');
+  assert.deepEqual(FLAG_NAMES, ['guides', 'translation', 'proGate', 'voices']);
+});

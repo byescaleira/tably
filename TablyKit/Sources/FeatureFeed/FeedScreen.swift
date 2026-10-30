@@ -92,16 +92,9 @@ private struct FeedLoadKey: Hashable {
         var body: some View {
             @Bindable var feed = feed
             HStack(spacing: .spaceL) {
-                Picker("Order", selection: $feed.order) {
-                    ForEach(FeedModel.orders, id: \.self) { order in
-                        Text(FeedModel.title(of: order)).tag(order)
-                    }
+                ChoicePills("Order", choices: FeedModel.orders, selection: $feed.order) {
+                    FeedModel.title(of: $0)
                 }
-                .pickerStyle(.segmented)
-                .controlSize(.large)
-                .labelsHidden()
-                .fixedSize()
-                .sensoryFeedback(.selection, trigger: feed.order)
                 Spacer(minLength: .spaceL)
                 Button("Refresh", systemImage: "arrow.clockwise") {
                     Task { await feed.load() }

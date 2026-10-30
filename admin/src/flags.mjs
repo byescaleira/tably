@@ -1,5 +1,8 @@
 export const FLAGS = [
   { name: 'guides', title: 'Guias', defaultValue: true },
+  { name: 'translation', title: 'Tradução', defaultValue: true },
+  { name: 'proGate', title: 'Portão do Tably Pro', defaultValue: true },
+  { name: 'voices', title: 'Vozes', defaultValue: false },
 ];
 
 export const FLAG_NAMES = FLAGS.map((flag) => flag.name);

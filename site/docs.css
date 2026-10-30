@@ -180,7 +180,7 @@ kbd {
   border-bottom-width: 2px;
   border-radius: 6px;
   background: var(--row);
-  font: 0.85em/1.5 ui-rounded, "SF Pro Rounded", -apple-system, sans-serif;
+  font: 0.85em/1.5 var(--font-body);
   text-align: center;
 }
 

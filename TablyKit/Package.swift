@@ -17,7 +17,7 @@ let package = Package(
     dependencies: [
         .package(
             url: "https://github.com/byescaleira/byescaleira-kit.git",
-            revision: "755ff5cf8b1b1d0d892cad089720d6820665a464"),
+            revision: "096be0d3e80f113cb2f912c1283cd93797df0049"),
         .package(url: "https://github.com/FluidInference/FluidAudio.git", exact: "0.17.7"),
     ],
     targets: [

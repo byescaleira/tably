@@ -25,7 +25,7 @@ extension Guide {
                         detail: "Your account, your profile and how Tably works."),
                     GuideStep(
                         "magnifyingglass", color: .retroMustard, title: "Search",
-                        detail: "Coming soon: posts and people from TabNews."),
+                        detail: "The topics trending on TabNews and in your sources."),
                 ]),
         ]
     }

@@ -180,7 +180,6 @@ struct PlanSwitchScreen: View {
                 }
             }
             .scrollBounceBehavior(.basedOnSize)
-            .fontDesign(.rounded)
             .presentationDetents(detents)
             .interactiveDismissDisabled(store.isBuying)
         }

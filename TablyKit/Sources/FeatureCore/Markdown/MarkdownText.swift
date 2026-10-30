@@ -85,7 +85,8 @@ public enum MarkdownText {
             let weight: Font.Weight = bold ? .bold : .regular
             if monospaced { return .system(style, weight: weight).monospaced() }
             if italic { return .system(style, design: .default, weight: weight).italic() }
-            return .system(style, design: .rounded, weight: weight)
+            if style.isTitle { return .emphasis(style, weight: weight) }
+            return .system(style, weight: weight)
         }
     }
 

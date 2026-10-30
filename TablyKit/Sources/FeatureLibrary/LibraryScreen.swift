@@ -25,8 +25,7 @@ public struct LibraryScreen: View {
                 .readableWidth()
             }
         }
-        .fontDesign(.rounded)
-        .navigationTitle(library.title)
+        .emphasisTitle(library.title)
         #if !os(tvOS)
             .toolbar { LibraryToolbar() }
         #endif

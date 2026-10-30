@@ -40,7 +40,6 @@ public struct PaywallScreen: View {
                 .safeAreaInset(edge: .bottom) { PaywallBar() }
             #endif
         }
-        .fontDesign(.rounded)
         .interactiveDismissDisabled(store.isBuying)
         .errorAlert($store.error)
         #if os(macOS)
@@ -128,9 +127,7 @@ private struct PaywallLinks: View {
             #if os(iOS) || os(visionOS)
                 Button("Redeem Code") { isRedeeming = true }
                     .frame(minHeight: .rowHeight)
-                    .offerCodeRedemption(options: [], isPresented: $isRedeeming) { _ in
-                        Task { await store.refresh() }
-                    }
+                    .modifier(OfferCodeSheet(isPresented: $isRedeeming) { await store.refresh() })
             #endif
             #if !os(tvOS)
                 if let url = StorePolicy.terms {
@@ -158,3 +155,22 @@ public enum StorePolicy {
         return URL(string: value)
     }
 }
+
+#if os(iOS) || os(visionOS)
+    private struct OfferCodeSheet: ViewModifier {
+        @Binding var isPresented: Bool
+        let redeemed: @MainActor () async -> Void
+
+        func body(content: Content) -> some View {
+            if #available(iOS 27, visionOS 27, *) {
+                content.offerCodeRedemption(options: [], isPresented: $isPresented) { _ in
+                    Task { await redeemed() }
+                }
+            } else {
+                content.offerCodeRedemption(isPresented: $isPresented) { _ in
+                    Task { await redeemed() }
+                }
+            }
+        }
+    }
+#endif

@@ -4,7 +4,7 @@ import PackageDescription
 let package = Package(
     name: "TablyKit",
     defaultLocalization: "en",
-    platforms: [.iOS("27.0"), .macOS("27.0"), .tvOS("27.0"), .visionOS("27.0")],
+    platforms: [.iOS("26.0"), .macOS("26.0"), .tvOS("26.0"), .visionOS("26.0")],
     products: [
         .library(name: "TablyWidgetKit", targets: ["TablyDomain", "TablyDesignSystem"]),
         .library(
@@ -15,11 +15,15 @@ let package = Package(
             ]),
     ],
     dependencies: [
-        .package(url: "https://github.com/airbnb/lottie-spm.git", from: "4.5.0"),
+        .package(
+            url: "https://github.com/byescaleira/byescaleira-kit.git",
+            revision: "755ff5cf8b1b1d0d892cad089720d6820665a464"),
         .package(url: "https://github.com/FluidInference/FluidAudio.git", exact: "0.17.7"),
     ],
     targets: [
-        .target(name: "TablyDomain"),
+        .target(
+            name: "TablyDomain",
+            dependencies: [.product(name: "ByescaleiraFoundation", package: "byescaleira-kit")]),
         .target(name: "TablyAPI"),
         .target(name: "TablyMarkdown", resources: [.copy("Emoji")]),
         .target(
@@ -31,13 +35,20 @@ let package = Package(
                     condition: .when(platforms: [.iOS, .macOS, .visionOS])),
             ],
             resources: [.copy("Voices")]),
-        .target(name: "TablyDesignSystem"),
+        .target(
+            name: "TablyDesignSystem",
+            dependencies: [
+                .product(name: "ByescaleiraAccessibility", package: "byescaleira-kit"),
+                .product(name: "ByescaleiraPlatform", package: "byescaleira-kit"),
+                .product(name: "ByescaleiraDesign", package: "byescaleira-kit"),
+            ]),
         .target(name: "TablyResource", resources: [.process("Assets")]),
         .target(
             name: "FeatureCore",
             dependencies: [
                 "TablyDomain", "TablyDesignSystem", "TablyResource", "TablyMarkdown",
-                .product(name: "Lottie", package: "lottie-spm"),
+                .product(name: "ByescaleiraUI", package: "byescaleira-kit"),
+                .product(name: "ByescaleiraAnimation", package: "byescaleira-kit"),
             ]),
         .target(
             name: "FeatureGuides",

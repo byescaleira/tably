@@ -39,7 +39,11 @@ struct NamedAccount: AccountRepository {
 struct AppSectionTests {
     @Test func searchClosesTheTabsAsTheProminentTab() {
         #expect(AppSection.tabs == [.home, .feed, .library, .settings, .search])
-        #expect(AppSection.search.role == .prominent)
+        if #available(iOS 27, macOS 27, tvOS 27, visionOS 27, *) {
+            #expect(AppSection.search.role == .prominent)
+        } else {
+            #expect(AppSection.search.role == .search)
+        }
         #expect(AppSection.settings.role == nil)
         #expect(AppSection.settings.systemImage == "gearshape")
     }

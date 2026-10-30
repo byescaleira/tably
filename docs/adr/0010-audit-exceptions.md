@@ -1,6 +1,6 @@
 # 0010. Exceções da auditoria
 
-- **Estado:** Aceito com o ok do canvas TBL-001 ("pode gerar tudo", 2026-10-29)
+- **Estado:** Substituído por [0014](0014-audit-exceptions-after-the-kit.md)
 - **Data:** 2026-10-29
 - **Mudança:** [`TBL-001`](../../spdd/prompt/TBL-001-202610291905-[Docs]-process-spdd-migration.md)
 

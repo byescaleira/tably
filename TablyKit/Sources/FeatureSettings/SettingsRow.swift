@@ -45,7 +45,7 @@ public struct SettingsPage<Content: View>: View {
                 AdaptiveList { content }
             #endif
         }
-        .navigationTitle(title)
+        .emphasisTitle(title)
         #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
         #endif

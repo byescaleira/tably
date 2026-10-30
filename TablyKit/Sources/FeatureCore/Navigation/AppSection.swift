@@ -43,7 +43,8 @@ public enum AppSection: String, CaseIterable, Identifiable, Sendable {
     public var role: TabRole? {
         switch self {
         case .home, .feed, .library, .settings: nil
-        case .search: .prominent
+        case .search:
+            if #available(iOS 27, macOS 27, tvOS 27, visionOS 27, *) { .prominent } else { .search }
         }
     }
 

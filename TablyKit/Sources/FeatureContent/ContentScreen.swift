@@ -47,13 +47,12 @@ public struct ContentScreen: View {
         .confetti(trigger: content.celebrations, from: content.celebratedID)
         .sensoryFeedback(.impact(weight: .light), trigger: content.celebrations)
         .readingSurface()
-        .fontDesign(.rounded)
         .toolbar { ContentToolbar() }
         .task { await content.start() }
         .modifier(ListenPreparation())
         .contentTranslation()
         .modifier(ContentParticipation())
-        .navigationTitle(navigationTitle)
+        .emphasisTitle(navigationTitle)
         #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
         #endif

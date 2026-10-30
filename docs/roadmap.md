@@ -44,7 +44,7 @@ Pedido do usuário: "terminei o workspace, pode adequar o projeto, junto com o b
 | A | TBL-001, TBL-002 a TBL-017 | **Processo SPDD:** `AGENTS.md`, constituição, ADRs, `.byescaleira-sdd.json`, plugin, specs congeladas e um canvas `[Codify]` por capacidade | feita em 29/10/2026 |
 | B | TBL-018 | **byescaleira-kit:** dependência do pacote `byescaleira`, cópias do template fora, Bricolage na ênfase, mínimo 26, `1.0.0` | feita em 29/10/2026 |
 | C | TBL-019 | **Alinhamento ao playbook:** Developer completo com as peças do kit, `LiteMode`, `Picker` segmentados, Ajustes e o que a varredura achar | feita em 29/10/2026 |
-| D | TBL-020 | **Loja:** capturas e keyart com a Bricolage | em parte: legendas em 29/10/2026, capturas e keyart em 30/10/2026; envio ao App Store Connect pendente (backlog) |
+| D | TBL-020 | **Loja:** capturas e keyart com a Bricolage | feita em 30/10/2026: legendas, capturas e keyart, e as capturas enviadas ao App Store Connect pela API (`scripts/store-media.py`) |
 
 ## O que fica com você
 

@@ -54,6 +54,7 @@ O repositório segue o SPDD (Structured-Prompt-Driven Development, do [open-spdd
 | `scripts/device.sh` | Instala no iPhone físico |
 | `python3 scripts/app-icon.py`, `scripts/icons.sh`, `python3 scripts/animations.py` | Ícone do app, ícones e animações Lottie |
 | `python3 scripts/sandbox-tester.py` | Testadores da sandbox da App Store |
+| `python3 scripts/store-media.py list\|replace\|repair` | Capturas da loja no App Store Connect pela API (chave em `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_PATH`) |
 | `node scripts/site-server.mjs` | Site e ponte em `http://127.0.0.1:4173` |
 | `python3 scripts/site-i18n.py extract\|check` | Textos do site nos 10 idiomas |
 

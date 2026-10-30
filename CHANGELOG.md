@@ -6,6 +6,7 @@ Todas as mudanças relevantes do Tably. O formato segue o [Keep a Changelog](htt
 
 ### Added
 
+- `scripts/store-media.py` envia as capturas da loja ao App Store Connect pela API (`list`, `replace`, `repair`), com `scripts/asc.py` compartilhado com o `sandbox-tester.py`.
 - iPhone Duo meio aberto: com a tela dobrada, toda aba põe a lista num lado da dobra e o que se abre no outro. Em pé, a lista fica à esquerda; deitado, o post fica em cima e a lista embaixo. As páginas dos Ajustes abrem do outro lado, o fundo das telas cobre o vinco, e nada atravessa a dobra ([TBL-021](spdd/README.md)).
 - Developer completo (só em Debug): flags com padrão, ligado ou desligado e "Restore Defaults", registro de eventos, diagnóstico para copiar e compartilhar e "Delete Preferences", com as peças do byescaleira-kit ([TBL-019](spdd/README.md)).
 - Fonte Bricolage Grotesque nos títulos grandes, títulos de seção, botões principais, títulos do markdown e na nuvem do Em alta; SF Pro no resto ([TBL-018](spdd/README.md)).

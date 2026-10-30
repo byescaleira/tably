@@ -40,7 +40,15 @@ Só entra na loja a plataforma que tem capturas reais dela: sem Mac com o macOS 
 4. **Busca** (`search/search-3840x2560.png`).
 5. **Captura de revisão** de cada compra no app e de cada plano (`review/`), com o plano gratuito simulado para os produtos aparecerem à venda.
 
-Envie em en-US; os outros idiomas usam as do inglês até existirem capturas localizadas. O navegador do app bloqueia envio de arquivos a partir do App Store Connect: use o Claude in Chrome (`file_upload`, até 10 MB por arquivo). Arte que fica "processando" para sempre: remova e envie de novo.
+Envie em en-US; os outros idiomas usam as do inglês até existirem capturas localizadas.
+
+- **Capturas pela API:**
+  - `python3 scripts/store-media.py list` mostra os conjuntos da versão em preparação.
+  - `replace [--dry-run] [tipos]` troca as capturas de iPhone 6,9" (`APP_IPHONE_67`), 6,3" (`APP_IPHONE_61`) e iPad 13" (`APP_IPAD_PRO_3GEN_129`) pela ordem dos arquivos.
+  - `repair` reenvia as que ficarem presas em processamento e recoloca a ordem.
+  - A chave fica em `~/.appstoreconnect/private_keys/`, com `ASC_KEY_ID`, `ASC_ISSUER_ID` e `ASC_KEY_PATH` no `~/.zshrc` (`scripts/asc.py`, a mesma do `sandbox-tester.py`).
+  - O token é renovado a cada 10 minutos, e os erros 5xx e quedas de conexão são tentados de novo.
+- **Cabeçalho e arte da busca:** não há rota na API. O navegador do app bloqueia envio de arquivos a partir do App Store Connect: use o Claude in Chrome (`file_upload`, até 10 MB por arquivo).
 
 ## Como refazer
 

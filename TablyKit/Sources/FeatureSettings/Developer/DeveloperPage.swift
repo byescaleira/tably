@@ -13,7 +13,9 @@
         var body: some View {
             SettingsPage("Developer") {
                 DeveloperFlagsSection(model.flags) {
-                    Text("Only shown in development builds.")
+                    Text(
+                        "This device's rollout group: \(model.bucket). Only shown in development builds."
+                    )
                 }
                 StoreDeveloperSection()
                 WelcomeDebugSection()
@@ -33,7 +35,9 @@
                 Button {
                     model.isConfirmingDelete = true
                 } label: {
-                    IconRow("Delete Preferences", symbol: "trash", color: .negative)
+                    IconRow(
+                        "Delete Preferences", symbol: "trash", color: .negative,
+                        titleColor: .negative)
                 }
                 .buttonStyle(.plain)
                 .sheet(isPresented: $model.isConfirmingDelete) {

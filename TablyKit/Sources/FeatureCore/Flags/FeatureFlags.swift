@@ -10,13 +10,15 @@ public final class FeatureFlags {
     public let bucket: Int
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private let source: (any RemoteFlagSource)?
+    @ObservationIgnored private let log: EventLog
 
     public init(
         defaults: UserDefaults = .standard,
         overrides: FlagOverrides = FlagOverrides(prefix: "tably"),
-        source: (any RemoteFlagSource)? = nil
+        source: (any RemoteFlagSource)? = nil, log: EventLog = .shared
     ) {
         self.defaults = defaults
+        self.log = log
         self.overrides = overrides
         self.source = source
         let installID = defaults.string(forKey: Key.installID) ?? UUID().uuidString
@@ -59,12 +61,14 @@ public final class FeatureFlags {
         let values: [String: RemoteFlag]
         do {
             values = try await source.fetch()
+        } catch is CancellationError {
+            return
         } catch {
-            EventLog.shared.error("Remote flags failed \(error: error)", category: "flags")
+            log.error("Remote flags failed \(error: error)", category: "flags")
             return
         }
         remote = values
-        EventLog.shared.info("Remote flags loaded \(count: values.count)", category: "flags")
+        log.info("Remote flags loaded \(count: values.count)", category: "flags")
         if let data = try? JSONEncoder().encode(values) { defaults.set(data, forKey: Key.remote) }
     }
 

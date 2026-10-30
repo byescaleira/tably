@@ -10,11 +10,41 @@ struct FeatureFlagsTests {
         try #require(UserDefaults(suiteName: "FeatureFlagsTests.\(UUID().uuidString)"))
     }
 
-    private func flags(source: (any RemoteFlagSource)? = nil) throws -> FeatureFlags {
+    private func flags(
+        source: (any RemoteFlagSource)? = nil,
+        log: EventLog = EventLog(subsystem: "FeatureFlagsTests")
+    ) throws -> FeatureFlags {
         let suite = "FeatureFlagsTests.\(UUID().uuidString)"
         return FeatureFlags(
             defaults: try #require(UserDefaults(suiteName: suite)),
-            overrides: FlagOverrides(prefix: "tably", suiteName: suite), source: source)
+            overrides: FlagOverrides(prefix: "tably", suiteName: suite), source: source, log: log)
+    }
+
+    @Test func logsTheRemoteFlagsItLoaded() async throws {
+        let log = EventLog(subsystem: "FeatureFlagsTests", capacity: 10)
+        let flags = try flags(source: FixedSource(rollout: 100), log: log)
+        await flags.refresh()
+        let entry = try #require(log.entries.last)
+        #expect(entry.message == "Remote flags loaded 1")
+        #expect(entry.category == "flags")
+        #expect(entry.level == .info)
+    }
+
+    @Test func logsAFailureAndKeepsTheSavedValues() async throws {
+        let log = EventLog(subsystem: "FeatureFlagsTests", capacity: 10)
+        let flags = try flags(source: FailingSource(), log: log)
+        await flags.refresh()
+        let entry = try #require(log.entries.last)
+        #expect(entry.message == "Remote flags failed Test 7")
+        #expect(entry.level == .error)
+        #expect(flags.isOn(.guides) == FeatureFlag.guides.defaultValue)
+    }
+
+    @Test func aCancelledRefreshLogsNothing() async throws {
+        let log = EventLog(subsystem: "FeatureFlagsTests", capacity: 10)
+        let flags = try flags(source: CancelledSource(), log: log)
+        await flags.refresh()
+        #expect(log.entries.isEmpty)
     }
 
     @Test func startsFromTheDefaultValue() throws {
@@ -65,8 +95,10 @@ struct FeatureFlagsTests {
 
     @Test func bucketIsStableAcrossLaunches() throws {
         let defaults = try defaults()
-        let first = FeatureFlags(defaults: defaults).bucket
-        let second = FeatureFlags(defaults: defaults).bucket
+        let first = FeatureFlags(defaults: defaults, overrides: FlagOverrides(prefix: "test"))
+            .bucket
+        let second = FeatureFlags(defaults: defaults, overrides: FlagOverrides(prefix: "test"))
+            .bucket
         #expect(first == second)
         #expect((0..<100).contains(first))
     }
@@ -77,5 +109,17 @@ private struct FixedSource: RemoteFlagSource {
 
     func fetch() async throws -> [String: RemoteFlag] {
         [FeatureFlag.guides.rawValue: RemoteFlag(isOn: true, rollout: rollout)]
+    }
+}
+
+private struct FailingSource: RemoteFlagSource {
+    func fetch() async throws -> [String: RemoteFlag] {
+        throw NSError(domain: "Test", code: 7)
+    }
+}
+
+private struct CancelledSource: RemoteFlagSource {
+    func fetch() async throws -> [String: RemoteFlag] {
+        throw CancellationError()
     }
 }

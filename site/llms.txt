@@ -38,3 +38,7 @@
 - [Apple TV](https://tably.byescaleira.com/docs/apple-tv)
 - [Privacy](https://tably.byescaleira.com/docs/privacy)
 - [Troubleshooting](https://tably.byescaleira.com/docs/troubleshooting)
+
+## Optional
+
+- [App Store](https://apps.apple.com/app/id6826722117): download Tably

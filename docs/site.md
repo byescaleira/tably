@@ -43,9 +43,10 @@ O conteúdo dos posts nos mockups fica em português, como no TabNews; só os te
 - **Cor do Tably: azul-céu.** `--sky` é `#2477B8` no claro e `#5AB0EA` no escuro, e `--tint` aponta para ele. Botões, links, aba selecionada, destaques do herói, a coluna "Tably" e as camadas `tint` das Lottie usam `--tint`. O laranja (`--orange`) é só uma cor da paleta retrô, compartilhada com os outros apps do portfólio.
 - **Pro em mostarda** (`--pro: var(--mustard)`), como no app.
 - **Contraste AA:** texto branco sobre o botão azul claro (4,8:1); no escuro, o botão `#5AB0EA` leva texto quase preto (`--on-tint`). Texto em cor de destaque usa `--tint-text` ou mistura a cor da paleta com `--label` (72%), para passar de 4,5:1 nos dois modos.
-- **Tokens** em `style.css` (`:root` e `prefers-color-scheme: dark`), fonte arredondada do sistema, foco visível, `prefers-reduced-motion` respeitado e layout que funciona a partir de 360 px.
+- **Tokens** em `style.css` (`:root` e `prefers-color-scheme: dark`), Bricolage Grotesque na ênfase (`--font-emphasis`, `site/fonts/`, a mesma do template do byescaleira-workspace) e fonte do sistema no corpo (`--font-body`), foco visível, `prefers-reduced-motion` respeitado e layout que funciona a partir de 360 px.
 - **Aparelhos em CSS** com `container-type` e `cqw`; nada de imagem de tela.
 - **Lottie** do app (`site/animations`, cópia de `scripts/animations` mais a `pro.json` da `feature/pro`), recoloridas pelo nome da camada (`tint`, `ink`, `paper`, `mustard`, `olive`, `denim`…) e paradas no último quadro com "Reduzir movimento". O `lottie_light` 5.12.2 fica em `site/vendor/lottie_light-5.12.2.min.js` e é servido pelo próprio site (sha512 `Pe5arL9TnWlLgXT1VY0d50tfo6J9bh0qM7irYJuACQcGz7mbIahBXZmNeav+46mTQBtPY170Vi89KDa4kd4QVg==`). O site não faz nenhuma requisição a terceiros.
+- **`llms.txt`:** o resumo do Tably e das páginas para assistentes de IA, só com fatos da loja, da privacidade e da documentação.
 - **Ícones** em `site/assets` (`icon.png`, `icon-dark.png`, `favicon.png`), trocados por esquema de cor.
 
 ## Idiomas

@@ -48,6 +48,26 @@ struct AppSectionTests {
         #expect(AppSection.settings.systemImage == "gearshape")
     }
 
+    @Test func readingPlaceholderPerSection() {
+        for section in [AppSection.home, .feed, .library] {
+            #expect(section.readingPlaceholderTitle == String(appLocalized: "Choose a Post"))
+            #expect(
+                section.readingPlaceholderMessage
+                    == String(appLocalized: "Posts you pick in the list open here."))
+            #expect(section.readingPlaceholderAnimation == .posts)
+        }
+        #expect(AppSection.search.readingPlaceholderTitle == String(appLocalized: "Choose a Topic"))
+        #expect(
+            AppSection.search.readingPlaceholderMessage
+                == String(appLocalized: "Topics you pick open here."))
+        #expect(AppSection.search.readingPlaceholderAnimation == .search)
+        #expect(
+            AppSection.settings.readingPlaceholderTitle == String(appLocalized: "Choose a Setting"))
+        #expect(
+            AppSection.settings.readingPlaceholderMessage
+                == String(appLocalized: "The page you pick in Settings opens here."))
+    }
+
     @Test(arguments: [("filipe", "f.circle.fill"), ("9lives", "9.circle.fill")])
     func theAccountTabShowsTheInitial(username: String, symbol: String) async throws {
         var repositories = try TablyDatabase.open(inMemory: true).repositories

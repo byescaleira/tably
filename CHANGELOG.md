@@ -1,6 +1,6 @@
 # Changelog
 
-Todas as mudanças relevantes do Tably. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o projeto usa [versão semântica](https://semver.org/lang/pt-BR/): o `MARKETING_VERSION` do app (igual em todos os alvos) é a versão deste arquivo, e cada versão enviada à loja ganha a tag `vX.Y.Z`.
+All notable changes to Tably. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [semantic versioning](https://semver.org/): the app's `MARKETING_VERSION` (the same in every target) is the version in this file, and each version sent to the store gets the tag `vX.Y.Z`.
 
 ## [Unreleased]
 
@@ -8,24 +8,24 @@ Todas as mudanças relevantes do Tably. O formato segue o [Keep a Changelog](htt
 
 ### Added
 
-- Ajustes dobrados marcam a linha da página aberta do outro lado; o texto que rola some antes do vinco; dobrar ou girar não recarrega a seção ([TBL-021](spdd/README.md)).
-- `scripts/store-media.py` envia as capturas da loja ao App Store Connect pela API (`list`, `replace`, `repair`), com `scripts/asc.py` compartilhado com o `sandbox-tester.py`.
-- iPhone Duo meio aberto: com a tela dobrada, toda aba põe a lista num lado da dobra e o que se abre no outro. Em pé, a lista fica à esquerda; deitado, o post fica em cima e a lista embaixo. As páginas dos Ajustes abrem do outro lado, o fundo das telas cobre o vinco, e nada atravessa a dobra ([TBL-021](spdd/README.md)).
-- Developer completo (só em Debug): flags com padrão, ligado ou desligado e "Restore Defaults", registro de eventos, diagnóstico para copiar e compartilhar e "Delete Preferences", com as peças do byescaleira-kit ([TBL-019](spdd/README.md)).
-- Fonte Bricolage Grotesque nos títulos grandes, títulos de seção, botões principais, títulos do markdown e na nuvem do Em alta; SF Pro no resto ([TBL-018](spdd/README.md)).
-- `scripts/verify.sh` (`--quick` e `--full`) e `scripts/kit-access.sh`.
-- Processo SPDD do byescaleira-workspace: `AGENTS.md`, constituição, ADRs, `spdd/` com um canvas `[Codify]` por capacidade e `.byescaleira-sdd.json` ([TBL-001](spdd/README.md)).
+- Settings on a folded device mark the row of the page open on the other side; scrolling text disappears before the crease; folding or rotating does not reload the section ([TBL-021](spdd/README.md)).
+- `scripts/store-media.py` sends the store screenshots to App Store Connect through the API (`list`, `replace`, `repair`), with `scripts/asc.py` shared with `sandbox-tester.py`.
+- iPhone Duo half open: with the screen folded, every tab puts the list on one side of the fold and what opens on the other. Upright, the list is on the left; lying flat, the post is on top and the list below. Settings pages open on the other side, the screens' background covers the crease, and nothing crosses the fold ([TBL-021](spdd/README.md)).
+- Full Developer page (Debug only): flags with default, on or off and "Restore Defaults", an event log, diagnostics to copy and share, and "Delete Preferences", built from byescaleira-kit pieces ([TBL-019](spdd/README.md)).
+- Bricolage Grotesque font on large titles, section titles, main buttons, Markdown headings and the Trending cloud; SF Pro everywhere else ([TBL-018](spdd/README.md)).
+- `scripts/verify.sh` (`--quick` and `--full`) and `scripts/kit-access.sh`.
+- The byescaleira-workspace SPDD process: `AGENTS.md`, the constitution, ADRs, `spdd/` with one `[Codify]` canvas per capability, and `.byescaleira-sdd.json` ([TBL-001](spdd/README.md)).
 
 ### Changed
 
-- O cabeçalho e a arte da busca da loja mostram o iPhone Duo aberto, com a moldura oficial da Apple, o Feed e o post.
-- O site usa a Bricolage Grotesque nos títulos, botões, preços e números e a fonte do sistema no corpo, como o template do byescaleira-workspace; a SF arredondada saiu. Ganhou o `llms.txt`, e a CSP libera `font-src 'self'` no servidor local e no bloco do Caddy.
-- O byescaleira-kit entra pela versão `0.7.2` (`from: "0.7.2"`), não mais por commit.
-- As legendas da mídia da loja usam a Bricolage Grotesque nos títulos e a SF Pro no subtítulo.
-- Na Apple TV, a ordem do Feed e os escopos do Perfil e da Biblioteca aparecem como pílulas, no lugar do seletor segmentado; o modo econômico é lido na raiz; o tour descreve o Em alta; o admin controla as quatro flags do app.
-- Design, componentes, guias, idioma e animação vêm do byescaleira-kit; as cópias do template saíram ([ADR 0011](docs/adr/0011-byescaleira-kit.md)).
-- Sistema mínimo 26 em iOS, macOS, tvOS e visionOS, com o que é do 27 atrás de `#available` ([ADR 0013](docs/adr/0013-os-26-minimum.md)); versão `1.0.0`.
+- The store header and search art show the open iPhone Duo, with Apple's official bezel, the Feed and the post.
+- The site uses Bricolage Grotesque on titles, buttons, prices and numbers and the system font in the body, like the byescaleira-workspace template; SF Rounded is gone. It gained `llms.txt`, and the CSP allows `font-src 'self'` in the local server and in the Caddy block.
+- byescaleira-kit comes in by version `0.7.2` (`from: "0.7.2"`), no longer by commit.
+- The store media captions use Bricolage Grotesque on titles and SF Pro on the subtitle.
+- On Apple TV, the Feed order and the Profile and Library scopes show as pills instead of the segmented picker; low-power mode is read at the root; the tour describes Trending; the admin controls the app's four flags.
+- Design, components, guides, language and animation come from byescaleira-kit; the template copies are gone ([ADR 0011](docs/adr/0011-byescaleira-kit.md)).
+- Minimum system 26 on iOS, macOS, tvOS and visionOS, with what belongs to 27 behind `#available` ([ADR 0013](docs/adr/0013-os-26-minimum.md)); version `1.0.0`.
 
 ### Removed
 
-- Fonte arredondada em todo o app ([ADR 0012](docs/adr/0012-bricolage-emphasis-font.md)).
+- The rounded font across the app ([ADR 0012](docs/adr/0012-bricolage-emphasis-font.md)).

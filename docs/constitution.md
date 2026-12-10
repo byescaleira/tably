@@ -4,7 +4,7 @@ The non-negotiable rules of the repository. They apply to every change, by any p
 
 ## Rules
 
-1. **Language.** Reply in pt-BR, including progress notes. Code, text keys and commits in English.
+1. **Language.** Reply in pt-BR, including progress notes. Documents, code, text keys and commits in English.
 2. **Process.** A behavior change goes through SPDD: analysis and REASONS Canvas in `spdd/`, the user's ok on the canvas before the code, canvas corrected before the code when reality diverges, `spdd-sync` after refactoring. For an existing screen, **an honest critique before redesigning**, in the analysis. "In steps" = stop and wait for the ok between steps.
 3. **Architecture.** Thin app + `TablyKit` package with one target per feature; features do not import each other (navigation through `Route`); `@MainActor @Observable` models injected through `@Environment(Tipo.self)`, `@Bindable var model = model` inside `body`; logic, calculation, formatting and actions only in the model; short views, one subview per section.
 4. **Code.** Zero comments; zero warnings; Swift Testing for all new logic; `TablyDesignSystem` tokens instead of loose numbers.

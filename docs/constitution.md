@@ -1,35 +1,35 @@
-# Constituição do Tably
+# Tably Constitution
 
-As regras inegociáveis do repositório. Valem para toda mudança, de qualquer pessoa ou agente, mesmo sem abrir outro documento, e vencem qualquer canvas ou ADR que diga o contrário. Mudar uma regra daqui exige um ADR aceito pelo usuário e a atualização deste arquivo no mesmo commit. O detalhe de cada regra está na skill `byescaleira-sdd` do plugin `byescaleira-workspace`.
+The non-negotiable rules of the repository. They apply to every change, by any person or agent, even without opening another document, and they override any canvas or ADR that says otherwise. Changing a rule here requires an ADR accepted by the user and an update of this file in the same commit. The detail of each rule is in the `byescaleira-sdd` skill of the `byescaleira-workspace` plugin.
 
-## Regras
+## Rules
 
-1. **Idioma.** Responda em pt-BR, inclusive nas notas de andamento. Código, chaves de texto e commits em inglês.
-2. **Processo.** Mudança de comportamento passa pelo SPDD: análise e REASONS Canvas em `spdd/`, ok do usuário no canvas antes do código, canvas corrigido antes do código quando a realidade diverge, `spdd-sync` depois de refatorar. Para tela existente, **crítica honesta antes de redesenhar**, na análise. "Em etapas" = parar e esperar o ok entre etapas.
-3. **Arquitetura.** App fino + pacote `TablyKit` com um target por feature; features não se importam (navegação por `Route`); models `@MainActor @Observable` injetados por `@Environment(Tipo.self)`, `@Bindable var model = model` dentro do `body`; lógica, cálculo, formatação e ações só no model; views curtas, uma subview por seção.
-4. **Código.** Zero comentários; zero warnings; Swift Testing para toda lógica nova; tokens do `TablyDesignSystem` em vez de números soltos.
-5. **Design.** Nativo Apple/HIG primeiro, sem identidade visual nova; **nunca anéis ou progresso circular** (só barras, sempre `ProgressBar`, um `Gauge` com `.linearCapacity`, nunca `ProgressView(value:)`); toolbar sem `.fill`; herói com a informação principal, prévias reais com componentes do app, chips de estado, grades para escolhas visuais, barras que preenchem, cascata e `symbolEffect` discretos, rodapés que explicam; confirmações são guias (`GuideSheet`: título e texto em cima, Lottie ou animação SwiftUI, até ~3 linhas, botões); Lottie gerada por `scripts/animations.py`, sem fundo, camadas nomeadas pela paleta; ênfase em Bricolage Grotesque (títulos grandes, títulos de seção, botões principais, números em destaque) e corpo em SF Pro, nunca `.fontDesign(.rounded)`; Reduzir movimento sempre respeitado; layout adaptativo (iPhone retrato e paisagem, iPad, Mac, Apple TV e visionOS, com o mesmo código, e o dobrável fechado, aberto e meio aberto, em pé e deitado: com a tela dobrada, toda aba divide raiz e rota na dobra e nada atravessa a dobra, `adaptive-layout.md` §7.2.2 do byescaleira-workspace); **Apple TV só consome conteúdo** (sem formulários, edição ou participação; a conta entra pelo app do iPhone).
-6. **Textos.** Inglês é a língua primária (texto que só pode ter um idioma fica em inglês), inglês no código, catálogo único com **10 idiomas** (en, pt-BR, es, de, fr, it, ja, ko, zh-Hans, ru), todos `translated`; `Text("Key")` nas telas, `String(appLocalized:)` nos models; plurais por variação. Texto novo no site também sai nos 10 idiomas.
-7. **Verificação.** Durante o trabalho e antes de cada commit `scripts/verify.sh --quick` (build da plataforma e `scripts/test.sh --affected`); uma vez antes do merge da fase `scripts/verify.sh --full` (build das 3 plataformas, `scripts/lint.sh` e a suíte inteira); sempre pelos scripts, na mesma pasta de build e um build pesado por vez; simulador só pelo sim-monitor (`acquire`/`release`, limite global de 2); verificação visual **no iPhone físico** quando disponível; nunca dizer que verificou o que não verificou.
-8. **Git flow.** `main` (loja), `development` (integração), `feature/<assunto>` saindo da `development` e voltando com `--no-ff`; nunca commitar direto na `main` ou na `development`.
-9. **Aprovação humana.** Push para `main`, push direto na `development` (o PR da fase é a exceção: o agente o abre e mergeia depois dos checks e dos revisores), merge na `main`, envio para a App Store ou o TestFlight, publicação do site, deploy na VPS e Deploy do schema do CloudKit para Production só com o ok explícito do usuário, pedido a cada vez. Aprovação anterior não vale para a próxima.
-10. **Paralelismo.** Frentes independentes = um subagente por frente em worktree, com `TABLY_BUILD_ROOT` próprio, sem simulador; o coordenador integra uma por vez e roda a verificação pesada.
-11. **Fiscalização.** O hook do plugin roda a auditoria (`.byescaleira-sdd.json`) ao encerrar e bloqueia com violações; commit ou merge de interface exige a aprovação do revisor de design. Exceções legítimas só em `.byescaleira-sdd.json › allow`, com o motivo num ADR.
-12. **CI.** Xcode Cloud com os scripts de `ci_scripts/`; o repositório não usa GitHub Actions.
-13. **Versão.** Mínimo de sistema 26 em todas as plataformas, compilando com o SDK mais novo; tudo do 27 atrás de `#available` com alternativa no 26. `MARKETING_VERSION` em SemVer (`1.0.0`), igual em todos os alvos; `CHANGELOG.md` com `Unreleased` atualizado em todo PR; tag `vX.Y.Z` em cada versão da loja, com ok. Regra completa: skill `sdd`, `versioning.md`.
+1. **Language.** Reply in pt-BR, including progress notes. Code, text keys and commits in English.
+2. **Process.** A behavior change goes through SPDD: analysis and REASONS Canvas in `spdd/`, the user's ok on the canvas before the code, canvas corrected before the code when reality diverges, `spdd-sync` after refactoring. For an existing screen, **an honest critique before redesigning**, in the analysis. "In steps" = stop and wait for the ok between steps.
+3. **Architecture.** Thin app + `TablyKit` package with one target per feature; features do not import each other (navigation through `Route`); `@MainActor @Observable` models injected through `@Environment(Tipo.self)`, `@Bindable var model = model` inside `body`; logic, calculation, formatting and actions only in the model; short views, one subview per section.
+4. **Code.** Zero comments; zero warnings; Swift Testing for all new logic; `TablyDesignSystem` tokens instead of loose numbers.
+5. **Design.** Native Apple/HIG first, no new visual identity; **never rings or circular progress** (only bars, always `ProgressBar`, a `Gauge` with `.linearCapacity`, never `ProgressView(value:)`); toolbar without `.fill`; hero with the main information, real previews with app components, state chips, grids for visual choices, bars that fill, discreet cascade and `symbolEffect`, footers that explain; confirmations are guides (`GuideSheet`: title and text on top, Lottie or SwiftUI animation, up to ~3 lines, buttons); Lottie generated by `scripts/animations.py`, without background, layers named by the palette; emphasis in Bricolage Grotesque (large titles, section titles, main buttons, highlighted numbers) and body in SF Pro, never `.fontDesign(.rounded)`; Reduce Motion always respected; adaptive layout (iPhone portrait and landscape, iPad, Mac, Apple TV and visionOS, with the same code, and the foldable closed, open and half open, upright and lying down: with the screen folded, every tab splits root and route at the fold and nothing crosses the fold, `adaptive-layout.md` §7.2.2 of byescaleira-workspace); **Apple TV only consumes content** (no forms, editing or participation; the account comes in through the iPhone app).
+6. **Texts.** English is the primary language (text that can only have one language stays in English), English in the code, a single catalog with **10 languages** (en, pt-BR, es, de, fr, it, ja, ko, zh-Hans, ru), all `translated`; `Text("Key")` in the screens, `String(appLocalized:)` in the models; plurals by variation. New text on the site also ships in the 10 languages.
+7. **Verification.** During the work and before each commit `scripts/verify.sh --quick` (platform build and `scripts/test.sh --affected`); once before the phase merge `scripts/verify.sh --full` (build of the 3 platforms, `scripts/lint.sh` and the whole suite); always through the scripts, in the same build folder and one heavy build at a time; simulator only through sim-monitor (`acquire`/`release`, global limit of 2); visual verification **on the physical iPhone** when available; never say you verified what you did not verify.
+8. **Git flow.** `main` (store), `development` (integration), `feature/<assunto>` branching from `development` and returning with `--no-ff`; never commit directly to `main` or `development`.
+9. **Human approval.** Push to `main`, direct push to `development` (the phase PR is the exception: the agent opens it and merges it after the checks and the reviewers), merge into `main`, submission to the App Store or TestFlight, site publishing, VPS deploy and the CloudKit schema Deploy to Production only with the user's explicit ok, asked for each time. A previous approval does not hold for the next one.
+10. **Parallelism.** Independent fronts = one subagent per front in a worktree, with its own `TABLY_BUILD_ROOT`, without a simulator; the coordinator integrates one at a time and runs the heavy verification.
+11. **Enforcement.** The plugin hook runs the audit (`.byescaleira-sdd.json`) on exit and blocks with violations; an interface commit or merge requires the design reviewer's approval. Legitimate exceptions only in `.byescaleira-sdd.json › allow`, with the reason in an ADR.
+12. **CI.** Xcode Cloud with the scripts in `ci_scripts/`; the repository does not use GitHub Actions.
+13. **Version.** Minimum system 26 on all platforms, compiling with the newest SDK; anything from 27 behind `#available` with a fallback on 26. `MARKETING_VERSION` in SemVer (`1.0.0`), the same on all targets; `CHANGELOG.md` with `Unreleased` updated on every PR; tag `vX.Y.Z` on each store version, with an ok. Full rule: skill `sdd`, `versioning.md`.
 
-## Onde cada coisa fica
+## Where everything is
 
-| O quê | Onde |
+| What | Where |
 | --- | --- |
-| Análises, canvases e revisões | [spdd/](../spdd/README.md) |
-| Decisão e o porquê | [adr/](adr/README.md) |
-| Decisões da criação do app (histórico) | [decisions.md](decisions.md) |
-| O que falta e o que vem depois | [backlog.md](backlog.md), [roadmap.md](roadmap.md) |
+| Analyses, canvases and reviews | [spdd/](../spdd/README.md) |
+| Decision and the why | [adr/](adr/README.md) |
+| Decisions from the app's creation (history) | [decisions.md](decisions.md) |
+| What is missing and what comes next | [backlog.md](backlog.md), [roadmap.md](roadmap.md) |
 
-## Particularidades do Tably
+## Tably specifics
 
-- **Cliente não oficial do TabNews.** O contrato da API é o código oficial do TabNews ([ADR 0003](adr/0003-tabnews-api-contract.md)); o app nunca promete o que o site não faz e diz que não é oficial.
-- **Cinco plataformas.** iPhone, iPad, Mac, Apple TV e Vision Pro com o mesmo código; a Apple TV só lê ([ADR 0004](adr/0004-five-platforms-tv-reads-only.md)).
-- **Freemium.** Ler, participar, widgets, Siri, Atalhos e tradução são grátis para sempre; o Tably Pro fica com o que está no [ADR 0005](adr/0005-freemium-tably-pro.md).
-- **Nada da pessoa sai do aparelho** além do que vai ao TabNews por ação dela e do iCloud dela no Pro; voz e tradução são geradas no aparelho ([ADR 0006](adr/0006-listen-on-device-voices.md), [ADR 0007](adr/0007-translation-framework.md)).
+- **Unofficial TabNews client.** The API contract is the official TabNews code ([ADR 0003](adr/0003-tabnews-api-contract.md)); the app never promises what the site does not do and says it is unofficial.
+- **Five platforms.** iPhone, iPad, Mac, Apple TV and Vision Pro with the same code; Apple TV only reads ([ADR 0004](adr/0004-five-platforms-tv-reads-only.md)).
+- **Freemium.** Reading, participating, widgets, Siri, Shortcuts and translation are free forever; Tably Pro keeps what is in [ADR 0005](adr/0005-freemium-tably-pro.md).
+- **Nothing of the person leaves the device** except what goes to TabNews by their action and to their iCloud in Pro; voice and translation are generated on the device ([ADR 0006](adr/0006-listen-on-device-voices.md), [ADR 0007](adr/0007-translation-framework.md)).

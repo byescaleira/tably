@@ -1,25 +1,25 @@
-# 0002. Leitor de markdown próprio, sem dependência
+# 0002. Own markdown reader, no dependency
 
-- **Estado:** Aceito
-- **Data:** 2026-10-20
-- **Mudança:** nenhuma (registrada na migração para o SPDD, [`TBL-001`](../../spdd/prompt/TBL-001-202610291905-[Docs]-process-spdd-migration.md); histórico em [decisions.md](../decisions.md))
+- **Status:** Accepted
+- **Date:** 2026-10-20
+- **Change:** none (recorded in the SPDD migration, [`TBL-001`](../../spdd/prompt/TBL-001-202610291905-[Docs]-process-spdd-migration.md); history in [decisions.md](../decisions.md))
 
-## Contexto
+## Context
 
-O TabNews é escrito em GFM, com tabelas, blocos de código, imagens e notas de rodapé. O `AttributedString(markdown:)` da Apple não desenha tabela, bloco de código nem imagem, e a versão anterior do app dependia do Markly.
+TabNews is written in GFM, with tables, code blocks, images and footnotes. Apple's `AttributedString(markdown:)` does not draw tables, code blocks or images, and the app's previous version depended on Markly.
 
-## Decisão
+## Decision
 
-- Use o `TablyMarkdown` próprio: um parser de GFM num motor sem UI, testado com posts reais do TabNews, e a renderização em SwiftUI pelo design system, que recebe a árvore de blocos e não sabe nada de markdown (decisão do usuário, 20/10/2026).
-- Nenhuma dependência externa de markdown; o editor (`MarkdownEditorState`) usa o mesmo motor.
+- Use our own `TablyMarkdown`: a GFM parser in an engine with no UI, tested with real TabNews posts, and the SwiftUI rendering by the design system, which receives the block tree and knows nothing about markdown (user's decision, 2026-10-20).
+- No external markdown dependency; the editor (`MarkdownEditorState`) uses the same engine.
 
-## Consequências
+## Consequences
 
-- O leitor segue o design system e a acessibilidade do app (Dynamic Type, VoiceOver, foco na TV).
-- Todo recurso novo do GFM é trabalho do Tably, com teste.
-- Canvas da capacidade: TBL-003.
+- The reader follows the app's design system and accessibility (Dynamic Type, VoiceOver, focus on TV).
+- Every new GFM feature is Tably's work, with a test.
+- Capability canvas: TBL-003.
 
-## Alternativas consideradas
+## Alternatives considered
 
-- **Markly ou outra biblioteca:** traz identidade visual própria e mais uma dependência.
-- **Markdown nativo da Apple:** não desenha tabela, código nem imagem.
+- **Markly or another library:** brings its own visual identity and one more dependency.
+- **Apple's native markdown:** does not draw tables, code or images.

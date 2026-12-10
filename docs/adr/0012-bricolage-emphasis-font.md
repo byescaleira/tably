@@ -1,28 +1,28 @@
-# 0012. Bricolage Grotesque na ênfase, SF Pro no corpo
+# 0012. Bricolage Grotesque for emphasis, SF Pro for body
 
-- **Estado:** Aceito ("pode gerar tudo", 2026-10-29)
-- **Data:** 2026-10-29
-- **Mudança:** [`TBL-018`](../../spdd/prompt/TBL-018-202610292000-[Refactor]-design-kit-adoption-bricolage-os26.md)
+- **Status:** Accepted ("go ahead and generate everything", 2026-10-29)
+- **Date:** 2026-10-29
+- **Change:** [`TBL-018`](../../spdd/prompt/TBL-018-202610292000-[Refactor]-design-kit-adoption-bricolage-os26.md)
 
-## Contexto
+## Context
 
-O Tably usava `.fontDesign(.rounded)` na raiz de cada tela desde a fase 1, então quase todo texto saía em SF Pro Rounded. O workspace trocou a ênfase de todos os apps para a Bricolage Grotesque (ADR 0009 do Fiscal), e a auditoria `display-font` proíbe a SF arredondada. O Tably ficou com uma exceção temporária até esta adequação (ADR 0010).
+Tably used `.fontDesign(.rounded)` at the root of each screen since phase 1, so almost all text came out in SF Pro Rounded. The workspace switched the emphasis of all apps to Bricolage Grotesque (Fiscal's ADR 0009), and the `display-font` audit forbids rounded SF. Tably had a temporary exception until this alignment (ADR 0010).
 
-## Decisão
+## Decision
 
-- Use **Bricolage Grotesque** só na ênfase: títulos grandes das telas por `emphasisTitle(_:)`, títulos de seção por `sectionTitle()`, botões principais por `primaryButton()`, as palavras da nuvem do Em alta por `.emphasis(fixed:weight:)` e os títulos do markdown (`.largeTitle` a `.title3`) por `.emphasis(_:weight:)`.
-- Use **SF Pro** em todo o resto, inclusive no corpo do markdown. Nunca `.fontDesign(.rounded)`.
-- A fonte vem do `ByescaleiraDesign` e é registrada uma vez, na abertura, por `TablyAppearance.install()`.
-- **Exceções:** a aba Feed mantém `navigationTitle`, porque o título abre o menu de troca entre TabNews e Fontes (`toolbarTitleMenu`), que o título personalizado esconderia; a prévia de markdown do Desenvolvedor também. Código e sintaxe de markdown seguem monoespaçados (ADR 0014).
+- Use **Bricolage Grotesque** only for emphasis: large screen titles through `emphasisTitle(_:)`, section titles through `sectionTitle()`, main buttons through `primaryButton()`, the words of the Em alta cloud through `.emphasis(fixed:weight:)` and the markdown headings (`.largeTitle` to `.title3`) through `.emphasis(_:weight:)`.
+- Use **SF Pro** for everything else, including the markdown body. Never `.fontDesign(.rounded)`.
+- The font comes from `ByescaleiraDesign` and is registered once, at launch, by `TablyAppearance.install()`.
+- **Exceptions:** the Feed tab keeps `navigationTitle`, because the title opens the menu that switches between TabNews and Fontes (`toolbarTitleMenu`), which a custom title would hide; so does the Developer's markdown preview. Code and markdown syntax stay monospaced (ADR 0014).
 
-## Consequências
+## Consequences
 
-- A ênfase fica clara: só o que importa muda de fonte, e o corpo fica mais legível.
-- A mídia da loja (capturas e keyart) precisa ser refeita com a Bricolage antes do envio da 1.0 (fase D).
-- `MarkdownEditorStateTests` passa a esperar a Bricolage nos títulos e a SF Pro no corpo.
-- O ADR 0010 deixa de valer para `display-font` em `TablyKit/Sources/`.
+- The emphasis is clear: only what matters changes font, and the body is more readable.
+- The store media (screenshots and key art) must be redone with Bricolage before the 1.0 submission (phase D).
+- `MarkdownEditorStateTests` now expects Bricolage in headings and SF Pro in the body.
+- ADR 0010 no longer applies to `display-font` in `TablyKit/Sources/`.
 
-## Alternativas consideradas
+## Alternatives considered
 
-- **Manter a SF arredondada:** contraria a regra de todos os apps do workspace.
-- **Bricolage no app inteiro:** é fonte de display e cansa em texto longo, como um post do TabNews.
+- **Keep rounded SF:** goes against the rule of every app in the workspace.
+- **Bricolage across the whole app:** it is a display font and tires the eye in long text, like a TabNews post.

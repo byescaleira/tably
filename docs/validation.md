@@ -1,10 +1,10 @@
-# Validação
+# Validation
 
-Como verificar o Tably antes de uma versão, do automático ao que depende de aparelhos e dados reais. O caminho até a loja está em [app-store/README.md](app-store/README.md); as compras no sandbox, em [subscription-sandbox.md](subscription-sandbox.md); a atualização obrigatória, em [force-update.md](force-update.md).
+How to verify Tably before a release, from the automatic to what depends on real devices and data. The path to the store is in [app-store/README.md](app-store/README.md); purchases in the sandbox, in [subscription-sandbox.md](subscription-sandbox.md); the forced update, in [force-update.md](force-update.md).
 
-## Automático
+## Automatic
 
-Rode antes de cada commit; o Xcode Cloud repete os mesmos passos.
+Run before each commit; Xcode Cloud repeats the same steps.
 
 ```sh
 scripts/format.sh
@@ -14,78 +14,78 @@ scripts/test.sh
 scripts/audit.sh
 ```
 
-- Zero warnings em iOS, macOS, tvOS, visionOS e nos testes do pacote.
-- `scripts/test.sh` usa o simulador só pelo sim-monitor (`scripts/simulator.sh acquire`, `TABLY_TEST_DESTINATION="platform=iOS Simulator,id=<udid>"`, `release`).
-- `scripts/ui-test.sh` confere o layout em telas grandes (iPad).
-- `scripts/store-test.sh` roda o `TablyStoreTests` com o test plan `StoreKit` (ver [subscription-sandbox.md](subscription-sandbox.md#storekit-local)).
-- `scripts/audit.sh` só roda quando o pacote tiver o target `TablyAudit` (migração, preview e volume).
-- Testes que dependem do modelo de linguagem do sistema falham no simulador; rode-os no aparelho e não conte como regressão.
+- Zero warnings on iOS, macOS, tvOS, visionOS and in the package tests.
+- `scripts/test.sh` uses the simulator only through sim-monitor (`scripts/simulator.sh acquire`, `TABLY_TEST_DESTINATION="platform=iOS Simulator,id=<udid>"`, `release`).
+- `scripts/ui-test.sh` checks the layout on large screens (iPad).
+- `scripts/store-test.sh` runs `TablyStoreTests` with the `StoreKit` test plan (see [subscription-sandbox.md](subscription-sandbox.md#local-storekit)).
+- `scripts/audit.sh` only runs when the package has the `TablyAudit` target (migration, preview and volume).
+- Tests that depend on the system language model fail in the simulator; run them on the device and do not count it as a regression.
 
-## Antes de distribuir
+## Before distributing
 
-Roteiro manual a cada build candidata. Marque cada item na build que vai para a revisão e anote o número da build.
+Manual script for each candidate build. Check each item on the build that goes to review and note the build number.
 
-Build: `____` · Data: `__/__/____`
+Build: `____` · Date: `__/__/____`
 
-### Aparelhos
+### Devices
 
-- [ ] iPhone físico com a build do TestFlight (Release, ambiente de produção do CloudKit).
-- [ ] Segundo aparelho assinado com a mesma conta do iCloud (iPad ou outro iPhone).
-- [ ] Mac com o app de macOS, se a versão for para o Mac.
-- [ ] Apple TV ou simulador de tvOS, se a versão for para a Apple TV.
-- [ ] Apple Vision Pro ou simulador de visionOS, se a versão for para o visionOS.
-- [ ] Cada plataforma do envio tem capturas reais dela (ver [app-store/media/README.md](app-store/media/README.md)).
+- [ ] Physical iPhone with the TestFlight build (Release, CloudKit production environment).
+- [ ] Second signed device with the same iCloud account (iPad or another iPhone).
+- [ ] Mac with the macOS app, if the release goes to the Mac.
+- [ ] Apple TV or tvOS simulator, if the release goes to Apple TV.
+- [ ] Apple Vision Pro or visionOS simulator, if the release goes to visionOS.
+- [ ] Each platform in the submission has real screenshots of it (see [app-store/media/README.md](app-store/media/README.md)).
 
-### CloudKit e leitura sem rede
+### CloudKit and reading without a network
 
-- [ ] Schema do banco público (flags e versões) publicado em Production pelo usuário no CloudKit Console.
-- [ ] Modo avião: o feed e os posts já abertos aparecem do cache, com o chip "Sem conexão".
-- [ ] Sincronização entre aparelhos, backup e exportação voltam com os salvos da fase 11 (`backlog.md`).
+- [ ] Public database schema (flags and versions) published to Production by the user in the CloudKit Console.
+- [ ] Airplane mode: the feed and the posts already opened appear from the cache, with the "Sem conexão" chip.
+- [ ] Sync between devices, backup and export come back with the saved items of phase 11 (`backlog.md`).
 
-### Interface por plataforma
+### Interface per platform
 
-- [ ] iPhone retrato e paisagem: abrir o feed, um post com comentários e um perfil, e girar com o post aberto.
-- [ ] iPad: barra lateral, post ao lado do feed, Split View e Stage Manager; rotação com o post aberto.
-- [ ] Mac: janela redimensionada, Ajustes em janela própria, atalhos de teclado e menus.
-- [ ] Apple TV: foco pelo controle remoto em todas as telas, ícone em camadas com profundidade ao focar, Top Shelf, menus de contexto no lugar dos gestos de deslizar.
-- [ ] visionOS: ornamentos, profundidade e alvos de toque.
-- [ ] Tema claro e escuro, cada cor de destaque e os 10 idiomas (textos longos em alemão e russo, sem corte).
-- [ ] Estados vazios com exemplo e guia; erros com mensagem e saída.
+- [ ] iPhone portrait and landscape: open the feed, a post with comments and a profile, and rotate with the post open.
+- [ ] iPad: sidebar, post beside the feed, Split View and Stage Manager; rotation with the post open.
+- [ ] Mac: resized window, Settings in its own window, keyboard shortcuts and menus.
+- [ ] Apple TV: focus with the remote on all screens, layered icon with depth on focus, Top Shelf, context menus in place of swipe gestures.
+- [ ] visionOS: ornaments, depth and touch targets.
+- [ ] Light and dark theme, each accent color and the 10 languages (long texts in German and Russian, no truncation).
+- [ ] Empty states with an example and a guide; errors with a message and a way out.
 
-### Acessibilidade
+### Accessibility
 
-- [ ] VoiceOver: cada controle tem rótulo, valor e dica; ordem de leitura faz sentido; gráficos e barras têm resumo.
-- [ ] Dynamic Type até o maior tamanho de acessibilidade, sem texto cortado nem sobreposto.
-- [ ] Reduzir movimento troca as animações Lottie pela pose parada.
-- [ ] Contraste aumentado e Diferenciar sem cor: o estado não depende só da cor.
+- [ ] VoiceOver: each control has a label, value and hint; reading order makes sense; charts and bars have a summary.
+- [ ] Dynamic Type up to the largest accessibility size, with no cut or overlapping text.
+- [ ] Reduce Motion swaps the Lottie animations for the still pose.
+- [ ] Increased contrast and Differentiate Without Color: state does not depend on color alone.
 
-### Integrações no aparelho
+### Integrations on the device
 
-- [ ] App Intents e App Shortcuts: frases da Siri em pt-BR e em inglês, e no app Atalhos.
-- [ ] Widgets em cada tamanho, com dados reais, e tocando para abrir a tela certa.
-- [ ] Controles da Central de Controle e do botão de Ação, se houver.
-- [ ] Notificações com ação, deep links (`tably://...`) e links universais.
-- [ ] Face ID, câmera e outras permissões: pedido, recusa e caminho para os Ajustes.
+- [ ] App Intents and App Shortcuts: Siri phrases in pt-BR and in English, and in the Shortcuts app.
+- [ ] Widgets in each size, with real data, and tapping to open the right screen.
+- [ ] Control Center and Action button controls, if any.
+- [ ] Notifications with an action, deep links (`tably://...`) and universal links.
+- [ ] Face ID, camera and other permissions: request, refusal and the path to Settings.
 
-### Compras no sandbox
+### Purchases in the sandbox
 
-Roteiro completo em [subscription-sandbox.md](subscription-sandbox.md).
+Full script in [subscription-sandbox.md](subscription-sandbox.md).
 
-- [ ] Assinar com o teste grátis e ver o estado "Free Trial" com a data de término.
-- [ ] Renovação acelerada vira assinatura paga sem ação da pessoa.
-- [ ] Desligar a renovação mantém o Tably Pro até a data e depois volta o paywall.
-- [ ] Restaurar compras num segundo aparelho com o app recém-instalado.
-- [ ] Pedir para Comprar (Ask to Buy) fica pendente e libera quando aprovado.
+- [ ] Subscribe with the free trial and see the "Free Trial" state with the end date.
+- [ ] Accelerated renewal becomes a paid subscription with no action from the person.
+- [ ] Turning off renewal keeps Tably Pro until the date and then the paywall returns.
+- [ ] Restore purchases on a second device with the freshly installed app.
+- [ ] Ask to Buy stays pending and unlocks when approved.
 
-### Atualização obrigatória
+### Forced update
 
-Detalhes em [force-update.md](force-update.md#como-testar).
+Details in [force-update.md](force-update.md#how-to-test).
 
-- [ ] Política `AppRelease` com a mínima acima da build instalada bloqueia o app ao abrir.
-- [ ] Modo avião e reabrir: continua bloqueado (vale o cache).
-- [ ] **Update** abre a página do app na App Store (o **Export Data** volta com os salvos da fase 11).
-- [ ] Baixar a mínima no admin e voltar ao primeiro plano depois de 1 minuto: o bloqueio sai.
-- [ ] Só a recomendada acima: o aviso aparece uma única vez para aquela versão.
-- [ ] Política final em Production deixa a build da revisão em `current`.
+- [ ] `AppRelease` policy with the minimum above the installed build blocks the app on launch.
+- [ ] Airplane mode and reopen: stays blocked (the cache counts).
+- [ ] **Update** opens the app's page on the App Store (**Export Data** comes back with the saved items of phase 11).
+- [ ] Lower the minimum in the admin and return to the foreground after 1 minute: the block goes away.
+- [ ] Only the recommended above: the notice appears once for that version.
+- [ ] Final policy in Production leaves the review build at `current`.
 
-No simulador o app usa o banco local com CloudKit desligado; nos aparelhos, o container `iCloud.tably` precisa das capabilities e da assinatura.
+In the simulator the app uses the local database with CloudKit off; on devices, the `iCloud.tably` container needs the capabilities and the signing.

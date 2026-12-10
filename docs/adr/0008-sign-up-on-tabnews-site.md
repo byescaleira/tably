@@ -1,23 +1,23 @@
-# 0008. Criar conta pelo site do TabNews
+# 0008. Create the account on the TabNews site
 
-- **Estado:** Aceito
-- **Data:** 2026-10-24
-- **Mudança:** nenhuma (registrada na migração para o SPDD, [`TBL-001`](../../spdd/prompt/TBL-001-202610291905-[Docs]-process-spdd-migration.md); histórico em [decisions.md](../decisions.md))
+- **Status:** Accepted
+- **Date:** 2026-10-24
+- **Change:** none (recorded in the SPDD migration, [`TBL-001`](../../spdd/prompt/TBL-001-202610291905-[Docs]-process-spdd-migration.md); history in [decisions.md](../decisions.md))
 
-## Contexto
+## Context
 
-O TabNews pôs `POST /api/v1/users` atrás do desafio gerenciado do Cloudflare; o pedido do app nunca passa.
+TabNews put `POST /api/v1/users` behind Cloudflare's managed challenge; the app's request never gets through.
 
-## Decisão
+## Decision
 
-- Criar conta é um guia que abre `https://www.tabnews.com.br/cadastro` no Safari em folha (no Mac, no navegador padrão), com os três passos e o aviso dos termos.
-- Entrar, ativar e recuperar a senha continuam nativos; sem cadastro na Apple TV.
+- Creating an account is a guide that opens `https://www.tabnews.com.br/cadastro` in a Safari sheet (on the Mac, in the default browser), with the three steps and the terms notice.
+- Signing in, activating and recovering the password stay native; no sign-up on Apple TV.
 
-## Consequências
+## Consequences
 
-- O caminho nativo de cadastro saiu do `TablyAPI`.
+- The native sign-up path left `TablyAPI`.
 - Canvas: TBL-005.
 
-## Alternativas consideradas
+## Alternatives considered
 
-- **Resolver o desafio no app:** contra o propósito do desafio e frágil.
+- **Solve the challenge in the app:** against the purpose of the challenge, and fragile.

@@ -1,53 +1,53 @@
-# Brief do Tably
+# Tably brief
 
-Uma página com o problema, o público, a promessa, o nome na loja e as alternativas. As decisões que vierem daqui ficam em [decisions.md](decisions.md); o contrato da API do TabNews está em [research/tabnews-api.md](research/tabnews-api.md).
+One page with the problem, the audience, the promise, the store name and the alternatives. The decisions that come from here live in [decisions.md](decisions.md); the TabNews API contract is in [research/tabnews-api.md](research/tabnews-api.md).
 
-## Problema
+## Problem
 
-"Quero ler e participar do TabNews sem abrir o navegador." No celular, o TabNews é um site: sem notificação de resposta, sem leitura offline, sem widget, e votar ou comentar exige login no navegador a cada vez.
+"I want to read and take part in TabNews without opening the browser." On a phone, TabNews is a website: no reply notification, no offline reading, no widget, and voting or commenting requires logging in on the browser each time.
 
-## Público
+## Audience
 
-Quem já lê o TabNews (devs e pessoas de tecnologia que falam português) e quer acompanhar, qualificar com TabCoins, comentar e publicar com a fluidez de um app nativo, em qualquer aparelho Apple. Fica de fora quem quer um agregador de várias fontes (Hacker News, Reddit, RSS genérico) e quem quer moderar o site: o painel de moderação continua na web.
+People who already read TabNews (devs and tech people who speak Portuguese) and want to follow along, rate with TabCoins, comment and publish with the fluidity of a native app, on any Apple device. Left out are those who want an aggregator of several sources (Hacker News, Reddit, generic RSS) and those who want to moderate the site: the moderation panel stays on the web.
 
-## Posicionamento
+## Positioning
 
-"O TabNews com a fluidez de um app nativo, em todos os seus aparelhos Apple."
-- Tudo o que a conta faz no site funciona no app: ler, qualificar, comentar, publicar, editar e excluir conteúdo, e editar o perfil. Nada disso fica atrás do Pro.
-- Cliente não oficial e transparente: fala só com a API pública do TabNews, diz isso no app e na loja, e não manda nada do que a pessoa faz para outro servidor.
-- Nativo em iPhone, iPad, Mac, Apple TV e Apple Vision Pro.
+"TabNews with the fluidity of a native app, on all your Apple devices."
+- Everything the account does on the site works in the app: read, rate, comment, publish, edit and delete content, and edit the profile. None of it sits behind Pro.
+- Unofficial and transparent client: it talks only to TabNews's public API, says so in the app and in the store, and sends nothing of what the person does to any other server.
+- Native on iPhone, iPad, Mac, Apple TV and Apple Vision Pro.
 
-## Nome na loja
+## Store name
 
-Aprovado pelo usuário em 20/10/2026. Continua sujeito ao registro no App Store Connect, porque o nome precisa estar livre; como "TabNews" é marca de terceiros, a alternativa sem a marca é "Tably: Tech News Community" (26), caso a revisão recuse:
+Approved by the user on 2026-10-20. Still subject to registration in App Store Connect, because the name must be free; since "TabNews" is a third party's trademark, the alternative without the brand is "Tably: Tech News Community" (26), in case review rejects it:
 
-| Idioma | Nome (≤ 30) | Subtítulo (≤ 30) |
+| Language | Name (≤ 30) | Subtitle (≤ 30) |
 | --- | --- | --- |
 | en-US | Tably: Reader for TabNews (25) | Read, vote and post on TabNews (30) |
 | pt-BR | Tably: Leitor do TabNews (24) | Leia e comente no TabNews (25) |
 
-## Concorrentes
+## Competitors
 
-| Alternativa | O que faz bem | Onde o Tably ganha |
+| Alternative | What it does well | Where Tably wins |
 | --- | --- | --- |
-| Site tabnews.com.br no Safari | Completo, oficial, sempre atualizado | Login guardado no Keychain, leitura offline, widgets, Atalhos, Mac, Apple TV e Vision Pro nativos |
-| Leitor de RSS (feed `/api/v1/contents/rss`) | Simples, junto das outras fontes | Comentários em árvore, TabCoins, publicação e perfil |
-| TabNews Reader (App Store) | App nativo de leitura | Participação completa (votar, comentar, publicar) e todas as plataformas Apple |
-| Axolote (cliente da comunidade) | Nativo, já passou pela revisão da Apple | Mac, Apple TV e Vision Pro, além do padrão de design e acessibilidade do byescaleira-sdd |
+| Site tabnews.com.br in Safari | Complete, official, always up to date | Login kept in the Keychain, offline reading, widgets, Shortcuts, native Mac, Apple TV and Vision Pro |
+| RSS reader (feed `/api/v1/contents/rss`) | Simple, alongside the other sources | Threaded comments, TabCoins, publishing and profile |
+| TabNews Reader (App Store) | Native reading app | Full participation (vote, comment, publish) and all Apple platforms |
+| Axolote (community client) | Native, already passed Apple's review | Mac, Apple TV and Vision Pro, plus the design and accessibility standard of byescaleira-sdd |
 
-## Negócio e plataformas
+## Business and platforms
 
-Freemium com Tably Pro, por decisão do usuário (20/10/2026). O grátis inclui tudo o que o site faz. O Pro fica com o que só o app oferece:
+Freemium with Tably Pro, by the user's decision (2026-10-20). The free tier includes everything the site does. Pro keeps what only the app offers:
 
-- temas e ícones;
-- leitura offline e conteúdos salvos, sincronizados pelo iCloud;
-- filtros e alertas de respostas;
-- inteligência no aparelho com Foundation Models (resumo de posts e de discussões, por exemplo), sem mandar o texto para nenhum servidor.
+- themes and icons;
+- offline reading and saved content, synced through iCloud;
+- filters and reply alerts;
+- on-device intelligence with Foundation Models (summaries of posts and discussions, for example), without sending the text to any server.
 
-Widgets, App Intents, Siri e Atalhos ficam inteiros no grátis (decisão do usuário em 20/10/2026), como manda a regra do byescaleira-sdd.
+Widgets, App Intents, Siri and Shortcuts stay entirely in the free tier (user's decision on 2026-10-20), as the byescaleira-sdd rule requires.
 
-Os preços e planos ficam para a fase da loja. A 1.0 sai em iPhone, iPad, Mac, Apple TV e Apple Vision Pro, também por decisão do usuário.
+Prices and plans are left for the store phase. 1.0 ships on iPhone, iPad, Mac, Apple TV and Apple Vision Pro, also by the user's decision.
 
-## Exigências da App Store para conteúdo de terceiros
+## App Store requirements for third-party content
 
-O TabNews é conteúdo gerado por usuários, então a revisão (diretriz 1.2) exige denunciar conteúdo, bloquear usuários e ter um caminho para excluir a conta. A API não tem rota para excluir conta (a confirmar em `tabnews-api.md`), então o app oferece bloqueio e ocultação locais e um pedido de exclusão por e-mail ao TabNews, como fez o Axolote.
+TabNews is user-generated content, so review (guideline 1.2) requires reporting content, blocking users and having a way to delete the account. The API has no route to delete an account (to confirm in `tabnews-api.md`), so the app offers local blocking and hiding and an account deletion request by e-mail to TabNews, as Axolote did.

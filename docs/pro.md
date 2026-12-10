@@ -1,95 +1,95 @@
-# Fase 11: Tably Pro (histórico)
+# Phase 11: Tably Pro (history)
 
-Congelada em 29/10/2026; a verdade atual está em [`spdd/prompt/TBL-013-202610291906-[Codify]-pro-subscription-and-paywall.md`](../spdd/prompt/TBL-013-202610291906-[Codify]-pro-subscription-and-paywall.md).
+Frozen on 2026-10-29; the current truth is in [`spdd/prompt/TBL-013-202610291906-[Codify]-pro-subscription-and-paywall.md`](../spdd/prompt/TBL-013-202610291906-[Codify]-pro-subscription-and-paywall.md).
 
-O Tably é freemium (brief, 20/10/2026). Tudo o que o site do TabNews faz continua grátis no app: ler, qualificar, comentar, publicar, editar, o perfil, ocultar e bloquear, traduzir, as Fontes até 3, a nuvem Em alta, widgets e Atalhos. O Pro fica com o que só o app oferece. Esta fase troca a flag de prévia (`pro`, "Tably Pro Preview") por uma assinatura de verdade, seguindo `monetization.md` do byescaleira-sdd e o código do Cashly.
+Tably is freemium (brief, 2026-10-20). Everything the TabNews site does stays free in the app: reading, rating, commenting, publishing, editing, the profile, hiding and blocking, translating, Sources up to 3, the Trending cloud, widgets and Shortcuts. Pro keeps what only the app offers. This phase swaps the preview flag (`pro`, "Tably Pro Preview") for a real subscription, following `monetization.md` from byescaleira-sdd and the Cashly code.
 
-## Decisões do usuário (24/10/2026)
+## User decisions (2026-10-24)
 
-- **Planos:** Mensal R$ 14,90 e Anual R$ 99,90, os dois com 7 dias grátis para quem nunca assinou, e outros países no equivalente automático da Apple. O Anual fica no nível 1 do grupo e o Mensal no 2, como já está no `Tably.storekit`. Não há plano vitalício.
-- **Alertas de respostas são grátis.** Eles vão para a fase 12, com as notificações. O Pro fica com os filtros.
-- **Só a assinatura, sem Loja avulsa.** Os temas e os ícones extras ficam dentro do Pro.
-- **Leitura offline no Pro:** os posts salvos ficam baixados com os comentários e as imagens, numa lista Salvos da Biblioteca, sincronizada pelo iCloud. O cache automático de hoje (feed e posts abertos) continua grátis.
+- **Plans:** Monthly R$ 14.90 and Annual R$ 99.90, both with 7 days free for those who never subscribed, and other countries at Apple's automatic equivalent. Annual sits at level 1 of the group and Monthly at 2, as already in `Tably.storekit`. There is no lifetime plan.
+- **Reply alerts are free.** They go to phase 12, with the notifications. Pro keeps the filters.
+- **Only the subscription, no standalone store.** The extra themes and icons stay inside Pro.
+- **Offline reading on Pro:** saved posts stay downloaded with the comments and the images, in a Saved list in the Library, synced through iCloud. Today's automatic cache (feed and opened posts) stays free.
 
-## Grátis × Pro
+## Free × Pro
 
-| Grátis para sempre | Tably Pro |
+| Free forever | Tably Pro |
 | --- | --- |
-| Ler, qualificar, comentar, publicar, editar e excluir, perfil | **Salvos e leitura offline:** salvar posts, baixados com comentários e imagens, sincronizados pelo iCloud |
-| Ocultar posts e bloquear pessoas, termos | **Filtros:** silenciar palavras e temas no Feed, no Início e no Em alta |
-| Traduzir posts e comentários | **Fontes sem limite** (o grátis vai até 3) |
-| Fontes até 3, Em alta, Biblioteca no aparelho | **Biblioteca no iCloud:** curtidos, lidos, qualificados, Fontes e filtros em todos os aparelhos |
-| Widgets, Atalhos, Siri, notificações de respostas (fase 12) | **Temas e ícones exclusivos** |
-| Cache automático para ler o que já abriu sem rede | **Ouvir** com as vozes, enquanto a flag remota `voices` estiver ligada |
+| Read, rate, comment, publish, edit and delete, profile | **Saved and offline reading:** save posts, downloaded with comments and images, synced through iCloud |
+| Hide posts and block people, terms | **Filters:** mute words and topics in the Feed, in Home and in Trending |
+| Translate posts and comments | **Unlimited Sources** (free goes up to 3) |
+| Sources up to 3, Trending, Library on the device | **Library on iCloud:** liked, read, rated, Sources and filters on all devices |
+| Widgets, Shortcuts, Siri, reply notifications (phase 12) | **Exclusive themes and icons** |
+| Automatic cache to read what was already opened without network | **Listen** with the voices, while the remote `voices` flag is on |
 
-- **A tabela do paywall mostra exatamente o que o portão bloqueia.** O resumo com Foundation Models (fase 13) só entra no paywall quando existir.
-- **Ao perder o Pro, nada some.** Os salvos continuam na lista, e os já baixados continuam legíveis; salvar novos pede o Pro. As Fontes além de 3 continuam lidas, e adicionar novas pede o Pro. Os filtros param de valer, mas ficam guardados. O ícone e o tema exclusivos voltam ao padrão. A sincronização pelo iCloud para, e os dados ficam no aparelho.
+- **The paywall table shows exactly what the gate blocks.** The summary with Foundation Models (phase 13) only enters the paywall when it exists.
+- **When Pro is lost, nothing disappears.** Saved items stay in the list, and the ones already downloaded stay readable; saving new ones asks for Pro. Sources beyond 3 are still read, and adding new ones asks for Pro. The filters stop applying, but are kept. The exclusive icon and theme go back to the default. The iCloud sync stops, and the data stays on the device.
 
-## Etapas
+## Stages
 
-### 11.1 Loja e portão
+### 11.1 Store and gate
 
-- **Domínio** (`TablyDomain/Store`): `Entitlement`, `ProSubscription` (com `renewalTolerance`, `grantsPro`, `scheduledPlan`), `ShopItem` só com os dois planos (`tably.pro.monthly`, `tably.pro.yearly`) e `planLevel`, `StoreState` e `ProRule`.
-- **`FeatureStore`** portado do Cashly:
-  - `StoreClient` com `StoreKitClient` (só transações verificadas, visionOS com `purchase(confirmIn:)`);
-  - `StoreModel` com `start()`, `refresh()` agendado para o fim do acesso e ao voltar ao primeiro plano, e um caminho de compra só (`buy(_:)`, `subscribe()`, `switchPlan()`, `restoreQuietly()`);
-  - lembrete 2 dias antes do fim do teste;
-  - simulação no menu de desenvolvedor (Real, Free, Trial, Pro, Renewal Off, Downgrade Scheduled, Grace Period, Billing Retry), só em Debug.
-- **Portão** (`FeatureCore/Store`): `ProAccess` no ambiente (`\.pro`, com `isPro`, `isOnHold`, `perform`, `present`), `ProOnly`, `ProShowcaseSection` e `ProPitch`. Ele é montado na janela com o `StoreModel` e a flag remota `pro`.
-- **A flag `pro` muda de sentido:** deixa de ser "Tably Pro Preview" (desligada por padrão) e vira o interruptor do portão (ligada por padrão). Desligada, todo mundo é Pro, o que serve para testes e como emergência na revisão. Os sete pontos que hoje leem a flag passam a ler o `ProAccess`: Fontes, Ouvir, Guias, Início "Para você", Ajustes e o resumo.
-- **Sincronização da Biblioteca pelo iCloud** segue o portão. O `LibraryDatabase` já abre com o container quando é Pro; a decisão passa a sair do `ProRule` na abertura.
+- **Domain** (`TablyDomain/Store`): `Entitlement`, `ProSubscription` (with `renewalTolerance`, `grantsPro`, `scheduledPlan`), `ShopItem` with only the two plans (`tably.pro.monthly`, `tably.pro.yearly`) and `planLevel`, `StoreState` and `ProRule`.
+- **`FeatureStore`** ported from Cashly:
+  - `StoreClient` with `StoreKitClient` (only verified transactions, visionOS with `purchase(confirmIn:)`);
+  - `StoreModel` with `start()`, `refresh()` scheduled for the end of access and on returning to the foreground, and a single purchase path (`buy(_:)`, `subscribe()`, `switchPlan()`, `restoreQuietly()`);
+  - a reminder 2 days before the trial ends;
+  - simulation in the developer menu (Real, Free, Trial, Pro, Renewal Off, Downgrade Scheduled, Grace Period, Billing Retry), Debug only.
+- **Gate** (`FeatureCore/Store`): `ProAccess` in the environment (`\.pro`, with `isPro`, `isOnHold`, `perform`, `present`), `ProOnly`, `ProShowcaseSection` and `ProPitch`. It is mounted in the window with the `StoreModel` and the remote `pro` flag.
+- **The `pro` flag changes meaning:** it stops being "Tably Pro Preview" (off by default) and becomes the gate switch (on by default). When off, everyone is Pro, which serves for tests and as an emergency in review. The seven places that read the flag today now read `ProAccess`: Sources, Listen, Guides, Home "For you", Settings and the summary.
+- **Library sync through iCloud** follows the gate. `LibraryDatabase` already opens with the container when it is Pro; the decision now comes from `ProRule` at launch.
 
-### 11.2 Paywall e Ajustes › Tably Pro
+### 11.2 Paywall and Settings › Tably Pro
 
-- **`PaywallScreen`**, sem `SubscriptionStoreView`:
-  - herói com a animação `pro` (nova, gerada no `scripts/animations.py`), "Tably Pro" e uma frase do que o Pro soma;
-  - tabela Grátis × Pro com as linhas acima;
-  - linha do tempo do teste, só para quem é elegível;
-  - cartões dos planos, com o Anual primeiro e pré-selecionado, e o selo "Best value" com a economia contra 12 mensalidades;
-  - botão "Start 7-day free trial" ou "Subscribe";
-  - rodapé com Restore, Redeem Code, Terms e Privacy.
-- **Ajustes › Tably Pro** mostra as sete situações da referência (assinado, renovação desligada, downgrade agendado, teste, carência, nova tentativa, expirado), troca de plano numa `PlanSwitchScreen` e o Gerenciar assinatura. A seção "Tably Pro Preview" sai.
-- **Onde o paywall aparece:**
-  - oferta automática no máximo a cada 7 dias, depois do onboarding, sem Pro e fora de "On Hold";
-  - um `ProShowcaseSection` por tela:
-    - Biblioteca: Salvos e iCloud;
-    - Fontes: no limite de 3;
-    - Ajustes › Filtros;
-    - Aparência: temas e ícones;
-  - os botões Pro (Salvar, Ouvir, Adicionar a 4ª fonte) chamam `pro.perform` e avisam o VoiceOver com "Requires Tably Pro".
-- **Testes:** `FakeStoreClient` nos testes do pacote (`FeatureStoreTests`) e o `TablyStoreTests` hospedado (`scripts/store-test.sh`) com compra, teste, troca de plano e restauração sobre o `Tably.storekit`.
+- **`PaywallScreen`**, without `SubscriptionStoreView`:
+  - hero with the `pro` animation (new, generated in `scripts/animations.py`), "Tably Pro" and a sentence on what Pro adds;
+  - Free × Pro table with the rows above;
+  - trial timeline, only for those who are eligible;
+  - plan cards, with Annual first and preselected, and the "Best value" badge with the saving against 12 monthly payments;
+  - "Start 7-day free trial" or "Subscribe" button;
+  - footer with Restore, Redeem Code, Terms and Privacy.
+- **Settings › Tably Pro** shows the seven situations from the reference (subscribed, renewal off, scheduled downgrade, trial, grace, retry, expired), plan switch in a `PlanSwitchScreen` and Manage Subscription. The "Tably Pro Preview" section goes away.
+- **Where the paywall appears:**
+  - automatic offer at most every 7 days, after onboarding, without Pro and outside "On Hold";
+  - one `ProShowcaseSection` per screen:
+    - Library: Saved and iCloud;
+    - Sources: at the limit of 3;
+    - Settings › Filters;
+    - Appearance: themes and icons;
+  - the Pro buttons (Save, Listen, Add the 4th source) call `pro.perform` and tell VoiceOver "Requires Tably Pro".
+- **Tests:** `FakeStoreClient` in the package tests (`FeatureStoreTests`) and the hosted `TablyStoreTests` (`scripts/store-test.sh`) with purchase, trial, plan switch and restore over `Tably.storekit`.
 
-### 11.3 Salvos e leitura offline
+### 11.3 Saved and offline reading
 
-- **Salvar** (`bookmark`) no post e no menu da linha, pelo `pro.perform`. Ele fica em `SavedEntity` no `LibraryDatabase`, com chave `username/slug`, e sincroniza pelo iCloud no Pro.
-- **Baixar:** o post completo, a árvore de comentários e as imagens do markdown vão para uma pasta própria de Application Support (`Saved/<chave>/`), que não é cache e não é apagada pelo sistema. Há um indicador de progresso e uma nova tentativa quando a rede voltar. Em outro aparelho, o salvo sincronizado baixa sozinho.
-- **Biblioteca › Salvos** é a primeira lista do menu da Biblioteca, com o estado "Downloaded", "Downloading…", "Waiting for a connection" ou "Couldn't download" em cada linha. Remover apaga os arquivos. Sem o Pro, a lista mostra o convite (`ProShowcaseSection(.library)`).
-- **Leitura:** sem rede, o post salvo abre do disco, com os comentários e as imagens. Com rede, ele abre da rede como qualquer post. O arquivo é baixado de novo quando a cópia falhou ou ficou sem imagens por falta de rede, ao voltar ao app.
-- **Tamanho:** o rodapé de Salvos diz quanto os downloads ocupam, e o menu da Biblioteca tem "Remove All Saved", que apaga os salvos e os arquivos (confirmado num guia).
+- **Save** (`bookmark`) on the post and in the row menu, through `pro.perform`. It lives in `SavedEntity` in the `LibraryDatabase`, with key `username/slug`, and syncs through iCloud on Pro.
+- **Download:** the full post, the comment tree and the markdown images go to a folder of their own in Application Support (`Saved/<chave>/`), which is not a cache and is not erased by the system. There is a progress indicator and a retry when the network comes back. On another device, the synced saved item downloads by itself.
+- **Library › Saved** is the first list in the Library menu, with the state "Downloaded", "Downloading…", "Waiting for a connection" or "Couldn't download" on each row. Removing deletes the files. Without Pro, the list shows the invitation (`ProShowcaseSection(.library)`).
+- **Reading:** without network, the saved post opens from disk, with the comments and the images. With network, it opens from the network like any post. The file is downloaded again when the copy failed or was left without images for lack of network, on returning to the app.
+- **Size:** the Saved footer says how much the downloads take up, and the Library menu has "Remove All Saved", which deletes the saved items and the files (confirmed in a guide).
 
-### 11.4 Temas e ícones
+### 11.4 Themes and icons
 
-- **Ícones:** uma coleção "Pro" de ícones alternativos (gerados no `scripts/app-icon.py`, no estilo do ícone atual) no seletor de Ajustes › Aparência, com o chip "Pro". Sem o Pro, tocar abre o paywall. Ao perder o Pro, o ícone volta ao padrão.
-- **Temas:** cores de destaque e temas de leitura exclusivos no seletor de Aparência (`ThemeSection`), com o chip "Pro". O tema do leitor muda o fundo e o texto do post: Sépia, Papel e Noite. Ao perder o Pro, volta ao padrão.
+- **Icons:** a "Pro" collection of alternative icons (generated in `scripts/app-icon.py`, in the style of the current icon) in the Settings › Appearance picker, with the "Pro" chip. Without Pro, tapping opens the paywall. When Pro is lost, the icon goes back to the default.
+- **Themes:** exclusive highlight colors and reading themes in the Appearance picker (`ThemeSection`), with the "Pro" chip. The reader theme changes the background and the text of the post: Sepia, Paper and Night. When Pro is lost, it goes back to the default.
 
-### 11.5 Filtros
+### 11.5 Filters
 
-- **Silenciar palavras e temas:** uma lista de termos, digitados ou vindos do Em alta (tocar e segurar um tema › "Mute"), que esconde do Feed, do Início, do Em alta e das Fontes os posts e artigos cujo título os contém. A comparação ignora maiúsculas e acentos e usa palavra inteira.
-- **Ajustes › Filtros** tem a lista, adicionar e remover, e um interruptor por lugar (Feed, Início, Em alta, Fontes).
-- **Os filtros moram no `LibraryState`**, junto de ocultar e bloquear (que continuam grátis), e sincronizam pelo iCloud no Pro.
-- **Transparência:** o rodapé do Feed diz "N posts hidden by your filters" e leva à lista.
+- **Mute words and topics:** a list of terms, typed or coming from Trending (tap and hold a topic › "Mute"), which hides from the Feed, Home, Trending and Sources the posts and articles whose title contains them. The comparison ignores case and accents and uses whole words.
+- **Settings › Filters** has the list, add and remove, and one switch per place (Feed, Home, Trending, Sources).
+- **The filters live in `LibraryState`**, together with hide and block (which stay free), and sync through iCloud on Pro.
+- **Transparency:** the Feed footer says "N posts hidden by your filters" and leads to the list.
 
-## Fora desta fase
+## Outside this phase
 
-- **Alertas de respostas:** grátis, na fase 12.
-- **Resumos com Foundation Models:** fase 13.
-- **App Store Connect:** produtos, preços, textos curtos e capturas de revisão ficam com o usuário, no lançamento (fase 14).
+- **Reply alerts:** free, in phase 12.
+- **Summaries with Foundation Models:** phase 13.
+- **App Store Connect:** products, prices, short texts and review captures stay with the user, at launch (phase 14).
 
-## Testes
+## Tests
 
-- `ProSubscriptionTests` e `StoreModelTests` com o `FakeStoreClient`: compra, pendente, cancelada, teste → ativo → expirado, carência, nova tentativa, renovação desligada, troca de plano, reembolso, restaurar, oferta a cada 7 dias e simulação.
-- `TablyStoreTests` (hospedado): catálogo, assinar com teste, upgrade e downgrade, restaurar.
-- Salvos: salvar e remover, baixar com comentários e imagens, abrir offline, perder o Pro mantém os baixados, sincronizado baixa.
-- Filtros: palavra inteira, acentos, cada lugar, contagem de escondidos.
-- Temas e ícones: o portão, a volta ao padrão ao perder o Pro.
-- Testes de interface: o paywall pela 4ª fonte, salvar e ler offline, um filtro escondendo um post, e a troca de tema, em claro e escuro AX3.
+- `ProSubscriptionTests` and `StoreModelTests` with the `FakeStoreClient`: purchase, pending, cancelled, trial → active → expired, grace, retry, renewal off, plan switch, refund, restore, offer every 7 days and simulation.
+- `TablyStoreTests` (hosted): catalog, subscribe with trial, upgrade and downgrade, restore.
+- Saved: save and remove, download with comments and images, open offline, losing Pro keeps the downloaded ones, synced one downloads.
+- Filters: whole word, accents, each place, count of hidden items.
+- Themes and icons: the gate, the return to the default when Pro is lost.
+- UI tests: the paywall from the 4th source, save and read offline, a filter hiding a post, and the theme switch, in light and dark AX3.

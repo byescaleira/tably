@@ -1,26 +1,26 @@
-# 0005. Freemium com o Tably Pro
+# 0005. Freemium with Tably Pro
 
-- **Estado:** Aceito
-- **Data:** 2026-10-24
-- **Mudança:** nenhuma (registrada na migração para o SPDD, [`TBL-001`](../../spdd/prompt/TBL-001-202610291905-[Docs]-process-spdd-migration.md); histórico em [decisions.md](../decisions.md))
+- **Status:** Accepted
+- **Date:** 2026-10-24
+- **Change:** none (recorded in the SPDD migration, [`TBL-001`](../../spdd/prompt/TBL-001-202610291905-[Docs]-process-spdd-migration.md); history in [decisions.md](../decisions.md))
 
-## Contexto
+## Context
 
-O brief definiu o Tably como freemium. O uso de todo dia (ler, participar, widgets, Siri) não pode ser pago.
+The brief defined Tably as freemium. Everyday use (reading, taking part, widgets, Siri) cannot be paid.
 
-## Decisão
+## Decision
 
-- Grátis para sempre: ler, conta, participar, widgets, App Intents, Siri, Atalhos, tradução e alertas de respostas.
-- Tably Pro: Mensal R$ 14,90 e Anual R$ 99,90, 7 dias grátis para quem nunca assinou, Anual no nível 1, sem vitalício (decisão do usuário, 24/10/2026). Entra: salvos offline e sincronização pelo iCloud, temas e ícones exclusivos, filtros, Fontes além de 3, Ouvir e Foundation Models.
-- Uma regra só para "é Pro" (`StoreState`/`ProRule`), portão `ProAccess` no ambiente e a flag `pro` como interruptor do portão.
-- Ao perder o Pro nada some: o que é exclusivo volta ao padrão sem apagar a escolha.
+- Free forever: reading, account, taking part, widgets, App Intents, Siri, Shortcuts, translation and reply alerts.
+- Tably Pro: Monthly R$ 14.90 and Annual R$ 99.90, 7 days free for anyone who never subscribed, Annual at tier 1, no lifetime option (user's decision, 2026-10-24). Includes: offline saves and iCloud sync, exclusive themes and icons, filters, Fontes beyond 3, Listen and Foundation Models.
+- A single rule for "is Pro" (`StoreState`/`ProRule`), the `ProAccess` gate in the environment and the `pro` flag as the gate's switch.
+- When Pro is lost nothing disappears: what is exclusive goes back to the default without erasing the choice.
 
-## Consequências
+## Consequences
 
-- Os preços por país e os produtos ficam no App Store Connect, com o usuário.
+- Prices per country and the products stay in App Store Connect, with the user.
 - Canvas: TBL-013.
 
-## Alternativas consideradas
+## Alternatives considered
 
-- **App pago:** afasta a comunidade do TabNews.
-- **Vitalício:** receita única que não sustenta a manutenção.
+- **Paid app:** pushes the TabNews community away.
+- **Lifetime:** one-time revenue that does not sustain maintenance.

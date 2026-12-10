@@ -1,87 +1,87 @@
-# Em alta: nuvem de temas (histórico)
+# Trending: topic cloud (history)
 
-Congelada em 29/10/2026; a verdade atual está em [`spdd/prompt/TBL-012-202610291903-[Codify]-topics-and-search-trending.md`](../spdd/prompt/TBL-012-202610291903-[Codify]-topics-and-search-trending.md).
+Frozen on 2026-10-29; the current truth is in [`spdd/prompt/TBL-012-202610291903-[Codify]-topics-and-search-trending.md`](../spdd/prompt/TBL-012-202610291903-[Codify]-topics-and-search-trending.md).
 
-Pedido do usuário em 24/10/2026: "um pool de palavras sobre os temas mais relevantes com tamanhos proporcionais à relevância".
+User's request on 2026-10-24: "um pool de palavras sobre os temas mais relevantes com tamanhos proporcionais à relevância".
 
-## Decisões do usuário (24/10/2026)
+## User's decisions (2026-10-24)
 
-- **Lugar:** a aba Busca, que hoje é um aviso de "em breve". A nuvem vira a tela dela, com o título "Trending".
-- **Base:** posts do TabNews e artigos das Fontes que a pessoa segue.
-- **Toque:** abre a lista dos posts e artigos do tema, ordenada por relevância. A Busca empilha as telas, como o Início e os Ajustes, inclusive no iPad e no Mac.
-- **Período:** um menu na barra com 24 horas, 7 dias (padrão) e 30 dias. A escolha fica lembrada.
+- **Place:** the Search tab, which today is a "coming soon" notice. The cloud becomes its screen, with the title "Trending".
+- **Base:** TabNews posts and articles from the Sources the person follows.
+- **Tap:** opens the list of the topic's posts and articles, sorted by relevance. Search stacks the screens, like Home and Settings, including on iPad and Mac.
+- **Period:** a menu in the bar with 24 hours, 7 days (default) and 30 days. The choice is remembered.
 
-## Como os temas saem
+## How the topics come out
 
-O TabNews não tem tags, e a API não tem busca. Então o app monta os temas no aparelho:
+TabNews has no tags, and the API has no search. So the app builds the topics on the device:
 
-1. **Coleta:**
-   - **Posts do TabNews:** busca os posts raiz por `strategy=new`, 100 por página, até passar do começo do período. O limite é de 3 páginas para 24 horas, 10 para 7 dias e 20 para 30 dias. Essas páginas não entram no cache de páginas do Feed (`FeedQuery.isCached = false`), para não expulsar o que a pessoa leu. Os posts de cada período ficam numa entrada própria do `CacheStore` (`topics`, até 3), lida sem rede.
-   - **Artigos das Fontes:** usa os do período que o `SourceLibrary` já tem.
-2. **Termos:**
-   - **De onde:** do título de cada post ou artigo, mais o resumo dos artigos.
-   - **O que vira termo:** o `NLTagger` (NaturalLanguage, pt e en) separa as palavras, e ficam os substantivos, os nomes próprios e as siglas.
-   - **O que sai:** stopwords em pt e en, números, palavras com uma letra só, verbos comuns de título ("como", "fiz", "criei"…) e gerúndios e formas verbais comuns em português, porque o `NLTagger` nem sempre classifica o português.
-   - **Expressões:** uma lista curta de expressões conhecidas ("open source", "Claude Code", "banco de dados"…) vira um termo só, em qualquer grafia.
-   - **Agrupamento:** as formas são juntadas sem maiúsculas nem acentos. A forma exibida é a mais frequente ("IA", "Swift", "PHP").
-3. **Relevância de um termo:**
-   - **Peso de cada post:** `1 + ln(1 + tabcoins positivos) + 0,5 · ln(1 + comentários)`, para que um post muito votado pese mais sem engolir os outros.
-   - **Peso de cada artigo:** 1.
-   - **Termo:** soma os pesos dos posts e artigos em que aparece. Cada termo conta uma vez por post.
-   - **Corte:** ficam os 40 termos mais relevantes, desde que apareçam em pelo menos 2 itens.
-4. **Tamanho:**
-   - **Escala:** proporcional à relevância normalizada elevada a 0,75, entre 1× e 2,8× do tamanho base, e o tamanho base acompanha o Dynamic Type. A raiz quadrada deixava os tamanhos parecidos demais.
-   - **Tamanhos de acessibilidade:** a escala vai de 1× a 1,6×, para não estourar a largura.
+1. **Collection:**
+   - **TabNews posts:** fetches the root posts by `strategy=new`, 100 per page, until it passes the start of the period. The limit is 3 pages for 24 hours, 10 for 7 days and 20 for 30 days. These pages do not enter the Feed's page cache (`FeedQuery.isCached = false`), so they do not push out what the person has read. The posts of each period go in their own `CacheStore` entry (`topics`, up to 3), read without a network.
+   - **Sources articles:** uses the ones in the period that `SourceLibrary` already has.
+2. **Terms:**
+   - **From where:** from the title of each post or article, plus the summary of the articles.
+   - **What becomes a term:** `NLTagger` (NaturalLanguage, pt and en) splits the words, and the nouns, proper names and acronyms stay.
+   - **What goes out:** stopwords in pt and en, numbers, one-letter words, common title verbs ("como", "fiz", "criei"…) and common gerunds and verb forms in Portuguese, because `NLTagger` does not always classify Portuguese.
+   - **Expressions:** a short list of known expressions ("open source", "Claude Code", "banco de dados"…) becomes a single term, in any spelling.
+   - **Grouping:** the forms are merged ignoring case and accents. The displayed form is the most frequent ("IA", "Swift", "PHP").
+3. **Relevance of a term:**
+   - **Weight of each post:** `1 + ln(1 + tabcoins positivos) + 0,5 · ln(1 + comentários)`, so that a highly voted post weighs more without swallowing the others.
+   - **Weight of each article:** 1.
+   - **Term:** sums the weights of the posts and articles where it appears. Each term counts once per post.
+   - **Cut:** the 40 most relevant terms stay, as long as they appear in at least 2 items.
+4. **Size:**
+   - **Scale:** proportional to the normalized relevance raised to 0.75, between 1× and 2.8× of the base size, and the base size follows Dynamic Type. The square root made the sizes too similar.
+   - **Accessibility sizes:** the scale goes from 1× to 1.6×, so it does not overflow the width.
 
-## Telas
+## Screens
 
-- **Trending** (aba Busca):
-  - **Nuvem:** os termos em fluxo centralizado (o `FlowLayout` do design system, que ganhou alinhamento ao centro), cada um um botão. Os maiores ficam no meio e os menores nas bordas, alternando antes e depois. O VoiceOver lê pela relevância (`accessibilitySortPriority`).
-  - **Cores:** os 5 primeiros na cor do app, o resto em primário e secundário. A ordem de leitura é a da relevância, e a cor nunca é o único sinal.
-  - **Rodapé:** explica de onde vêm os temas ("From N posts and M articles in the last 7 days").
-  - **Barra:** o menu de período (`calendar`).
-  - **Carregando:** uma nuvem de exemplo com `.loading`.
-  - **Sem rede:** usa o cache. Sem cache, mostra o `FailureStateView`.
-- **Tema** (rota `.topic(Topic)`):
-  - **Lista:** posts (`PublicationLink`) e artigos (`SourceArticleLink`) juntos, por peso e depois por data.
-  - **Título e cabeçalho:** o título é o termo; o cabeçalho diz quantos itens e o período.
-- **Ícones dos temas (29/10/2026):** os temas conhecidos ganham um SF Symbol antes da palavra, na mesma cor e no mesmo tamanho dela, na nuvem e no cabeçalho da lista do tema. Um dicionário curado agrupa as chaves por categoria:
-  - IA (`sparkles`), aprendizado de máquina (`brain`);
-  - empresas (`building.2`), com a Apple em `apple.logo` (o único logotipo que os SF Symbols oferecem);
+- **Trending** (Search tab):
+  - **Cloud:** the terms in a centered flow (the design system's `FlowLayout`, which gained center alignment), each one a button. The largest go in the middle and the smallest at the edges, alternating before and after. VoiceOver reads by relevance (`accessibilitySortPriority`).
+  - **Colors:** the first 5 in the app color, the rest in primary and secondary. The reading order is the relevance order, and color is never the only signal.
+  - **Footer:** explains where the topics come from ("From N posts and M articles in the last 7 days").
+  - **Bar:** the period menu (`calendar`).
+  - **Loading:** a sample cloud with `.loading`.
+  - **Offline:** uses the cache. Without a cache, shows the `FailureStateView`.
+- **Topic** (route `.topic(Topic)`):
+  - **List:** posts (`PublicationLink`) and articles (`SourceArticleLink`) together, by weight and then by date.
+  - **Title and header:** the title is the term; the header says how many items and the period.
+- **Topic icons (2026-10-29):** known topics get an SF Symbol before the word, in the same color and size as it, in the cloud and in the header of the topic list. A curated dictionary groups the keys by category:
+  - AI (`sparkles`), machine learning (`brain`);
+  - companies (`building.2`), with Apple in `apple.logo` (the only logo that SF Symbols offers);
   - git (`arrow.triangle.branch`);
-  - linguagens, código e open source (`chevron.left.forwardslash.chevron.right`), com o Swift em `swift`;
+  - languages, code and open source (`chevron.left.forwardslash.chevron.right`), with Swift in `swift`;
   - web (`globe`);
-  - bancos de dados (`cylinder.split.1x2`);
-  - segurança (`lock.shield`);
-  - nuvem (`cloud`), containers (`shippingbox`), servidores (`server.rack`), Linux e terminal (`terminal`);
+  - databases (`cylinder.split.1x2`);
+  - security (`lock.shield`);
+  - cloud (`cloud`), containers (`shippingbox`), servers (`server.rack`), Linux and terminal (`terminal`);
   - mobile (`iphone`).
 
-  Um tema fora do dicionário fica sem ícone. Palavras ambíguas ficam de fora para não errar, como "meta" (que em português é objetivo) e "app" (que pode ser web ou celular). O ícone é decorativo: o VoiceOver continua lendo "IA, 23 posts".
-- **Apple TV:** lê a nuvem e o tema, com foco nos botões.
-- **VoiceOver:** cada termo é um botão "IA, 23 posts", na ordem da relevância. Existe também o rotor de cabeçalho.
-- **Reduzir movimento:** sem cascata na entrada da nuvem.
+  A topic outside the dictionary has no icon. Ambiguous words stay out to avoid mistakes, such as "meta" (which in Portuguese means goal) and "app" (which can be web or mobile). The icon is decorative: VoiceOver still reads "IA, 23 posts".
+- **Apple TV:** reads the cloud and the topic, with focus on the buttons.
+- **VoiceOver:** each term is a button "IA, 23 posts", in relevance order. There is also the heading rotor.
+- **Reduce Motion:** no cascade when the cloud enters.
 
-## Arquitetura
+## Architecture
 
 - **`TablyDomain/Topics`:**
-  - `Topic` (termo, chave, relevância, contagem);
+  - `Topic` (term, key, relevance, count);
   - `TopicPeriod` (`day`, `week`, `month`);
-  - `TopicExtractor` (NaturalLanguage, puro e testável);
-  - `TopicRanking` (pesos e corte).
+  - `TopicExtractor` (NaturalLanguage, pure and testable);
+  - `TopicRanking` (weights and cut).
 - **`FeatureSearch`:**
-  - `TrendingModel`: coleta, extrai, ordena e guarda por período durante a sessão, com atualização após 15 minutos;
-  - `TopicModel` e as telas.
-- **`FeatureCore/Topics/TopicSymbol`:** o dicionário de chave para SF Symbol, que normaliza a chave (sem maiúsculas, acentos, espaços, hífens e pontos) antes de procurar.
-- **`Route.topic(Topic)`:** abre ao lado na coluna larga, como os posts.
-- **Coleta do TabNews:** usa `PublicationRepository.feed(FeedQuery)`, que já existe, sem rota nova.
+  - `TrendingModel`: collects, extracts, sorts and keeps per period during the session, refreshing after 15 minutes;
+  - `TopicModel` and the screens.
+- **`FeatureCore/Topics/TopicSymbol`:** the key-to-SF-Symbol dictionary, which normalizes the key (no capitals, accents, spaces, hyphens or dots) before looking it up.
+- **`Route.topic(Topic)`:** opens beside in the wide column, like the posts.
+- **TabNews collection:** uses `PublicationRepository.feed(FeedQuery)`, which already exists, with no new route.
 
-## Testes
+## Tests
 
-- `TopicTests` (extração e ranking): stopwords, siglas, acentos, expressões só em palavra inteira, plural simples, pesos, corte de 2 itens, top 40, escala de tamanho.
-- `TopicSymbolTests`: categorias, normalização da chave, tema sem ícone e todos os símbolos existentes no sistema.
-- `TrendingTests` (estado e modelo):
-  - coleta até o começo do período e o limite de páginas;
-  - junta as Fontes;
-  - período lembrado;
-  - falha com e sem cache.
-- **Teste de interface:** abrir Busca, ver a nuvem, trocar o período, tocar num termo e abrir um post.
+- `TopicTests` (extraction and ranking): stopwords, acronyms, accents, expressions only as a whole word, simple plural, weights, cut at 2 items, top 40, size scale.
+- `TopicSymbolTests`: categories, key normalization, topic without an icon and all symbols existing on the system.
+- `TrendingTests` (state and model):
+  - collection up to the start of the period and the page limit;
+  - merges the Sources;
+  - remembered period;
+  - failure with and without cache.
+- **Interface test:** open Search, see the cloud, change the period, tap a term and open a post.

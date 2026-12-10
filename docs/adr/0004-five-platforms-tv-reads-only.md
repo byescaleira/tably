@@ -1,24 +1,24 @@
-# 0004. Cinco plataformas, com a Apple TV só lendo
+# 0004. Five platforms, with Apple TV read-only
 
-- **Estado:** Aceito
-- **Data:** 2026-10-20
-- **Mudança:** nenhuma (registrada na migração para o SPDD, [`TBL-001`](../../spdd/prompt/TBL-001-202610291905-[Docs]-process-spdd-migration.md); histórico em [decisions.md](../decisions.md))
+- **Status:** Accepted
+- **Date:** 2026-10-20
+- **Change:** none (recorded in the SPDD migration, [`TBL-001`](../../spdd/prompt/TBL-001-202610291905-[Docs]-process-spdd-migration.md); history in [decisions.md](../decisions.md))
 
-## Contexto
+## Context
 
-O Tably roda em iPhone, iPad, Mac, Apple TV e Vision Pro com o mesmo código. Na Apple TV, o controle remoto torna formulários e edição ruins.
+Tably runs on iPhone, iPad, Mac, Apple TV and Vision Pro with the same code. On Apple TV, the remote makes forms and editing poor.
 
-## Decisão
+## Decision
 
-- Use um pacote e um target de app para as cinco plataformas; os desvios do tvOS seguem o ramo do visionOS quando a falta é a mesma.
-- Na Apple TV o app só consome conteúdo: feed, posts, comentários, perfis, Fontes e Ouvir. Qualificar, comentar, publicar, editar, criar conta e formulários ficam no iPhone, iPad e Mac (diretriz do usuário, 22/10/2026).
-- A conta entra na TV pelo iPhone ou iPad, pela conexão local cifrada do DeviceDiscoveryUI, sem servidor nosso; sair na TV só apaga o token dela.
+- Use one package and one app target for the five platforms; the tvOS deviations follow the visionOS branch when the gap is the same.
+- On Apple TV the app only consumes content: feed, posts, comments, profiles, Fontes and Listen. Rating, commenting, publishing, editing, creating an account and forms stay on iPhone, iPad and Mac (user's guideline, 2026-10-22).
+- The account gets onto the TV through the iPhone or iPad, over DeviceDiscoveryUI's encrypted local connection, with no server of ours; signing out on the TV only deletes its token.
 
-## Consequências
+## Consequences
 
-- Toda feature nova decide o que aparece na TV antes do código.
-- Canvas: TBL-016 (plataformas) e TBL-005 (conta).
+- Every new feature decides what shows on the TV before the code.
+- Canvas: TBL-016 (platforms) and TBL-005 (account).
 
-## Alternativas consideradas
+## Alternatives considered
 
-- **Target separado para a TV:** duplica código e diverge.
+- **Separate target for the TV:** duplicates code and drifts apart.

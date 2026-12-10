@@ -87,7 +87,7 @@ node scripts/site-server.mjs    # the site on port 4173
 | [Changelog](CHANGELOG.md) | Every version |
 | [Agents](AGENTS.md) | Rules for coding agents |
 
-The documents in `docs/` and `spdd/` are in Portuguese.
+The documents in `docs/` are in English. The change history in `spdd/`, the research and evidence records and `AGENTS.md` stay in Portuguese, as they were written.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/readme/footer-dark.svg">

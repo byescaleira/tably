@@ -1,31 +1,31 @@
-# 0010. Exceções da auditoria
+# 0010. Audit exceptions
 
-- **Estado:** Substituído por [0014](0014-audit-exceptions-after-the-kit.md)
-- **Data:** 2026-10-29
-- **Mudança:** [`TBL-001`](../../spdd/prompt/TBL-001-202610291905-[Docs]-process-spdd-migration.md)
+- **Status:** Superseded by [0014](0014-audit-exceptions-after-the-kit.md)
+- **Date:** 2026-10-29
+- **Change:** [`TBL-001`](../../spdd/prompt/TBL-001-202610291905-[Docs]-process-spdd-migration.md)
 
-## Contexto
+## Context
 
-A auditoria do plugin `byescaleira-workspace` (`bin/audit`, configurada em `.byescaleira-sdd.json`) barra regras do playbook. Algumas violações do Tably são legítimas ou têm saída marcada numa fase seguinte da adequação ao workspace.
+The audit of the `byescaleira-workspace` plugin (`bin/audit`, configured in `.byescaleira-sdd.json`) blocks playbook rules. Some Tably violations are legitimate or have a way out marked in a later phase of the workspace alignment.
 
-## Decisão
+## Decision
 
-| Regra | Onde | Por quê | Até quando |
+| Rule | Where | Why | Until when |
 | --- | --- | --- | --- |
-| `literal-color` | `TablyDesignSystem`, `TablyDesignSystemTests` | O design system define as cores com valores literais | Fase B: as cópias do template saem para o byescaleira-kit |
-| `foreign-localization` | `TablyDomain/Localization` | Cópia do `AppLanguage` do template | Fase B: passa a vir do `ByescaleiraFoundation` |
-| `circular-progress` | `TablyDesignSystem/Components/ProgressBar.swift` | A regra trata todo `Gauge` como anel, e a barra usa só `.linearCapacity` (24/10/2026) | Fase B: o `ProgressBar` passa a ser o do kit |
-| `display-font` | `TablyKit/Sources/` | O app inteiro usa a SF arredondada; trocar uma tela só deixaria dois tipos (29/10/2026) | Fase B: a Bricolage entra no app inteiro |
-| `progress-bar` | `FeatureListen/PlayerScreen.swift` | Os controles e a barra do player esperam o redesenho do player (pedido do usuário) | Redesenho do player (backlog) |
+| `literal-color` | `TablyDesignSystem`, `TablyDesignSystemTests` | The design system defines colors with literal values | Phase B: the template copies move to the byescaleira-kit |
+| `foreign-localization` | `TablyDomain/Localization` | Copy of the template's `AppLanguage` | Phase B: it comes from `ByescaleiraFoundation` |
+| `circular-progress` | `TablyDesignSystem/Components/ProgressBar.swift` | The rule treats every `Gauge` as a ring, and the bar only uses `.linearCapacity` (2026-10-24) | Phase B: `ProgressBar` becomes the kit's |
+| `display-font` | `TablyKit/Sources/` | The whole app uses rounded SF; changing one screen would leave two typefaces (2026-10-29) | Phase B: Bricolage goes into the whole app |
+| `progress-bar` | `FeatureListen/PlayerScreen.swift` | The player's controls and bar wait for the player redesign (user's request) | Player redesign (backlog) |
 
-Os `Picker` segmentados de Feed, Perfil e Biblioteca **não** entram como exceção: são divergências conhecidas dos canvases e saem na fase C.
+The segmented `Picker`s of Feed, Profile and Library are **not** an exception: they are known divergences from the canvases and go away in phase C.
 
-## Consequências
+## Consequences
 
-- Cada fase que encerra uma exceção tira a chave do `.byescaleira-sdd.json` no mesmo commit e marca a linha aqui num ADR novo que substitui este.
-- Enquanto `display-font` valer, uma fonte arredondada nova em `TablyKit/Sources/` passa sem aviso: a revisão de design confere à mão.
+- Each phase that ends an exception removes the key from `.byescaleira-sdd.json` in the same commit and marks the line here in a new ADR that supersedes this one.
+- While `display-font` holds, a new rounded font in `TablyKit/Sources/` passes without warning: the design review checks it by hand.
 
-## Alternativas consideradas
+## Alternatives considered
 
-- **Corrigir tudo na fase A:** a fase A é só documentação; as correções dependem do kit e do redesenho do player.
-- **Desligar as regras:** esconderia violações novas fora destas pastas.
+- **Fix everything in phase A:** phase A is documentation only; the fixes depend on the kit and the player redesign.
+- **Turn the rules off:** it would hide new violations outside these folders.

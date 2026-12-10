@@ -1,173 +1,173 @@
-# Ouvir (fase 7c) (histórico)
+# Listen (phase 7c) (historical)
 
-Congelada em 29/10/2026; a verdade atual está em [`spdd/prompt/TBL-008-202610291904-[Codify]-listen-on-device-voices.md`](../spdd/prompt/TBL-008-202610291904-[Codify]-listen-on-device-voices.md).
+Frozen on 2026-10-29; the current truth is in [`spdd/prompt/TBL-008-202610291904-[Codify]-listen-on-device-voices.md`](../spdd/prompt/TBL-008-202610291904-[Codify]-listen-on-device-voices.md).
 
-A fase 7c do [roadmap.md](roadmap.md) faz o Tably ler o post e os comentários em voz alta, como um podcast. A voz é gerada no próprio aparelho pelo Pocket TTS, da Kyutai, que clona uma voz a partir de 5 a 20 segundos de áudio, sem treino. O Tably vem com uma voz padrão, a Tabby, um personagem original com a voz do Rafael (clonada com autorização dele), e quem usa pode criar a própria voz dentro do app, gravando ou escolhendo um arquivo de áudio. Tudo é de graça: nenhum serviço pago na nuvem. Tudo é Pro e fica atrás da flag remota `voices`. As decisões estão em [decisions.md](decisions.md); o que falta, em [backlog.md](backlog.md).
+Phase 7c of the [roadmap.md](roadmap.md) makes Tably read the post and the comments aloud, like a podcast. The voice is generated on the device itself by Pocket TTS, from Kyutai, which clones a voice from 5 to 20 seconds of audio, with no training. Tably ships with a default voice, Tabby, an original character with Rafael's voice (cloned with his authorization), and users can create their own voice inside the app, by recording or choosing an audio file. Everything is free: no paid cloud service. Everything is Pro and sits behind the remote flag `voices`. The decisions are in [decisions.md](decisions.md); what is missing, in [backlog.md](backlog.md).
 
-## Princípios
+## Principles
 
-- **O texto e a voz não saem do aparelho.** O app gera a fala e clona a voz localmente. A rede só serve para baixar o modelo do idioma e as vozes prontas.
-- **Tudo no app, sem instalar nada.** Criar uma voz leva menos de um minuto: gravar ou escolher um áudio, cortar o trecho, confirmar e ouvir. Não há treino, computador nem MCP.
-- **Nenhuma voz sem consentimento.** Antes de criar uma voz, a pessoa confirma que ela é dela ou de quem autorizou. A licença do Pocket TTS proíbe clonar voz sem consentimento.
-  - As vozes criadas são privadas: ficam só nos aparelhos da pessoa e não se compartilham.
-  - As 5 vozes prontas são gravações autorizadas por escrito.
-- **Ouvir é consumo.** Funciona também na Apple TV e no AirPlay, e não muda nada no TabNews. Criar voz exige microfone ou arquivos, então não existe na Apple TV: lá aparecem as vozes prontas e as sincronizadas.
-- **O código não se lê.** Blocos de código, tabelas e fórmulas são pulados com um aviso curto falado ("Code block skipped").
-- **Tudo é Pro e desligável.** Fica atrás das flags `voices` e `pro` até a loja da fase 11. Desligar `voices` esconde o Ouvir e a tela de vozes, sem apagar o que já foi baixado ou criado.
+- **The text and the voice do not leave the device.** The app generates the speech and clones the voice locally. The network only serves to download the language model and the ready-made voices.
+- **Everything in the app, nothing to install.** Creating a voice takes less than a minute: record or choose an audio, trim the excerpt, confirm and listen. There is no training, computer or MCP.
+- **No voice without consent.** Before creating a voice, the person confirms that it is theirs or of someone who authorized it. The Pocket TTS license forbids cloning a voice without consent.
+  - Created voices are private: they stay only on the person's devices and are not shared.
+  - The 5 ready-made voices are recordings authorized in writing.
+- **Listening is consumption.** It also works on Apple TV and AirPlay, and changes nothing on TabNews. Creating a voice needs a microphone or files, so it does not exist on Apple TV: there the ready-made and the synced voices appear.
+- **Code is not read.** Code blocks, tables and formulas are skipped with a short spoken notice ("Code block skipped").
+- **Everything is Pro and can be turned off.** It sits behind the `voices` and `pro` flags until the phase 11 store. Turning off `voices` hides Listen and the voices screen, without deleting what was already downloaded or created.
 
-## Motor: Pocket TTS
+## Engine: Pocket TTS
 
-- **Modelo:** [kyutai-labs/pocket-tts](https://github.com/kyutai-labs/pocket-tts).
-  - Tem 100 milhões de parâmetros e roda em tempo real na CPU, com saída de 24 kHz.
-  - Fala português, inglês, francês, alemão, espanhol, italiano e holandês.
-  - O código é MIT e os pesos são CC-BY-4.0, o que pede crédito no Sobre.
-- **Clonagem:** a voz é um embedding calculado a partir do áudio de referência. Calcular demora alguns segundos, uma vez só; depois carregar o embedding é imediato.
-- **Rodar no iPhone** (decidido no teste técnico da 7c.3):
-  - Pelo [FluidAudio](https://github.com/FluidInference/FluidAudio) 0.17.7 (Apache-2.0), um pacote Swift que roda o Pocket TTS em Core ML, fixado na versão e usado só pelo `TablyData` (`PocketSpeechEngine`).
-  - O português usa o modelo de 24 camadas (`portuguese_24l`), mais natural; o inglês, o modelo normal, porque o de 24 camadas não existe em inglês.
-  - Pesos int8 e só CPU e GPU (`avoidNeuralEngine`): o Neural Engine não compila o modelo de 24 camadas, e com ele o app passava de 2 GB de memória e era encerrado.
-- **Medido no iPhone 17 Pro:**
+- **Model:** [kyutai-labs/pocket-tts](https://github.com/kyutai-labs/pocket-tts).
+  - It has 100 million parameters and runs in real time on the CPU, with 24 kHz output.
+  - It speaks Portuguese, English, French, German, Spanish, Italian and Dutch.
+  - The code is MIT and the weights are CC-BY-4.0, which asks for credit in About.
+- **Cloning:** the voice is an embedding computed from the reference audio. Computing takes a few seconds, once; after that, loading the embedding is immediate.
+- **Running on the iPhone** (decided in the technical test of 7c.3):
+  - Through [FluidAudio](https://github.com/FluidInference/FluidAudio) 0.17.7 (Apache-2.0), a Swift package that runs Pocket TTS on Core ML, pinned to the version and used only by `TablyData` (`PocketSpeechEngine`).
+  - Portuguese uses the 24-layer model (`portuguese_24l`), more natural; English, the normal model, because the 24-layer one does not exist in English.
+  - int8 weights and CPU and GPU only (`avoidNeuralEngine`): the Neural Engine does not compile the 24-layer model, and with it the app went over 2 GB of memory and was terminated.
+- **Measured on the iPhone 17 Pro:**
 
-  | Modelo | Velocidade | Memória | Carregar |
+  | Model | Speed | Memory | Load |
   | --- | --- | --- | --- |
-  | Português, 24 camadas | 1,7 a 1,9× o tempo real | 961 MB | 3,9 s com o modelo em disco |
-  | Inglês, normal | ~2× | ~600 MB | 38 s na primeira vez, com o download |
+  | Portuguese, 24 layers | 1.7 to 1.9× real time | 961 MB | 3.9 s with the model on disk |
+  | English, normal | ~2× | ~600 MB | 38 s the first time, with the download |
 
-  - A primeira frase leva cerca de 6 s, porque o modelo aquece. O Ouvir prepara o modelo assim que o post abre.
-- **Vozes descartadas por qualidade:** o Supertonic 3 (mais rápido, mas sem naturalidade) e o Chatterbox (mais natural, mas com 2,2 GB e abaixo do tempo real). A voz na nuvem também ficou de fora (decisão do usuário: nada pago).
-- **Sem espeak:** o Pocket TTS tem tokenizador próprio. Por isso o app não embute código GPL e não precisa ser publicado como GPL.
+  - The first sentence takes about 6 s, because the model warms up. Listen prepares the model as soon as the post opens.
+- **Voices dropped for quality:** Supertonic 3 (faster, but without naturalness) and Chatterbox (more natural, but with 2.2 GB and below real time). Cloud voice was also left out (the user's decision: nothing paid).
+- **No espeak:** Pocket TTS has its own tokenizer. So the app does not embed GPL code and does not need to be published as GPL.
 
-## Vozes
+## Voices
 
-- **Padrão:** a Tabby, personagem original com a voz do Rafael, clonada de 17,5 s de gravação dele. O nome lembra o TabNews e não uma pessoa: nenhuma voz se passa por alguém real. Os arquivos da voz (512 KB por idioma) vão dentro do app; os modelos não.
-- **Prontas (até 5, depois):**
-  - Os registros `Voice` ficam no banco público do CloudKit (`iCloud.tably`), lidos sem conta do iCloud: `id`, `name`, `language`, `style`, `kind` (`recording` ou `character`), `revision`, `minimumApp`, a referência de áudio como `CKAsset` (10 a 20 s), a prévia (`CKAsset`, cerca de 10 s) e a ordem.
-  - O app guarda o catálogo e o relê no máximo a cada 6 horas.
-  - Publicar uma voz é criar o registro no CloudKit Console ou no admin (`docs/admin.md`), sem novo build.
-- **Criadas pela pessoa** (no iPhone, iPad, Mac e Vision Pro):
-  1. **Origem:** gravar no app, com um texto curto na tela para ler e um medidor de nível em barras (até 15 s); ou escolher um arquivo de áudio ou vídeo (Arquivos e Fotos). Compartilhar para o Tably fica no backlog.
-  2. **Trecho:** o app sugere os melhores 10 segundos (fala contínua, sem estouro e com pouco silêncio), e a pessoa ajusta numa forma de onda em barras. O mínimo é 5 s.
-     - O limite de 10 s vem do encoder de clonagem do Pocket TTS no FluidAudio (entrada fixa de 240.000 amostras a 24 kHz); a clonagem do teste técnico usou o mesmo caminho.
-     - Avisa quando o áudio está baixo, estourado ou com silêncio demais.
-  3. **Consentimento:** um guia pede a confirmação de que a voz é da pessoa ou de quem autorizou. Sem marcar, não continua.
-  4. **Nome e prévia:** a pessoa dá um nome e ouve a voz lendo uma frase.
-  - **Uma voz, todos os idiomas baixados:** o mesmo trecho gera a voz para cada idioma com modelo no aparelho, porque cada pacote do Pocket TTS tem o próprio encoder (cerca de 28 MB, baixado na primeira criação). Quando a pessoa baixa outro idioma depois, a voz é gerada para ele a partir do trecho guardado.
-  - **No aparelho:** `Application Support/Voices/Own/<id>/`, com o trecho (`reference.caf`, 24 kHz mono), um arquivo de voz por idioma e os metadados (nome, data). Fora do backup, como os modelos.
-  - **Sincronização no Pro:** só o trecho e o nome vão para o iCloud privado; cada aparelho gera os arquivos de voz localmente, o que também sobrevive a uma troca de versão do modelo.
-  - Renomear e apagar pelo deslize e pelo menu; apagar abre um guia.
-  - **Entrada:** a linha "Create Your Voice" abaixo do herói da tela de vozes abre o guia de criação (6 passos). Fica desligada sem idioma baixado ou no limite, com o motivo no rodapé. Não existe na Apple TV.
-  - Limite de 10 vozes criadas.
-- **Escolha:** uma voz por idioma, com a marca de escolha e o chip "In Use". A primeira voz de um idioma já fica escolhida.
+- **Default:** Tabby, an original character with Rafael's voice, cloned from 17.5 s of his recording. The name recalls TabNews and not a person: no voice passes itself off as a real person. The voice files (512 KB per language) go inside the app; the models do not.
+- **Ready-made (up to 5, later):**
+  - The `Voice` records live in the public CloudKit database (`iCloud.tably`), read without an iCloud account: `id`, `name`, `language`, `style`, `kind` (`recording` or `character`), `revision`, `minimumApp`, the audio reference as a `CKAsset` (10 to 20 s), the preview (`CKAsset`, about 10 s) and the order.
+  - The app keeps the catalog and rereads it at most every 6 hours.
+  - Publishing a voice is creating the record in the CloudKit Console or in the admin (`docs/admin.md`), without a new build.
+- **Created by the person** (on iPhone, iPad, Mac and Vision Pro):
+  1. **Source:** record in the app, with a short text on screen to read and a bar level meter (up to 15 s); or choose an audio or video file (Files and Photos). Sharing to Tably stays in the backlog.
+  2. **Excerpt:** the app suggests the best 10 seconds (continuous speech, without clipping and with little silence), and the person adjusts on a bar waveform. The minimum is 5 s.
+     - The 10 s limit comes from the Pocket TTS cloning encoder in FluidAudio (fixed input of 240,000 samples at 24 kHz); the cloning of the technical test used the same path.
+     - It warns when the audio is low, clipping or with too much silence.
+  3. **Consent:** a guide asks for confirmation that the voice is the person's or of someone who authorized it. Without ticking it, it does not continue.
+  4. **Name and preview:** the person gives a name and hears the voice reading a sentence.
+  - **One voice, all downloaded languages:** the same excerpt generates the voice for each language with a model on the device, because each Pocket TTS pack has its own encoder (about 28 MB, downloaded on the first creation). When the person downloads another language later, the voice is generated for it from the stored excerpt.
+  - **On the device:** `Application Support/Voices/Own/<id>/`, with the excerpt (`reference.caf`, 24 kHz mono), one voice file per language and the metadata (name, date). Outside the backup, like the models.
+  - **Sync in Pro:** only the excerpt and the name go to private iCloud; each device generates the voice files locally, which also survives a change of model version.
+  - Rename and delete through the swipe and the menu; deleting opens a guide.
+  - **Entry:** the "Create Your Voice" row below the hero of the voices screen opens the creation guide (6 steps). It is off without a downloaded language or at the limit, with the reason in the footer. It does not exist on Apple TV.
+  - Limit of 10 created voices.
+- **Choice:** one voice per language, with the chosen mark and the "In Use" chip. The first voice of a language is already chosen.
 
-## Modelos e downloads
+## Models and downloads
 
-- **Um modelo por idioma, baixado no app:** a linha da voz mostra quanto vai baixar e baixa só quando a pessoa pede.
-  - Hoje o download vem do repositório público do FluidAudio no Hugging Face, pelo próprio FluidAudio: em disco, com retomada e progresso.
-  - Vai para `Application Support/Voices`, fora do backup do iCloud.
-  - Depois do download, o app apaga as 27 vozes de exemplo que vêm no pacote.
-  - Tamanhos medidos no iPhone 17 Pro:
+- **One model per language, downloaded in the app:** the voice row shows how much will be downloaded and downloads only when the person asks.
+  - Today the download comes from FluidAudio's public repository on Hugging Face, through FluidAudio itself: to disk, with resume and progress.
+  - It goes to `Application Support/Voices`, outside the iCloud backup.
+  - After the download, the app deletes the 27 sample voices that come in the pack.
+  - Sizes measured on the iPhone 17 Pro:
 
-    | Idioma | Download | No aparelho |
+    | Language | Download | On the device |
     | --- | --- | --- |
-    | Português | 1,56 GB | cerca de 780 MB |
-    | Inglês | 433 MB | cerca de 275 MB |
+    | Portuguese | 1.56 GB | about 780 MB |
+    | English | 433 MB | about 275 MB |
 
-  - O download segue quando a pessoa sai da tela, porque fica no `VoiceLibrary` da janela.
-  - Os Background Assets da Apple entram na 7c.7.
-- **Voz padrão:** os arquivos da voz (512 KB por idioma) vão dentro do app.
-- **Apagar:** "Remove Download" no deslize e no menu de uma voz pronta apaga o modelo daquele idioma, mostrando o espaço que libera. As vozes ficam e baixam de novo quando a pessoa ouvir.
-- **Prévia:** gerada no aparelho com a voz, numa frase curta escrita no idioma da voz (fica no código, fora do catálogo de textos, porque é fala e não interface), e tocada em seguida. Tocar no indicador de "preparando" cancela. Na primeira vez leva alguns segundos, porque o modelo aquece; a linha mostra "Preparing the voice…".
-- **Apple TV:** a linha Voices não aparece até o FluidAudio compilar para o tvOS (backlog).
+  - The download continues when the person leaves the screen, because it lives in the window's `VoiceLibrary`.
+  - Apple's Background Assets come in 7c.7.
+- **Default voice:** the voice files (512 KB per language) go inside the app.
+- **Delete:** "Remove Download" on the swipe and the menu of a ready-made voice deletes that language's model, showing the space it frees. The voices stay and download again when the person listens.
+- **Preview:** generated on the device with the voice, in a short sentence written in the voice's language (it lives in the code, outside the text catalog, because it is speech and not interface), and played right after. Tapping the "preparing" indicator cancels. The first time it takes a few seconds, because the model warms up; the row shows "Preparing the voice…".
+- **Apple TV:** the Voices row does not appear until FluidAudio compiles for tvOS (backlog).
 
-## Leitura
+## Reading
 
-- **O que se lê, em ordem:**
-  1. título;
+- **What is read, in order:**
+  1. title;
   2. "by <autor>";
-  3. corpo, bloco a bloco: títulos, parágrafos, listas com "item 1…" e citações com "Quote:";
-  4. ao fim, "N comments" e, se a pessoa escolher, os comentários na ordem da árvore, com "<autor> replied" antes de cada um.
-- **Pulado:** código, tabelas, fórmulas, imagens e HTML, com uma frase curta ("Code block skipped", "Table skipped"). Links são lidos pelo texto, nunca pela URL.
-- **Idioma:**
-  - Cada trecho usa a voz escolhida para o idioma dele, detectado com o `LanguageDetector` que já existe.
-  - Se o post está mostrando a tradução, lê-se a versão traduzida.
-  - Sem voz para o idioma, o botão Ouvir explica e leva à tela de vozes.
-- **Divisão:** o texto vira frases (`NLTokenizer(.sentence)`). O post inteiro vai numa só sessão de streaming do Pocket TTS (`PocketTtsSession`): a voz é processada uma vez e o áudio chega em quadros de 80 ms, marcados com a frase de origem. Assim frases curtas não travam esperando a próxima, e o destaque segue o quadro que está tocando.
+  3. body, block by block: headings, paragraphs, lists with "item 1…" and quotes with "Quote:";
+  4. at the end, "N comments" and, if the person chooses, the comments in tree order, with "<autor> replied" before each one.
+- **Skipped:** code, tables, formulas, images and HTML, with a short sentence ("Code block skipped", "Table skipped"). Links are read by their text, never by the URL.
+- **Language:**
+  - Each excerpt uses the voice chosen for its language, detected with the `LanguageDetector` that already exists.
+  - If the post is showing the translation, the translated version is read.
+  - Without a voice for the language, the Listen button explains and leads to the voices screen.
+- **Division:** the text becomes sentences (`NLTokenizer(.sentence)`). The whole post goes in a single Pocket TTS streaming session (`PocketTtsSession`): the voice is processed once and the audio arrives in 80 ms frames, tagged with the source sentence. So short sentences do not stall waiting for the next, and the highlight follows the frame that is playing.
 
 ## Player
 
-- **Motor:**
-  - `AVAudioEngine` com `AVAudioPlayerNode` e buffers PCM de 24 kHz.
-  - A velocidade vai de 0,75× a 2× (`AVAudioUnitTimePitch`, sem mudar o tom).
-  - Avançar e voltar pulam de frase em frase, ou de comentário em comentário quando o botão é segurado.
-- **Segundo plano e tela bloqueada:**
-  - Sessão `.playback` com `.spokenAudio` e o modo de fundo `audio`.
-  - `MPNowPlayingInfoCenter` com título, autor e progresso por frases.
-  - `MPRemoteCommandCenter` para tocar, pausar, avançar e voltar.
-  - Interrupções (a sessão fica inativa) e fones desconectados pausam.
-  - O modelo roda só na CPU: o iOS não deixa usar a GPU com o app em segundo plano.
-  - **Parar** (`xmark` no player e no menu do mini player) encerra tudo: some o acessório, a sessão de áudio é desativada e a tela bloqueada perde o Now Playing.
-- **AirPlay e Apple TV:** `AVRoutePickerView` no player. Na Apple TV, o post ganha Ouvir e o player ocupa a tela, controlado pelo controle remoto.
-- **Onde aparece:**
-  - **Post:** botão **Listen** (`headphones`) na barra, num grupo próprio antes do coração.
-  - **Por plataforma, como o app Música** (pedido do usuário em 23/10/2026):
-    - **iPhone:** mini player acima da barra de abas (`tabViewBottomAccessory`), com o título do post, play/pause e próximo. Tocar nele abre o player cheio numa folha que sobe a partir do mini player.
-    - **iPad:** o mesmo acessório da barra de abas. Com a barra lateral aberta, ele fica no rodapé do conteúdo, como no Música do iPadOS. O player cheio abre em folha.
-    - **Mac:** os controles e o visor do que está tocando (título, autor, barra de progresso) ficam na barra de ferramentas da janela, como no Música do macOS. O player cheio abre numa janela própria e pequena, como o MiniPlayer do Música.
-    - **Apple TV:** o player ocupa a tela inteira com o texto do post rolando como a letra no Música da TV, e responde ao controle remoto (pausar, avançar e voltar frase a frase). Depende do motor no tvOS (backlog).
-    - **Vision Pro:** os controles ficam num ornamento embaixo da janela, como no Música do visionOS.
-  - **Player cheio:** título, autor, barra de progresso (nunca anel), velocidade, voltar e avançar, AirPlay e a voz.
-    - **Rodapé** (pedido do usuário: "tudo mini, mal distribuído"): num painel de vidro com a largura toda. Em cima a barra e a frase atual; no meio voltar, play (72 pt, proeminente) e avançar, espalhados; embaixo três colunas iguais: velocidade (o valor, como "1×"), AirPlay e vozes. O texto do rodapé para em xxxLarge para a leitura continuar visível em AX.
-    - Título e rodapé são `safeAreaBar`, então o texto passa desfocado por baixo dos dois (`scrollEdgeEffectStyle(.soft)`; no visionOS fica sem o efeito).
-    - **O texto acompanha a leitura, como a letra no Música** (pedido do usuário em 23/10/2026): o post aparece frase a frase, a que está sendo lida fica em destaque e o texto rola sozinho para mantê-la à vista. As já lidas ficam mais apagadas, e tocar numa frase pula para ela.
-    - Com Reduzir movimento, o texto pula para a frase atual em vez de rolar animado.
-    - O VoiceOver lê a frase atual como valor do texto, sem anunciar cada rolagem.
-  - **Vozes:** na aba Ajustes, na seção própria dentro da Pro, e pelo atalho do player.
-- **Acessibilidade:**
-  - Com o VoiceOver ligado, Ouvir avisa que vai tocar por cima e pausa quando o VoiceOver fala.
-  - Os controles têm rótulos e valores.
-  - Reduzir movimento tira a animação de onda do mini player.
+- **Engine:**
+  - `AVAudioEngine` with `AVAudioPlayerNode` and 24 kHz PCM buffers.
+  - The speed goes from 0.75× to 2× (`AVAudioUnitTimePitch`, without changing the pitch).
+  - Forward and back skip from sentence to sentence, or from comment to comment when the button is held.
+- **Background and locked screen:**
+  - `.playback` session with `.spokenAudio` and the `audio` background mode.
+  - `MPNowPlayingInfoCenter` with title, author and progress by sentences.
+  - `MPRemoteCommandCenter` to play, pause, forward and back.
+  - Interruptions (the session becomes inactive) and disconnected headphones pause.
+  - The model runs only on the CPU: iOS does not allow using the GPU with the app in the background.
+  - **Stop** (`xmark` in the player and in the mini player menu) ends everything: the accessory disappears, the audio session is deactivated and the locked screen loses Now Playing.
+- **AirPlay and Apple TV:** `AVRoutePickerView` in the player. On Apple TV, the post gains Listen and the player takes the screen, controlled by the remote.
+- **Where it appears:**
+  - **Post:** **Listen** button (`headphones`) in the bar, in a group of its own before the heart.
+  - **Per platform, like the Music app** (the user's request on 2026-10-23):
+    - **iPhone:** mini player above the tab bar (`tabViewBottomAccessory`), with the post title, play/pause and next. Tapping it opens the full player in a sheet that rises from the mini player.
+    - **iPad:** the same tab bar accessory. With the sidebar open, it sits at the foot of the content, like Music on iPadOS. The full player opens in a sheet.
+    - **Mac:** the controls and the now-playing display (title, author, progress bar) sit in the window's toolbar, like Music on macOS. The full player opens in a small window of its own, like Music's MiniPlayer.
+    - **Apple TV:** the player takes the whole screen with the post text scrolling like the lyrics in Music on TV, and responds to the remote (pause, forward and back sentence by sentence). It depends on the engine on tvOS (backlog).
+    - **Vision Pro:** the controls sit in an ornament below the window, like Music on visionOS.
+  - **Full player:** title, author, progress bar (never a ring), speed, back and forward, AirPlay and the voice.
+    - **Footer** (the user's request: "everything mini, badly distributed"): in a full-width glass panel. On top the bar and the current sentence; in the middle back, play (72 pt, prominent) and forward, spread out; below three equal columns: speed (the value, like "1×"), AirPlay and voices. The footer text stops at xxxLarge so the reading stays visible at AX.
+    - Title and footer are `safeAreaBar`, so the text passes blurred under both (`scrollEdgeEffectStyle(.soft)`; on visionOS it stays without the effect).
+    - **The text follows the reading, like the lyrics in Music** (the user's request on 2026-10-23): the post appears sentence by sentence, the one being read is highlighted and the text scrolls by itself to keep it in view. The ones already read are dimmer, and tapping a sentence jumps to it.
+    - With Reduce Motion, the text jumps to the current sentence instead of scrolling animated.
+    - VoiceOver reads the current sentence as the text's value, without announcing each scroll.
+  - **Voices:** in the Settings tab, in the own section inside Pro, and through the player shortcut.
+- **Accessibility:**
+  - With VoiceOver on, Listen warns that it will play over it and pauses when VoiceOver speaks.
+  - The controls have labels and values.
+  - Reduce Motion removes the wave animation from the mini player.
 
-## Construção
+## Construction
 
-1. **Motor (7c.3):** `SpeechEngine` (protocolo no domínio) com o `PocketSpeechEngine` no `TablyData`. O Voice Lab, a tela de desenvolvedor usada para medir no iPhone, saiu depois das medições.
-2. **Domínio:**
-   - `Voice` (pronta ou criada), `VoiceModelPack` (idioma, estado do download) e `VoiceSample` (o trecho escolhido, com a checagem de nível).
-   - `SpeechScript`, que transforma um `MarkdownDocument` com comentários em trechos com idioma.
-   - Testes do roteiro: código pulado, links, listas e idioma por trecho.
-3. **Dados:**
-   - `CloudKitVoiceSource` (registros públicos `Voice`), `VoiceModelStore` (Background Assets) e `VoiceStore` (vozes criadas, embeddings e cache).
-   - O `VoiceLibrary` e a tela de vozes da 7c.2 passam a usar essas fontes no lugar do catálogo na VPS.
-4. **Feature `FeatureListen`:**
-   - `VoicesModel`/`VoicesScreen` (já existe): idiomas baixados, vozes prontas e criadas, prévia, escolher e apagar.
-   - `VoiceCreationModel`/`VoiceCreationScreen`: gravar ou importar, cortar, consentimento, nome e prévia.
-   - `PlayerModel` (fila de frases, síntese adiantada, Now Playing e comandos remotos), mini player e `PlayerScreen`.
-   - O post pede para ouvir pela navegação. O `FeatureContent` não importa o `FeatureListen`: um `ListenRequest` no `FeatureCore` leva o roteiro.
-5. **Integrações:**
-   - Modo de fundo `audio` e `NSMicrophoneUsageDescription` no `Info.plist` (com as traduções).
-   - Background Assets (extensão e manifesto dos pacotes).
-   - Registro `Voice` no esquema público do CloudKit.
-   - Flags `voices` e `pro`.
-6. **Textos:** chaves em inglês com as 9 traduções, inclusive as frases faladas ("by", "Code block skipped", "replied") nos idiomas de voz.
+1. **Engine (7c.3):** `SpeechEngine` (protocol in the domain) with the `PocketSpeechEngine` in `TablyData`. The Voice Lab, the developer screen used to measure on the iPhone, left after the measurements.
+2. **Domain:**
+   - `Voice` (ready-made or created), `VoiceModelPack` (language, download state) and `VoiceSample` (the chosen excerpt, with the level check).
+   - `SpeechScript`, which turns a `MarkdownDocument` with comments into excerpts with language.
+   - Script tests: skipped code, links, lists and language per excerpt.
+3. **Data:**
+   - `CloudKitVoiceSource` (public `Voice` records), `VoiceModelStore` (Background Assets) and `VoiceStore` (created voices, embeddings and cache).
+   - The `VoiceLibrary` and the 7c.2 voices screen start using these sources in place of the catalog on the VPS.
+4. **`FeatureListen` feature:**
+   - `VoicesModel`/`VoicesScreen` (already exists): downloaded languages, ready-made and created voices, preview, choose and delete.
+   - `VoiceCreationModel`/`VoiceCreationScreen`: record or import, trim, consent, name and preview.
+   - `PlayerModel` (sentence queue, advance synthesis, Now Playing and remote commands), mini player and `PlayerScreen`.
+   - The post asks to listen through navigation. `FeatureContent` does not import `FeatureListen`: a `ListenRequest` in `FeatureCore` carries the script.
+5. **Integrations:**
+   - `audio` background mode and `NSMicrophoneUsageDescription` in the `Info.plist` (with the translations).
+   - Background Assets (extension and manifest of the packs).
+   - `Voice` record in the CloudKit public schema.
+   - `voices` and `pro` flags.
+6. **Texts:** keys in English with the 9 translations, including the spoken sentences ("by", "Code block skipped", "replied") in the voice languages.
 
-## Etapas
+## Steps
 
-| Etapa | Entrega |
+| Step | Delivery |
 | --- | --- |
-| 7c.1 | Ferramentas Piper em `scripts/voices/` (saíram na 7c.4a) e as frases de teste |
-| 7c.2 | Tela de vozes, estado compartilhado e download verificado (sobre o catálogo da VPS, trocado na 7c.4a) |
-| 7c.3 | Teste técnico: Pocket TTS no iPhone pelo FluidAudio, o motor `SpeechEngine` e a voz padrão escolhida |
-| 7c.4a | Voz padrão dentro do app, download do modelo de cada idioma (com progresso, em disco e fora do backup), a tela de vozes adaptada e a prévia gerada no aparelho; saem o catálogo da VPS, o leitor de zip e as ferramentas Piper |
-| 7c.4b | Ouvir o post: roteiro, botão Listen, player cheio e mini player, modelo preparado ao abrir o post; sobe no TestFlight |
-| 7c.5a | Motor e lista das vozes criadas: clonar no aparelho (`SpeechEngine.cloneVoice`), `OwnVoiceStore` com trecho, arquivos por idioma e metadados, geração para idiomas baixados depois, renomear e apagar, e as vozes criadas dentro de cada idioma na tela de vozes (ícone de microfone, "Your voice", Renomear e Apagar no deslize e no menu) |
-| 7c.5b | Criar a voz: gravar ou importar, trecho na forma de onda com sugestão e avisos, consentimento, nome e prévia; microfone no `Info.plist` (10 idiomas) e no entitlement do Mac |
-| 7c.5c | Sincronização privada no Pro (trecho e nome no banco da Biblioteca, com reconciliação ao carregar as vozes) e os ajustes da revisão de integração |
-| 7c.6 | Comentários no roteiro com a escolha "Read Comments" no player, e a versão traduzida (segundo plano, tela bloqueada e AirPlay entraram na 7c.4b; o motor no tvOS segue no backlog) |
-| 7c.7 | Modelos nos Background Assets da Apple e vozes prontas extras no CloudKit |
+| 7c.1 | Piper tools in `scripts/voices/` (left in 7c.4a) and the test sentences |
+| 7c.2 | Voices screen, shared state and verified download (over the VPS catalog, swapped in 7c.4a) |
+| 7c.3 | Technical test: Pocket TTS on the iPhone through FluidAudio, the `SpeechEngine` engine and the default voice chosen |
+| 7c.4a | Default voice inside the app, model download for each language (with progress, to disk and outside the backup), the voices screen adapted and the preview generated on the device; the VPS catalog, the zip reader and the Piper tools leave |
+| 7c.4b | Listen to the post: script, Listen button, full player and mini player, model prepared when the post opens; goes up on TestFlight |
+| 7c.5a | Engine and list of created voices: clone on the device (`SpeechEngine.cloneVoice`), `OwnVoiceStore` with excerpt, files per language and metadata, generation for languages downloaded later, rename and delete, and the created voices inside each language on the voices screen (microphone icon, "Your voice", Rename and Delete on the swipe and the menu) |
+| 7c.5b | Create the voice: record or import, excerpt on the waveform with suggestion and warnings, consent, name and preview; microphone in the `Info.plist` (10 languages) and in the Mac entitlement |
+| 7c.5c | Private sync in Pro (excerpt and name in the Library database, with reconciliation when the voices load) and the integration review adjustments |
+| 7c.6 | Comments in the script with the "Read Comments" choice in the player, and the translated version (background, locked screen and AirPlay came in 7c.4b; the engine on tvOS stays in the backlog) |
+| 7c.7 | Models in Apple's Background Assets and extra ready-made voices in CloudKit |
 
-## O que fica com você
+## What stays with you
 
-- **Voz padrão:** já gravada (`audio.wav`, 17,5 s). Uma gravação lendo uma notícia com energia de apresentador, num lugar silencioso, deixa a voz ainda mais viva; dá para trocar a qualquer momento.
-- **Vozes prontas extras (7c.7):** de 10 a 20 segundos limpos de cada pessoa que autorizar, com a autorização guardada.
-- **TestFlight (7c.4):** subir o build com a flag `voices` ligada só para você.
-- **Aparelho:** ouvir com fone, na tela bloqueada e no AirPlay; o simulador não mostra a velocidade real.
-- **O notebook com Windows não é mais necessário.** Não há treino nem conjunto de frases para gerar.
+- **Default voice:** already recorded (`audio.wav`, 17.5 s). A recording reading a news item with presenter energy, in a quiet place, makes the voice even livelier; it can be swapped at any time.
+- **Extra ready-made voices (7c.7):** 10 to 20 clean seconds from each person who authorizes, with the authorization kept.
+- **TestFlight (7c.4):** upload the build with the `voices` flag on only for you.
+- **Device:** listen with headphones, on the locked screen and on AirPlay; the simulator does not show the real speed.
+- **The Windows notebook is no longer needed.** There is no training or sentence set to generate.

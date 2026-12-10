@@ -1,26 +1,26 @@
-# 0003. Contrato da API do TabNews pelo código oficial
+# 0003. TabNews API contract from the official code
 
-- **Estado:** Aceito
-- **Data:** 2026-10-20
-- **Mudança:** nenhuma (registrada na migração para o SPDD, [`TBL-001`](../../spdd/prompt/TBL-001-202610291905-[Docs]-process-spdd-migration.md); histórico em [decisions.md](../decisions.md))
+- **Status:** Accepted
+- **Date:** 2026-10-20
+- **Change:** none (recorded in the SPDD migration, [`TBL-001`](../../spdd/prompt/TBL-001-202610291905-[Docs]-process-spdd-migration.md); history in [decisions.md](../decisions.md))
 
-## Contexto
+## Context
 
-O Tably é um cliente não oficial. Não há servidor de teste do TabNews nem documentação formal da API; o comportamento real está no código aberto do TabNews.
+Tably is an unofficial client. There is no TabNews test server and no formal API documentation; the real behavior is in TabNews's open source code.
 
-## Decisão
+## Decision
 
-- Use o código oficial do TabNews (commit `11aa57b`) como contrato: 34 rotas tipadas no `TablyAPI`, sem dependências, com o `TabNewsTransport` como único protocolo e respostas gravadas como fixtures nos testes.
-- Sessão pelo cookie `session_id`, guardada no Keychain pela camada de dados; o cliente não guarda sessão e os cookies automáticos da `URLSession` ficam desligados.
-- "Sessão expirada" é o 401 que apaga o cookie (`TabNewsError.sessionExpired`), nunca a mensagem do erro.
-- Atributos de resposta tolerantes (opcionais) e enums com `.unknown` para valores novos.
+- Use the official TabNews code (commit `11aa57b`) as the contract: 34 typed routes in `TablyAPI`, no dependencies, with `TabNewsTransport` as the only protocol and responses recorded as fixtures in the tests.
+- Session through the `session_id` cookie, kept in the Keychain by the data layer; the client does not keep the session and the `URLSession` automatic cookies are turned off.
+- "Session expired" is the 401 that clears the cookie (`TabNewsError.sessionExpired`), never the error message.
+- Tolerant (optional) response attributes and enums with `.unknown` for new values.
 
-## Consequências
+## Consequences
 
-- Mudança no TabNews só aparece em produção: o contrato é revisto contra o código oficial quando algo quebra.
-- Canvas da capacidade: TBL-002.
+- A change in TabNews only shows up in production: the contract is reviewed against the official code when something breaks.
+- Capability canvas: TBL-002.
 
-## Alternativas consideradas
+## Alternatives considered
 
-- **Raspar o site:** frágil e contra o uso esperado.
-- **Servidor próprio intermediário:** custo e dado da pessoa passando por nós.
+- **Scraping the site:** fragile and against expected use.
+- **Own intermediate server:** cost, and the person's data passing through us.

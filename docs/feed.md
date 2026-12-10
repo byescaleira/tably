@@ -1,100 +1,100 @@
-# Ler o TabNews (`FeatureFeed`, `FeatureContent`) (histórico)
+# Reading TabNews (`FeatureFeed`, `FeatureContent`) (history)
 
-Congelada em 29/10/2026; a verdade atual está em [`spdd/prompt/TBL-004-202610291903-[Codify]-feed-and-reading-posts-comments-translation.md`](../spdd/prompt/TBL-004-202610291903-[Codify]-feed-and-reading-posts-comments-translation.md).
+Frozen on 2026-10-29; the current truth is in [`spdd/prompt/TBL-004-202610291903-[Codify]-feed-and-reading-posts-comments-translation.md`](../spdd/prompt/TBL-004-202610291903-[Codify]-feed-and-reading-posts-comments-translation.md).
 
-A fase 5 do [roadmap.md](roadmap.md): o feed com Relevantes e Recentes, a leitura do post com o leitor de [markdown.md](markdown.md), a árvore de comentários e o perfil público. Tudo usa só os repositórios da [data.md](data.md) e nada depende de conta; qualificar, comentar e publicar ficam para as fases 6 e 7. As decisões estão em [decisions.md](decisions.md) e as pendências em [backlog.md](backlog.md).
+Phase 5 of the [roadmap.md](roadmap.md): the feed with Relevant and Recent, post reading with the [markdown.md](markdown.md) reader, the comment tree and the public profile. Everything uses only the repositories from [data.md](data.md) and nothing depends on an account; rating, commenting and publishing are left for phases 6 and 7. The decisions are in [decisions.md](decisions.md) and the pending items in [backlog.md](backlog.md).
 
-## Princípios
+## Principles
 
-- **O app mostra o mesmo que o site.** As listas, a ordem e os números vêm da API do TabNews sem filtro nem reordenação próprios: Relevantes é a ordem do site (`strategy=relevant`), Recentes é `strategy=new`. Assim, quem alterna entre o app e o site não estranha.
-- **Ler primeiro, sem conta.** Abrir o app mostra o feed na hora, sem pedir login; o perfil, o post e os comentários são públicos.
-- **Funciona sem internet.** Com a rede fora, o feed e os posts já vistos vêm do cache (`CachedPublicationRepository`), e a tela diz que é uma cópia e de quando (`Page.Source.cache(Date)`), em vez de mostrar erro.
-- **Uma linha do feed diz se vale abrir.** Título, autor, há quanto tempo, TabCoins e comentários, e o domínio da fonte quando o post tem link; nada de prévia do corpo, que o feed da API nem traz.
-- **Comentários em árvore legível no iPhone.** O recuo para num limite e a conversa continua legível em qualquer profundidade; um ramo inteiro recolhe com um toque.
-- **Mesmo código nas cinco plataformas.** iPhone em pilha; iPad e Mac abrem o post ao lado do feed quando cabe (regra que já existe no `TablyNavigation`); Apple TV e Vision Pro funcionam com foco e olhar. O desenho próprio de cada plataforma é da fase 10.
+- **The app shows the same as the site.** The lists, the order and the numbers come from the TabNews API with no filtering or reordering of our own: Relevant is the site's order (`strategy=relevant`), Recent is `strategy=new`. This way, whoever switches between the app and the site is not surprised.
+- **Read first, without an account.** Opening the app shows the feed right away, without asking for login; the profile, the post and the comments are public.
+- **Works without internet.** With the network down, the feed and the posts already seen come from the cache (`CachedPublicationRepository`), and the screen says it is a copy and from when (`Page.Source.cache(Date)`), instead of showing an error.
+- **A feed row says whether it is worth opening.** Title, author, how long ago, TabCoins and comments, and the source domain when the post has a link; no body preview, which the API feed does not even bring.
+- **Comments in a tree that is readable on iPhone.** The indent stops at a limit and the conversation stays readable at any depth; a whole branch collapses with one tap.
+- **Same code on the five platforms.** iPhone on a stack; iPad and Mac open the post beside the feed when it fits (a rule that already exists in `TablyNavigation`); Apple TV and Vision Pro work with focus and gaze. Each platform's own design is for phase 10.
 
-## Onde fica
+## Where it lives
 
-| Target | O que fica nele |
+| Target | What lives in it |
 | --- | --- |
-| `FeatureFeed` (novo) | `FeedModel` e `FeedScreen` (aba do feed, que substitui o Início), `PublicationRow` (a linha reaproveitada no perfil) e `PersonModel`/`PersonScreen` (perfil público) |
-| `FeatureContent` (novo) | `ContentModel` e `ContentScreen` (o post), `ContentComments` e `CommentRow` (a árvore) e a conversão de datas, contagens e domínio em texto |
-| `FeatureCore/Navigation` | `Route.publication(PublicationReference)` e `Route.person(username:)`, e os deep links `tably://<usuário>/<slug>` e `tably://<usuário>` |
-| `AppShell` | A aba do feed no lugar do Início e as rotas novas no `RouteScreen` |
-| Saiu na 5.5 | `FeatureHome`, `Item`, `ItemRepository`, `SwiftDataItemRepository`, o editor de item e o `ShowcaseData` de itens |
+| `FeatureFeed` (new) | `FeedModel` and `FeedScreen` (the feed tab, which replaces Home), `PublicationRow` (the row reused in the profile) and `PersonModel`/`PersonScreen` (public profile) |
+| `FeatureContent` (new) | `ContentModel` and `ContentScreen` (the post), `ContentComments` and `CommentRow` (the tree) and the conversion of dates, counts and domain into text |
+| `FeatureCore/Navigation` | `Route.publication(PublicationReference)` and `Route.person(username:)`, and the deep links `tably://<usuário>/<slug>` and `tably://<usuário>` |
+| `AppShell` | The feed tab in place of Home and the new routes in `RouteScreen` |
+| Left in 5.5 | `FeatureHome`, `Item`, `ItemRepository`, `SwiftDataItemRepository`, the item editor and the items' `ShowcaseData` |
 
-`FeatureFeed` e `FeatureContent` dependem de `TablyDomain`, `TablyDesignSystem`, `TablyMarkdown` e `FeatureCore`; não se importam (o feed abre o post por `Route`).
+`FeatureFeed` and `FeatureContent` depend on `TablyDomain`, `TablyDesignSystem`, `TablyMarkdown` and `FeatureCore`; they do not import each other (the feed opens the post through `Route`).
 
-## Mecânicas e regras
+## Mechanics and rules
 
 ### Feed
 
-| Regra | Valor |
+| Rule | Value |
 | --- | --- |
-| Ordens | "Relevantes" (`relevant`, padrão) e "Recentes" (`new`), num seletor no topo; a escolha fica guardada entre aberturas |
-| Escopo | Só publicações (`posts`), como a página inicial do site |
-| Página | 30 itens (`FeedQuery.defaultPageSize`); a próxima carrega quando faltam 5 linhas para o fim; `Page.nextPage == nil` encerra |
-| Relevantes acaba | O pool de Relevantes é finito (posts com TabCoins dos últimos 7 dias); no fim aparece o rodapé "Você viu tudo" com um botão para Recentes |
-| Atualizar | Puxar para atualizar recarrega a página 1 e substitui a lista; voltar ao app depois de 10 minutos também recarrega |
-| Repetidos | Um id que já está na lista não entra de novo (a ordem Relevantes muda entre uma página e outra) |
-| Linha | Título em até 3 linhas; o domínio da fonte (`github.com`) com o símbolo de link quando houver `sourceURL`; embaixo, "5 tabcoins · 12 comentários · autor · há 3 h", na ordem do site; conteúdo patrocinado (`kind == .ad`) com o chip "Patrocinado" acima do título (`PublicationSummary`, no `FeatureCore`) |
-| Sem rede | Lista do cache com o chip "Offline · atualizado há 3 h"; sem cache, estado vazio "Sem conexão" com "Tentar de novo" |
-| Erro | Estado vazio com o motivo do `TablyError` e "Tentar de novo"; erro ao carregar a próxima página vira um rodapé com "Tentar de novo", sem apagar o que já está na tela |
-| Primeira carga | Linhas de exemplo com `.redacted(reason: .placeholder)`, sem spinner solto |
+| Orders | "Relevant" (`relevant`, default) and "Recent" (`new`), in a control at the top; the choice is kept between launches |
+| Scope | Only publications (`posts`), like the site's home page |
+| Page | 30 items (`FeedQuery.defaultPageSize`); the next one loads when 5 rows are left to the end; `Page.nextPage == nil` ends it |
+| Relevant ends | The Relevant pool is finite (posts with TabCoins from the last 7 days); at the end the footer "You have seen everything" appears with a button to Recent |
+| Refresh | Pull to refresh reloads page 1 and replaces the list; returning to the app after 10 minutes also reloads |
+| Repeats | An id that is already in the list does not enter again (the Relevant order changes between one page and another) |
+| Row | Title in up to 3 lines; the source domain (`github.com`) with the link symbol when there is a `sourceURL`; below, "5 tabcoins · 12 comments · author · 3 h ago", in the site's order; sponsored content (`kind == .ad`) with the "Sponsored" chip above the title (`PublicationSummary`, in `FeatureCore`) |
+| No network | List from the cache with the chip "Offline · updated 3 h ago"; with no cache, the empty state "No connection" with "Try again" |
+| Error | Empty state with the reason from `TablyError` and "Try again"; an error loading the next page becomes a footer with "Try again", without erasing what is already on screen |
+| First load | Example rows with `.redacted(reason: .placeholder)`, no loose spinner |
 
 ### Post
 
-| Regra | Valor |
+| Rule | Value |
 | --- | --- |
-| Cabeçalho | Título; autor (abre o perfil); data de publicação absoluta e relativa; TabCoins; comentários; e "Editado" quando `updatedAt` passa de 1 minuto depois de `publishedAt` |
-| Fonte | Quando há `sourceURL`, uma linha "Fonte" com o domínio que abre o link |
-| Corpo | `MarkdownView`, com o parse fora da main actor (`MarkdownParser.parse` é `Sendable`); corpo vazio não desenha nada |
-| Ações | Compartilhar o link `https://www.tabnews.com.br/<usuário>/<slug>`; sem "abrir no navegador", porque o TabNews já é um site e o app existe para não precisar dele (decisão do usuário em 21/10/2026); na Apple TV não há compartilhar |
-| Status | Post excluído ou não publicado mostra o estado vazio "Esta publicação não está disponível" com "Voltar"; 404 idem |
-| Comentário aberto direto | Um link para um comentário abre o comentário com um botão "Ver a discussão inteira", que abre o post raiz (`root(of:)`) |
+| Header | Title; author (opens the profile); absolute and relative publication date; TabCoins; comments; and "Edited" when `updatedAt` is more than 1 minute after `publishedAt` |
+| Source | When there is a `sourceURL`, a "Source" row with the domain that opens the link |
+| Body | `MarkdownView`, with the parse off the main actor (`MarkdownParser.parse` is `Sendable`); an empty body draws nothing |
+| Actions | Share the link `https://www.tabnews.com.br/<usuário>/<slug>`; no "open in browser", because TabNews is already a site and the app exists so it is not needed (user decision on 2026-10-21); on Apple TV there is no sharing |
+| Status | A deleted or unpublished post shows the empty state "This publication is not available" with "Back"; 404 likewise |
+| Comment opened directly | A link to a comment opens the comment with a "See the whole discussion" button, which opens the root post (`root(of:)`) |
 
-### Comentários
+### Comments
 
-| Regra | Valor |
+| Rule | Value |
 | --- | --- |
-| Origem | `comments(of:)` traz a árvore inteira de uma vez (`/children`); carrega depois do corpo, sem segurar o post |
-| Ordem | A do site (a API já entrega ordenada) |
-| Linha | Autor, há quanto tempo, TabCoins e o corpo em markdown |
-| Recuo | Um nível de recuo por resposta até a profundidade 4 (2 no iPhone com Dynamic Type de acessibilidade); mais fundo, fica no último recuo com "respondendo a @autor" |
-| Recolher | Tocar no autor recolhe o comentário e as respostas, mostrando "N respostas ocultas"; tocar de novo abre |
-| Oculto | `CommentNode.hidden` (excluído, mas com respostas) vira a linha "Comentário removido", mantendo as respostas |
-| Contagem | O título da seção é só "Comentários" (a contagem fica no cabeçalho do post, decisão da 5.3); sem comentários, "Nenhum comentário ainda" |
-| Muitos | A árvore é desenhada de forma preguiçosa (`LazyVStack`), para posts com centenas de comentários |
+| Source | `comments(of:)` brings the whole tree at once (`/children`); it loads after the body, without holding up the post |
+| Order | The site's (the API already delivers it sorted) |
+| Row | Author, how long ago, TabCoins and the body in markdown |
+| Indent | One indent level per reply up to depth 4 (2 on iPhone with accessibility Dynamic Type); deeper, it stays at the last indent with "replying to @author" |
+| Collapse | Tapping the author collapses the comment and the replies, showing "N replies hidden"; tapping again opens it |
+| Hidden | `CommentNode.hidden` (deleted, but with replies) becomes the "Comment removed" row, keeping the replies |
+| Count | The section title is just "Comments" (the count stays in the post header, decision of 5.3); with no comments, "No comments yet" |
+| Many | The tree is drawn lazily (`LazyVStack`), for posts with hundreds of comments |
 
-### Perfil
+### Profile
 
-| Regra | Valor |
+| Rule | Value |
 | --- | --- |
-| Cabeçalho | Usuário, "Membro desde", TabCoins e TabCash quando a API os traz, e a bio em markdown |
-| Lista | Publicações da pessoa (`contents(of:)`, `new`), com a mesma linha e paginação do feed, sem repetir o nome da pessoa; seletor "Publicações" e "Comentários" (`scope`); comentário usa o começo do texto como título |
-| Não existe | 404 mostra o estado vazio "Perfil não encontrado" |
+| Header | User, "Member since", TabCoins and TabCash when the API brings them, and the bio in markdown |
+| List | The person's publications (`contents(of:)`, `new`), with the same row and pagination as the feed, without repeating the person's name; "Publications" and "Comments" control (`scope`); a comment uses the start of the text as its title |
+| Does not exist | 404 shows the empty state "Profile not found" |
 
-### Navegação e links
+### Navigation and links
 
-- O feed abre o post por `Route.publication(reference)`; o autor abre `Route.person(username:)`. No iPad e no Mac o post abre ao lado do feed quando a largura deixa (regra do `TablyNavigation`); no iPhone e na Apple TV, na pilha.
-- Deep links: `tably://<usuário>/<slug>` abre o post e `tably://<usuário>` abre o perfil. Links do próprio TabNews dentro de um post (`https://www.tabnews.com.br/<usuário>/<slug>`) abrem no app; o resto vai para o navegador.
+- The feed opens the post through `Route.publication(reference)`; the author opens `Route.person(username:)`. On iPad and Mac the post opens beside the feed when the width allows (a `TablyNavigation` rule); on iPhone and Apple TV, on the stack.
+- Deep links: `tably://<usuário>/<slug>` opens the post and `tably://<usuário>` opens the profile. Links to TabNews itself inside a post (`https://www.tabnews.com.br/<usuário>/<slug>`) open in the app; the rest goes to the browser.
 
-## Construção
+## Construction
 
-- Models `@MainActor @Observable` com a lógica, os textos e as contagens; as views só desenham. Datas relativas e números passam pelo locale do app (`Locale.app`).
-- Testes em Swift Testing com repositórios falsos (sem rede): paginação, repetidos, fim de Relevantes, cache, erros, recuo da árvore, recolher, textos do cabeçalho, links do TabNews.
-- Verificação visual com dados reais do site no simulador (a leitura é pública), pelos deep links, e na Apple TV o caminho do controle num teste de interface.
+- `@MainActor @Observable` models with the logic, the texts and the counts; the views only draw. Relative dates and numbers go through the app's locale (`Locale.app`).
+- Tests in Swift Testing with fake repositories (no network): pagination, repeats, end of Relevant, cache, errors, tree indent, collapse, header texts, TabNews links.
+- Visual verification with real data from the site in the simulator (reading is public), through the deep links, and on Apple TV the remote's path in a UI test.
 
-## O que fica com você
+## What stays with you
 
-- Conferir no iPhone, ao fim de cada etapa, o feed e um post longo com comentários (roteiro no relatório).
+- Check on iPhone, at the end of each step, the feed and a long post with comments (script in the report).
 
-## Etapas
+## Steps
 
-| Etapa | Entrega |
+| Step | Delivery |
 | --- | --- |
-| 5.1 | `FeatureFeed`: aba do feed no lugar do Início, Relevantes e Recentes, paginação, atualizar, cache offline, estados de carga, vazio e erro — feita em 21/10/2026 |
-| 5.2 | `FeatureContent`: o post com cabeçalho, fonte, corpo em markdown e compartilhar, `Route.publication` e o deep link do post — feita em 21/10/2026 |
-| 5.3 | Comentários em árvore no post: recuo com limite, recolher, comentário removido, contagem, comentário aberto direto — feita em 21/10/2026 |
-| 5.4 | Perfil público com publicações e comentários, `Route.person` e o deep link do perfil, links do TabNews dentro do post abrindo no app — feita em 21/10/2026 |
-| 5.5 | Saída do template: `FeatureHome`, `Item` e o editor de item removidos, sem banco SwiftData sincronizado até a fase 11 (só o cache local), docs e testes de interface atualizados — feita em 21/10/2026 |
+| 5.1 | `FeatureFeed`: the feed tab in place of Home, Relevant and Recent, pagination, refresh, offline cache, load, empty and error states — done on 2026-10-21 |
+| 5.2 | `FeatureContent`: the post with header, source, markdown body and share, `Route.publication` and the post deep link — done on 2026-10-21 |
+| 5.3 | Comments in a tree in the post: indent with a limit, collapse, removed comment, count, comment opened directly — done on 2026-10-21 |
+| 5.4 | Public profile with publications and comments, `Route.person` and the profile deep link, TabNews links inside the post opening in the app — done on 2026-10-21 |
+| 5.5 | Template exit: `FeatureHome`, `Item` and the item editor removed, no synced SwiftData database until phase 11 (only the local cache), docs and UI tests updated — done on 2026-10-21 |

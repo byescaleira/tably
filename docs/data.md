@@ -1,97 +1,97 @@
-# Domínio e dados do TabNews (histórico)
+# TabNews domain and data (history)
 
-Congelada em 29/10/2026; a verdade atual está em [`spdd/prompt/TBL-002-202610291856-[Codify]-api-and-data-tabnews-client-and-repositories.md`](../spdd/prompt/TBL-002-202610291856-[Codify]-api-and-data-tabnews-client-and-repositories.md).
+Frozen on 2026-10-29; the current truth is in [`spdd/prompt/TBL-002-202610291856-[Codify]-api-and-data-tabnews-client-and-repositories.md`](../spdd/prompt/TBL-002-202610291856-[Codify]-api-and-data-tabnews-client-and-repositories.md).
 
-O que o app sabe sobre o TabNews: conteúdos, comentários, pessoas, a conta de quem está logado e os erros, já no formato do app. O `TablyDomain` define as entidades e os protocolos; o `TablyData` os implementa com o cliente da API ([api.md](api.md)), guarda o login no Keychain e um cache para ler sem internet. As decisões ficam em [decisions.md](decisions.md) e o plano geral em [roadmap.md](roadmap.md).
+What the app knows about TabNews: content, comments, people, the signed-in account and the errors, already in the app's format. `TablyDomain` defines the entities and the protocols; `TablyData` implements them with the API client ([api.md](api.md)), keeps the login in the Keychain and a cache for reading without internet. The decisions are in [decisions.md](decisions.md) and the general plan in [roadmap.md](roadmap.md).
 
-## Princípios
+## Principles
 
-- **O domínio decide o que é obrigatório.** A API manda tudo opcional; na conversão, um conteúdo sem `id`, `slug` ou dono, ou uma pessoa sem `id` ou nome, é descartado e nunca chega a uma tela. Assim as telas não precisam tratar campo faltando.
-- **Features só veem protocolos.** Nenhuma feature importa `TablyAPI` nem `TablyData`; elas pedem a `Repositories`, como no Cashly.
-- **O login tem um dono só.** O `SessionStore` (actor no `TablyData`) é o único que lê e grava o token no Keychain, aplica cada mudança de cookie e apaga o token quando a sessão expira.
-- **Ler offline é cache, não sincronização.** O que veio do TabNews fica num banco local, fora do iCloud, separado do banco sincronizado que guardará o que é da pessoa (salvos, bloqueios). Apagar o cache nunca perde nada.
-- **Erro do TabNews vira erro do app.** Cada `TabNewsError` vira um `TablyError` com texto nos 10 idiomas; só as validações do servidor, que não têm caso conhecido, mostram a mensagem dele (em português, como o próprio TabNews).
+- **The domain decides what is required.** The API sends everything as optional; on conversion, content without `id`, `slug` or owner, or a person without `id` or name, is discarded and never reaches a screen. That way the screens do not need to handle a missing field.
+- **Features only see protocols.** No feature imports `TablyAPI` or `TablyData`; they ask `Repositories`, as in Cashly.
+- **The login has a single owner.** `SessionStore` (an actor in `TablyData`) is the only one that reads and writes the token in the Keychain, applies each cookie change and deletes the token when the session expires.
+- **Reading offline is cache, not sync.** What came from TabNews stays in a local database, outside iCloud, separate from the synced database that will hold what belongs to the person (saved, blocks). Deleting the cache never loses anything.
+- **A TabNews error becomes an app error.** Each `TabNewsError` becomes a `TablyError` with text in the 10 languages; only the server validations, which have no known case, show its message (in Portuguese, like TabNews itself).
 
-## Onde fica
+## Where it lives
 
-| Target | O que fica nele |
+| Target | What lives in it |
 | --- | --- |
-| `TablyDomain` | `Publication`, `PublicationReference`, `CommentNode`, `Person`, `Account`, `Capability`, `TabcoinTotals`, `Page`, `FeedQuery`, `PublicationDraft` (com `status`), `ComposeTarget`, `LocalDraft`, `SentDraft`, os protocolos `DraftStore`, `PublicationRepository`, `PersonRepository` e `AccountRepository`, e os casos novos de `TablyError` |
-| `TablyData` | `TabNewsConversion` (payload → domínio), `TabNewsFailure` (`TabNewsError` → `TablyError`), `TabNewsGateway` (envio, token, cookie e expiração da sessão, por `SessionAccess`), `TabNewsPublicationRepository`, `TabNewsPersonRepository`, `TabNewsAccountRepository`, `SessionStore`, `KeychainCredentialStore`, o cache (`CacheStore`, `CachedPublicationEntity`, `CachedListEntity`, `CachedPublicationRepository`) |
-| `TablyDataTests` | Conversão, erros, repositórios sobre um transporte falso, sessão com um cofre falso e cache em memória |
+| `TablyDomain` | `Publication`, `PublicationReference`, `CommentNode`, `Person`, `Account`, `Capability`, `TabcoinTotals`, `Page`, `FeedQuery`, `PublicationDraft` (with `status`), `ComposeTarget`, `LocalDraft`, `SentDraft`, the protocols `DraftStore`, `PublicationRepository`, `PersonRepository` and `AccountRepository`, and the new cases of `TablyError` |
+| `TablyData` | `TabNewsConversion` (payload → domain), `TabNewsFailure` (`TabNewsError` → `TablyError`), `TabNewsGateway` (sending, token, cookie and session expiry, through `SessionAccess`), `TabNewsPublicationRepository`, `TabNewsPersonRepository`, `TabNewsAccountRepository`, `SessionStore`, `KeychainCredentialStore`, the cache (`CacheStore`, `CachedPublicationEntity`, `CachedListEntity`, `CachedPublicationRepository`) |
+| `TablyDataTests` | Conversion, errors, repositories over a fake transport, session with a fake vault and in-memory cache |
 
-`TablyData` passa a depender de `TablyAPI`. O `Item` do template saiu na fase 5 (21/10/2026), junto com o banco SwiftData sincronizado que só ele usava; o banco do iCloud volta na fase 11, com os salvos do Pro.
+`TablyData` now depends on `TablyAPI`. The template's `Item` left in phase 5 (2026-10-21), together with the synced SwiftData database that only it used; the iCloud database returns in phase 11, with the Pro saved posts.
 
-## Mecânicas e regras
+## Mechanics and rules
 
-### Entidades
+### Entities
 
-| Entidade | Campos | Obrigatórios na conversão |
+| Entity | Fields | Required on conversion |
 | --- | --- | --- |
-| `PublicationReference` | `username`, `slug` | os dois |
+| `PublicationReference` | `username`, `slug` | both |
 | `Publication` | `id`, `reference`, `ownerID`, `parentID`, `title`, `body`, `status`, `kind`, `sourceURL`, `createdAt`, `publishedAt`, `updatedAt`, `tabcoins` (`TabcoinTotals`), `commentCount` | `id`, `slug`, `ownerUsername` |
-| `CommentNode` | `.comment(Publication, replies:)` ou `.hidden(id:replies:)` para o comentário do meio que não está publicado | `.comment` segue `Publication`; `.hidden` só precisa de `id` |
+| `CommentNode` | `.comment(Publication, replies:)` or `.hidden(id:replies:)` for the middle comment that is not published | `.comment` follows `Publication`; `.hidden` only needs `id` |
 | `Person` | `id`, `username`, `bio`, `tabcoins`, `tabcash`, `createdAt` | `id`, `username` |
-| `Account` | `person`, `email`, `notifications`, `capabilities` | os de `Person` |
-| `Page<Item>` | `items`, `page`, `nextPage`, `totalCount`, `source` (`.network` ou `.cache(Date)`) | — |
+| `Account` | `person`, `email`, `notifications`, `capabilities` | those of `Person` |
+| `Page<Item>` | `items`, `page`, `nextPage`, `totalCount`, `source` (`.network` or `.cache(Date)`) | — |
 
-- `title` é opcional (comentários não têm); `body` falta nas listas e vem completo na leitura e na árvore.
-- `status` e `kind` têm `.unknown`; um conteúdo `.unknown` continua visível, mas não aceita ações.
-- Pai ou raiz que não está publicado chega sem dono e sem slug, então vira `TablyError.missingRecord`: a tela mostra "publicação indisponível" em vez de um link quebrado.
-- `Capability` traduz as permissões do TabNews para o que o app faz: `post` (`create:content:text_root`), `comment` (`create:content:text_child`), `edit` (`update:content`), `vote` (`update:content`), `editProfile` (`update:user`), `moderate` (`update:content:others`, `ban:user`, `review:firewall`), `nuked`. Permissão desconhecida é ignorada.
+- `title` is optional (comments have none); `body` is missing in lists and comes complete on reading and in the tree.
+- `status` and `kind` have `.unknown`; `.unknown` content remains visible, but does not accept actions.
+- A parent or root that is not published arrives without owner and without slug, so it becomes `TablyError.missingRecord`: the screen shows "unavailable post" instead of a broken link.
+- `Capability` translates the TabNews permissions into what the app does: `post` (`create:content:text_root`), `comment` (`create:content:text_child`), `edit` (`update:content`), `vote` (`update:content`), `editProfile` (`update:user`), `moderate` (`update:content:others`, `ban:user`, `review:firewall`), `nuked`. An unknown permission is ignored.
 
-### Erros
+### Errors
 
 | `TabNewsError` | `TablyError` |
 | --- | --- |
-| `transport` sem rede ou tempo esgotado | `.offline` |
-| `sessionExpired` | `.sessionExpired` (e o `SessionStore` apaga o token) |
+| `transport` without a network or timed out | `.offline` |
+| `sessionExpired` | `.sessionExpired` (and `SessionStore` deletes the token) |
 | 401 `CONTROLLER:SESSIONS:POST_HANDLER:DATA_MISMATCH` | `.invalidCredentials` |
 | 403 `...USER_NOT_ACTIVATED` | `.accountNotActivated` |
-| outro 403 | `.notAllowed` |
+| other 403 | `.notAllowed` |
 | 404 | `.missingRecord` |
 | 429 | `.tooManyRequests` |
-| 400 ou 422 com mensagem | `.rejected(mensagem do servidor)` |
-| 5xx ou `status` sem envelope | `.serverUnavailable` |
-| `decoding`, `invalidResponse`, `invalidRequest` | `.onFetch` (leitura) ou `.onSave` (escrita) |
+| 400 or 422 with a message | `.rejected(mensagem do servidor)` |
+| 5xx or `status` without an envelope | `.serverUnavailable` |
+| `decoding`, `invalidResponse`, `invalidRequest` | `.onFetch` (read) or `.onSave` (write) |
 
-### Sessão
+### Session
 
-- Keychain: serviço `com.byescaleira.tably.session`, conta `session_id`, `kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly` e `kSecUseDataProtectionKeychain` (para valer também no Mac), sem iCloud Keychain (cada aparelho tem a própria sessão, como no site). O estado do login sai do que está gravado: se o Keychain recusar a gravação, a conta aparece como sem login.
-- Guarda o token e a validade. `SessionCookie.set` grava; `.cleared` e `TablyError.sessionExpired` apagam.
-- Token vencido pela validade guardada não é enviado (conta como sem login), é apagado e o fluxo de estado avisa a saída.
-- Sessão expirada só apaga o token se ele ainda for o que foi enviado no pedido; um pedido antigo não derruba um login novo feito no meio tempo.
-- Se ler a conta falhar logo depois de entrar, o login é desfeito, para não ficar uma sessão sem conta.
-- O `SessionStore` publica as mudanças (`AccountRepository.sessionStates()`, um `AsyncStream<SessionState>` que começa pelo estado atual e só repete quando ele muda), para o `SessionModel` reagir na fase 6.
-- Entrar guarda o cookie da resposta; se ela vier sem cookie, guarda o `token` do corpo. Depois lê `/user` para devolver a conta.
-- Sair tenta encerrar a sessão no servidor e **sempre** apaga o login local, inclusive sem internet.
-- Redefinir a senha também apaga o login local, porque o TabNews encerra todas as sessões da conta.
-- Editar o perfil lê a conta atual para saber o nome de usuário do caminho, e devolve a conta atualizada.
+- Keychain: service `com.byescaleira.tably.session`, account `session_id`, `kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly` and `kSecUseDataProtectionKeychain` (to also apply on Mac), without iCloud Keychain (each device has its own session, as on the site). The login state comes from what is stored: if the Keychain refuses the write, the account appears as signed out.
+- It stores the token and the expiry. `SessionCookie.set` writes; `.cleared` and `TablyError.sessionExpired` delete.
+- A token past the stored expiry is not sent (counts as signed out), is deleted and the state stream announces the sign-out.
+- An expired session only deletes the token if it is still the one that was sent in the request; an old request does not bring down a new login made in the meantime.
+- If reading the account fails right after signing in, the login is undone, so no session is left without an account.
+- `SessionStore` publishes the changes (`AccountRepository.sessionStates()`, an `AsyncStream<SessionState>` that starts with the current state and only repeats when it changes), for `SessionModel` to react in phase 6.
+- Signing in stores the response cookie; if it comes without a cookie, it stores the `token` from the body. Then it reads `/user` to return the account.
+- Signing out tries to end the session on the server and **always** deletes the local login, even without internet.
+- Resetting the password also deletes the local login, because TabNews ends all of the account's sessions.
+- Editing the profile reads the current account to know the username for the path, and returns the updated account.
 
 ### Cache
 
-- Banco local próprio (`CacheStore`, `@ModelActor` sobre um `ModelContainer` "TablyCache", sem CloudKit), aberto pelo `TablyDatabase` e em memória nos testes. Fica fora do CloudKit e, quando o banco sincronizado voltar na fase 11, fora do plano de migração e do export de dados da pessoa.
-- Guarda cada publicação lida (`CachedPublicationEntity`, chave `usuario/slug` com o usuário em minúsculas) e cada lista ou árvore de comentários (`CachedListEntity`, chave como `feed.relevant.posts.1.30`, `contents.usuario.new.everything.2.30` ou `comments.usuario/slug`), em JSON, com a data em que foi guardada.
-- Leitura (`CachedPublicationRepository`, decorador do repositório de rede): sempre a rede primeiro, e cada resposta boa atualiza o cache. Só o erro `.offline` cai para o cache; qualquer outro erro sobe, mesmo com cópia guardada. Listas do cache voltam com `source: .cache(data)`; publicação e comentários voltam sem marca.
-- Feed, publicações de uma pessoa, publicação e comentários usam o cache. Pai, raiz, miniatura e escritas vão direto à rede; editar e excluir apagam a cópia guardada da publicação.
-- Limite: 500 publicações, 50 páginas de lista e 100 árvores de comentários, cada tipo com o seu limite, apagando as mais antigas a cada gravação; ler muitos posts não expulsa o feed.
-- Editar grava a versão nova da publicação no cache. As listas guardadas não são reescritas: offline, uma lista pode mostrar a versão anterior até a próxima leitura com internet.
-- Se o arquivo do cache não abrir (corrompido ou de outra versão), ele é apagado e recriado; se nem assim abrir, o cache fica em memória. O app nunca deixa de abrir por causa do cache.
+- Its own local database (`CacheStore`, a `@ModelActor` over a `ModelContainer` "TablyCache", without CloudKit), opened by `TablyDatabase` and in memory in the tests. It stays outside CloudKit and, when the synced database returns in phase 11, outside the migration plan and the person's data export.
+- It stores each publication read (`CachedPublicationEntity`, key `usuario/slug` with the user in lowercase) and each list or comment tree (`CachedListEntity`, key like `feed.relevant.posts.1.30`, `contents.usuario.new.everything.2.30` or `comments.usuario/slug`), in JSON, with the date it was stored.
+- Reading (`CachedPublicationRepository`, a decorator of the network repository): always the network first, and each good response updates the cache. Only the `.offline` error falls back to the cache; any other error goes up, even with a stored copy. Cache lists return with `source: .cache(data)`; publication and comments return without a mark.
+- Feed, a person's publications, publication and comments use the cache. Parent, root, thumbnail and writes go straight to the network; editing and deleting delete the stored copy of the publication.
+- Limit: 500 publications, 50 list pages and 100 comment trees, each type with its own limit, deleting the oldest on each write; reading many posts does not push out the feed.
+- Editing writes the new version of the publication to the cache. The stored lists are not rewritten: offline, a list may show the previous version until the next read with internet.
+- If the cache file does not open (corrupted or from another version), it is deleted and recreated; if it still does not open, the cache stays in memory. The app never fails to open because of the cache.
 
-## Construção
+## Construction
 
-- Conversão e mapeamento de erros são funções puras, testadas com os payloads das fixtures do `TablyAPI`.
-- Repositórios são `struct` internas que recebem o `TabNewsGateway` (cliente e sessão) e, na etapa 3.4, o `CacheStore`; os testes usam um `TabNewsTransport` falso e um cofre de credenciais falso, sem rede nem Keychain.
+- Conversion and error mapping are pure functions, tested with the payloads of the `TablyAPI` fixtures.
+- Repositories are internal `struct`s that receive the `TabNewsGateway` (client and session) and, in step 3.4, the `CacheStore`; the tests use a fake `TabNewsTransport` and a fake credential vault, without network or Keychain.
 
-## O que fica com você
+## What stays with you
 
-- Nada nesta fase.
+- Nothing in this phase.
 
-## Etapas
+## Steps
 
-| Etapa | Entrega |
+| Step | Delivery |
 | --- | --- |
-| 3.1 | Domínio: entidades, `Capability`, `Page`, `FeedQuery`, `PublicationDraft`, protocolos e os casos novos de `TablyError` com texto nos 10 idiomas — feita em 21/10/2026 |
-| 3.2 | Conversão, mapeamento de erros e os repositórios de conteúdo e de pessoas sobre o `TablyAPI` — feita em 21/10/2026 |
-| 3.3 | Sessão: `KeychainCredentialStore`, `SessionStore` e o repositório da conta (entrar, sair, conta atual, cadastro, ativação, recuperação, editar perfil) — feita em 21/10/2026 |
-| 3.4 | Cache offline: banco local, leitura com queda para o cache, limites e testes — feita em 21/10/2026 |
+| 3.1 | Domain: entities, `Capability`, `Page`, `FeedQuery`, `PublicationDraft`, protocols and the new `TablyError` cases with text in the 10 languages — done on 2026-10-21 |
+| 3.2 | Conversion, error mapping and the content and people repositories over `TablyAPI` — done on 2026-10-21 |
+| 3.3 | Session: `KeychainCredentialStore`, `SessionStore` and the account repository (sign in, sign out, current account, sign up, activation, recovery, edit profile) — done on 2026-10-21 |
+| 3.4 | Offline cache: local database, reading with fallback to the cache, limits and tests — done on 2026-10-21 |

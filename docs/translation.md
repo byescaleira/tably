@@ -1,56 +1,56 @@
-# Traduzir posts e comentários (etapa 6.6) (histórico)
+# Translating posts and comments (step 6.6) (history)
 
-Congelada em 29/10/2026; a verdade atual está em [`spdd/prompt/TBL-004-202610291903-[Codify]-feed-and-reading-posts-comments-translation.md`](../spdd/prompt/TBL-004-202610291903-[Codify]-feed-and-reading-posts-comments-translation.md).
+Frozen on 2026-10-29; the current truth is in [`spdd/prompt/TBL-004-202610291903-[Codify]-feed-and-reading-posts-comments-translation.md`](../spdd/prompt/TBL-004-202610291903-[Codify]-feed-and-reading-posts-comments-translation.md).
 
-O TabNews escreve quase tudo em português e o Tably mira o mercado internacional, com o inglês como língua primária. A etapa 6.6 deixa ler um post ou comentário no idioma do app com o framework **Translation** da Apple, sem servidor e sem custo. As decisões estão em [decisions.md](decisions.md); o que falta fazer, em [backlog.md](backlog.md).
+TabNews writes almost everything in Portuguese and Tably aims at the international market, with English as the primary language. Step 6.6 lets you read a post or comment in the app's language with Apple's **Translation** framework, with no server and no cost. The decisions are in [decisions.md](decisions.md); what is left to do, in [backlog.md](backlog.md).
 
-## Princípios
+## Principles
 
-- **Grátis e no aparelho** (decisão do usuário em 22/10/2026). O framework traduz no próprio aparelho, sem chave de API, e o texto não sai dele. Os idiomas são baixados pelo sistema, que pede a autorização na primeira vez.
-- **Tradução no lugar, não numa folha à parte.** O post continua no leitor de markdown do app; um toque mostra a tradução e outro volta ao original.
-- **Só o que é texto de gente.** Parágrafos, títulos, itens de lista, citações e células de tabela são traduzidos; blocos e trechos de código, links (o endereço) e nomes de usuário ficam como estão.
-- **Onde existe o framework.** iPhone, iPad e Mac. No Xcode 27 ele está indisponível na Apple TV e no Vision Pro, então lá o botão não aparece.
+- **Free and on the device** (user's decision on 2026-10-22). The framework translates on the device itself, with no API key, and the text does not leave it. The languages are downloaded by the system, which asks for authorization the first time.
+- **Translation in place, not in a separate sheet.** The post stays in the app's markdown reader; one tap shows the translation and another goes back to the original.
+- **Only what is people's text.** Paragraphs, headings, list items, quotes and table cells are translated; code blocks and snippets, links (the address) and usernames stay as they are.
+- **Where the framework exists.** iPhone, iPad and Mac. In Xcode 27 it is unavailable on Apple TV and Vision Pro, so the button does not appear there.
 
-## Onde fica
+## Where it lives
 
-| Target | O que fica nele |
+| Target | What lives in it |
 | --- | --- |
-| `TablyMarkdown` | `MarkdownDocument.translatableTexts` e `translated(_:)`: os trechos traduzíveis e o documento montado de volta com as traduções, sem tocar em código e links (puro, testado) |
-| `FeatureContent` | `ContentModel` com o estado da tradução por alvo (post ou comentário: original, traduzindo, traduzido, erro), o idioma detectado e o do app; o protocolo `ContentTranslator` e o `SessionTranslator` sobre o `TranslationSession` (só iPhone, iPad e Mac); `TranslationControl` no cabeçalho do post e embaixo de cada comentário traduzido; Traduzir/Ver original no menu de cada comentário |
+| `TablyMarkdown` | `MarkdownDocument.translatableTexts` and `translated(_:)`: the translatable pieces and the document put back together with the translations, without touching code and links (pure, tested) |
+| `FeatureContent` | `ContentModel` with the translation state per target (post or comment: original, translating, translated, error), the detected language and the app's; the `ContentTranslator` protocol and the `SessionTranslator` on top of `TranslationSession` (iPhone, iPad and Mac only); `TranslationControl` in the post header and under each translated comment; Translate/See original in each comment's menu |
 
-## Mecânicas e regras
+## Mechanics and rules
 
-| Situação | O que a pessoa vê |
+| Situation | What the person sees |
 | --- | --- |
-| Post num idioma diferente do app | Botão "Traduzir" no cabeçalho do post (e "Traduzir" no menu de contexto de cada comentário) |
-| Post no mesmo idioma do app | Nenhum botão |
-| Traduzindo | O corpo continua visível com o indicador de carga do design system; o botão mostra o progresso |
-| Traduzido | O corpo traduzido, um chip "Traduzido do português" e "Ver original" |
-| Idioma ainda não baixado | O sistema pede para baixar (folha da Apple); recusar volta ao original |
-| Par de idiomas sem suporte ou falha | "Não foi possível traduzir este post." com "Tentar de novo" |
+| Post in a language different from the app's | A "Traduzir" button in the post header (and "Traduzir" in each comment's context menu) |
+| Post in the same language as the app | No button |
+| Translating | The body stays visible with the design system's loading indicator; the button shows the progress |
+| Translated | The translated body, a "Traduzido do português" chip and "Ver original" |
+| Language not downloaded yet | The system asks to download (Apple's sheet); declining goes back to the original |
+| Unsupported language pair or failure | "Não foi possível traduzir este post." with "Tentar de novo" |
 
-- **Detecção:** o idioma de origem vem do `NLLanguageRecognizer` sobre o texto do post; abaixo de uma confiança mínima, assume português (a língua do TabNews).
-- **Lote:** os trechos de um post vão num `translate(batch:)` só; comentários traduzem um por vez, sob demanda.
-- **Cache:** a tradução fica em memória enquanto a tela está aberta; não é gravada.
-- **Acessibilidade:** o chip e o botão são lidos pelo VoiceOver; o texto traduzido mantém a estrutura (títulos continuam títulos).
+- **Detection:** the source language comes from `NLLanguageRecognizer` over the post text; below a minimum confidence, it assumes Portuguese (TabNews's language).
+- **Batch:** the pieces of a post go in a single `translate(batch:)`; comments translate one at a time, on demand.
+- **Cache:** the translation stays in memory while the screen is open; it is not saved.
+- **Accessibility:** the chip and the button are read by VoiceOver; the translated text keeps the structure (headings stay headings).
 
-## Construção
+## Construction
 
-1. **`TablyMarkdown`:** `TranslatableSegments` (lista dos trechos com o caminho no documento) e a reconstrução; testes com post de código, tabela, lista e link.
-2. **Adaptador:** protocolo `Translator` no domínio/`FeatureCore`, implementação com `TranslationSession` (via `.translationTask` na view, que entrega a sessão ao model), e o tradutor falso nos testes.
-3. **Feature:** estados e textos no `ContentModel`, botão e chip na tela, menu dos comentários.
-4. **Textos:** chaves novas nos 10 idiomas.
-5. **Verificação:** no simulador do iPhone e no Mac (o simulador baixa os idiomas como o aparelho), no escuro e no AX3.
+1. **`TablyMarkdown`:** `TranslatableSegments` (list of the pieces with the path in the document) and the rebuild; tests with a code post, table, list and link.
+2. **Adapter:** `Translator` protocol in the domain/`FeatureCore`, implementation with `TranslationSession` (via `.translationTask` in the view, which hands the session to the model), and the fake translator in the tests.
+3. **Feature:** states and texts in `ContentModel`, button and chip on the screen, comments menu.
+4. **Texts:** new keys in the 10 languages.
+5. **Verification:** in the iPhone simulator and on the Mac (the simulator downloads the languages like the device), in dark and at AX3.
 
-## Como ficou (22/10/2026)
+## How it ended up (2026-10-22)
 
-- **Trechos:** cada parágrafo, título, item, citação e célula vira trechos de texto corrido; código, matemática, teclas, imagens, notas e quebras de linha separam os trechos e ficam como estão; o texto de um link é traduzido e o endereço fica. **Negrito, itálico, tachado e marca-texto dentro de uma frase se juntam à frase** para a tradução sair inteira, então a versão traduzida perde esse destaque (o original continua a um toque).
-- **Sessão:** a view guarda a `TranslationSession.Configuration` e chama `.translationTask`; cada pedido do model (`translationRequest`) cria ou invalida a configuração, e a ação entrega a sessão ao model. O model só pede uma sessão quando a fila estava parada, roda uma execução por vez e, na mesma sessão, esvazia a fila enquanto o par de idiomas for o mesmo, cada alvo num lote (`translations(from:)`); a tradução só vale se o texto de origem não mudou até a resposta chegar, e um alvo que ficou sem idioma sai da fila.
-- **Falhas:** o sistema avisa quando o aparelho não traduz ou falta o idioma; o app mostra "Não foi possível traduzir" com "Tentar de novo". Cancelar volta ao original sem erro.
-- **Recarregar** o post ou os comentários com um texto novo descarta a tradução antiga.
-- **Flag:** a flag `translation` (ligada por padrão, remota pelo CloudKit e com chave nos Ajustes de desenvolvimento) esconde o botão, o menu dos comentários e a menção no rodapé quando desligada.
-- **Debug:** `-tably.developer.sampleTranslation YES` troca o tradutor por um que põe tudo em maiúsculas, para ver e testar o layout traduzido no simulador; com o valor `fail` ele sempre falha, para o estado de erro.
+- **Pieces:** each paragraph, heading, item, quote and cell becomes pieces of running text; code, math, keys, images, notes and line breaks separate the pieces and stay as they are; a link's text is translated and the address stays. **Bold, italic, strikethrough and highlight inside a sentence merge into the sentence** so the translation comes out whole, so the translated version loses that emphasis (the original is one tap away).
+- **Session:** the view keeps the `TranslationSession.Configuration` and calls `.translationTask`; each request from the model (`translationRequest`) creates or invalidates the configuration, and the action hands the session to the model. The model only asks for a session when the queue was idle, runs one execution at a time and, in the same session, empties the queue while the language pair is the same, each target in a batch (`translations(from:)`); the translation only counts if the source text did not change until the response arrived, and a target left without a language leaves the queue.
+- **Failures:** the system warns when the device does not translate or the language is missing; the app shows "Não foi possível traduzir" with "Tentar de novo". Cancelling goes back to the original without an error.
+- **Reloading** the post or the comments with new text discards the old translation.
+- **Flag:** the `translation` flag (on by default, remote through CloudKit and with a switch in the developer Settings) hides the button, the comments menu and the mention in the footer when off.
+- **Debug:** `-tably.developer.sampleTranslation YES` swaps the translator for one that uppercases everything, to see and test the translated layout in the simulator; with the value `fail` it always fails, for the error state.
 
-## O que fica com você
+## What stays with you
 
-- Conferir a qualidade da tradução de posts técnicos reais (código, termos em inglês) no seu aparelho. **O simulador não traduz** (o framework responde que o aparelho não tem suporte) e o app do Mac exige macOS 27, que este Mac ainda não tem; a tradução real só foi vista pelo caminho de erro.
+- Check the quality of the translation of real technical posts (code, English terms) on your device. **The simulator does not translate** (the framework answers that the device is not supported) and the Mac app requires macOS 27, which this Mac does not have yet; the real translation was only seen through the error path.

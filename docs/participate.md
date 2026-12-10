@@ -1,94 +1,94 @@
-# Participar do TabNews (fase 7) (histórico)
+# Joining TabNews (phase 7) (history)
 
-Congelada em 29/10/2026; a verdade atual está em [`spdd/prompt/TBL-006-202610291857-[Codify]-participate-qualify-comment-publish.md`](../spdd/prompt/TBL-006-202610291857-[Codify]-participate-qualify-comment-publish.md).
+Frozen on 2026-10-29; the current truth is in [`spdd/prompt/TBL-006-202610291857-[Codify]-participate-qualify-comment-publish.md`](../spdd/prompt/TBL-006-202610291857-[Codify]-participate-qualify-comment-publish.md).
 
-A fase 7 do [roadmap.md](roadmap.md): qualificar com TabCoins, comentar e responder, publicar, editar e excluir o que é seu, e ver o saldo de TabCoins e TabCash. Usa o `PublicationRepository` da [data.md](data.md) (votar, publicar, editar e excluir já existem desde a fase 3) e a conta da [account.md](account.md). As decisões estão em [decisions.md](decisions.md); o que falta fazer, em [backlog.md](backlog.md).
+Phase 7 of [roadmap.md](roadmap.md): rating with TabCoins, commenting and replying, publishing, editing and deleting what is yours, and seeing the TabCoins and TabCash balance. It uses the `PublicationRepository` from [data.md](data.md) (vote, publish, edit and delete have existed since phase 3) and the account from [account.md](account.md). Decisions are in [decisions.md](decisions.md); what is left to do, in [backlog.md](backlog.md).
 
-## Princípios
+## Principles
 
-- **Tudo grátis, como no site.** Qualificar, comentar, publicar, editar e excluir nunca ficam atrás do Pro (brief).
-- **Participar pede conta na hora certa.** Sem conta, a ação abre o convite para entrar (folha de Entrar) e, ao voltar com conta, a ação continua de onde parou.
-- **Nada do que foi escrito se perde.** O texto em edição é salvo sozinho no aparelho; erro de rede ou recusa do TabNews mantém o texto e diz o motivo embaixo do campo certo.
-- **A Apple TV só lê** (diretriz do usuário): nenhum botão desta fase aparece no tvOS.
-- **O app mostra o que o TabNews decide.** Limites e saldos vêm das respostas da API; o app não adivinha regras que o servidor pode mudar, só antecipa as que estão no contrato (abaixo).
+- **Everything free, as on the site.** Rating, commenting, publishing, editing and deleting are never behind Pro (brief).
+- **Joining in asks for an account at the right time.** Without an account, the action opens the invitation to sign in (Sign In sheet) and, when you come back with an account, the action continues where it stopped.
+- **Nothing that was written is lost.** The text being edited is saved by itself on the device; a network error or a TabNews refusal keeps the text and says the reason under the right field.
+- **Apple TV only reads** (user guideline): no button from this phase appears on tvOS.
+- **The app shows what TabNews decides.** Limits and balances come from the API answers; the app does not guess rules the server may change, it only anticipates the ones in the contract (below).
 
-## Onde fica
+## Where it lives
 
-| Target | O que fica nele |
+| Target | What lives in it |
 | --- | --- |
-| `TablyDomain` | `PublicationDraft`, `VoteDirection`, `TabcoinTotals` (prontos); `ComposeTarget` (novo: post novo, resposta a um conteúdo, edição de um conteúdo seu) e as regras de tamanho do contrato |
-| `TablyData` | Repositório pronto; `FileDraftStore` (novo, etapa 7.2): rascunhos locais por alvo em arquivos no Application Support; a lista dos rascunhos enviados ao TabNews entra na 7.3 |
-| `FeatureContent` | Qualificar no cabeçalho do post e de cada comentário; Responder; Editar e Excluir no menu do que é seu |
-| `FeatureCompose` (novo) | `ComposeModel` e a folha do editor (título, link de fonte, corpo em markdown que ganha forma enquanto a pessoa digita, e os atalhos de Markdown no fim), usada para post, comentário e edição |
-| `FeatureCore` | `Route.compose(ComposeTarget)` e a ação que pede a conta antes de participar |
-| `AppShell` | Botão de escrever (`WriteMenu`, do `FeatureCore`, nas barras do Início e do Feed), a abertura do post publicado e as rotas de desenvolvedor (`tably://developer/compose-post`, `compose-reply`, `compose-edit`, `drafts`, `draft-saved`, `own-profile`) |
+| `TablyDomain` | `PublicationDraft`, `VoteDirection`, `TabcoinTotals` (ready); `ComposeTarget` (new: new post, reply to a content, edit of a content of yours) and the size rules from the contract |
+| `TablyData` | Repository ready; `FileDraftStore` (new, stage 7.2): local drafts per target in files in Application Support; the list of drafts sent to TabNews comes in 7.3 |
+| `FeatureContent` | Rating in the header of the post and of each comment; Reply; Edit and Delete in the menu of what is yours |
+| `FeatureCompose` (new) | `ComposeModel` and the editor sheet (title, source link, markdown body that takes shape while the person types, and the Markdown shortcuts at the end), used for post, comment and edit |
+| `FeatureCore` | `Route.compose(ComposeTarget)` and the action that asks for the account before joining in |
+| `AppShell` | Write button (`WriteMenu`, from `FeatureCore`, in the Home and Feed bars), the opening of the published post and the developer routes (`tably://developer/compose-post`, `compose-reply`, `compose-edit`, `drafts`, `draft-saved`, `own-profile`) |
 
-## Mecânicas e regras
+## Mechanics and rules
 
-### Qualificar (etapa 7.1, feita em 22/10/2026)
+### Rating (stage 7.1, done on 2026-10-22)
 
-- **Onde:** no post, setas ▲ e ▼ ao lado do saldo de TabCoins no cabeçalho; em cada comentário, setas compactas no cabeçalho dele, sempre visíveis, como no site (decisão do usuário).
-- **Rota:** `POST /contents/[username]/[slug]/tabcoins` com `transaction_type: credit|debit`; a resposta traz os totais novos (`tabcoins`, `tabcoins_credit`, `tabcoins_debit`), que substituem os da tela.
-- **Otimista com volta:** o saldo muda na hora (+1/−1) e volta ao valor anterior se a API recusar, com o motivo numa linha embaixo.
-- **Limite do contrato:** até 3 qualificações por pessoa por conteúdo em 72 h, crédito e débito somados; a 4ª volta 400 sem código (só a rota de qualificar devolve esse 400, então o repositório o traduz em `voteLimit`: "Você já qualificou este conteúdo vezes demais. Tente de novo em 72 horas."). Não existe desfazer.
-- **Recusas com código** (código oficial do TabNews): `TABCOINS:OWN_CONTENT` vira `ownContent`, `RATE_CONTENT:NOT_ENOUGH` vira `notEnoughTabcoins` ("Você não tem tabcoins suficientes para qualificar.") e `TABCOINS:SERIALIZATION_FAILURE` vira `tooManyRequests`. O próprio conteúdo não mostra as setas.
-- **Desenho:** no post, as setas e o saldo ("▲ 5 tabcoins ▼") ficam numa cápsula de vidro do sistema (`surface`), abaixo da data e dos comentários; nos comentários, "▲ 3 ▼" compacto à direita do autor, descendo para a linha de baixo nos tamanhos de acessibilidade. Cada seta tem 44 pt de toque. Com as setas na tela, o saldo sai do texto de detalhes do post e do comentário para não aparecer duas vezes; na Apple TV continua no texto.
-- **Acessibilidade:** as setas são "Qualificar positivamente" e "Qualificar negativamente", com o saldo como valor; ações também no VoiceOver.
+- **Where:** on the post, ▲ and ▼ arrows beside the TabCoins balance in the header; on each comment, compact arrows in its header, always visible, as on the site (user decision).
+- **Route:** `POST /contents/[username]/[slug]/tabcoins` with `transaction_type: credit|debit`; the response brings the new totals (`tabcoins`, `tabcoins_credit`, `tabcoins_debit`), which replace the ones on screen.
+- **Optimistic with a rollback:** the balance changes at once (+1/−1) and goes back to the previous value if the API refuses, with the reason on a line below.
+- **Contract limit:** up to 3 ratings per person per content in 72 h, credit and debit added together; the 4th returns 400 without a code (only the rate route returns this 400, so the repository translates it into `voteLimit`: "You have rated this content too many times. Try again in 72 hours."). There is no undo.
+- **Refusals with a code** (official TabNews code): `TABCOINS:OWN_CONTENT` becomes `ownContent`, `RATE_CONTENT:NOT_ENOUGH` becomes `notEnoughTabcoins` ("You don't have enough tabcoins to rate.") and `TABCOINS:SERIALIZATION_FAILURE` becomes `tooManyRequests`. Your own content does not show the arrows.
+- **Drawing:** on the post, the arrows and the balance ("▲ 5 tabcoins ▼") sit in a system glass capsule (`surface`), below the date and the comments; on comments, a compact "▲ 3 ▼" to the right of the author, dropping to the line below at accessibility sizes. Each arrow has a 44 pt touch target. With the arrows on screen, the balance leaves the details text of the post and of the comment so it does not appear twice; on Apple TV it stays in the text.
+- **Accessibility:** the arrows are "Rate positively" and "Rate negatively", with the balance as the value; actions also in VoiceOver.
 
-| Situação | O que a pessoa vê |
+| Situation | What the person sees |
 | --- | --- |
-| Sem conta | Tocar abre Entrar; ao voltar com conta, a qualificação acontece |
-| Conteúdo seu | Só o saldo, sem setas |
-| Enviando | Setas desligadas, saldo já atualizado |
-| Recusa (limite, saldo, rede) | Saldo volta e a linha de erro explica |
+| Without an account | Tapping opens Sign In; when you come back with an account, the rating happens |
+| Your own content | Just the balance, without arrows |
+| Sending | Arrows off, balance already updated |
+| Refusal (limit, balance, network) | The balance goes back and the error line explains |
 
-### Comentar e responder (etapa 7.2, feita em 22/10/2026)
+### Commenting and replying (stage 7.2, done on 2026-10-22)
 
-- **Responder** no post (abaixo do corpo) e em cada comentário (menu e ação do VoiceOver) abre a folha do editor; no iPad e no Mac em tamanho de formulário (decisão do usuário).
-- **Rota:** `POST /contents` com `parent_id` e `body`, sempre com `status: published` (o padrão da API é rascunho).
-- **Corpo:** 1 a 20.000 caracteres; o contador aparece perto do limite.
-- **Depois de enviar:** a folha fecha, o comentário entra na árvore no lugar certo (o pai é expandido) e a tela rola até ele; o total de comentários do post sobe na hora.
-- **Onde fica:** **Comentar** logo abaixo do título Comentários; **Responder** no menu de tocar e segurar e nas ações do VoiceOver de cada comentário (o rodapé dos comentários diz "tocar e segurar para responder, ver o perfil ou traduzir"; no Mac, clique com Control). Sem conta, os dois pedem para entrar e a folha abre ao voltar com conta.
-- **Folha:** "Respondendo a @autor", o campo em markdown, que se formata enquanto a pessoa digita, o rodapé "O rascunho fica neste aparelho até você enviar." e **Descartar rascunho** (com guia) quando há rascunho salvo. **Cancelar** fecha sem perguntar, porque o texto já está salvo.
-- **Rascunho local:** salvo sozinho a cada pausa (0,6 s sem digitar) e ao fechar, em arquivo protegido no Application Support (não no `TablyCache`, que pode ser apagado ao limpar o cache); some ao enviar ou descartar.
+- **Reply** on the post (below the body) and on each comment (menu and VoiceOver action) opens the editor sheet; on iPad and Mac at form size (user decision).
+- **Route:** `POST /contents` with `parent_id` and `body`, always with `status: published` (the API default is draft).
+- **Body:** 1 to 20,000 characters; the counter appears near the limit.
+- **After sending:** the sheet closes, the comment enters the tree in the right place (the parent is expanded) and the screen scrolls to it; the post's total comments goes up at once.
+- **Where it is:** **Comment** right below the Comments title; **Reply** in the tap-and-hold menu and in the VoiceOver actions of each comment (the comments footer says "tap and hold to reply, see the profile or translate"; on the Mac, Control-click). Without an account, both ask to sign in and the sheet opens when you come back with an account.
+- **Sheet:** "Replying to @author", the markdown field, which formats itself while the person types, the footer "The draft stays on this device until you send it." and **Discard Draft** (with a guide) when there is a saved draft. **Cancel** closes without asking, because the text is already saved.
+- **Local draft:** saved by itself at each pause (0.6 s without typing) and on closing, in a protected file in Application Support (not in `TablyCache`, which can be erased when clearing the cache); it goes away on sending or discarding.
 
-### Publicar (etapa 7.3, feita em 22/10/2026)
+### Publishing (stage 7.3, done on 2026-10-22)
 
-- **Novo post** no botão de escrever das barras do Início e do Feed abre a mesma folha da resposta, com título (1 a 255), fonte opcional (http/https, até 2.000, com erro embaixo do campo) e texto em markdown (1 a 20.000), que se formata enquanto a pessoa digita (seção "Editor"). Sem conta, a barra pede para entrar e abre a folha ao voltar com conta.
-- **Recusas do TabNews** (código oficial): título que começa igual a outro post seu (`CHECK_FOR_CONTENT_UNIQUENESS:ALREADY_EXISTS`, campo `slug`) e bloqueio por posts recentes mal avaliados (`NEGATIVE_USER_EARNINGS`), cada um com o seu texto.
-- **Rota:** `POST /contents` sem `parent_id`, `status: published`. Depois de publicar, o post abre.
-- **Rascunhos, os dois (decisão do usuário):**
-  - **No aparelho:** o texto em edição é salvo sozinho (a cada pausa e ao fechar) por alvo (post novo, resposta a X, edição de Y) e volta ao reabrir; **Descartar** pergunta antes.
-  - **No TabNews:** **Salvar como rascunho no TabNews** envia com `status: draft`. O TabNews não devolve rascunhos por nenhuma rota de leitura, então o app guarda a lista dos rascunhos que ele mesmo enviou (slug e cópia do texto) e os mostra em **Rascunhos no TabNews**, hoje na tela Rascunhos (menu do botão de escrever). Tocar num deles abre a folha com o texto; **Publicar** faz `PATCH` com `status: published` e abre o post; **Atualizar rascunho no TabNews** salva sem publicar; **Excluir rascunho** (deslizar, menu ou VoiceOver) confirma num guia e faz `PATCH` com `status: deleted`. Rascunhos criados no site não aparecem no app (o rodapé da lista explica), e a lista vazia mostra um exemplo e **Novo post**.
-- **Depois de publicar**, a folha fecha e o post abre na aba em que a pessoa estava.
+- **New post** on the write button of the Home and Feed bars opens the same sheet as the reply, with a title (1 to 255), an optional source (http/https, up to 2,000, with the error under the field) and markdown text (1 to 20,000) that formats itself while the person types ("Editor" section). Without an account, the bar asks to sign in and opens the sheet when you come back with an account.
+- **TabNews refusals** (official code): a title that starts the same as another post of yours (`CHECK_FOR_CONTENT_UNIQUENESS:ALREADY_EXISTS`, field `slug`) and a block for recent badly rated posts (`NEGATIVE_USER_EARNINGS`), each with its own text.
+- **Route:** `POST /contents` without `parent_id`, `status: published`. After publishing, the post opens.
+- **Drafts, both kinds (user decision):**
+  - **On the device:** the text being edited is saved by itself (at each pause and on closing) per target (new post, reply to X, edit of Y) and comes back on reopening; **Discard** asks first.
+  - **On TabNews:** **Save as Draft on TabNews** sends with `status: draft`. TabNews does not return drafts through any read route, so the app keeps the list of drafts it sent itself (slug and a copy of the text) and shows them in **Drafts on TabNews**, today on the Drafts screen (menu of the write button). Tapping one opens the sheet with the text; **Publish** does a `PATCH` with `status: published` and opens the post; **Update Draft on TabNews** saves without publishing; **Delete Draft** (swipe, menu or VoiceOver) confirms in a guide and does a `PATCH` with `status: deleted`. Drafts created on the site do not appear in the app (the list footer explains), and the empty list shows an example and **New Post**.
+- **After publishing**, the sheet closes and the post opens in the tab the person was on.
 
-### Editor com markdown ao vivo (24/10/2026)
+### Editor with live markdown (2026-10-24)
 
-Pedido do usuário: a folha não tem mais prévia; o texto renderiza enquanto a pessoa digita, e a última seção traz dicas e atalhos de Markdown.
+User request: the sheet no longer has a preview; the text renders while the person types, and the last section brings Markdown tips and shortcuts.
 
-- **O markdown cru continua sendo a fonte.** O campo é um `TextEditor` com `AttributedString` (iOS, iPadOS, macOS e visionOS 26 ou mais); os caracteres são exatamente o que vai para o TabNews (`ComposeModel.body`), e só os atributos mudam. As marcas (`#`, `**`, `` ` ``, `>`, `-`, `[ ](…)`) ficam visíveis em secundário, para editar sem surpresa; o conteúdo ganha o desenho: títulos de `.title` a `.subheadline`, negrito, itálico (SF padrão, porque a arredondada não tem itálico), tachado, código e blocos de código em monoespaçada sobre `.subtleFill`, citação em secundário, link na cor de destaque e código com as cores do `CodeHighlighter`.
-- **Onde fica:** `MarkdownHighlighter` (no `TablyMarkdown`, sem interface) devolve os trechos em posições UTF-8 do texto, linha a linha, reaproveitando as regras de bloco do leitor; `MarkdownSource` (no `FeatureCore`) transforma os trechos em atributos com os tokens do design system; `MarkdownEditorState` (no `FeatureCore`) guarda o texto estilizado e a seleção, para o `ComposeModel` não importar SwiftUI.
-- **A cada tecla** o texto inteiro é reestilizado no lugar, sem trocar caracteres, para o cursor não pular. Um post de 20.000 caracteres reestiliza em menos de 0,5 s no teste; texto hostil termina em menos de 2 s, como no leitor. Quebras `\r\n` viram `\n`.
-- **Atalhos (última seção, "Markdown Shortcuts"):** Título (`## ` no começo da linha), Negrito (`**`), Itálico (`*`, que funciona também no meio da palavra), Link (`[texto](https://)`, com o endereço selecionado para colar por cima), Lista (`- `), Citação (`> `) e Bloco de código (cercas em linhas próprias). Tocar coloca a sintaxe onde está o cursor (ou no fim, se a pessoa ainda não tocou no texto), em volta da seleção quando há uma, e devolve o foco ao campo. Os de linha valem para todas as linhas selecionadas. O rodapé lembra que uma linha em branco começa um parágrafo e que o TabNews mantém cada quebra de linha. A lógica é pura (`MarkdownShortcut.applied(to:selection:)`, testada no `TablyMarkdownTests`).
-- **Na Apple TV** a folha não abre; o código mantém o `TextField` simples, porque o `TextEditor` não existe no tvOS.
+- **The raw markdown is still the source.** The field is a `TextEditor` with `AttributedString` (iOS, iPadOS, macOS and visionOS 26 or later); the characters are exactly what goes to TabNews (`ComposeModel.body`), and only the attributes change. The marks (`#`, `**`, `` ` ``, `>`, `-`, `[ ](…)`) ficam visíveis em secundário, para editar sem surpresa; o conteúdo ganha o desenho: títulos de `.title` a `.subheadline`, negrito, itálico (SF padrão, porque a arredondada não tem itálico), tachado, código e blocos de código em monoespaçada sobre `.subtleFill`, citação em secundário, link na cor de destaque e código com as cores do `CodeHighlighter` colors.
+- **Where it lives:** `MarkdownHighlighter` (in `TablyMarkdown`, without interface) returns the spans in UTF-8 positions of the text, line by line, reusing the reader's block rules; `MarkdownSource` (in `FeatureCore`) turns the spans into attributes with the design system tokens; `MarkdownEditorState` (in `FeatureCore`) keeps the styled text and the selection, so `ComposeModel` does not import SwiftUI.
+- **On every keystroke** the whole text is restyled in place, without swapping characters, so the cursor does not jump. A 20,000-character post restyles in under 0.5 s in the test; hostile text ends in under 2 s, as in the reader. `\r\n` breaks become `\n`.
+- **Shortcuts (last section, "Markdown Shortcuts"):** Heading (`## ` at the start of the line), Bold (`**`), Italic (`*`, which also works in the middle of a word), Link (`[texto](https://)`, with the address selected to paste over), List (`- `), Quote (`> `) and Code Block (fences on their own lines). Tapping puts the syntax where the cursor is (or at the end, if the person has not yet tapped the text), around the selection when there is one, and returns focus to the field. The line ones apply to all selected lines. The footer reminds that a blank line starts a paragraph and that TabNews keeps every line break. The logic is pure (`MarkdownShortcut.applied(to:selection:)`, tested in `TablyMarkdownTests`).
+- **On Apple TV** the sheet does not open; the code keeps the simple `TextField`, because `TextEditor` does not exist on tvOS.
 
-### Editar, excluir e saldo (etapa 7.4, feita em 22/10/2026)
+### Editing, deleting and balance (stage 7.4, done on 2026-10-22)
 
-- **Editar** e **Excluir** no menu "…" da barra do post seu e no menu de tocar e segurar (e nas ações do VoiceOver) do comentário seu. Editar abre a mesma folha com o texto atual, buscado do TabNews ("Edit Post"/"Edit Comment", botão **Salvar** com ✓, sem a opção de rascunho no TabNews); salvar faz `PATCH` com `status: published` e a tela mostra o texto novo na hora.
-- **Excluir** pede confirmação num guia ("Excluir este post?"/"Excluir este comentário?", "Ele será excluído do TabNews para todo mundo. Não dá para desfazer."), que fica aberto com progresso até terminar e mostra o motivo se falhar; faz `PATCH` com `status: deleted` (não há `DELETE`). O post excluído fecha a tela; o comentário excluído vira "Comentário removido" com as respostas mantidas, e o total cai um.
-- Publicado não volta a rascunho (o contrato recusa).
-- **Saldo:** o herói do perfil já mostra tabcoins e tabcash; no perfil próprio, um rodapé explica de onde vêm (código oficial `balance.rateContent`): "Os tabcoins vêm das qualificações que o seu conteúdo recebe. Qualificar o conteúdo de outra pessoa custa 2 tabcoins e rende 1 tabcash."
-- **Depois de salvar um post novo como rascunho no TabNews** (decisão do usuário): um guia "Rascunho salvo no TabNews" diz onde ele ficou, com **Ver rascunhos** (fecha a folha e abre a lista) e **Concluído**, e vibração de sucesso. Atualizar um rascunho vindo da lista só fecha a folha.
+- **Edit** and **Delete** in the "…" menu of the bar of your own post and in the tap-and-hold menu (and in the VoiceOver actions) of your own comment. Edit opens the same sheet with the current text, fetched from TabNews ("Edit Post"/"Edit Comment", **Save** button with ✓, without the TabNews draft option); saving does a `PATCH` with `status: published` and the screen shows the new text at once.
+- **Delete** asks for confirmation in a guide ("Delete this post?"/"Delete this comment?", "It will be deleted from TabNews for everyone. This cannot be undone."), which stays open with progress until it finishes and shows the reason if it fails; it does a `PATCH` with `status: deleted` (there is no `DELETE`). A deleted post closes the screen; a deleted comment becomes "Comment removed" with the replies kept, and the total goes down by one.
+- A published item does not go back to draft (the contract refuses).
+- **Balance:** the profile hero already shows tabcoins and tabcash; on your own profile, a footer explains where they come from (official code `balance.rateContent`): "Tabcoins come from the ratings your content receives. Rating someone else's content costs 2 tabcoins and earns 1 tabcash."
+- **After saving a new post as a draft on TabNews** (user decision): a guide "Draft saved on TabNews" says where it ended up, with **View Drafts** (closes the sheet and opens the list) and **Done**, and a success vibration. Updating a draft that came from the list only closes the sheet.
 
-## Construção
+## Construction
 
-1. **Domínio:** `ComposeTarget`, regras de tamanho (`PublicationRules`) e validação do link; testes em `TablyDomainTests`.
-2. **Dados:** `FileDraftStore` no Application Support (rascunhos locais e enviados, separados por conta); mapeamento dos erros novos (limite de qualificação, saldo, slug duplicado) em `TabNewsFailure`, com fixtures; testes em `TablyDataTests`.
-3. **Feature:** `ContentModel+Votes` (estado otimista por conteúdo) no `FeatureContent`; `ComposeModel` no `FeatureCompose` com a lógica, os contadores, o autossalvamento e os textos; as views só desenham. Testes com repositório falso.
-4. **Navegação:** `Route.compose`, a folha global (`TablyNavigation.present`) e o pedido de conta antes de participar.
-5. **Textos:** chaves em inglês com as 9 traduções.
-6. **Verificação:** simulador do iPhone (claro, escuro, AX3) e iPad; fluxos com conta real só com a conta do usuário (abaixo).
+1. **Domain:** `ComposeTarget`, size rules (`PublicationRules`) and link validation; tests in `TablyDomainTests`.
+2. **Data:** `FileDraftStore` in Application Support (local and sent drafts, separated by account); mapping of the new errors (rating limit, balance, duplicate slug) in `TabNewsFailure`, with fixtures; tests in `TablyDataTests`.
+3. **Feature:** `ContentModel+Votes` (optimistic state per content) in `FeatureContent`; `ComposeModel` in `FeatureCompose` with the logic, the counters, the autosave and the texts; the views only draw. Tests with a fake repository.
+4. **Navigation:** `Route.compose`, the global sheet (`TablyNavigation.present`) and the account request before joining in.
+5. **Texts:** English keys with the 9 translations.
+6. **Verification:** iPhone simulator (light, dark, AX3) and iPad; flows with a real account only with the user's account (below).
 
-## O que fica com você
+## What stays with you
 
-- Uma conta do TabNews para conferir qualificar, comentar, publicar, editar e excluir de verdade (a conta de testes não pode ser criada por mim). Sugestão: publicar e excluir num post de teste.
+- A TabNews account to check rating, commenting, publishing, editing and deleting for real (I cannot create the test account). Suggestion: publish and delete on a test post.

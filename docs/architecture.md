@@ -1,8 +1,8 @@
-# Arquitetura
+# Architecture
 
-O Tably segue a arquitetura padrão dos apps do Rafael (skill `byescaleira-sdd`, `references/architecture.md`): um projeto Xcode fino que abre o banco e entrega a janela ao pacote `TablyKit`, com um target por feature. As features não se importam; navegam pedindo uma `Route` ao `AppShell`. Models `@MainActor @Observable` chegam às telas pelo `Environment`.
+Tably follows the standard architecture of Rafael's apps (skill `byescaleira-sdd`, `references/architecture.md`): a thin Xcode project that opens the database and hands the window to the `TablyKit` package, with one target per feature. Features do not import each other; they navigate by asking `Route` for a `AppShell`. `@MainActor @Observable` models reach the screens through the `Environment`.
 
-## Repositório
+## Repository
 
 ```text
 tably/
@@ -19,65 +19,65 @@ tably/
 
 ## Targets
 
-| Target | Responsabilidade | Depende de |
+| Target | Responsibility | Depends on |
 | --- | --- | --- |
-| `TablyDomain` | Entidades (`Publication`, `PublicationReference`, `CommentNode`, `Person`, `Account`, `Capability`, `TabcoinTotals`), valores (`Page`, `FeedQuery`, `VoteDirection`), rascunhos (`ComposeTarget`, `LocalDraft`, `SentDraft`, o protocolo `DraftStore` e o `MemoryDraftStore`; `PublicationDraft`, `ProfileChanges`), protocolos de repositório (`PublicationRepository`, `PersonRepository`, `AccountRepository`), `TablyError`, `RemoteFlag`; reexporta o `ByescaleiraFoundation` (`AppLanguage`, `LanguageSetting`, `String(appLocalized:)`, `YearMonth`) | byescaleira-kit |
-| `TablyAPI` | Cliente da API do TabNews sem UI: `TabNewsClient`, `Endpoint`, `TabNewsTransport`/`URLSessionTransport`, `TabNewsError`/`TabNewsProblem`, `PageInfo`, `SessionCookie` (spec em `api.md`) | nada |
-| `TablyMarkdown` | Leitor de markdown sem UI: `MarkdownParser.parse(_:)` devolve `MarkdownDocument` (blocos, trechos, listas, tabelas, notas de rodapé) no markdown que o TabNews mostra (spec em `markdown.md`); para o editor, `MarkdownHighlighter.spans(in:)` (os trechos do texto-fonte, em posições UTF-8) e `MarkdownShortcut` (os atalhos que inserem a sintaxe) | nada |
-| `TablyData` | `TablyDatabase` (os rascunhos em `FileDraftStore`, no Application Support; o acesso ao TabNews: `TabNewsGateway`, `SessionStore` com o token no Keychain, e o cache offline `CacheStore` num banco SwiftData local próprio), repositórios (`CachedPublicationRepository` sobre `TabNewsPublicationRepository`, `TabNewsPersonRepository`, `TabNewsAccountRepository`), `CloudKitFlagSource` e `CloudKitAppReleaseSource` no banco público `iCloud.tably`, e a Biblioteca `LibraryDatabase` (banco SwiftData `TablyLibrary`: lidos, curtidos, qualificados e saldo diário), que sincroniza pelo iCloud privado só com a flag `pro` e só no aparelho, e o Ouvir: `PocketSpeechEngine` (Pocket TTS pelo FluidAudio, modelo por idioma em `Application Support/Voices`, fora do backup) e `BundledVoiceStore` (a voz padrão dentro do app) | Domain, TablyAPI |
-| `TablyDesignSystem` | Reexporta `ByescaleiraDesign`, `ByescaleiraAccessibility` e `ByescaleiraPlatform` do byescaleira-kit e guarda só os tokens e peças do Tably ([design-system.md](design-system.md)) | byescaleira-kit |
-| `TablyResource` | Prévia do ícone e animações Lottie embutidas (`TablyResourceAnimation`) | nada |
-| `FeatureCore` | `SessionModel` (que grava o saldo do dia ao carregar a conta), `LibraryState` (o estado compartilhado da Biblioteca: curtidos, progresso, escopo pedido), `VoiceLibrary` (vozes, o modelo de cada idioma, downloads e a voz escolhida por idioma), navegação (`Route`, `AppSection` com cinco abas e a Busca em `.search`, `TablyNavigation`, `\.open`, `\.close`, o botão de escrever `WriteMenu`), `FeatureFlag`/`FeatureFlags`, a linha de publicação (`PublicationRow`, `PublicationLink`), `EmptySectionView`, `RetryButton`, `PublicationSummary`, `TabNewsLink`, leitor de markdown (`MarkdownView`) e o estilo do markdown-fonte no editor (`MarkdownSource`), editor (`EditorStatus`, `editorLifecycle`, `MarkdownEditorState`), `TablyAnimationView` | Domain, DesignSystem, Resource, `ByescaleiraUI` e `ByescaleiraAnimation` (reexporta o `ByescaleiraUI`: guias, estado vazio, editor, `errorAlert`, cores retrô) |
-| `FeatureHome` | O painel do Início (`HomeModel`/`HomeScreen`: saldo e variação, continuar lendo, destaques, evolução em barras, qualificações, curtidos e, no Pro, "Para você") | Domain, DesignSystem, FeatureCore, Swift Charts |
-| `FeatureFeed` | A aba Feed (Relevantes e Recentes) e o perfil público (`FeedModel`, `PersonModel`) | Domain, DesignSystem, TablyMarkdown, FeatureCore |
-| `FeatureLibrary` | A aba Biblioteca (`LibraryModel`/`LibraryScreen`: curtidos, lidos e qualificados) | Domain, DesignSystem, FeatureCore |
-| `FeatureListen` | Ouvir posts: a tela de vozes (`VoicesModel`/`VoicesScreen`: baixar o modelo do idioma, prévia gerada no aparelho, escolher, remover o download); o player chega na 7c.4b | Domain, DesignSystem, FeatureCore |
-| `FeatureContent` | O post, com cabeçalho, corpo em markdown e a árvore de comentários (`ContentModel`), qualificar (`ContentModel+Votes`, `VoteControl`), responder, editar e excluir o que é seu (`+Replies`, `+Ownership`) e traduzir (`+Translation`) | Domain, DesignSystem, TablyMarkdown, FeatureCore |
-| `FeatureCompose` | A folha de escrever (`ComposeModel`/`ComposeScreen`: resposta, post novo, edição, markdown que se formata enquanto a pessoa digita, atalhos de Markdown, rascunho local por conta e rascunho no TabNews), a lista de rascunhos no TabNews (`DraftsModel`/`DraftsScreen`) e a tela Rascunhos (`PublishModel`/`PublishScreen`, rota `drafts`) | Domain, DesignSystem, TablyMarkdown, FeatureCore |
-| `FeatureAccount` | A conta do TabNews no topo da aba Ajustes: convite, entrar, sair, o guia de criar conta no site do TabNews, ativar colando o link do e-mail, recuperar a senha, editar o perfil e pedir a exclusão (`AccountModel`, `SignInModel`, `SignUpModel`, `ActivationModel`, `RecoveryModel`, `ProfileEditorModel`); o perfil próprio é o `PersonScreen`, composto pelo `AppShell` | Domain, DesignSystem, TablyMarkdown, FeatureCore |
-| `FeatureGuides` | `GuideScreen` e páginas dos tutoriais | Domain, DesignSystem, FeatureCore |
-| `FeatureSearch` | A aba Busca (`SearchScreen`), por enquanto o estado vazio "Search Is Coming" | Domain, DesignSystem, FeatureCore |
-| `FeatureSettings` | Ajustes: Aparência (tema, cor de destaque), Idioma, Guias, Sobre, Desenvolvedor (flags) | Domain, DesignSystem, Resource, FeatureCore |
-| `AppShell` | `TablyWindow`, `MainScreen`, `SectionStack`, `SectionScreen`, `RouteScreen`, `InspectorScreen`, `SplashScreen`/`LaunchProgress`, `DeepLinks`, `TablyServices` | todas as features |
+| `TablyDomain` | Entities (`Publication`, `PublicationReference`, `CommentNode`, `Person`, `Account`, `Capability`, `TabcoinTotals`), values (`Page`, `FeedQuery`, `VoteDirection`), drafts (`ComposeTarget`, `LocalDraft`, `SentDraft`, the `DraftStore` protocol and `MemoryDraftStore`; `PublicationDraft`, `ProfileChanges`), repository protocols (`PublicationRepository`, `PersonRepository`, `AccountRepository`), `TablyError`, `RemoteFlag`; re-exports `ByescaleiraFoundation` (`AppLanguage`, `LanguageSetting`, `String(appLocalized:)`, `YearMonth`) | byescaleira-kit |
+| `TablyAPI` | TabNews API client with no UI: `TabNewsClient`, `Endpoint`, `TabNewsTransport`/`URLSessionTransport`, `TabNewsError`/`TabNewsProblem`, `PageInfo`, `SessionCookie` (spec in `api.md`) | nothing |
+| `TablyMarkdown` | Markdown reader with no UI: `MarkdownParser.parse(_:)` returns a `MarkdownDocument` (blocks, spans, lists, tables, footnotes) in the markdown TabNews shows (spec in `markdown.md`); for the editor, `MarkdownHighlighter.spans(in:)` (the spans of the source text, in UTF-8 positions) and `MarkdownShortcut` (the shortcuts that insert the syntax) | nothing |
+| `TablyData` | `TablyDatabase` (drafts in `FileDraftStore`, in Application Support; access to TabNews: `TabNewsGateway`, `SessionStore` with the token in the Keychain, and the offline cache `CacheStore` in its own local SwiftData database), repositories (`CachedPublicationRepository` over `TabNewsPublicationRepository`, `TabNewsPersonRepository`, `TabNewsAccountRepository`), `CloudKitFlagSource` and `CloudKitAppReleaseSource` in the public `iCloud.tably` database, and the Biblioteca `LibraryDatabase` (SwiftData database `TablyLibrary`: read, liked, rated and daily balance), which syncs through private iCloud only with the `pro` flag and only on the device, and Listen: `PocketSpeechEngine` (Pocket TTS through FluidAudio, one model per language in `Application Support/Voices`, outside the backup) and `BundledVoiceStore` (the default voice inside the app) | Domain, TablyAPI |
+| `TablyDesignSystem` | Re-exports `ByescaleiraDesign`, `ByescaleiraAccessibility` and `ByescaleiraPlatform` from the byescaleira-kit and keeps only Tably's tokens and pieces ([design-system.md](design-system.md)) | byescaleira-kit |
+| `TablyResource` | Icon preview and embedded Lottie animations (`TablyResourceAnimation`) | nothing |
+| `FeatureCore` | `SessionModel` (which records the day's balance when loading the account), `LibraryState` (the shared Biblioteca state: liked, progress, requested scope), `VoiceLibrary` (voices, each language's model, downloads and the voice chosen per language), navigation (`Route`, `AppSection` with five tabs and Busca in `.search`, `TablyNavigation`, `\.open`, `\.close`, the write button `WriteMenu`), `FeatureFlag`/`FeatureFlags`, the publication row (`PublicationRow`, `PublicationLink`), `EmptySectionView`, `RetryButton`, `PublicationSummary`, `TabNewsLink`, markdown reader (`MarkdownView`) and the style of the source markdown in the editor (`MarkdownSource`), editor (`EditorStatus`, `editorLifecycle`, `MarkdownEditorState`), `TablyAnimationView` | Domain, DesignSystem, Resource, `ByescaleiraUI` and `ByescaleiraAnimation` (re-exports `ByescaleiraUI`: guides, empty state, editor, `errorAlert`, retro colors) |
+| `FeatureHome` | The Início dashboard (`HomeModel`/`HomeScreen`: balance and change, keep reading, highlights, bar evolution, ratings, liked and, in Pro, "Para você") | Domain, DesignSystem, FeatureCore, Swift Charts |
+| `FeatureFeed` | The Feed tab (Relevantes and Recentes) and the public profile (`FeedModel`, `PersonModel`) | Domain, DesignSystem, TablyMarkdown, FeatureCore |
+| `FeatureLibrary` | The Biblioteca tab (`LibraryModel`/`LibraryScreen`: liked, read and rated) | Domain, DesignSystem, FeatureCore |
+| `FeatureListen` | Listening to posts: the voices screen (`VoicesModel`/`VoicesScreen`: download the language's model, on-device generated preview, choose, remove the download); the player arrives in 7c.4b | Domain, DesignSystem, FeatureCore |
+| `FeatureContent` | The post, with header, markdown body and the comment tree (`ContentModel`), rating (`ContentModel+Votes`, `VoteControl`), reply, edit and delete what is yours (`+Replies`, `+Ownership`) and translate (`+Translation`) | Domain, DesignSystem, TablyMarkdown, FeatureCore |
+| `FeatureCompose` | The write sheet (`ComposeModel`/`ComposeScreen`: reply, new post, edit, markdown that formats while the person types, Markdown shortcuts, local draft per account and draft on TabNews), the list of drafts on TabNews (`DraftsModel`/`DraftsScreen`) and the Rascunhos screen (`PublishModel`/`PublishScreen`, route `drafts`) | Domain, DesignSystem, TablyMarkdown, FeatureCore |
+| `FeatureAccount` | The TabNews account at the top of the Ajustes tab: invitation, sign in, sign out, the guide to create an account on the TabNews site, activate by pasting the e-mail link, recover the password, edit the profile and request deletion (`AccountModel`, `SignInModel`, `SignUpModel`, `ActivationModel`, `RecoveryModel`, `ProfileEditorModel`); the own profile is the `PersonScreen`, composed by `AppShell` | Domain, DesignSystem, TablyMarkdown, FeatureCore |
+| `FeatureGuides` | `GuideScreen` and tutorial pages | Domain, DesignSystem, FeatureCore |
+| `FeatureSearch` | The Busca tab (`SearchScreen`), for now the "Search Is Coming" empty state | Domain, DesignSystem, FeatureCore |
+| `FeatureSettings` | Ajustes: Aparência (theme, accent color), Idioma, Guias, Sobre, Desenvolvedor (flags) | Domain, DesignSystem, Resource, FeatureCore |
+| `AppShell` | `TablyWindow`, `MainScreen`, `SectionStack`, `SectionScreen`, `RouteScreen`, `InspectorScreen`, `SplashScreen`/`LaunchProgress`, `DeepLinks`, `TablyServices` | all features |
 
-O exemplo `Item` do template saiu na fase 5 (21/10/2026): o Início é o feed do TabNews e não há dado do usuário guardado no aparelho além do cache offline e da sessão.
+The template's `Item` example was removed in phase 5 (2026-10-21): Início is the TabNews feed and there is no user data kept on the device beyond the offline cache and the session.
 
-## Plataformas
+## Platforms
 
-iOS, iPadOS, macOS, tvOS e visionOS 27 com o mesmo código (`SUPPORTED_PLATFORMS` com `appletvos appletvsimulator`, `TARGETED_DEVICE_FAMILY = "1,2,3,7"`). O tvOS não vem do template; os desvios dele ficam só onde a API não existe na Apple TV:
+iOS, iPadOS, macOS, tvOS and visionOS 27 with the same code (`SUPPORTED_PLATFORMS` with `appletvos appletvsimulator`, `TARGETED_DEVICE_FAMILY = "1,2,3,7"`). tvOS does not come from the template; its deviations are only where the API does not exist on Apple TV:
 
-| Onde | No tvOS |
+| Where | On tvOS |
 | --- | --- |
-| `ShapeStyle+Grouped`, `FixedToolbarSpacer`, `DismissKeyboardOnScroll`, `WhatsNewScreen` | Mesmo ramo do visionOS: fundo do sistema, sem espaçador fixo, sem teclado na rolagem, título sem subtítulo |
-| `RowActions` | Sem deslizar; as mesmas ações já estão no menu de contexto que toda linha tem (pressionar e segurar) |
-| `GuideSheet` | Sem `presentationDetents` e com o fundo de folha do sistema, como no visionOS |
-| `routeInspector`, `InspectorScreen` | Folha no lugar do inspector, como no visionOS |
-| `MonthPicker` | Só os botões de ano, sem o gesto de arrastar |
-| `UpdateRequiredScreen`, Sobre | Sem compartilhar; "Rate Tably" só com o link da loja |
-| `AppPlatform` | Caso `tvos`, com política própria de versão no CloudKit e no admin |
-| Ícone | `TablyTVIcon.brandassets` (ícone em camadas e Top Shelf) e `TablyVisionIcon.solidimagestack` (fundo, meio e frente) gerados do `TablyIcon.icon` por `scripts/tv-icons.swift`, chamado no fim de `scripts/icons.sh`; `ASSETCATALOG_COMPILER_APPICON_NAME[sdk=appletv*] = TablyTVIcon` e `[sdk=xros*]`/`[sdk=xrsimulator*] = TablyVisionIcon` |
+| `ShapeStyle+Grouped`, `FixedToolbarSpacer`, `DismissKeyboardOnScroll`, `WhatsNewScreen` | Same branch as visionOS: system background, no fixed spacer, no keyboard on scroll, title without subtitle |
+| `RowActions` | No swipe; the same actions are already in the context menu every row has (press and hold) |
+| `GuideSheet` | No `presentationDetents` and with the system sheet background, as on visionOS |
+| `routeInspector`, `InspectorScreen` | Sheet in place of the inspector, as on visionOS |
+| `MonthPicker` | Only the year buttons, without the drag gesture |
+| `UpdateRequiredScreen`, Sobre | No sharing; "Rate Tably" only with the store link |
+| `AppPlatform` | Case `tvos`, with its own version policy in CloudKit and in the admin |
+| Icon | `TablyTVIcon.brandassets` (layered icon and Top Shelf) and `TablyVisionIcon.solidimagestack` (back, middle and front) generated from `TablyIcon.icon` by `scripts/tv-icons.swift`, called at the end of `scripts/icons.sh`; `ASSETCATALOG_COMPILER_APPICON_NAME[sdk=appletv*] = TablyTVIcon` and `[sdk=xros*]`/`[sdk=xrsimulator*] = TablyVisionIcon` |
 
 ## Links
 
-| Link | Abre |
+| Link | Opens |
 | --- | --- |
 | `tably://home` | Início |
 | `tably://feed` | Feed |
-| `tably://publish` | Rascunhos sobre o Início (na Apple TV, o Início) |
+| `tably://publish` | Rascunhos over Início (on Apple TV, Início) |
 | `tably://search` | Busca |
 | `tably://library` | Biblioteca |
-| `tably://account` | Aba Ajustes |
-| `tably://account/sign-in` | Folha de entrar |
-| `tably://account/sign-up` | Guia de criar conta no site do TabNews (na TV, Ajustes) |
-| `tably://account/recovery` | Folha de recuperar a senha |
-| `tably://<usuário>` | Perfil público |
-| `tably://<usuário>/<slug>` | Post ou comentário |
-| `tably://settings` | Aba Ajustes |
+| `tably://account` | Ajustes tab |
+| `tably://account/sign-in` | Sign-in sheet |
+| `tably://account/sign-up` | Guide to create an account on the TabNews site (on the TV, Ajustes) |
+| `tably://account/recovery` | Password recovery sheet |
+| `tably://<usuário>` | Public profile |
+| `tably://<usuário>/<slug>` | Post or comment |
+| `tably://settings` | Ajustes tab |
 
-## Receita: nova feature
+## Recipe: new feature
 
-Siga `references/architecture.md › Receita: adicionar uma feature` da skill `byescaleira-sdd`: domínio, dados, target `Feature<Nome>` com model e telas, `Package.swift`, `Route`/`AppSection`, flag se não estiver pronta, testes e `TestableReference` no scheme `TablyKitTests`, textos nos 10 idiomas, `docs/decisions.md`.
+Follow `references/architecture.md › Receita: adicionar uma feature` of the `byescaleira-sdd` skill: domain, data, target `Feature<Nome>` with model and screens, `Package.swift`, `Route`/`AppSection`, flag if not ready, tests and `TestableReference` in the `TablyKitTests` scheme, texts in the 10 languages, `docs/decisions.md`.
 
 ## byescaleira-kit
 
-O `TablyKit` depende do pacote `byescaleira` (repositório privado `byescaleira/byescaleira-kit`) por versão (`from: "0.6.0"`, desde 29/10/2026) ([ADR 0011](adr/0011-byescaleira-kit.md)). Os scripts carregam `scripts/kit-access.sh`, que passa a conta `byescaleira` do `gh` só no ambiente do comando (o `~/.netrc` da máquina é de outra conta) e usa `-scmProvider system` no `xcodebuild`. O Xcode Cloud precisa de acesso ao repositório do kit no App Store Connect. Atualizar o kit é trocar a revisão ou a versão no `TablyKit/Package.swift`, resolver (`xcodebuild -resolvePackageDependencies`) e passar `scripts/verify.sh --full`.
+`TablyKit` depends on the `byescaleira` package (private repository `byescaleira/byescaleira-kit`) by version (`from: "0.6.0"`, since 2026-10-29) ([ADR 0011](adr/0011-byescaleira-kit.md)). The scripts load `scripts/kit-access.sh`, which passes the `byescaleira` account `gh` only in the command's environment (the machine's `~/.netrc` belongs to another account) and uses `-scmProvider system` in `xcodebuild`. Xcode Cloud needs access to the kit's repository in App Store Connect. Updating the kit means changing the revision or version in `TablyKit/Package.swift`, resolving (`xcodebuild -resolvePackageDependencies`) and running `scripts/verify.sh --full`.

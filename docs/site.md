@@ -1,85 +1,85 @@
-# Site do Tably
+# Tably site
 
-O site público em `https://tably.byescaleira.com`: a página que vende o app, a documentação, as páginas legais e o suporte. Segue `launch-site-and-support.md` do byescaleira-sdd, com o site do Cashly como referência. Fonte em `site/`, sem build: HTML, CSS e JS escritos à mão.
+The public site at `https://tably.byescaleira.com`: the page that sells the app, the documentation, the legal pages and support. It follows `launch-site-and-support.md` from byescaleira-sdd, with the Cashly site as the reference. Source in `site/`, no build: hand-written HTML, CSS and JS.
 
-## Páginas
+## Pages
 
-| URL | Arquivo | Conteúdo |
+| URL | File | Content |
 | --- | --- | --- |
-| `/` | `index.html` | Landing que vende o app (abaixo) |
-| `/docs` e `/docs/<slug>` | `docs/index.html` e `docs/<slug>.html` | Documentação em estilo GitBook, 19 páginas |
-| `/privacy` | `privacy.html` | "Data Not Collected" e todas as saídas de rede do app |
-| `/terms` | `terms.html` | EULA padrão da Apple mais as notas do Tably (cliente não oficial, conteúdo do TabNews, assinatura) |
-| `/support` | `support.html` | `support@byescaleira.com` e as dúvidas mais comuns |
+| `/` | `index.html` | Landing page that sells the app (below) |
+| `/docs` and `/docs/<slug>` | `docs/index.html` and `docs/<slug>.html` | GitBook-style documentation, 19 pages |
+| `/privacy` | `privacy.html` | "Data Not Collected" and every network exit of the app |
+| `/terms` | `terms.html` | Standard Apple EULA plus Tably's notes (unofficial client, TabNews content, subscription) |
+| `/support` | `support.html` | `support@byescaleira.com` and the most common questions |
 
-O Tably não tem companheiro na Web: as páginas `/app` e `/link`, os `web-*.js`, `web.css`, `web-crypto*` e o `vendor/qrcode` do template saíram.
+Tably has no Web companion: the template's `/app` and `/link` pages, the `web-*.js`, `web.css`, `web-crypto*` and the `vendor/qrcode` are gone.
 
 ## Landing (`index.html`)
 
-Na ordem da referência:
+In the order of the reference:
 
-1. Navegação fixa com Features, Devices, Tips, Pricing, Docs e "Get Tably".
-2. Herói: "TabNews, native on every Apple screen.", a linha de apoio (não oficial e transparente), App Store e "See how it works", a nota de preço e os chips das 5 plataformas, todas na 1.0. O iPhone em CSS mostra o Feed real (título com o menu TabNews/Sources, linhas com autor, título, fonte, ▲ tabcoins e comentários, a barra de abas Home, Feed, Library, Settings e a Busca separada).
-3. Faixa de números: 0 servidores nossos, grátis para ler, qualificar, comentar e publicar, 5 plataformas, 10 idiomas.
-4. "Every screen" (`#devices`): Mac com o Feed e o post na coluna larga, iPad com a Biblioteca (Lidos, com progresso) e um post traduzido, e a Apple TV lendo em duas páginas ("Pages 1–2 of 6").
-5. Explorador em abas (`#features`, `role="tab"`, setas, Home e End): Feed e leitura, Participar com TabCoins, Biblioteca e Início, Fontes (RSS), Em alta e Traduzir, cada um com a animação Lottie do app e um pedaço de tela real.
-6. Comparação com o site no Safari, um leitor de RSS e os outros apps do TabNews (a tabela de concorrentes do `brief.md`, só com o que já existe; widgets e Atalhos ficam de fora até a fase 12).
-7. Dicas tiradas dos guias do app, filtráveis (Reading, Joining in, Your feed).
-8. Grátis × Pro (`#pricing`): os dois cartões, com R$ 14,90 por mês ou R$ 99,90 por ano e 7 dias grátis, e a tabela com as mesmas linhas do paywall (`PaywallComparison`). O Ouvir fica fora da tabela enquanto a flag `voices` estiver desligada; nas docs aparece como "Coming soon".
-9. Perguntas frequentes (não oficial, conta, privacidade, cancelar, Apple TV, offline, idiomas).
-10. Chamada final e rodapé com "© 2026 Rafael Escaleira", Docs, Support, Privacy, Terms e o seletor de idioma. Sem vídeo, sem crédito de música, sem avaliações.
+1. Fixed navigation with Features, Devices, Tips, Pricing, Docs and "Get Tably".
+2. Hero: "TabNews, native on every Apple screen.", the supporting line (unofficial and transparent), App Store and "See how it works", the price note and the chips for the 5 platforms, all in 1.0. The iPhone in CSS shows the real Feed (title with the TabNews/Sources menu, rows with author, title, source, ▲ tabcoins and comments, the tab bar Home, Feed, Library, Settings and the separate Search).
+3. Numbers strip: 0 servers of ours, free to read, rate, comment and publish, 5 platforms, 10 languages.
+4. "Every screen" (`#devices`): Mac with the Feed and the post in the wide column, iPad with the Library (Read, with progress) and a translated post, and Apple TV reading in two pages ("Pages 1–2 of 6").
+5. Tabbed explorer (`#features`, `role="tab"`, arrows, Home and End): Feed and reading, Taking part with TabCoins, Library and Home, Sources (RSS), Trending and Translate, each with the app's Lottie animation and a piece of a real screen.
+6. Comparison with the site in Safari, an RSS reader and the other TabNews apps (the competitor table from `brief.md`, only with what already exists; widgets and Shortcuts stay out until phase 12).
+7. Tips taken from the app's guides, filterable (Reading, Joining in, Your feed).
+8. Free × Pro (`#pricing`): the two cards, with R$ 14.90 per month or R$ 99.90 per year and 7 days free, and the table with the same rows as the paywall (`PaywallComparison`). Listen stays out of the table while the `voices` flag is off; in the docs it appears as "Coming soon".
+9. Frequently asked questions (unofficial, account, privacy, cancel, Apple TV, offline, languages).
+10. Final call and footer with "© 2026 Rafael Escaleira", Docs, Support, Privacy, Terms and the language selector. No video, no music credit, no reviews.
 
-O conteúdo dos posts nos mockups fica em português, como no TabNews; só os textos da interface são traduzidos.
+The post content in the mockups stays in Portuguese, as on TabNews; only the interface texts are translated.
 
-## Documentação (`docs/`)
+## Documentation (`docs/`)
 
-- **Layout:** barra superior com a marca, "Docs", a busca e "Get Tably"; barra lateral com as seções; o artigo; "On this page" à direita a partir de 1200 px; anterior e próximo no fim. Abaixo de 960 px a barra lateral vira gaveta (botão de menu, Esc fecha, foco volta ao botão).
-- **Busca:** filtra a barra lateral no navegador pelo título da página e pelos títulos das seções (guardados escondidos em cada item, já traduzidos), sem acento nem maiúscula. `/` foca a busca, Enter abre o primeiro resultado, ↓ vai para a lista.
-- **Seções e páginas:** Get started (Getting started), Reading (feed, posts), Joining in (account, tabcoins, publishing), Your Tably (library, sources, trending, translation, safety), Tably Pro (pro, offline, filters, appearance), Devices (apple-tv, mac-ipad), Help (privacy, troubleshooting).
-- **Estático:** cada página é um HTML completo. Ao mudar a barra lateral, mude as 19 páginas juntas (o texto de cada item é a mesma chave em todas). `docs.css` e `docs.js` só servem às docs.
+- **Layout:** top bar with the brand, "Docs", the search and "Get Tably"; sidebar with the sections; the article; "On this page" on the right from 1200 px; previous and next at the end. Below 960 px the sidebar becomes a drawer (menu button, Esc closes, focus returns to the button).
+- **Search:** filters the sidebar in the browser by page title and section titles (kept hidden in each item, already translated), ignoring accents and case. `/` focuses the search, Enter opens the first result, ↓ goes to the list.
+- **Sections and pages:** Get started (Getting started), Reading (feed, posts), Joining in (account, tabcoins, publishing), Your Tably (library, sources, trending, translation, safety), Tably Pro (pro, offline, filters, appearance), Devices (apple-tv, mac-ipad), Help (privacy, troubleshooting).
+- **Static:** each page is a complete HTML file. When you change the sidebar, change all 19 pages together (each item's text is the same key in all of them). `docs.css` and `docs.js` serve only the docs.
 
-## Marca e design
+## Brand and design
 
-- **Cor do Tably: azul-céu.** `--sky` é `#2477B8` no claro e `#5AB0EA` no escuro, e `--tint` aponta para ele. Botões, links, aba selecionada, destaques do herói, a coluna "Tably" e as camadas `tint` das Lottie usam `--tint`. O laranja (`--orange`) é só uma cor da paleta retrô, compartilhada com os outros apps do portfólio.
-- **Pro em mostarda** (`--pro: var(--mustard)`), como no app.
-- **Contraste AA:** texto branco sobre o botão azul claro (4,8:1); no escuro, o botão `#5AB0EA` leva texto quase preto (`--on-tint`). Texto em cor de destaque usa `--tint-text` ou mistura a cor da paleta com `--label` (72%), para passar de 4,5:1 nos dois modos.
-- **Tokens** em `style.css` (`:root` e `prefers-color-scheme: dark`), Bricolage Grotesque na ênfase (`--font-emphasis`, `site/fonts/`, a mesma do template do byescaleira-workspace) e fonte do sistema no corpo (`--font-body`), foco visível, `prefers-reduced-motion` respeitado e layout que funciona a partir de 360 px.
-- **Aparelhos em CSS** com `container-type` e `cqw`; nada de imagem de tela.
-- **Lottie** do app (`site/animations`, cópia de `scripts/animations` mais a `pro.json` da `feature/pro`), recoloridas pelo nome da camada (`tint`, `ink`, `paper`, `mustard`, `olive`, `denim`…) e paradas no último quadro com "Reduzir movimento". O `lottie_light` 5.12.2 fica em `site/vendor/lottie_light-5.12.2.min.js` e é servido pelo próprio site (sha512 `Pe5arL9TnWlLgXT1VY0d50tfo6J9bh0qM7irYJuACQcGz7mbIahBXZmNeav+46mTQBtPY170Vi89KDa4kd4QVg==`). O site não faz nenhuma requisição a terceiros.
-- **`llms.txt`:** o resumo do Tably e das páginas para assistentes de IA, só com fatos da loja, da privacidade e da documentação.
-- **Ícones** em `site/assets` (`icon.png`, `icon-dark.png`, `favicon.png`), trocados por esquema de cor.
+- **Tably color: sky blue.** `--sky` is `#2477B8` in light and `#5AB0EA` in dark, and `--tint` points to it. Buttons, links, selected tab, hero highlights, the "Tably" column and the `tint` layers of the Lottie files use `--tint`. Orange (`--orange`) is only a color of the retro palette, shared with the other apps in the portfolio.
+- **Pro in mustard** (`--pro: var(--mustard)`), as in the app.
+- **AA contrast:** white text on the light blue button (4.8:1); in dark, the `#5AB0EA` button takes near-black text (`--on-tint`). Text in an accent color uses `--tint-text` or mixes the palette color with `--label` (72%), to pass 4.5:1 in both modes.
+- **Tokens** in `style.css` (`:root` and `prefers-color-scheme: dark`), Bricolage Grotesque for emphasis (`--font-emphasis`, `site/fonts/`, the same as the byescaleira-workspace template) and the system font for the body (`--font-body`), visible focus, `prefers-reduced-motion` respected and a layout that works from 360 px.
+- **Devices in CSS** with `container-type` and `cqw`; no screen images.
+- **Lottie** from the app (`site/animations`, a copy of `scripts/animations` plus `pro.json` from `feature/pro`), recolored by layer name (`tint`, `ink`, `paper`, `mustard`, `olive`, `denim`…) and stopped on the last frame with "Reduce Motion". `lottie_light` 5.12.2 lives in `site/vendor/lottie_light-5.12.2.min.js` and is served by the site itself (sha512 `Pe5arL9TnWlLgXT1VY0d50tfo6J9bh0qM7irYJuACQcGz7mbIahBXZmNeav+46mTQBtPY170Vi89KDa4kd4QVg==`). The site makes no request to third parties.
+- **`llms.txt`:** the summary of Tably and its pages for AI assistants, with only facts from the store, privacy and the documentation.
+- **Icons** in `site/assets` (`icon.png`, `icon-dark.png`, `favicon.png`), swapped by color scheme.
 
-## Idiomas
+## Languages
 
-- Os 10 do app: `en`, `pt-BR`, `es`, `de`, `fr`, `it`, `ja`, `ko`, `zh-Hans`, `ru`, um JSON por idioma em `site/i18n/` com as mesmas chaves (`home.*`, `mock.*`, `common.*`, `privacy.*`, `terms.*`, `support.*`, `docs.*`).
-- `?locale=` vence, depois o navegador, depois inglês (`i18n.js`). O HTML continua em inglês e funciona sem JS. `i18n.js` também traduz `placeholder`.
-- `python3 scripts/site-i18n.py extract` gera o `en.json` a partir de todas as páginas, inclusive `docs/*.html`; `python3 scripts/site-i18n.py check` confere os outros nove: chaves, `{placeholders}` e as tags inteiras com atributos, recusando `script`, `img`, `style`, `on*=` e `javascript:` nas traduções.
-- `<html lang>`, números e datas ficam em inglês até a tradução chegar; se o JSON falhar, a página continua inteira em `en-US` (depois de 800 ms ela aparece em inglês e troca quando a tradução chega).
-- Termos fixos: TabNews, TabCoins, TabCash, Tably Pro. Os nomes de abas e botões seguem o `Localizable.xcstrings` de cada idioma. As páginas legais traduzidas mostram que a versão em inglês prevalece.
+- The app's 10: `en`, `pt-BR`, `es`, `de`, `fr`, `it`, `ja`, `ko`, `zh-Hans`, `ru`, one JSON per language in `site/i18n/` with the same keys (`home.*`, `mock.*`, `common.*`, `privacy.*`, `terms.*`, `support.*`, `docs.*`).
+- `?locale=` wins, then the browser, then English (`i18n.js`). The HTML stays in English and works without JS. `i18n.js` also translates `placeholder`.
+- `python3 scripts/site-i18n.py extract` generates `en.json` from all pages, including `docs/*.html`; `python3 scripts/site-i18n.py check` checks the other nine: keys, `{placeholders}` and whole tags with attributes, refusing `script`, `img`, `style`, `on*=` and `javascript:` in the translations.
+- `<html lang>`, numbers and dates stay in English until the translation arrives; if the JSON fails, the page stays whole in `en-US` (after 800 ms it appears in English and switches when the translation arrives).
+- Fixed terms: TabNews, TabCoins, TabCash, Tably Pro. Tab and button names follow the `Localizable.xcstrings` of each language. The translated legal pages state that the English version prevails.
 
-## Link da App Store
+## App Store link
 
-App "Tably: Tech News Reader", Apple ID `6826722117`: `https://apps.apple.com/app/id6826722117`, sem parâmetros. A constante `appStore` no topo de `site/i18n.js` é aplicada a todo `a[data-app-store]`; os `href` no HTML repetem o mesmo endereço para quem abre sem JS. Toda página tem `<meta name="apple-itunes-app" content="app-id=6826722117">` (o banner do Safari no iPhone e no iPad).
+App "Tably: Tech News Reader", Apple ID `6826722117`: `https://apps.apple.com/app/id6826722117`, with no parameters. The `appStore` constant at the top of `site/i18n.js` is applied to every `a[data-app-store]`; the `href`s in the HTML repeat the same address for people who open it without JS. Every page has `<meta name="apple-itunes-app" content="app-id=6826722117">` (the Safari banner on iPhone and iPad).
 
-Preços (`data-price`) saem do `Intl.NumberFormat` do idioma com a moeda BRL, como `R$ 14,90` em pt-BR e `R$14.90` em inglês.
+Prices (`data-price`) come from the language's `Intl.NumberFormat` with the BRL currency, such as `R$ 14,90` in pt-BR and `R$14.90` in English.
 
-No `Info.plist`, `TablyWebsiteURL` = `https://tably.byescaleira.com`, `TablyHelpURL` = `…/docs`, `TablyPrivacyURL` = `…/privacy`, `TablyTermsURL` = `…/terms`, `TablyAppStoreID` = `6826722117` e `TablySupportEmail` = `support@byescaleira.com` (decisão do usuário; hoje estão vazios).
+In `Info.plist`, `TablyWebsiteURL` = `https://tably.byescaleira.com`, `TablyHelpURL` = `…/docs`, `TablyPrivacyURL` = `…/privacy`, `TablyTermsURL` = `…/terms`, `TablyAppStoreID` = `6826722117` and `TablySupportEmail` = `support@byescaleira.com` (user's decision; today they are empty).
 
-## Onde roda
+## Where it runs
 
-- Arquivos estáticos em `/opt/tably-site/public` na VPS, servidos pelo Caddy do host.
-- Publicação por `rsync` a partir da `development` (nunca de uma `feature/*`), sem testes, `.DS_Store` nem o `site/README.md`:
+- Static files in `/opt/tably-site/public` on the VPS, served by the host's Caddy.
+- Published by `rsync` from `development` (never from a `feature/*`), without tests, `.DS_Store` or `site/README.md`:
 
 ```sh
 rsync -a --delete --exclude '*.test.mjs' --exclude '.DS_Store' --exclude '_upload' --exclude 'README.md' site/ root@<vps>:/opt/tably-site/public/
 for u in / /docs /docs/feed /privacy /terms /support; do curl -s -o /dev/null -w "$u %{http_code}\n" https://tably.byescaleira.com$u; done
 ```
 
-- Sem `.well-known/apple-app-site-association`: o app não tem domínios associados. Se um dia tiver links universais, o arquivo volta junto com o `applinks:` no app.
+- No `.well-known/apple-app-site-association`: the app has no associated domains. If it ever gets universal links, the file comes back together with `applinks:` in the app.
 
-## Bloco do Caddy
+## Caddy block
 
-Confira o bloco na VPS antes de editar (`vps-operations.md`). Sem `/bridge/*`, porque o Tably não tem ponte. O site estático fica no próprio `handle`, para os cabeçalhos dele (CSP e companhia) não atingirem o `/admin`. O `handle /admin*` só serve quando o container `tably-admin` estiver no ar (`admin/README.md`: flags remotas e versões no CloudKit público); a tela "Ponte" do admin é herança do template. Mais adiante, o admin pode ir para um subdomínio próprio (por exemplo `admin.tably.byescaleira.com`), separando a origem dele da do site.
+Check the block on the VPS before editing (`vps-operations.md`). No `/bridge/*`, because Tably has no bridge. The static site sits in its own `handle`, so its headers (CSP and the rest) do not reach `/admin`. `handle /admin*` only serves when the `tably-admin` container is up (`admin/README.md`: remote flags and versions in public CloudKit); the admin's "Bridge" screen is a template leftover. Later, the admin may move to its own subdomain (for example `admin.tably.byescaleira.com`), separating its origin from the site's.
 
 ```
 tably.byescaleira.com {
@@ -118,6 +118,6 @@ tably.byescaleira.com {
 }
 ```
 
-- `{path}/index.html` faz `/docs` responder direto com `docs/index.html`, sem o redirecionamento para `/docs/` do `file_server`.
-- Os logs ficam no máximo 30 dias (`roll_keep_for 720h`), como diz a política de privacidade.
-- O `scripts/site-server.mjs` local manda os mesmos cabeçalhos (CSP inclusive), esconde os mesmos arquivos e segue a mesma regra de URL, então uma violação de CSP aparece no console já no teste local.
+- `{path}/index.html` makes `/docs` answer directly with `docs/index.html`, without the redirect to `/docs/` from `file_server`.
+- Logs are kept for 30 days at most (`roll_keep_for 720h`), as the privacy policy says.
+- The local `scripts/site-server.mjs` sends the same headers (CSP included), hides the same files and follows the same URL rule, so a CSP violation shows up in the console already in the local test.

@@ -1,127 +1,127 @@
-# Cliente da API do TabNews (histórico)
+# TabNews API client (history)
 
-Congelada em 29/10/2026; a verdade atual está em [`spdd/prompt/TBL-002-202610291856-[Codify]-api-and-data-tabnews-client-and-repositories.md`](../spdd/prompt/TBL-002-202610291856-[Codify]-api-and-data-tabnews-client-and-repositories.md).
+Frozen on 2026-10-29; the current truth is in [`spdd/prompt/TBL-002-202610291856-[Codify]-api-and-data-tabnews-client-and-repositories.md`](../spdd/prompt/TBL-002-202610291856-[Codify]-api-and-data-tabnews-client-and-repositories.md).
 
-O `TablyAPI` é o motor que fala com a API pública do TabNews: monta cada pedido, manda pela rede, entende a resposta e os erros. Ele não tem interface, não conhece SwiftData nem o domínio do app, e é a única peça que importa `URLSession`. O contrato que ele implementa está em [research/tabnews-api.md](research/tabnews-api.md) (código oficial no commit `11aa57b`); as decisões ficam em [decisions.md](decisions.md) e o plano geral em [roadmap.md](roadmap.md).
+`TablyAPI` is the engine that talks to TabNews's public API: it builds each request, sends it over the network, and understands the response and the errors. It has no interface, knows nothing about SwiftData or the app's domain, and is the only piece that imports `URLSession`. The contract it implements is in [research/tabnews-api.md](research/tabnews-api.md) (official code at commit `11aa57b`); the decisions are in [decisions.md](decisions.md) and the overall plan in [roadmap.md](roadmap.md).
 
-## Princípios
+## Principles
 
-- **O código oficial é o contrato.** Não há servidor de teste, então cada rota segue o que `tabnews-api.md` mostra do código, e os testes usam respostas gravadas a partir dele. Quando o contrato muda, muda primeiro o documento.
-- **Respostas tolerantes.** Todo campo de resposta é opcional e enum desconhecido vira `.unknown`, porque o TabNews omite campos por rota e muda sem aviso. Quem decide o que é obrigatório é a camada de dados (fase 3).
-- **Sessão explícita.** O cliente não guarda o login. Cada pedido recebe o token de sessão de quem chama, e cada resposta devolve a mudança de cookie (`session_id` novo ou apagado). O Keychain fica com a camada de dados, e o `HTTPCookieStorage` fica desligado.
-- **Erro pelo código, nunca pela mensagem.** As mensagens do TabNews são em português e para humanos; o app decide por `status_code`, `key` e `error_location_code`.
-- **Uma rota, um endpoint tipado.** Cada uma das 34 combinações de método e caminho vira uma função que devolve `Endpoint<Resposta>`, com corpo e query tipados.
+- **The official code is the contract.** There is no test server, so each route follows what `tabnews-api.md` shows from the code, and the tests use responses recorded from it. When the contract changes, the document changes first.
+- **Tolerant responses.** Every response field is optional and an unknown enum becomes `.unknown`, because TabNews omits fields per route and changes without notice. What is required is decided by the data layer (phase 3).
+- **Explicit session.** The client does not keep the login. Each request receives the session token from the caller, and each response returns the cookie change (new or cleared `session_id`). The Keychain stays with the data layer, and `HTTPCookieStorage` is turned off.
+- **Error by code, never by message.** TabNews's messages are in Portuguese and for humans; the app decides by `status_code`, `key` and `error_location_code`.
+- **One route, one typed endpoint.** Each of the 34 method and path combinations becomes a function that returns `Endpoint<Resposta>`, with typed body and query.
 
-## Onde fica
+## Where it lives
 
-| Target | O que fica nele |
+| Target | What lives in it |
 | --- | --- |
-| `TablyAPI` | `TabNewsServer`, `Endpoint`, `HTTPMethod`, `TabNewsTransport` e `URLSessionTransport`, `TabNewsClient`, `TabNewsResponse`, `TabNewsError` e `TabNewsProblem`, `PageInfo`, `SessionCookie`, `TabNewsCoding`, e as respostas e corpos de cada rota (`*Payload`, `*Body`, `*Query`) |
-| `TablyAPITests` | Um arquivo de teste por assunto, com `StubTransport` (falso de `TabNewsTransport`) e fixtures JSON gravadas do contrato |
-| `TablyData` (fase 3) | Usa o `TablyAPI`, converte para o domínio, guarda o token no Keychain e o cache em SwiftData |
+| `TablyAPI` | `TabNewsServer`, `Endpoint`, `HTTPMethod`, `TabNewsTransport` and `URLSessionTransport`, `TabNewsClient`, `TabNewsResponse`, `TabNewsError` and `TabNewsProblem`, `PageInfo`, `SessionCookie`, `TabNewsCoding`, and the responses and bodies of each route (`*Payload`, `*Body`, `*Query`) |
+| `TablyAPITests` | One test file per subject, with `StubTransport` (a fake of `TabNewsTransport`) and JSON fixtures recorded from the contract |
+| `TablyData` (phase 3) | Uses `TablyAPI`, converts to the domain, keeps the token in the Keychain and the cache in SwiftData |
 
-`TablyAPI` não depende de nenhum outro target. Só o `TablyData` e os testes o importam.
+`TablyAPI` depends on no other target. Only `TablyData` and the tests import it.
 
-## Mecânicas e regras
+## Mechanics and rules
 
-### Pedido
+### Request
 
-- Base: `https://www.tabnews.com.br/api/v1` (`TabNewsServer.production`). O host de produção não é confirmável pelo código; se mudar, muda só aqui.
-- Caminho por segmentos, cada um com percent-encoding (`username` e `slug` vêm de dados de terceiros).
-- Sempre `Accept: application/json`. Com corpo, sempre `Content-Type: application/json`, porque o TabNews responde 415 sem ele em toda escrita com cookie e em `POST /sessions`.
-- Corpo em JSON com chaves em snake_case. A query vai na ordem em que o endpoint a declara.
-- Com sessão, `Cookie: session_id=<token>`. Os cookies automáticos ficam desligados (`httpShouldHandleCookies = false`).
-- Tempo limite de 30 s por pedido.
+- Base: `https://www.tabnews.com.br/api/v1` (`TabNewsServer.production`). The production host cannot be confirmed from the code; if it changes, it changes only here.
+- Path by segments, each with percent-encoding (`username` and `slug` come from third-party data).
+- Always `Accept: application/json`. With a body, always `Content-Type: application/json`, because TabNews answers 415 without it on every write with a cookie and on `POST /sessions`.
+- Body in JSON with snake_case keys. The query goes in the order the endpoint declares it.
+- With a session, `Cookie: session_id=<token>`. Automatic cookies are turned off (`httpShouldHandleCookies = false`).
+- Timeout of 30 s per request.
 
-### Resposta
+### Response
 
-| Situação | Resultado |
+| Situation | Result |
 | --- | --- |
-| 2xx com JSON | Valor decodificado (chaves snake_case, datas ISO-8601 com ou sem milissegundos e com `Z` ou fuso) |
-| 2xx de RSS ou de miniatura | Os bytes, sem decodificar (`Data`) |
-| 401 que apaga o cookie `session_id` | `TabNewsError.sessionExpired(_:)`: a sessão acabou e o token deve ser apagado |
-| Outro não 2xx com o envelope de erro (inclusive o 401 de senha errada no login, que não apaga cookie) | `TabNewsError.server(status:problem:)`, com `name`, `message`, `action`, `key`, `type`, `errorLocationCode`, `errorId` e `requestId` |
-| Não 2xx sem envelope legível | `TabNewsError.status(_:)` |
-| Resposta que não é HTTP | `TabNewsError.invalidResponse` |
-| Falha de rede | `TabNewsError.transport(_:)` com o código do `URLError` (sem rede, tempo esgotado) |
-| Pedido cancelado | `CancellationError`, nunca um erro de rede |
-| Outra falha do transporte | `TabNewsError.invalidResponse` |
-| JSON 2xx que não decodifica | `TabNewsError.decoding(_:)` com o caminho do campo |
+| 2xx with JSON | Decoded value (snake_case keys, ISO-8601 dates with or without milliseconds and with `Z` or a time zone) |
+| 2xx of RSS or thumbnail | The bytes, not decoded (`Data`) |
+| 401 that clears the `session_id` cookie | `TabNewsError.sessionExpired(_:)`: the session ended and the token must be deleted |
+| Other non-2xx with the error envelope (including the 401 of a wrong password at login, which does not clear the cookie) | `TabNewsError.server(status:problem:)`, with `name`, `message`, `action`, `key`, `type`, `errorLocationCode`, `errorId` and `requestId` |
+| Non-2xx without a readable envelope | `TabNewsError.status(_:)` |
+| Response that is not HTTP | `TabNewsError.invalidResponse` |
+| Network failure | `TabNewsError.transport(_:)` with the `URLError` code (no network, timeout) |
+| Cancelled request | `CancellationError`, never a network error |
+| Other transport failure | `TabNewsError.invalidResponse` |
+| 2xx JSON that does not decode | `TabNewsError.decoding(_:)` with the field path |
 
-### Paginação
+### Pagination
 
-- O TabNews pagina por número de página (`page`, `per_page` de 1 a 100, padrão 30), sem cursor e sem campo no corpo.
-- `PageInfo` vem dos headers: `X-Pagination-Total-Rows` (total) e `Link` com `rel="first"`, `"prev"`, `"next"` e `"last"`. Cada um vira o número da página (`page` da URL). `prev` e `next` faltam quando não existem.
-- Sem `Link` e sem `X-Pagination-Total-Rows`, a resposta não tem `PageInfo`. Só com o total, o `PageInfo` traz o total e nenhuma página.
+- TabNews paginates by page number (`page`, `per_page` from 1 to 100, default 30), with no cursor and no field in the body.
+- `PageInfo` comes from the headers: `X-Pagination-Total-Rows` (total) and `Link` with `rel="first"`, `"prev"`, `"next"` and `"last"`. Each becomes the page number (`page` of the URL). `prev` and `next` are missing when they do not exist.
+- Without `Link` and without `X-Pagination-Total-Rows`, the response has no `PageInfo`. With only the total, `PageInfo` carries the total and no page.
 
-### Sessão
+### Session
 
-| Header na resposta | `SessionCookie` |
+| Response header | `SessionCookie` |
 | --- | --- |
 | `Set-Cookie: session_id=<token>; Max-Age=2592000` | `.set(token:expiresAt:)` |
 | `Set-Cookie: session_id=invalid; Max-Age=-1` | `.cleared` |
-| Sem `session_id` | `nil` |
+| No `session_id` | `nil` |
 
-O 401 de sessão inválida ("Usuário não possui sessão ativa.") vem com o cookie apagado e vira `sessionExpired`; a camada de dados apaga o token. O 401 de senha errada (`CONTROLLER:SESSIONS:POST_HANDLER:DATA_MISMATCH`) não apaga cookie e continua `server`. A validade do cookie é calculada pelo `Max-Age` a partir do relógio injetado.
+The 401 of an invalid session ("Usuário não possui sessão ativa.") comes with the cookie cleared and becomes `sessionExpired`; the data layer deletes the token. The 401 of a wrong password (`CONTROLLER:SESSIONS:POST_HANDLER:DATA_MISMATCH`) does not clear the cookie and stays `server`. The cookie's lifetime is computed from `Max-Age` using the injected clock.
 
-### Rotas
+### Routes
 
-Cada rota é uma função de `TabNewsRoutes` que devolve o `Endpoint` tipado; o cliente manda com `send(_:session:)`.
+Each route is a `TabNewsRoutes` function that returns the typed `Endpoint`; the client sends it with `send(_:session:)`.
 
-| Rota | Função | Resposta |
+| Route | Function | Response |
 | --- | --- | --- |
 | `GET /contents` | `contents(_:)` | `[ContentPayload]` + `PageInfo` |
-| `GET /contents/[username]` | `contents(of:_:)` | `[ContentPayload]` + `PageInfo` (inclui comentários e anúncios da pessoa) |
-| `GET /contents/[username]/[slug]` | `content(username:slug:)` | `ContentPayload` com o markdown inteiro |
-| `GET .../children` | `children(username:slug:)` | Árvore de `ContentPayload` com `children`; nós vazios para comentários do meio que não estão publicados |
-| `GET .../parent` e `.../root` | `parent(username:slug:)`, `root(username:slug:)` | `ContentPayload`, sem título, corpo e dono quando não está publicado |
+| `GET /contents/[username]` | `contents(of:_:)` | `[ContentPayload]` + `PageInfo` (includes the person's comments and ads) |
+| `GET /contents/[username]/[slug]` | `content(username:slug:)` | `ContentPayload` with the whole markdown |
+| `GET .../children` | `children(username:slug:)` | Tree of `ContentPayload` with `children`; empty nodes for middle comments that are not published |
+| `GET .../parent` and `.../root` | `parent(username:slug:)`, `root(username:slug:)` | `ContentPayload`, without title, body and owner when not published |
 | `GET .../thumbnail` | `thumbnail(username:slug:)` | `Data` (PNG 1200×630), `Accept: image/png` |
 | `GET /contents/rss` | `rss()` | `Data` (RSS 2.0), `Accept: application/rss+xml, text/xml` |
-| `POST /contents` | `createContent(_:)` | `ContentPayload` sem `childrenDeepCount` (201) |
-| `PATCH /contents/[username]/[slug]` | `updateContent(username:slug:_:)` | `ContentPayload`; recusa o corpo vazio antes de mandar, porque o TabNews responderia 400 |
-| `PATCH` com `status: "deleted"` | `deleteContent(username:slug:)` | `ContentPayload`; não existe `DELETE` de conteúdo |
-| `POST .../tabcoins` | `rateContent(username:slug:_:)` | `TabcoinsPayload` com os novos totais (201) |
-| `POST /sessions` | `createSession(email:password:)` | `SessionPayload` com `token` (201) + `SessionCookie.set` |
-| `DELETE /sessions` | `deleteSession()` | `SessionPayload` sem token + `SessionCookie.cleared`; só encerra a sessão atual |
-| `GET /user` | `currentUser()` | `UserPayload` com `email`, `notifications` e saldo; o TabNews renova a sessão e soma a recompensa diária aqui |
-| `GET /users/[username]` | `user(username:)` | `UserPayload` público (sem e-mail) |
-| `PATCH /users/[username]` | `updateUser(username:_:)` | `UserPayload`; nome, e-mail, descrição e notificações (senha não, o TabNews ignora); e-mail novo só muda depois da confirmação |
-| `PATCH /activation` | `activate(tokenId:)` | `TokenPayload`; não faz login |
+| `POST /contents` | `createContent(_:)` | `ContentPayload` without `childrenDeepCount` (201) |
+| `PATCH /contents/[username]/[slug]` | `updateContent(username:slug:_:)` | `ContentPayload`; rejects the empty body before sending, because TabNews would answer 400 |
+| `PATCH` with `status: "deleted"` | `deleteContent(username:slug:)` | `ContentPayload`; there is no content `DELETE` |
+| `POST .../tabcoins` | `rateContent(username:slug:_:)` | `TabcoinsPayload` with the new totals (201) |
+| `POST /sessions` | `createSession(email:password:)` | `SessionPayload` with `token` (201) + `SessionCookie.set` |
+| `DELETE /sessions` | `deleteSession()` | `SessionPayload` without token + `SessionCookie.cleared`; only ends the current session |
+| `GET /user` | `currentUser()` | `UserPayload` with `email`, `notifications` and balance; TabNews renews the session and adds the daily reward here |
+| `GET /users/[username]` | `user(username:)` | Public `UserPayload` (no e-mail) |
+| `PATCH /users/[username]` | `updateUser(username:_:)` | `UserPayload`; name, e-mail, description and notifications (not password, TabNews ignores it); a new e-mail only changes after confirmation |
+| `PATCH /activation` | `activate(tokenId:)` | `TokenPayload`; does not log in |
 | `PATCH /email-confirmation` | `confirmEmail(tokenId:)` | `TokenPayload` |
-| `POST /recovery` | `requestRecovery(_:)` com `.email` ou `.username` | `TokenPayload` sem `id` (201) |
-| `PATCH /recovery` | `resetPassword(tokenId:password:)` | `TokenPayload`; encerra todas as sessões e não faz login |
-| `GET /sponsored-beta` | `sponsored(_:)` | `[AdPayload]` (patrocinados em ordem aleatória, `type: "markdown"`) |
-| `GET /status` | `status()` | `StatusPayload` (banco e servidor); 503 vira `TabNewsError.status(503)` |
-| `GET /status/votes` | `votesGraph()` | `VotesGraphPayload` (moderação); ids de nós e arestas em `FlexibleValue`, porque vêm como texto ou número |
-| `GET /swr` | `clock()` | `ClockPayload` com o relógio do servidor em milissegundos |
-| `GET /analytics/*` | `analytics(_:)` com `.comments`, `.posts` ou `.signups` | `[AnalyticsPayload]`, um ponto por dia dos últimos dois meses (`date` em `dd/mm`) |
-| `GET /users` | `users(_:)` | `[UserPayload]` + `PageInfo` (moderação) |
-| `DELETE /users/[username]` | `banUser(username:)` | `UserPayload` com `nuked`; o corpo `{"ban_type":"nuke"}` vai no `DELETE` |
-| `GET` e `POST /migrations` | `pendingMigrations()`, `runMigrations()` | `[MigrationPayload]` (administração; formato não confirmado pelo código) |
-| `GET /events/firewall/[id]` | `firewallEvent(id:)` | `FirewallEventPayload` com os afetados e os eventos; `metadata` livre em `JSONValue` |
-| `POST /moderations/review_firewall/[id]` | `reviewFirewall(id:_:)` com `.confirm` ou `.undo` | `FirewallEventPayload` com o evento novo |
+| `POST /recovery` | `requestRecovery(_:)` with `.email` or `.username` | `TokenPayload` without `id` (201) |
+| `PATCH /recovery` | `resetPassword(tokenId:password:)` | `TokenPayload`; ends all sessions and does not log in |
+| `GET /sponsored-beta` | `sponsored(_:)` | `[AdPayload]` (sponsored items in random order, `type: "markdown"`) |
+| `GET /status` | `status()` | `StatusPayload` (database and server); 503 becomes `TabNewsError.status(503)` |
+| `GET /status/votes` | `votesGraph()` | `VotesGraphPayload` (moderation); node and edge ids in `FlexibleValue`, because they come as text or number |
+| `GET /swr` | `clock()` | `ClockPayload` with the server clock in milliseconds |
+| `GET /analytics/*` | `analytics(_:)` with `.comments`, `.posts` or `.signups` | `[AnalyticsPayload]`, one point per day for the last two months (`date` in `dd/mm`) |
+| `GET /users` | `users(_:)` | `[UserPayload]` + `PageInfo` (moderation) |
+| `DELETE /users/[username]` | `banUser(username:)` | `UserPayload` with `nuked`; the body `{"ban_type":"nuke"}` goes in the `DELETE` |
+| `GET` and `POST /migrations` | `pendingMigrations()`, `runMigrations()` | `[MigrationPayload]` (administration; format not confirmed by the code) |
+| `GET /events/firewall/[id]` | `firewallEvent(id:)` | `FirewallEventPayload` with the affected and the events; free-form `metadata` in `JSONValue` |
+| `POST /moderations/review_firewall/[id]` | `reviewFirewall(id:_:)` with `.confirm` or `.undo` | `FirewallEventPayload` with the new event |
 
-`ContentStatus` (`draft`, `published`, `deleted`, `firewall`), `ContentKind` (`content`, `ad`), `UserFeature` (as 28 permissões de `models/user-features.js`) e `EventKind` (os 19 tipos de evento) caem em `.unknown` com valor novo, pelo `FallbackDecodable`.
+`ContentStatus` (`draft`, `published`, `deleted`, `firewall`), `ContentKind` (`content`, `ad`), `UserFeature` (the 28 permissions of `models/user-features.js`) and `EventKind` (the 19 event types) fall to `.unknown` on a new value, through `FallbackDecodable`.
 
-As chaves do `metadata` dos eventos (`JSONValue`) chegam em camelCase, porque a conversão de snake_case do decodificador vale para o JSON inteiro: o `from_rule` do servidor é lido como `metadata["fromRule"]`.
+The keys of the events' `metadata` (`JSONValue`) arrive in camelCase, because the decoder's snake_case conversion applies to the whole JSON: the server's `from_rule` is read as `metadata["fromRule"]`.
 
-Para apagar o link de origem de um conteúdo, `ContentUpdateBody(removesSourceUrl: true)` manda `"source_url": null`; os outros campos `nil` simplesmente não vão no corpo.
+To clear a content's source link, `ContentUpdateBody(removesSourceUrl: true)` sends `"source_url": null`; the other `nil` fields simply do not go in the body.
 
-## Construção
+## Build
 
-- `TabNewsClient.send(_:session:)` é `async throws` e devolve `TabNewsResponse<Valor>` (valor, `status`, `PageInfo?`, `SessionCookie?`).
-- `TabNewsTransport` é o único protocolo, porque injeta a rede nos testes. O app usa `URLSessionTransport` com uma `URLSession` efêmera.
-- Testes em Swift Testing, sem rede: o `StubTransport` grava os pedidos e devolve respostas montadas das fixtures.
+- `TabNewsClient.send(_:session:)` is `async throws` and returns `TabNewsResponse<Valor>` (value, `status`, `PageInfo?`, `SessionCookie?`).
+- `TabNewsTransport` is the only protocol, because it injects the network in the tests. The app uses `URLSessionTransport` with an ephemeral `URLSession`.
+- Tests in Swift Testing, with no network: `StubTransport` records the requests and returns responses built from the fixtures.
 
-## O que fica com você
+## What stays with you
 
-- Nada nesta fase. A primeira conversa com o servidor real acontece na fase 5, no seu aparelho.
+- Nothing in this phase. The first conversation with the real server happens in phase 5, on your device.
 
-## Etapas
+## Steps
 
-| Etapa | Entrega |
+| Step | Delivery |
 | --- | --- |
-| 2.1 | Transporte, montagem do pedido, codificação, envelope de erro, `PageInfo` pelos headers, `SessionCookie` pelo `Set-Cookie` e testes — feita em 20/10/2026 |
-| 2.2 | Conteúdos: listar (global e por usuário), ler, árvore, pai e raiz, miniatura, criar, editar, excluir (`status: "deleted"`), qualificar (TabCoins), RSS — feita em 21/10/2026 |
-| 2.3 | Sessão e usuários: entrar, sair, usuário atual, cadastro, perfil público, editar perfil, ativação, confirmação de e-mail, recuperação de senha — feita em 21/10/2026 |
-| 2.4 | O resto: status, analytics, patrocinados, `swr`, lista de usuários, banimento, migrações e moderação (firewall) — feita em 21/10/2026 |
+| 2.1 | Transport, request building, encoding, error envelope, `PageInfo` from the headers, `SessionCookie` from `Set-Cookie` and tests — done on 2026-10-20 |
+| 2.2 | Contents: list (global and per user), read, tree, parent and root, thumbnail, create, edit, delete (`status: "deleted"`), rate (TabCoins), RSS — done on 2026-10-21 |
+| 2.3 | Session and users: sign in, sign out, current user, sign-up, public profile, edit profile, activation, e-mail confirmation, password recovery — done on 2026-10-21 |
+| 2.4 | The rest: status, analytics, sponsored, `swr`, user list, ban, migrations and moderation (firewall) — done on 2026-10-21 |

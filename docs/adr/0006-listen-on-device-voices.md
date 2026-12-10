@@ -1,26 +1,26 @@
-# 0006. Ouvir com voz gerada no aparelho
+# 0006. Listen with a voice generated on the device
 
-- **Estado:** Aceito
-- **Data:** 2026-10-23
-- **Mudança:** nenhuma (registrada na migração para o SPDD, [`TBL-001`](../../spdd/prompt/TBL-001-202610291905-[Docs]-process-spdd-migration.md); histórico em [decisions.md](../decisions.md))
+- **Status:** Accepted
+- **Date:** 2026-10-23
+- **Change:** none (recorded in the SPDD migration, [`TBL-001`](../../spdd/prompt/TBL-001-202610291905-[Docs]-process-spdd-migration.md); history in [decisions.md](../decisions.md))
 
-## Contexto
+## Context
 
-Ouvir o post como podcast é do Pro. Vozes do sistema soam robóticas, e treinar vozes num servidor exige GPU e horas.
+Listening to the post as a podcast is Pro. System voices sound robotic, and training voices on a server needs a GPU and hours.
 
-## Decisão
+## Decision
 
-- Gere a voz no aparelho pelo Pocket TTS (MIT, pesos CC-BY-4.0), que clona uma voz de 5 a 20 s de áudio sem treino.
-- A pessoa cria a própria voz no app, gravando ou importando um áudio, com consentimento obrigatório e sem atalho; vozes criadas são privadas.
-- Modelos por idioma pelos Background Assets da Apple; as vozes prontas no CloudKit público. Nada na VPS (decisão do usuário, 23/10/2026).
+- Generate the voice on the device with Pocket TTS (MIT, CC-BY-4.0 weights), which clones a voice from 5 to 20 s of audio without training.
+- The person creates their own voice in the app, by recording or importing audio, with mandatory consent and no shortcut; created voices are private.
+- Models per language through Apple's Background Assets; ready-made voices in the public CloudKit. Nothing on the VPS (user's decision, 2026-10-23).
 
-## Consequências
+## Consequences
 
-- Nada do texto nem da voz sai do aparelho ou do iCloud da pessoa.
-- O player e a barra de progresso dele esperam o redesenho dos controles (ADR 0010).
+- Nothing of the text or the voice leaves the person's device or iCloud.
+- The player and its progress bar wait for the controls redesign (ADR 0010).
 - Canvas: TBL-008.
 
-## Alternativas consideradas
+## Alternatives considered
 
-- **Piper treinado na VPS:** GPU, horas por voz e um servidor para manter.
-- **Vozes do sistema:** qualidade abaixo do que vale a assinatura.
+- **Piper trained on the VPS:** GPU, hours per voice and a server to maintain.
+- **System voices:** quality below what the subscription is worth.

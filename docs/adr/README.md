@@ -1,37 +1,37 @@
-# Decisões de arquitetura (ADRs)
+# Architecture decisions (ADRs)
 
-Cada decisão que molda o Tably além de uma única mudança ganha um registro curto aqui: o contexto, o que foi decidido, as consequências e as alternativas. As decisões de antes dos ADRs estão em [decisions.md](../decisions.md), como histórico.
+Each decision that shapes Tably beyond a single change gets a short record here: the context, what was decided, the consequences and the alternatives. The decisions from before the ADRs are in [decisions.md](../decisions.md), as history.
 
-## Quando escrever
+## When to write
 
-- Arquitetura, targets e dependências entre eles; dependência externa nova.
-- Dados: schema, migração, CloudKit, backup, o que sai do aparelho.
-- Plataforma, versão mínima, integração com o sistema, monetização.
-- Exceção do lint ou da auditoria (`.byescaleira-sdd.json › allow`).
-- Qualquer regra que contrarie a [constituição](../constitution.md) ou a skill `byescaleira-sdd` (a constituição muda no mesmo commit).
+- Architecture, targets and dependencies between them; a new external dependency.
+- Data: schema, migration, CloudKit, backup, what leaves the device.
+- Platform, minimum version, system integration, monetization.
+- Lint or audit exception (`.byescaleira-sdd.json › allow`).
+- Any rule that goes against the [constitution](../constitution.md) or the `byescaleira-sdd` skill (the constitution changes in the same commit).
 
-## Como escrever
+## How to write
 
-1. Copie [0000-template.md](0000-template.md) para `NNNN-<titulo-em-kebab-case>.md`, com o próximo número livre de quatro dígitos e o título em inglês.
-2. Preencha em pt-BR, curto: uma decisão por ADR.
-3. Estado: **Proposto** enquanto espera o usuário; **Aceito** com o ok; **Substituído por NNNN** quando outro ADR o troca.
-4. Acrescente a linha no índice abaixo, no mesmo commit.
+1. Copy [0000-template.md](0000-template.md) to `NNNN-<titulo-em-kebab-case>.md`, with the next free four-digit number and the title in English.
+2. Fill it in in pt-BR, short: one decision per ADR.
+3. Status: **Proposed** while it waits for the user; **Accepted** with the ok; **Superseded by NNNN** when another ADR replaces it.
+4. Add the line to the index below, in the same commit.
 
-## Índice
+## Index
 
-| ADR | Título | Estado |
+| ADR | Title | Status |
 | --- | --- | --- |
-| [0001](0001-record-architecture-decisions.md) | Registrar decisões em ADRs | Aceito |
-| [0002](0002-own-markdown-reader.md) | Leitor de markdown próprio, sem dependência | Aceito |
-| [0003](0003-tabnews-api-contract.md) | Contrato da API do TabNews pelo código oficial | Aceito |
-| [0004](0004-five-platforms-tv-reads-only.md) | Cinco plataformas, com a Apple TV só lendo | Aceito |
-| [0005](0005-freemium-tably-pro.md) | Freemium com o Tably Pro | Aceito |
-| [0006](0006-listen-on-device-voices.md) | Ouvir com voz gerada no aparelho | Aceito |
-| [0007](0007-translation-framework.md) | Tradução pelo framework Translation da Apple | Aceito |
-| [0008](0008-sign-up-on-tabnews-site.md) | Criar conta pelo site do TabNews | Aceito |
-| [0009](0009-sky-blue-identity.md) | Azul céu como cor do Tably | Aceito |
-| [0010](0010-audit-exceptions.md) | Exceções da auditoria | Substituído por 0014 |
-| [0011](0011-byescaleira-kit.md) | Design, componentes e idioma vêm do byescaleira-kit | Aceito |
-| [0012](0012-bricolage-emphasis-font.md) | Bricolage Grotesque na ênfase, SF Pro no corpo | Aceito |
-| [0013](0013-os-26-minimum.md) | Sistema mínimo 26 com o que é do 27 atrás de `#available` | Aceito |
-| [0014](0014-audit-exceptions-after-the-kit.md) | Exceções da auditoria depois do kit | Aceito |
+| [0001](0001-record-architecture-decisions.md) | Record decisions in ADRs | Accepted |
+| [0002](0002-own-markdown-reader.md) | Own markdown reader, no dependency | Accepted |
+| [0003](0003-tabnews-api-contract.md) | TabNews API contract from the official code | Accepted |
+| [0004](0004-five-platforms-tv-reads-only.md) | Five platforms, with Apple TV read-only | Accepted |
+| [0005](0005-freemium-tably-pro.md) | Freemium with Tably Pro | Accepted |
+| [0006](0006-listen-on-device-voices.md) | Listen with a voice generated on the device | Accepted |
+| [0007](0007-translation-framework.md) | Translation through Apple's Translation framework | Accepted |
+| [0008](0008-sign-up-on-tabnews-site.md) | Create the account on the TabNews site | Accepted |
+| [0009](0009-sky-blue-identity.md) | Sky blue as Tably's color | Accepted |
+| [0010](0010-audit-exceptions.md) | Audit exceptions | Superseded by 0014 |
+| [0011](0011-byescaleira-kit.md) | Design, components and language come from the byescaleira-kit | Accepted |
+| [0012](0012-bricolage-emphasis-font.md) | Bricolage Grotesque for emphasis, SF Pro for body | Accepted |
+| [0013](0013-os-26-minimum.md) | Minimum system 26 with what belongs to 27 behind `#available` | Accepted |
+| [0014](0014-audit-exceptions-after-the-kit.md) | Audit exceptions after the kit | Accepted |

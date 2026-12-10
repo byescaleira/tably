@@ -1,15 +1,15 @@
-# Vozes do Tably
+# Tably voices
 
-O Tably lê posts em voz alta com o Pocket TTS, rodando no aparelho pelo FluidAudio (fase 7c, [docs/listen.md](../../docs/listen.md)). Uma voz é um arquivo de 512 KB: o embedding que o Pocket TTS calcula a partir de 10 a 20 s de áudio. Não há treino.
+Tably reads posts aloud with Pocket TTS, running on the device through FluidAudio (phase 7c, [docs/listen.md](../../docs/listen.md)). A voice is a 512 KB file: the embedding that Pocket TTS computes from 10 to 20 s of audio. There is no training.
 
-## A voz padrão
+## The default voice
 
-Os arquivos ficam em `TablyKit/Sources/TablyData/Resources/Voices/`, um por idioma (`tabby-pt-BR.bin` e `tabby-en.bin`). A voz padrão é a Tabby, um personagem original com a voz do Rafael. O português usa o modelo de 24 camadas; o inglês, o modelo normal. Por isso cada idioma tem o próprio arquivo.
+The files live in `TablyKit/Sources/TablyData/Resources/Voices/`, one per language (`tabby-pt-BR.bin` and `tabby-en.bin`). The default voice is Tabby, an original character with Rafael's voice. Portuguese uses the 24-layer model; English, the normal model. That is why each language has its own file.
 
-Para trocar a voz padrão:
+To change the default voice:
 
-1. Grave de 10 a 20 s lendo um texto com a energia de quem apresenta uma notícia, num lugar silencioso. Só a voz de quem autorizou, com a autorização guardada.
-2. Compile a ferramenta de linha de comando do FluidAudio, na mesma versão do app (0.17.7):
+1. Record 10 to 20 s reading a text with the energy of someone presenting the news, in a quiet place. Only the voice of someone who authorized it, with the authorization kept.
+2. Build FluidAudio's command-line tool, at the same version as the app (0.17.7):
 
    ```bash
    git clone --depth 1 --branch v0.17.7 https://github.com/FluidInference/FluidAudio.git
@@ -19,7 +19,7 @@ Para trocar a voz padrão:
    swift build -c release --product fluidaudiocli --package-path FluidAudio
    ```
 
-3. Gere os dois arquivos. Num Mac com o macOS 26, use `--cpu-only`, porque o caminho pela GPU falha.
+3. Generate the two files. On a Mac with macOS 26, use `--cpu-only`, because the GPU path fails.
 
    ```bash
    FluidAudio/.build/release/fluidaudiocli tts "Olá, esta é a voz padrão do Tably." --backend pocket --language portuguese_24l --clone-voice referencia.wav --save-voice tabby-pt-BR.bin --cpu-only -o teste-pt.wav
@@ -29,5 +29,5 @@ Para trocar a voz padrão:
    FluidAudio/.build/release/fluidaudiocli tts "Hi, this is Tably's standard voice." --backend pocket --language english --clone-voice referencia.wav --save-voice tabby-en.bin --cpu-only -o teste-en.wav
    ```
 
-4. Ouça `teste-pt.wav` e `teste-en.wav` e as frases de `test-pt.txt` e `test-en.txt`, que têm números, versões, siglas e nomes em inglês.
-5. Troque os arquivos em `Resources/Voices/` e apague os modelos que a ferramenta baixou (`~/.cache/fluidaudio`), que passam de 3 GB.
+4. Listen to `teste-pt.wav` and `teste-en.wav` and to the sentences in `test-pt.txt` and `test-en.txt`, which have numbers, versions, acronyms and English names.
+5. Swap the files in `Resources/Voices/` and delete the models the tool downloaded (`~/.cache/fluidaudio`), which are over 3 GB.

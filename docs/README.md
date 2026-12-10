@@ -1,6 +1,6 @@
 # Tably documents
 
-The index of `docs/`. The documents themselves are in Portuguese; this index is in English. Since 2026-10-29 the current truth for each capability is its canvas in [spdd/](../spdd/README.md), and the area specs below are kept as history.
+The index of `docs/`. The documents are in English; the research and evidence records stay in Portuguese, as they were written. Since 2026-10-29 the current truth for each capability is its canvas in [spdd/](../spdd/README.md), and the area specs below are kept as history.
 
 ## Product
 

@@ -1,23 +1,23 @@
-# 0009. Azul céu como cor do Tably
+# 0009. Sky blue as Tably's color
 
-- **Estado:** Aceito
-- **Data:** 2026-10-24
-- **Mudança:** nenhuma (registrada na migração para o SPDD, [`TBL-001`](../../spdd/prompt/TBL-001-202610291905-[Docs]-process-spdd-migration.md); histórico em [decisions.md](../decisions.md))
+- **Status:** Accepted
+- **Date:** 2026-10-24
+- **Change:** none (recorded in the SPDD migration, [`TBL-001`](../../spdd/prompt/TBL-001-202610291905-[Docs]-process-spdd-migration.md); history in [decisions.md](../decisions.md))
 
-## Contexto
+## Context
 
-Cada produto da byescaleira tem a sua cor da paleta retrô; o Cashly é laranja.
+Each byescaleira product has its own color from the retro palette; Cashly is orange.
 
-## Decisão
+## Decision
 
-- O azul céu (`tablySky`, `#2477B8` no claro e `#5AB0EA` no escuro) é o destaque padrão, o `AccentColor` e a cor do ícone Classic (decisão do usuário, 24/10/2026).
-- O Pro continua mostarda.
+- Sky blue (`tablySky`, `#2477B8` in light and `#5AB0EA` in dark) is the default accent, the `AccentColor` and the color of the Classic icon (user's decision, 2026-10-24).
+- Pro stays mustard.
 
-## Consequências
+## Consequences
 
-- Texto branco nos botões em cerca de 4,8:1 no claro.
-- Na adoção do byescaleira-kit, a cor continua no Tably como extensão da paleta do kit.
+- White text on buttons at about 4.8:1 in light.
+- When the byescaleira-kit is adopted, the color stays in Tably as an extension of the kit's palette.
 
-## Alternativas consideradas
+## Alternatives considered
 
-- **Laranja:** é do Cashly.
+- **Orange:** it is Cashly's.

@@ -1,24 +1,24 @@
-# 0007. Tradução pelo framework Translation da Apple
+# 0007. Translation through Apple's Translation framework
 
-- **Estado:** Aceito
-- **Data:** 2026-10-22
-- **Mudança:** nenhuma (registrada na migração para o SPDD, [`TBL-001`](../../spdd/prompt/TBL-001-202610291905-[Docs]-process-spdd-migration.md); histórico em [decisions.md](../decisions.md))
+- **Status:** Accepted
+- **Date:** 2026-10-22
+- **Change:** none (recorded in the SPDD migration, [`TBL-001`](../../spdd/prompt/TBL-001-202610291905-[Docs]-process-spdd-migration.md); history in [decisions.md](../decisions.md))
 
-## Contexto
+## Context
 
-O inglês é a língua primária do app, mas o conteúdo do TabNews é em português.
+English is the app's primary language, but the TabNews content is in Portuguese.
 
-## Decisão
+## Decision
 
-- Traduza posts e comentários no aparelho pelo framework Translation, grátis, no lugar, no leitor de markdown, com "Ver original"; código, links e nomes ficam intactos.
-- Só iPhone, iPad e Mac: o framework não existe na Apple TV e no Vision Pro.
+- Translate posts and comments on the device with the Translation framework, free, in place, in the markdown reader, with "Ver original"; code, links and names stay intact.
+- Only iPhone, iPad and Mac: the framework does not exist on Apple TV and Vision Pro.
 
-## Consequências
+## Consequences
 
-- Sem chave, sem servidor e sem custo; o texto não sai do aparelho.
+- No key, no server and no cost; the text does not leave the device.
 - Canvas: TBL-004.
 
-## Alternativas consideradas
+## Alternatives considered
 
-- **Folha pronta do sistema (`translationPresentation`):** tira o post do layout.
-- **API paga de tradução:** custo e texto saindo do aparelho.
+- **Ready-made system sheet (`translationPresentation`):** takes the post out of the layout.
+- **Paid translation API:** cost, and text leaving the device.

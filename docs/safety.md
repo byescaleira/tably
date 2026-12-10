@@ -1,63 +1,63 @@
-# Segurança da comunidade (fase 8) (histórico)
+# Community safety (phase 8) (history)
 
-Congelada em 29/10/2026; a verdade atual está em [`spdd/prompt/TBL-009-202610291908-[Codify]-safety-hide-block-terms.md`](../spdd/prompt/TBL-009-202610291908-[Codify]-safety-hide-block-terms.md).
+Frozen on 2026-10-29; the current truth is in [`spdd/prompt/TBL-009-202610291908-[Codify]-safety-hide-block-terms.md`](../spdd/prompt/TBL-009-202610291908-[Codify]-safety-hide-block-terms.md).
 
-A fase 8 do [roadmap.md](roadmap.md) dá à pessoa controle sobre o que vê do TabNews: ocultar um post, bloquear uma pessoa e aceitar os termos antes de participar. Também corrige o Sobre, que ainda tem textos do template e falta o aviso de cliente não oficial. As decisões estão em [decisions.md](decisions.md).
+Phase 8 of the [roadmap.md](roadmap.md) gives the person control over what they see from TabNews: hiding a post, blocking a person and accepting the terms before participating. It also fixes About, which still has template texts and lacks the unofficial client notice. The decisions are in [decisions.md](decisions.md).
 
-## Princípios
+## Principles
 
-- **Tudo no aparelho e grátis.** Ocultar e bloquear não mudam nada no TabNews: só o que o Tably mostra. Com o Pro, sincronizam pelo iCloud junto da Biblioteca.
-- **Sem denúncia** (decisão do usuário em 23/10/2026): a API do TabNews não tem rota de denúncia para quem não modera, e o Tably não cria um canal próprio. O risco na revisão da Apple (diretriz 1.2 pede denúncia) fica registrado; se a revisão cobrar, a resposta é acrescentar o canal depois.
-- **Desfazer é sempre possível:** os Ajustes listam os posts ocultos e as pessoas bloqueadas, com "Show Again" e "Unblock".
-- **Apple TV só consome:** lá não há ocultar nem bloquear, mas os bloqueios e ocultos sincronizados no Pro valem também na TV.
+- **Everything on the device and free.** Hiding and blocking change nothing on TabNews: only what Tably shows. With Pro, they sync through iCloud together with the Library.
+- **No reporting** (the user's decision on 2026-10-23): the TabNews API has no report route for those who do not moderate, and Tably does not create a channel of its own. The risk in Apple's review (guideline 1.2 asks for reporting) is recorded; if the review asks for it, the answer is to add the channel later.
+- **Undoing is always possible:** Settings lists the hidden posts and the blocked people, with "Show Again" and "Unblock".
+- **Apple TV only consumes:** there is no hide or block there, but the blocks and hidden items synced in Pro also apply on TV.
 
-## Ocultar um post
+## Hiding a post
 
-- **Onde:** no menu de toque longo de qualquer linha de post (`PublicationLink`) e no menu "More" do post, que passa a existir também para posts de outras pessoas.
-- **Efeito:** o post some do Feed, do Início, da Biblioteca e do perfil da pessoa. Aberto por link, ele aparece com um aviso "You hid this post" e o botão "Show Again".
-- **Sem confirmação:** ocultar é imediato e se desfaz nos Ajustes ou no próprio aviso.
+- **Where:** in the long-press menu of any post row (`PublicationLink`) and in the post's "More" menu, which now also exists for other people's posts.
+- **Effect:** the post disappears from the Feed, Home, the Library and the person's profile. Opened by link, it appears with a "You hid this post" notice and the "Show Again" button.
+- **No confirmation:** hiding is immediate and is undone in Settings or in the notice itself.
 
-## Bloquear uma pessoa
+## Blocking a person
 
-- **Onde:** no menu da linha de post ("Block @pessoa"), no menu do post, no menu de cada comentário e na barra do perfil da pessoa.
-- **Confirmação:** um guia (`GuideSheet`) diz o que acontece, com "Block" e "Cancel".
-- **Efeito:**
-  - os posts dela somem de todas as listas;
-  - os comentários dela viram uma linha recolhida "Comment from a blocked person", sem texto, e as respostas de outras pessoas continuam na árvore;
-  - o perfil dela mostra um aviso com "Unblock" no lugar das publicações;
-  - o Ouvir pula os comentários dela.
-- Bloquear a própria conta não existe.
+- **Where:** in the post row menu ("Block @person"), in the post menu, in each comment's menu and in the person's profile bar.
+- **Confirmation:** a guide (`GuideSheet`) says what happens, with "Block" and "Cancel".
+- **Effect:**
+  - their posts disappear from all lists;
+  - their comments become a collapsed row "Comment from a blocked person", without text, and other people's replies stay in the tree;
+  - their profile shows a notice with "Unblock" in place of the posts;
+  - Listen skips their comments.
+- Blocking your own account does not exist.
 
-## Termos antes de participar
+## Terms before participating
 
-- **Quando:** na primeira vez que a pessoa qualifica, comenta, responde ou publica, um guia aparece antes da ação.
-- **Conteúdo:** título "Before You Join In"; o texto diz que o TabNews não tolera conteúdo abusivo e que, ao participar, a pessoa segue os termos de uso do TabNews; um link para os termos; botões "Agree" e "Cancel".
-- **Gravado:** o aceite fica nos ajustes do aparelho e não aparece de novo. Cancelar desfaz a ação pendente.
+- **When:** the first time the person rates, comments, replies or publishes, a guide appears before the action.
+- **Content:** title "Before You Join In"; the text says TabNews does not tolerate abusive content and that, by participating, the person follows the TabNews terms of use; a link to the terms; buttons "Agree" and "Cancel".
+- **Stored:** the acceptance is kept in the device settings and does not appear again. Canceling undoes the pending action.
 
-## Sobre
+## About
 
-- **Aviso de cliente não oficial:** "Tably is an independent app. It isn't made by or affiliated with TabNews.", no herói do Sobre e no rodapé da aba Ajustes.
-- **Textos corrigidos:** saem "Private by design" e "No servers of its own and no account to create", que vieram do template. Entram valores verdadeiros: leitura sem conta, dados no aparelho e no iCloud da pessoa, vozes geradas no aparelho.
-- **Créditos:** Pocket TTS, da Kyutai (pesos CC-BY-4.0), e FluidAudio (Apache-2.0).
-- **Links:** os endereços do `Info.plist` (suporte, ajuda, privacidade, termos, site) continuam com você; sem eles, as linhas não aparecem.
+- **Unofficial client notice:** "Tably is an independent app. It isn't made by or affiliated with TabNews.", in the About hero and in the footer of the Settings tab.
+- **Fixed texts:** "Private by design" and "No servers of its own and no account to create", which came from the template, leave. True values come in: reading without an account, data on the device and in the person's iCloud, voices generated on the device.
+- **Credits:** Pocket TTS, by Kyutai (CC-BY-4.0 weights), and FluidAudio (Apache-2.0).
+- **Links:** the addresses in `Info.plist` (support, help, privacy, terms, site) stay with you; without them, the rows do not appear.
 
-## Construção
+## Construction
 
-1. **Domínio e dados:** `HiddenRecord` e `BlockRecord` no `LibraryStore`, com entidades novas no banco da Biblioteca (sincronizadas no Pro) e a versão em memória para testes. O `LibraryState` guarda as chaves ocultas e os nomes bloqueados para filtrar sem consultar o banco.
-2. **Filtros:** `FeedModel`, `PersonModel`, `HomeModel` e `LibraryModel` recebem o `LibraryState` e filtram; o `ContentModel` marca comentários de pessoas bloqueadas e o roteiro do Ouvir os pula.
-3. **Interface:** menus e o guia de bloqueio; a seção "Content" nos Ajustes com "Hidden Posts" e "Blocked People".
-4. **Termos:** `ParticipationTerms` no `FeatureCore`, consultado pelo voto, pela resposta e pela publicação.
-5. **Textos:** chaves em inglês com as 9 traduções.
+1. **Domain and data:** `HiddenRecord` and `BlockRecord` in `LibraryStore`, with new entities in the Library database (synced in Pro) and the in-memory version for tests. `LibraryState` keeps the hidden keys and the blocked names to filter without querying the database.
+2. **Filters:** `FeedModel`, `PersonModel`, `HomeModel` and `LibraryModel` receive the `LibraryState` and filter; `ContentModel` marks comments from blocked people and the Listen script skips them.
+3. **Interface:** menus and the block guide; the "Content" section in Settings with "Hidden Posts" and "Blocked People".
+4. **Terms:** `ParticipationTerms` in `FeatureCore`, consulted by voting, replying and publishing.
+5. **Texts:** English keys with the 9 translations.
 
-## Etapas
+## Steps
 
-| Etapa | Entrega |
+| Step | Delivery |
 | --- | --- |
-| 8.1 | Ocultar posts e bloquear pessoas: dados sincronizados no Pro, filtros em todas as listas e nos comentários, menus, guia de bloqueio e as listas nos Ajustes |
-| 8.2 | Termos antes de participar: guia na primeira qualificação, comentário, resposta ou publicação |
-| 8.3 | Sobre: aviso de cliente não oficial, textos verdadeiros e créditos da Kyutai e do FluidAudio |
+| 8.1 | Hiding posts and blocking people: data synced in Pro, filters in all lists and in comments, menus, block guide and the lists in Settings |
+| 8.2 | Terms before participating: guide on the first rating, comment, reply or publication |
+| 8.3 | About: unofficial client notice, true texts and the credits to Kyutai and FluidAudio |
 
-## O que fica com você
+## What stays with you
 
-- Os endereços de suporte, ajuda, privacidade, termos e site no `Info.plist`.
-- Decidir, se a revisão da Apple pedir, como acrescentar a denúncia.
+- The support, help, privacy, terms and site addresses in `Info.plist`.
+- Deciding, if Apple's review asks, how to add reporting.

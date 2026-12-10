@@ -1,26 +1,17 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/readme/header-dark.svg">
-  <img src="docs/readme/header-light.svg" alt="Tably. TabNews, native on every Apple screen" width="100%">
+  <img src="docs/readme/header-light.svg" alt="Tably" width="100%">
 </picture>
 
-<p align="center">
-<img alt="Status" src="https://img.shields.io/badge/status-under%20construction-D9480F?labelColor=232227">
-<img alt="Platforms" src="https://img.shields.io/badge/platforms-iOS%20%7C%20iPadOS%20%7C%20macOS%20%7C%20tvOS%20%7C%20visionOS-D9480F?labelColor=232227">
-<img alt="Swift" src="https://img.shields.io/badge/swift-6-F05138?labelColor=232227&logo=swift&logoColor=white">
-<img alt="Languages" src="https://img.shields.io/badge/languages-10-D9480F?labelColor=232227">
-<img alt="License" src="https://img.shields.io/badge/license-MIT-D9480F?labelColor=232227">
-</p>
+![Status](https://img.shields.io/badge/status-under%20construction-D9480F?labelColor=232227)
+![Platforms](https://img.shields.io/badge/platforms-iOS%20%7C%20iPadOS%20%7C%20macOS%20%7C%20tvOS%20%7C%20visionOS-D9480F?labelColor=232227)
+![Swift](https://img.shields.io/badge/swift-6-F05138?labelColor=232227&logo=swift&logoColor=white)
+![Languages](https://img.shields.io/badge/languages-10-D9480F?labelColor=232227)
+![License](https://img.shields.io/badge/license-MIT-D9480F?labelColor=232227)
 
-<p align="center">
-Tably is an unofficial TabNews client, native on every Apple screen.<br>
-Read, vote and post on TabNews from iPhone, iPad, Mac, Apple TV and Apple Vision Pro, without the browser.
-</p>
+**Tably is an unofficial TabNews client, native on every Apple screen.** Read, vote and post on TabNews from iPhone, iPad, Mac, Apple TV and Apple Vision Pro, without the browser.
 
-<p align="center">
-<a href="#-what-it-is-for">What it is for</a> · <a href="#-status">Status</a> · <a href="#-running-it">Running it</a> · <a href="#-operations">Operations</a> · <a href="#-documents">Documents</a>
-</p>
-
-## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/mark-dark.svg"><img src="docs/readme/mark-light.svg" alt="" width="24"></picture> What it is for
+## What it is for
 
 [TabNews](https://www.tabnews.com.br) is a Brazilian tech community that lives on a website. Tably is for people who already read it and want a native app: the session stays in the Keychain, posts stay readable offline, and the same app runs on five Apple platforms. Tably reads and writes TabNews only through its public API.
 
@@ -32,7 +23,7 @@ Read, vote and post on TabNews from iPhone, iPad, Mac, Apple TV and Apple Vision
 - **Apple TV reads only.** It signs in through a nearby iPhone or iPad. Voting, commenting and publishing stay on iPhone, iPad and Mac.
 - **Tably Pro.** Monthly or yearly, with a one-week free trial: saved posts to read offline, the Library in iCloud, muted words and topics, exclusive icons and reading themes, and unlimited sources. Listening to posts is built but stays behind the `voices` flag, off by default.
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/mark-dark.svg"><img src="docs/readme/mark-light.svg" alt="" width="24"></picture> Status
+## Status
 
 Under construction. Not on the App Store yet.
 
@@ -46,7 +37,7 @@ Under construction. Not on the App Store yet.
 | Owner | byescaleira |
 | License | [MIT](LICENSE) |
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/mark-dark.svg"><img src="docs/readme/mark-light.svg" alt="" width="24"></picture> Running it
+## Running it
 
 1. Open `Tably.xcworkspace` in Xcode 27.
 2. Run the `Production` scheme for the app, with local purchases from `Tably.storekit`. `Sandbox` uses the App Store sandbox. `TablyKitTests`, `TablyStoreTests` and `TablyUITests` run the package, StoreKit and interface tests.
@@ -63,7 +54,7 @@ scripts/lint.sh
 node scripts/site-server.mjs    # the site on port 4173
 ```
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/mark-dark.svg"><img src="docs/readme/mark-light.svg" alt="" width="24"></picture> Operations
+## Operations
 
 - **App builds.** Xcode Cloud builds the app with the hooks in `ci_scripts/`. `MARKETING_VERSION` is the `CHANGELOG.md` version, and each build sent to the store gets a `vX.Y.Z` tag.
 - **Site.** Static HTML, CSS and JavaScript in `site/`, with no build step. Caddy serves it from the VPS ([docs/site.md](docs/site.md)).
@@ -71,7 +62,7 @@ node scripts/site-server.mjs    # the site on port 4173
 - **Secrets.** Only on the VPS (`.env` and `secrets/`). Never in the repository.
 - **Data.** The session token stays in the Keychain and the reading cache in SwiftData on the device. The `iCloud.tably` container holds the public flags and minimum versions, and, with Tably Pro, the Library in the person's private iCloud. Nothing the person does goes to a server of ours.
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/mark-dark.svg"><img src="docs/readme/mark-light.svg" alt="" width="24"></picture> Documents
+## Documents
 
 | Document | What it holds |
 | --- | --- |
@@ -89,9 +80,6 @@ node scripts/site-server.mjs    # the site on port 4173
 
 The documents in `docs/` are in English. The change history in `spdd/`, the research and evidence records and `AGENTS.md` stay in Portuguese, as they were written.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/footer-dark.svg">
-  <img src="docs/readme/footer-light.svg" alt="byescaleira" width="100%">
-</picture>
+---
 
-<p align="center"><sub>Part of <a href="https://byescaleira.com">byescaleira</a></sub></p>
+<sub>Part of <a href="https://byescaleira.com">byescaleira</a></sub>

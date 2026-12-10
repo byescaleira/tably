@@ -8,7 +8,7 @@
 <img alt="Platforms" src="https://img.shields.io/badge/platforms-iOS%20%7C%20iPadOS%20%7C%20macOS%20%7C%20tvOS%20%7C%20visionOS-D9480F?labelColor=232227">
 <img alt="Swift" src="https://img.shields.io/badge/swift-6-F05138?labelColor=232227&logo=swift&logoColor=white">
 <img alt="Languages" src="https://img.shields.io/badge/languages-10-D9480F?labelColor=232227">
-<img alt="License" src="https://img.shields.io/badge/license-all%20rights%20reserved-62626a?labelColor=232227">
+<img alt="License" src="https://img.shields.io/badge/license-MIT-D9480F?labelColor=232227">
 </p>
 
 <p align="center">
@@ -44,7 +44,7 @@ Under construction. Not on the App Store yet.
 | Languages | English, Portuguese (Brazil), Spanish, German, French, Italian, Japanese, Korean, Simplified Chinese, Russian |
 | Website | Source in `site/`, for tably.byescaleira.com |
 | Owner | byescaleira |
-| License | No license yet. All rights reserved |
+| License | [MIT](LICENSE) |
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/mark-dark.svg"><img src="docs/readme/mark-light.svg" alt="" width="24"></picture> Running it
 

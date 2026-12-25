@@ -6,6 +6,7 @@ import Testing
 @testable import TablyData
 
 struct TabNewsAccountRepositoryTests {
+    private static let now = Date(timeIntervalSince1970: 1_792_587_605)
     private let cookie = "session_id=fresh; Max-Age=2592000; Path=/; HttpOnly; SameSite=Lax"
 
     private func account(
@@ -13,7 +14,8 @@ struct TabNewsAccountRepositoryTests {
     ) -> (TabNewsAccountRepository, SessionStore) {
         let session = SessionStore(
             credentials: MemoryCredentialStore(
-                token.map { StoredSession(token: $0, expiresAt: nil) }))
+                token.map { StoredSession(token: $0, expiresAt: nil) }),
+            now: { Self.now })
         let gateway = TabNewsGateway(client: TabNewsClient(transport: transport), session: session)
         return (TabNewsAccountRepository(gateway: gateway, session: session), session)
     }

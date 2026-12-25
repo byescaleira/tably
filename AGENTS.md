@@ -10,7 +10,7 @@ Cliente nativo do TabNews (`tabnews.com.br`) para iPhone, iPad, Mac, Apple TV e 
 - **Idioma:** responda em pt-BR, inclusive nas notas de andamento; código, chaves de texto, nomes de tipos e commits em inglês. Inglês é a língua primária do app.
 - **Código:** zero comentários, zero warnings, Swift Testing para toda lógica nova, tokens do design system em vez de números soltos.
 - **Apple TV só lê:** nada de formulário, edição, criar conta ou participar na TV; a conta entra pelo iPhone ([ADR 0004](docs/adr/0004-five-platforms-tv-reads-only.md)).
-- **Aprovação humana:** push para `main`, push direto na `development` (o PR da fase é a exceção: o agente o abre e mergeia depois dos checks e dos revisores), merge na `main`, envio para a App Store ou o TestFlight, publicação do site e deploy na VPS só com o ok explícito do usuário, pedido a cada vez.
+- **Aprovação humana:** todo merge e todo push na `main` e na `development` (o agente abre o PR da fase, e o merge dele espera o ok), envio para a App Store ou o TestFlight, publicação do site e deploy na VPS só com o ok explícito do usuário, pedido a cada vez.
 - **CI:** Xcode Cloud (`ci_scripts/`). O repositório não usa GitHub Actions.
 - **Simulador:** só pelo sim-monitor ou por `scripts/simulator.sh acquire/release <udid>`, no máximo dois ligados na máquina; verificação visual no iPhone físico quando houver.
 - **Cache de build:** `~/Library/Developer/TablyBuild`, ou `TABLY_BUILD_ROOT` próprio por agente em paralelo; um build pesado por vez.
@@ -19,22 +19,22 @@ Cliente nativo do TabNews (`tabnews.com.br`) para iPhone, iPad, Mac, Apple TV e 
 
 ## Fluxo de trabalho (SPDD)
 
-O repositório segue o SPDD (Structured-Prompt-Driven Development, do [open-spdd](https://github.com/gszhangwei/open-spdd)) desde 2026-10-29: o prompt estruturado de cada mudança, o **REASONS Canvas**, é versionado junto do código, aprovado antes de gerar e mantido em sincronia depois. **Quando a realidade diverge, corrija o canvas primeiro e depois o código.**
+O repositório segue o SPDD (Structured-Prompt-Driven Development, do [open-spdd](https://github.com/gszhangwei/open-spdd)) desde 2026-10-29: o prompt estruturado de cada mudança, o **REASONS Canvas**, é versionado junto do código e mantido em sincronia depois. **Quando a realidade diverge, corrija o canvas primeiro e depois o código.**
 
 1. **Índice** em [spdd/README.md](spdd/README.md): o código do projeto (`TBL`), a próxima sequência e uma linha por mudança (ID `TBL-<NNN>`, canvas, estado, branch, PR).
-2. **Análise** em `spdd/analysis/<ID>-<AAAAMMDDHHmm>-[Analysis]-<descricao>.md`: o quê e o porquê, sem código. Para tela existente, crítica honesta antes de redesenhar. Termina com as decisões genuínas e "sigo para o canvas?".
-3. **REASONS Canvas** em `spdd/prompt/<ID>-<AAAAMMDDHHmm>-[<Tipo>]-<escopo>-<descricao>.md`: Requirements (definição de pronto em Given/When/Then), Entities, Approach, Structure, Operations, Norms e Safeguards. **Nenhum código antes do ok do usuário no canvas.** Cada capacidade que já existia tem um canvas `[Codify]` (`TBL-002` a `TBL-017`) com o código como ele era em 2026-10-29.
+2. **Análise** em `spdd/analysis/<ID>-<AAAAMMDDHHmm>-[Analysis]-<descricao>.md`: o quê e o porquê, sem código. Para tela existente, crítica honesta antes de redesenhar. As decisões genuínas ficam escritas e aparecem no resultado.
+3. **REASONS Canvas** em `spdd/prompt/<ID>-<AAAAMMDDHHmm>-[<Tipo>]-<escopo>-<descricao>.md`: Requirements (definição de pronto em Given/When/Then), Entities, Approach, Structure, Operations, Norms e Safeguards. O código segue sem parar, até o resultado que o usuário vê. Cada capacidade que já existia tem um canvas `[Codify]` (`TBL-002` a `TBL-017`) com o código como ele era em 2026-10-29.
 4. **Geração** operação por operação, na ordem do canvas. A análise e o canvas entram no primeiro commit de código, e todo commit da mudança traz `Canvas: spdd/prompt/<arquivo>.md` no corpo. "Em etapas" quer dizer parar e esperar o ok entre uma etapa e outra.
-5. **Correção e sincronia:** requisito ou comportamento mudou, o canvas muda antes do código (`spdd-prompt-update`); refatoração muda o código e depois o canvas (`spdd-sync`). O canvas nunca é editado à mão depois do ok.
-6. **Revisão e fechamento:** o diff da fase é revisado contra o canvas e pelos revisores que ele toca, uma vez; o PR da fase leva o canvas, a sincronia, os Safeguards e as evidências (`docs/evidence/<ID>/`). Depois do merge, a linha em `spdd/README.md` fica **entregue**.
+5. **Correção e sincronia:** requisito ou comportamento mudou, o canvas muda antes do código (`spdd-prompt-update`); refatoração muda o código e depois o canvas (`spdd-sync`). O canvas nunca é editado à mão.
+6. **Resultado, revisão e fechamento:** primeiro o PR da fase, com o relatório completo do trabalho, corrigido até o usuário aprovar. Depois a validação pesada, no mesmo PR: o diff da fase é revisado contra o canvas e pelos revisores que ele toca, uma vez, e o PR leva o canvas, a sincronia, os Safeguards e as evidências (`docs/evidence/<ID>/`). O merge espera o ok do usuário. Depois do merge, a linha em `spdd/README.md` fica **entregue**.
 7. **Decisões** de arquitetura, dados, dependências, plataforma ou exceções do lint e da auditoria viram um ADR em [docs/adr/](docs/adr/README.md). O `docs/decisions.md` e as specs marcadas "(histórico)" em `docs/` são histórico congelado.
 
 ## Caminho rápido
 
 1. **Dimensione antes de começar:** S (ajuste, bug, polimento, texto) vai direto ao código num commit; se muda um comportamento descrito num canvas, rode antes o `spdd-prompt-update`, e se só refatora uma área com canvas, o `spdd-sync` depois. M (uma feature, uma tela nova ou refeita) passa por análise e canvas. L (área nova) ganha as fases no [roadmap](docs/roadmap.md), e cada fase segue como uma M.
-2. **Padrão em vez de pergunta:** quando a constituição, a skill `byescaleira-sdd` ou o `defaults.md` da skill `sdd` já respondem, siga e registre a escolha em Approach do canvas. Pergunte só o que muda produto, dinheiro, dados da pessoa ou o que é publicado, num único lote no fim da análise.
-3. **Uma rodada de revisão por fase:** a revisão contra o canvas e os revisores de código, design e acessibilidade, juntos, uma vez, no fim da fase.
-4. **Checkpoint no fim da fase:** verificação completa, commit, `spdd/README.md`, roadmap e backlog em dia, canvas em sincronia, PR mergeado e um relatório curto.
+2. **Padrão em vez de pergunta:** quando a constituição, a skill `byescaleira-sdd` ou o `defaults.md` da skill `sdd` já respondem, siga e registre a escolha em Approach do canvas. Pergunte só o que muda produto, dinheiro, dados da pessoa ou o que é publicado, junto com o resultado.
+3. **Uma rodada de revisão por fase:** a revisão contra o canvas e os revisores de código, design e acessibilidade, juntos, uma vez, depois do ok no resultado.
+4. **Checkpoint no fim da fase, depois do ok no resultado:** verificação completa, commit, `spdd/README.md`, roadmap e backlog em dia, canvas em sincronia e o relatório do PR atualizado, com o merge esperando o ok.
 
 ## Comandos
 

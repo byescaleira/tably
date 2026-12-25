@@ -35,3 +35,4 @@ Each decision that shapes Tably beyond a single change gets a short record here:
 | [0012](0012-bricolage-emphasis-font.md) | Bricolage Grotesque for emphasis, SF Pro for body | Accepted |
 | [0013](0013-os-26-minimum.md) | Minimum system 26 with what belongs to 27 behind `#available` | Accepted |
 | [0014](0014-audit-exceptions-after-the-kit.md) | Audit exceptions after the kit | Accepted |
+| [0015](0015-result-first-and-every-merge-with-an-ok.md) | The user sees the result before the deep validation, and decides every merge | Accepted |

@@ -4,6 +4,10 @@ All notable changes to Tably. The format follows [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+### Changed
+
+- Each change is shown in its pull request before the deep validation, and every merge waits for an ok, the one of the phase pull request included ([ADR 0015](docs/adr/0015-result-first-and-every-merge-with-an-ok.md)).
+
 ## [1.0.0] - 2026-10-30
 
 ### Added

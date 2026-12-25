@@ -4,6 +4,14 @@ All notable changes to Tably. The format follows [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+### Changed
+
+- Each change is shown in its pull request before the deep validation, and every merge waits for an ok, the one of the phase pull request included ([ADR 0015](docs/adr/0015-result-first-and-every-merge-with-an-ok.md)).
+
+### Fixed
+
+- The account test no longer depends on today's date. Its sample session expired on 2026-11-20, and `scripts/verify.sh --full` had failed since then.
+
 ## [1.0.0] - 2026-10-30
 
 ### Added
